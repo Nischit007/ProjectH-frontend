@@ -1,4 +1,5 @@
 import { Routes } from 'react-router';
+
 import { AuthRoutes } from './modules';
 
 function App() {
