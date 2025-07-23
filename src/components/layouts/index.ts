@@ -1,1 +1,3 @@
-export {};
+import PageLayout from './PageLayout';
+
+export { PageLayout };

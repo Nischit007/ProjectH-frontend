@@ -1,3 +1,15 @@
 export enum AppIconType {
   DASHBOARD = 'DASHBOARD',
+  REPORT = 'REPORT',
+  LEAD = 'LEAD',
+  RESIDENT = 'RESIDENT',
+  NOTE = 'NOTE',
+  TASK = 'TASK',
+  DOCUMENT = 'DOCUMENT',
+  KNOWLEDGE_BASE = 'KNOWLEDGE_BASE',
+  SETTING = 'SETTING',
+  CHAT = 'CHAT',
+  MENU = 'MENU',
+  RIGHT = 'RIGHT',
+  DOTS = 'DOTS',
 }

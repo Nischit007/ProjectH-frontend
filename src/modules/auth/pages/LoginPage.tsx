@@ -23,7 +23,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center bg-gradient-to-r from-[#e9ecef] from-[50%] to-[#f3f4f7] to-[50%] h-screen w-screen">
-      <div className="grid grid-cols-1 sm:grid-cols-2 bg-white rounded-xl w-[50%] h-[700px] overflow-hidden">
+      <div className="grid grid-cols-1 sm:grid-cols-2 bg-white rounded-xl  min-w-[800px] h-[500px] overflow-hidden">
         {/* Login form container */}
         <div className="flex flex-col gap-5 bg-white p-10">
           <div className="flex flex-col gap-5">
