@@ -1,7 +1,26 @@
-import { MyButton } from '@/components';
-import React from 'react';
+import { MyButton, MyInput } from '@/components';
+import { PageLinks } from '@/constants';
+import { Form, Formik } from 'formik';
+import { useNavigate } from 'react-router';
+import * as yup from 'yup';
 
 export default function LoginPage() {
+  const navigate = useNavigate();
+  const FormikValues = {
+    initialValues: {
+      email: '',
+      password: '',
+    },
+    validationSchema: yup.object().shape({
+      email: yup.string().email('invalid email').required('required'),
+      password: yup.string().required('required'),
+    }),
+  };
+
+  function onSubmit() {
+    navigate(PageLinks.SYSTEM.DASHBOARD);
+  }
+
   return (
     <div className="flex items-center justify-center bg-gradient-to-r from-[#e9ecef] from-[50%] to-[#f3f4f7] to-[50%] h-screen w-screen">
       <div className="grid grid-cols-1 sm:grid-cols-2 bg-white rounded-xl w-[50%] h-[700px] overflow-hidden">
@@ -18,9 +37,26 @@ export default function LoginPage() {
               </p>
             </div>
           </div>
-          <div>
-            <MyButton block name="LOGIN" />
-          </div>
+          <Formik
+            initialValues={FormikValues.initialValues}
+            validationSchema={FormikValues.validationSchema}
+            onSubmit={onSubmit}
+          >
+            <Form className="flex flex-col gap-5">
+              <MyInput
+                name="email"
+                inputType="text"
+                placeholder="Enter email adddress"
+              />
+              <MyInput
+                name="password"
+                inputType="password"
+                placeholder="Enter password"
+              />
+              <MyButton htmlType="submit" block name="LOGIN" />
+              <span className="text-xs text-brand-blue">Forget password?</span>
+            </Form>
+          </Formik>
         </div>
 
         {/* Login image container */}

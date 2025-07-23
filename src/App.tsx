@@ -1,13 +1,16 @@
 import { Routes } from 'react-router';
 
-import { AuthRoutes } from './modules';
+import { AuthRoutes, DashboardRoutes } from './modules';
 import { ConfigProvider } from 'antd';
 import type React from 'react';
 
 function App() {
   return (
     <AntConfigProvider>
-      <Routes>{AuthRoutes()}</Routes>
+      <Routes>
+        {AuthRoutes()}
+        {DashboardRoutes()}
+      </Routes>
     </AntConfigProvider>
   );
 }
