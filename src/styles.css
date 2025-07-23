@@ -1,4 +1,37 @@
-body{
-    box-sizing: border-box;
-    background-color: lightgray;
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import 'tailwindcss';
+
+/* Tailwind css theme */
+@theme {
+  --color-brand-blue: #3454d1;
+  --color-brand-black: #151512;
+
+  --color-text-primary: #0c1e2d;
+  --color-text-secondary: #919dac;
+  --color-text-light: #f6f6f6;
+  --color-text-inactive: #dddddd;
+
+  --color-layout-background: #f3f4f6;
+  --color-layout-border: #e5e7eb;
+  --color-layout-hover: #f6f6f6;
+  --color-layout-inactive: #f6f6f6;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  --font-sans: 'Inter', ui-sans-serif, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  background-color: lightgray;
+  @apply bg-layout-background font-sans;
 }
