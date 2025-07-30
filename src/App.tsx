@@ -1,12 +1,17 @@
-import { ConfigProvider } from 'antd';
 import type React from 'react';
 
-import Routes from './routes';
+import { ConfigProvider } from 'antd';
+import { Provider } from 'react-redux';
+
+import Routes from './Routes';
+import { store } from '@/store';
 
 function App() {
   return (
     <AntConfigProvider>
-      <Routes />
+      <Provider store={store}>
+        <Routes />
+      </Provider>
     </AntConfigProvider>
   );
 }

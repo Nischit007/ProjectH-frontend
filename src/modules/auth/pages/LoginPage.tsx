@@ -1,11 +1,21 @@
+import { useNavigate } from 'react-router';
+import { Form, Formik } from 'formik';
+import * as yup from 'yup';
+
 import { MyButton, MyInput } from '@/components';
 import { PageLinks } from '@/constants';
-import { Form, Formik } from 'formik';
-import { useNavigate } from 'react-router';
-import * as yup from 'yup';
+
+import { updateAuthenticationState } from '@/store/app';
+import { useAppSelector, useAppDispatch } from '@/hooks';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  const appState = useAppSelector((state) => state.app);
+
+  console.log(appState);
+
   const FormikValues = {
     initialValues: {
       email: '',
@@ -18,6 +28,7 @@ export default function LoginPage() {
   };
 
   function onSubmit() {
+    dispatch(updateAuthenticationState());
     navigate(PageLinks.SYSTEM.DASHBOARD);
   }
 
