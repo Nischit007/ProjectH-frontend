@@ -10,11 +10,14 @@ import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
+import { AiOutlinePlus } from 'react-icons/ai';
 
 export function getIconsHandler(icon?: AppIconType) {
   switch (icon) {
     case AppIconType.MENU:
       return RiMenuFold2Line;
+    case AppIconType.ADD:
+      return AiOutlinePlus;
     case AppIconType.RIGHT:
       return HiArrowSmallRight;
     case AppIconType.DOTS:

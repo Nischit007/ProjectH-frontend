@@ -1,19 +1,25 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+export enum AuthState {
+  AUTHROIZED = 'AUTHROIZED',
+  UNAUTHROIZED = 'UNAUTHROIZED',
+  LOADING = 'LOADING',
+}
 
 export interface AppState {
-  authenticationState: 'authenticated' | 'unauthorized';
+  authenticationState: AuthState;
 }
 
 const initialState = {
-  authenticationState: 'authenticated',
+  authenticationState: AuthState.AUTHROIZED,
 } as AppState;
 
 export const appSlice = createSlice({
   name: 'app',
   initialState: initialState,
   reducers: {
-    updateAuthenticationState: (state) => {
-      state.authenticationState = 'unauthorized';
+    updateAuthenticationState: (state, action: PayloadAction<AuthState>) => {
+      state.authenticationState = action.payload;
       return state;
     },
   },

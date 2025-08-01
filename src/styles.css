@@ -29,9 +29,11 @@
 
   --font-sans: 'Inter', ui-sans-serif, sans-serif;
 }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  box-sizing: border-box;
   background-color: lightgray;
-  @apply bg-layout-background font-sans;
+  @apply bg-layout-background text-text-primary font-sans;
 }
