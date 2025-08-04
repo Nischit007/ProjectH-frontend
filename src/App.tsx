@@ -1,12 +1,14 @@
 import { ConfigProvider } from 'antd';
 import type React from 'react';
+import AppRoutes from './Routes';
 
-import Routes from './routes';
 
+
+    
 function App() {
   return (
     <AntConfigProvider>
-      <Routes />
+      <AppRoutes />
     </AntConfigProvider>
   );
 }
