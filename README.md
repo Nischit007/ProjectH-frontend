@@ -1,6 +1,5 @@
 # PROJECT H ✨
 
-
 ### Available Scripts 💻
 
 ```js
@@ -11,24 +10,24 @@
 ### Tools and Technologies Used ☕
 
 1. React
-2. React-router 
-3. Vite 
+2. React-router
+3. Vite
 4. Typescript
 
 ### Folder Structure 📂 💡
 
 - src
-    - assets
-    - components
-    - configs
-    - contexts
-    - hooks
-    - interfaces
-    - modules
-    - routes
-    - services
-    - stores
-    - utils
+  - assets
+  - components
+  - configs
+  - contexts
+  - hooks
+  - interfaces
+  - modules
+  - routes
+  - services
+  - stores
+  - utils
 
 | Folder `/src` | Description                                                                                        |
 | ------------- | -------------------------------------------------------------------------------------------------- |
@@ -39,7 +38,6 @@
 | hooks         | contains custom React hooks that encapsulate reusable logic used throughout the application.       |
 | interfaces    | contains api response interfaces , Flow type definitions or other enums.                           |
 | modules       | contains self-contained modules or feature-specific components, services, and styles.              |
-| routes        | contains application's routing configuration and related components can be found in this folder    |
 | services      | contains API services, data-fetching utilities, or other services required for data handling.      |
 | utils         | contains utility functions and helper modules used throughout the application.                     |
 

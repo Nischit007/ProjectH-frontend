@@ -12,4 +12,5 @@ export enum AppIconType {
   MENU = 'MENU',
   RIGHT = 'RIGHT',
   DOTS = 'DOTS',
+  'ADD' = 'ADD',
 }

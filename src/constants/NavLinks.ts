@@ -33,9 +33,9 @@ export const NavLinks: { name: string; path: string; icon: AppIconType }[] = [
     path: PageLinks.AUTH.LOGIN,
   },
   {
-    name: 'Leads',
+    name: 'Users',
     icon: AppIconType.LEAD,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.USER.LIST,
   },
   {
     name: 'Documents',

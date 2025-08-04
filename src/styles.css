@@ -30,8 +30,42 @@
   --font-sans: 'Inter', ui-sans-serif, sans-serif;
 }
 
-body {
+* {
   box-sizing: border-box;
+}
+
+body {
   background-color: lightgray;
-  @apply bg-layout-background font-sans;
+  @apply bg-layout-background text-text-primary font-sans;
+}
+
+.ant-table table {
+  border-spacing: 0 10px;
+}
+
+th {
+  border-color: #e5e7eb !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  text-transform: uppercase;
+  @apply border-y
+}
+
+tbody {
+  border-collapse: separate !important;
+  border-spacing: 0 12px !important;
+}
+
+tbody td:first-child {
+  @apply rounded-l-md border-l;
+}
+
+tbody td:last-child {
+  @apply rounded-r-md border-r;
+}
+
+tbody td {
+  border-style: dashed !important;
+  border-color: #e5e7eb !important;
+  @apply border-layout-border border-t border-b border-dashed;
 }
