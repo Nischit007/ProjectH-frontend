@@ -32,6 +32,10 @@ function AntConfigProvider({ children }: { children: React.ReactElement }) {
             fontSizeIcon: 20,
             fontSizeLG: 14,
           },
+          Table: {
+            headerBg: 'transparent',
+            headerBorderRadius: 0,
+          },
         },
       }}
     >
