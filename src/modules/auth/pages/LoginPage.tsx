@@ -2,10 +2,10 @@ import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as yup from 'yup';
 
-import { MyButton, MyInput } from '@/components';
 import { PageLinks } from '@/constants';
-import { AuthState, updateAuthenticationState } from '@/store/app';
 import { useAppDispatch } from '@/hooks';
+import { MyButton, MyInput } from '@/components';
+import { AuthState, updateAuthenticationState } from '@/store/app';
 
 export default function LoginPage() {
   const navigate = useNavigate();

@@ -1,14 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-
-export enum AuthState {
-  AUTHROIZED = 'AUTHROIZED',
-  UNAUTHROIZED = 'UNAUTHROIZED',
-  LOADING = 'LOADING',
-}
-
-export interface AppState {
-  authenticationState: AuthState;
-}
+import { AuthState, type AppState } from './interface';
 
 const initialState = {
   authenticationState: AuthState.AUTHROIZED,
