@@ -17,6 +17,7 @@ export const users: IUser[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'michael_scott',
     designation: 'Nurse Assistant',
+    joinedOn: new Date(),
   },
   {
     full_name: 'Rajesh Hamal',
@@ -32,6 +33,7 @@ export const users: IUser[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'anita_bhattarai',
     designation: 'Field Worker',
+    joinedOn: new Date(),
   },
   {
     full_name: 'Isla Chen',
@@ -47,6 +49,7 @@ export const users: IUser[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'li_wei',
     designation: 'Therapy Aide',
+    joinedOn: new Date(),
   },
   {
     full_name: 'Mohamed Al-Farsi',
@@ -62,6 +65,7 @@ export const users: IUser[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'amina_rahman',
     designation: 'Care Assistant',
+    joinedOn: new Date(),
   },
   {
     full_name: 'Emily Novak',
@@ -77,5 +81,6 @@ export const users: IUser[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'george_foster',
     designation: 'Support Worker',
+    joinedOn: new Date(),
   },
 ];

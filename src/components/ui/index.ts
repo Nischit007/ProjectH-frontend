@@ -4,6 +4,7 @@ import MyTable from './MyTable';
 import MyModal from './MyModal';
 import MyTag from './MyTag';
 import EntityCard from './EntityCard';
+import DateFormatter from './DateFormatter';
 import MoreOptionMenu from './MoreOptionMenu';
 
 export {
@@ -14,4 +15,5 @@ export {
   MyTag,
   MoreOptionMenu,
   EntityCard,
+  DateFormatter,
 };

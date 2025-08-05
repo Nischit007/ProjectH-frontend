@@ -18,4 +18,5 @@ export interface IUser {
   visibility: UserVisibility;
   assigned_manager: string;
   designation: string;
+  joinedOn: Date;
 }

@@ -5,6 +5,7 @@ import { PageLinks } from '@/constants';
 import { users } from '@/utils/mock/userData';
 import { PageLayout } from '@/components/layouts';
 import {
+  DateFormatter,
   EntityCard,
   MoreOptionMenu,
   MyButton,
@@ -90,6 +91,12 @@ export default function UserPage() {
       title: 'Designation',
       render: (value, record) => {
         return <div>{record?.designation}</div>;
+      },
+    },
+    {
+      title: 'Joined on',
+      render: (value, record) => {
+        return <DateFormatter date={record?.joinedOn} showTime />;
       },
     },
     {
