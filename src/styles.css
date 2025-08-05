@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import 'tailwindcss';
 
-/* Tailwind css theme */
+/* MARK: Tailwind theme */
 @theme {
   --color-brand-blue: #3454d1;
   --color-brand-black: #151512;
@@ -39,33 +39,36 @@ body {
   @apply bg-layout-background text-text-primary font-sans;
 }
 
+
+/* MARK:Table Style 
+
+/* Apply spacing between rows (vertical gap) */
 .ant-table table {
-  border-spacing: 0 10px;
+  border-spacing: 0 5px;
 }
 
-th {
+/* Style table header cells */
+.ant-table th {
+  @apply border-y text-sm;
   border-color: #e5e7eb !important;
   padding-top: 5px !important;
   padding-bottom: 5px !important;
   text-transform: uppercase;
-  @apply border-y
+  font-size: 11px !important;
 }
 
-tbody {
-  border-collapse: separate !important;
-  border-spacing: 0 12px !important;
+/* Style table body cells only inside ant-table */
+.ant-table tbody td {
+  @apply border-layout-border border-y border-dashed;
+  border-style: dashed !important;
 }
 
-tbody td:first-child {
+/* Round first td of the row */
+.ant-table tbody td:first-child {
   @apply rounded-l-md border-l;
 }
 
-tbody td:last-child {
+/* Round last td of the row */
+.ant-table tbody td:last-child {
   @apply rounded-r-md border-r;
-}
-
-tbody td {
-  border-style: dashed !important;
-  border-color: #e5e7eb !important;
-  @apply border-layout-border border-t border-b border-dashed;
 }

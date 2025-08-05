@@ -2,15 +2,11 @@ import { MyButton, MyTable } from '@/components';
 import { PageLayout } from '@/components/layouts';
 import { AppIconType, type ITableColumns, type IUser } from '@/interfaces';
 import { users } from '@/utils/mock/userData';
+import { useState } from 'react';
 
 export default function UserPage() {
+  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const TableColum: ITableColumns<IUser>[] = [
-    {
-      title: 'S.N.',
-      render: (value, record, index) => {
-        return <div>{index + 1}</div>;
-      },
-    },
     {
       title: 'Name',
       render: (value, record) => {
@@ -48,7 +44,18 @@ export default function UserPage() {
         </div>
       }
     >
-      <MyTable data={users} columns={TableColum} />
+      <div className="rounded-lg bg-white p-4">
+        <MyTable
+          rowSelection={{
+            onChange: (keys) => {
+              setSelectedKey(keys);
+            },
+            selectedRowKeys: selectedKeys,
+          }}
+          data={users}
+          columns={TableColum}
+        />
+      </div>
     </PageLayout>
   );
 }
