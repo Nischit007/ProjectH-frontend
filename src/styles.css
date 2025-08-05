@@ -39,8 +39,7 @@ body {
   @apply bg-layout-background text-text-primary font-sans;
 }
 
-
-/* MARK:Table Style 
+/* MARK:Table style 
 
 /* Apply spacing between rows (vertical gap) */
 .ant-table table {
@@ -71,4 +70,44 @@ body {
 /* Round last td of the row */
 .ant-table tbody td:last-child {
   @apply rounded-r-md border-r;
+}
+
+/* MARK: Modal style */
+
+.ant-modal-wrap {
+  overflow: hidden !important;
+}
+
+.ant-modal {
+  position: absolute;
+  right: 0px !important;
+  top: 70px;
+}
+
+.ant-modal-content {
+
+  padding: 0px !important;
+  height: calc(100vh - 70px) !important;
+}
+
+.ant-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 25px !important;
+  margin: 0px !important;
+  height: 70px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.ant-modal-title {
+  font-size: 16px !important;
+}
+
+.ant-modal-close {
+  top: 20px !important;
+}
+
+.ant-modal-body {
+  padding: 10px 25px !important;
+  height: 100%;
 }

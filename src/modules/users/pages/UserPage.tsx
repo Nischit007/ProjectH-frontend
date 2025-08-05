@@ -1,11 +1,15 @@
+import { useState } from 'react';
+import { Outlet, useNavigate } from 'react-router';
+
+import { PageLinks } from '@/constants';
 import { MyButton, MyTable } from '@/components';
 import { PageLayout } from '@/components/layouts';
-import { AppIconType, type ITableColumns, type IUser } from '@/interfaces';
 import { users } from '@/utils/mock/userData';
-import { useState } from 'react';
+import { AppIconType, type ITableColumns, type IUser } from '@/interfaces';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const navigate = useNavigate();
   const TableColum: ITableColumns<IUser>[] = [
     {
       title: 'Name',
@@ -40,11 +44,15 @@ export default function UserPage() {
       }}
       rightChildren={
         <div>
-          <MyButton iconType={AppIconType.ADD} name="Create" />
+          <MyButton
+            onClick={() => navigate(PageLinks.USER.CREATE)}
+            iconType={AppIconType.ADD}
+            name="Create"
+          />
         </div>
       }
     >
-      <div className="rounded-lg bg-white p-4">
+      <div className="h-full rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
@@ -55,6 +63,7 @@ export default function UserPage() {
           data={users}
           columns={TableColum}
         />
+        <Outlet />
       </div>
     </PageLayout>
   );
