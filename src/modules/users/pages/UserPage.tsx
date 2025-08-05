@@ -4,7 +4,13 @@ import { Outlet, useNavigate } from 'react-router';
 import { PageLinks } from '@/constants';
 import { users } from '@/utils/mock/userData';
 import { PageLayout } from '@/components/layouts';
-import { MoreOptionMenu, MyButton, MyTable, MyTag } from '@/components';
+import {
+  EntityCard,
+  MoreOptionMenu,
+  MyButton,
+  MyTable,
+  MyTag,
+} from '@/components';
 import { AppIcon, type ITableColumns, type IUser, Colors } from '@/interfaces';
 
 export default function UserPage() {
@@ -14,7 +20,13 @@ export default function UserPage() {
     {
       title: 'Name',
       render: (value, record) => {
-        return <div>{record?.full_name}</div>;
+        return (
+          <EntityCard
+            description={record?.user_name}
+            fullName={record?.full_name}
+            profile={record?.photo}
+          />
+        );
       },
     },
     {
