@@ -14,3 +14,21 @@ export enum AppIconType {
   DOTS = 'DOTS',
   'ADD' = 'ADD',
 }
+
+export enum Colors {
+  RED = '#EF4444',
+  BLUE = '#3B82F6',
+  GREEN = '#10B981',
+  YELLOW = '#FACC15',
+  ORANGE = '#F97316',
+  PURPLE = '#8B5CF6',
+  PINK = '#EC4899',
+  TEAL = '#14B8A6',
+  INDIGO = '#6366F1',
+  LIME = '#84CC16',
+  CYAN = '#06B6D4',
+  AMBER = '#F59E0B',
+  ROSE = '#F43F5E',
+  EMERALD = '#34D399',
+  SLATE = '#64748B',
+}

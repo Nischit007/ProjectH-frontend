@@ -2,10 +2,15 @@ import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { MyButton, MyTable } from '@/components';
+import { MyButton, MyTable, MyTag } from '@/components';
 import { PageLayout } from '@/components/layouts';
 import { users } from '@/utils/mock/userData';
-import { AppIconType, type ITableColumns, type IUser } from '@/interfaces';
+import {
+  AppIconType,
+  type ITableColumns,
+  type IUser,
+  Colors,
+} from '@/interfaces';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
@@ -25,8 +30,53 @@ export default function UserPage() {
     },
     {
       title: 'Employee Type',
-      render: (value, record) => {
-        return <div>{record?.employment_type}</div>;
+      render: () => {
+        return (
+          <MyTag
+            value={'fullTime'}
+            options={[
+              {
+                label: 'Full Time',
+                value: 'fullTime',
+                color: Colors.RED,
+              },
+              {
+                label: 'Part Time',
+                value: 'partTime',
+                color: Colors.AMBER,
+              },
+            ]}
+          />
+        );
+      },
+    },
+    {
+      title: 'Group',
+      render: () => {
+        return (
+          <MyTag
+            multipleValue
+            viewMode
+            styles={{
+              width: '200px',
+            }}
+            value={['superAdmin', 'specialist', 'nurse']}
+            options={[
+              {
+                label: 'Super Admin',
+                value: 'superAdmin',
+              },
+              {
+                label: 'Specialist',
+                value: 'specialist',
+              },
+              {
+                label: 'Nurse',
+                value: 'nurse',
+              },
+            ]}
+          />
+        );
       },
     },
     {
