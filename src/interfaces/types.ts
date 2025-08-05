@@ -1,4 +1,4 @@
-export enum AppIconType {
+export enum AppIcon {
   DASHBOARD = 'DASHBOARD',
   REPORT = 'REPORT',
   LEAD = 'LEAD',
@@ -11,8 +11,10 @@ export enum AppIconType {
   CHAT = 'CHAT',
   MENU = 'MENU',
   RIGHT = 'RIGHT',
-  DOTS = 'DOTS',
+  VERTICAL_DOT = 'VERTICAL_DOT',
+  HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   'ADD' = 'ADD',
+  'EYE' = 'EYE',
 }
 
 export enum Colors {

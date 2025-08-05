@@ -2,15 +2,10 @@ import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { MyButton, MyTable, MyTag } from '@/components';
-import { PageLayout } from '@/components/layouts';
 import { users } from '@/utils/mock/userData';
-import {
-  AppIconType,
-  type ITableColumns,
-  type IUser,
-  Colors,
-} from '@/interfaces';
+import { PageLayout } from '@/components/layouts';
+import { MoreOptionMenu, MyButton, MyTable, MyTag } from '@/components';
+import { AppIcon, type ITableColumns, type IUser, Colors } from '@/interfaces';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
@@ -85,6 +80,33 @@ export default function UserPage() {
         return <div>{record?.designation}</div>;
       },
     },
+    {
+      title: 'Actions',
+      render: () => {
+        return (
+          <div className="flex items-center gap-2">
+            <MyButton
+              iconType={AppIcon.EYE}
+              isRounded
+              variant="outlined"
+              size="middle"
+            />
+            <MoreOptionMenu
+              menu={[
+                {
+                  label: 'Update',
+                  onClick: () => {},
+                },
+                {
+                  label: 'Archive',
+                  onClick: () => {},
+                },
+              ]}
+            />
+          </div>
+        );
+      },
+    },
   ];
   return (
     <PageLayout
@@ -96,8 +118,9 @@ export default function UserPage() {
         <div>
           <MyButton
             onClick={() => navigate(PageLinks.USER.CREATE)}
-            iconType={AppIconType.ADD}
+            iconType={AppIcon.ADD}
             name="Create"
+            color="primary"
           />
         </div>
       }

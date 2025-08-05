@@ -1,46 +1,50 @@
-import { AppIconType } from '@/interfaces';
-import { AiFillAccountBook } from 'react-icons/ai';
+import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
 import { FiMonitor } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import { FaChromecast } from 'react-icons/fa';
 import { FaRegNoteSticky } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
-
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
-import { HiOutlineDotsHorizontal } from 'react-icons/hi';
+import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
-import { AiOutlinePlus } from 'react-icons/ai';
+import { IoEyeOutline } from 'react-icons/io5';
 
-export function getIconsHandler(icon?: AppIconType) {
+import { AppIcon } from '@/interfaces';
+
+export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
-    case AppIconType.MENU:
+    case AppIcon.MENU:
       return RiMenuFold2Line;
-    case AppIconType.ADD:
+    case AppIcon.EYE:
+      return IoEyeOutline;
+    case AppIcon.ADD:
       return AiOutlinePlus;
-    case AppIconType.RIGHT:
+    case AppIcon.RIGHT:
       return HiArrowSmallRight;
-    case AppIconType.DOTS:
+    case AppIcon.HORIZONTAL_DOT:
       return HiOutlineDotsHorizontal;
-    case AppIconType.DASHBOARD:
+    case AppIcon.VERTICAL_DOT:
+      return HiOutlineDotsVertical;
+    case AppIcon.DASHBOARD:
       return FiMonitor;
-    case AppIconType.REPORT:
+    case AppIcon.REPORT:
       return FaChromecast;
-    case AppIconType.NOTE:
+    case AppIcon.NOTE:
       return FaRegNoteSticky;
-    case AppIconType.TASK:
+    case AppIcon.TASK:
       return TbNotes;
-    case AppIconType.RESIDENT:
+    case AppIcon.RESIDENT:
       return TbUserScreen;
-    case AppIconType.CHAT:
+    case AppIcon.CHAT:
       return LuSend;
-    case AppIconType.LEAD:
+    case AppIcon.LEAD:
       return GrCircleAlert;
-    case AppIconType.DOCUMENT:
+    case AppIcon.DOCUMENT:
       return LuFolderOpen;
-    case AppIconType.KNOWLEDGE_BASE:
+    case AppIcon.KNOWLEDGE_BASE:
       return LuDatabase;
-    case AppIconType.SETTING:
+    case AppIcon.SETTING:
       return LuSettings;
     default:
       return AiFillAccountBook;
