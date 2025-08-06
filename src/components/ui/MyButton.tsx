@@ -27,7 +27,7 @@ function MyButton({
         ...props?.style,
       }}
       iconPosition={iconPosition || 'start'}
-      size={props?.size || 'middle'}
+      size={props?.size || 'large'}
       variant={variant || 'solid'}
       disabled={props?.disabled}
       icon={iconType && <Icon />}

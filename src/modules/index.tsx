@@ -1,7 +1,7 @@
 import AuthRoutes from './auth';
 import DashboardRoutes from './dashboard';
 import UserRoutes from './users';
-import NoteRoutes from './note'
-import TaskRoutes from './task'
+import NoteRoutes from './notes';
+import TaskRoutes from './tasks';
 
-export { AuthRoutes, DashboardRoutes, UserRoutes, NoteRoutes,TaskRoutes };
+export { AuthRoutes, DashboardRoutes, UserRoutes, NoteRoutes, TaskRoutes };

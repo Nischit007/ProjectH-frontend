@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 interface IEntityCard {
-  fullName: string;
+  fullName?: string;
   description?: string;
   profile?: string;
   config?: {

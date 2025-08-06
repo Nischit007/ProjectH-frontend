@@ -1,12 +1,12 @@
 import React from 'react';
 import { Route } from 'react-router';
-import NotePage from './page/NotePage';
 
+import { TaskPage } from './pages';
 
 function Index() {
   return (
-    <Route path={'note'}>
-      <Route path={''} element={(<NotePage />) as React.ReactNode} />
+    <Route path={'tasks'}>
+      <Route path={''} element={(<TaskPage />) as React.ReactNode} />
     </Route>
   );
 }
