@@ -7,6 +7,7 @@ export const PageLinks = {
   },
   USER: {
     LIST: '/users',
+    CREATE: '/users/create',
   },
   NOTE:{
     LIST:'/note',

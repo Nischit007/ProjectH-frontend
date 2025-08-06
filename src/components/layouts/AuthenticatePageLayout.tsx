@@ -50,7 +50,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
                       </div>
 
                       <span
-                        className={`text-[8px] font-medium ${
+                        className={`text-center text-[10px] font-medium ${
                           isActive ? 'text-text-primary' : 'text-[#283c50]'
                         } hover:text-text-primary`}
                       >

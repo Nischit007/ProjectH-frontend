@@ -1,55 +1,55 @@
-import { AppIconType } from '@/interfaces';
+import { AppIcon } from '@/interfaces';
 import { PageLinks } from './PageLinks';
 
-export const NavLinks: { name: string; path: string; icon: AppIconType }[] = [
+export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
   {
     name: 'Dashboards',
-    icon: AppIconType.DASHBOARD,
+    icon: AppIcon.DASHBOARD,
     path: PageLinks.SYSTEM.DASHBOARD,
   },
   {
     name: 'Reports',
-    icon: AppIconType.REPORT,
+    icon: AppIcon.REPORT,
     path: PageLinks.AUTH.LOGIN,
   },
   {
     name: 'Notes',
-    icon: AppIconType.NOTE,
+    icon: AppIcon.NOTE,
     path: PageLinks.NOTE.LIST,
   },
   {
     name: 'Tasks',
-    icon: AppIconType.TASK,
+    icon: AppIcon.TASK,
     path: PageLinks.TASK.LIST,
   },
   {
     name: 'Residents',
-    icon: AppIconType.RESIDENT,
+    icon: AppIcon.RESIDENT,
     path: PageLinks.AUTH.LOGIN,
   },
   {
     name: 'Chats',
-    icon: AppIconType.CHAT,
+    icon: AppIcon.CHAT,
     path: PageLinks.AUTH.LOGIN,
   },
   {
     name: 'Users',
-    icon: AppIconType.LEAD,
+    icon: AppIcon.LEAD,
     path: PageLinks.USER.LIST,
   },
   {
     name: 'Documents',
-    icon: AppIconType.DOCUMENT,
+    icon: AppIcon.DOCUMENT,
     path: PageLinks.AUTH.LOGIN,
   },
   {
     name: 'Knowledge Base',
-    icon: AppIconType.KNOWLEDGE_BASE,
+    icon: AppIcon.KNOWLEDGE_BASE,
     path: PageLinks.AUTH.LOGIN,
   },
   {
     name: 'Settings',
-    icon: AppIconType.SETTING,
+    icon: AppIcon.SETTING,
     path: PageLinks.AUTH.LOGIN,
   },
 ];

@@ -5,8 +5,8 @@ import { Formik, Form } from "formik";
 
 import { MyButton, MyInput } from '@/components';
 import { PageLayout } from '@/components/layouts';
-import { AppIconType } from '@/interfaces';
 import { notes } from '@/utils/mock/noteData';
+import { AppIcon } from "@/interfaces";
 
 export default function NotePage() {
   return (
@@ -17,7 +17,7 @@ export default function NotePage() {
       }}
       rightChildren={
         <div>
-          <MyButton iconType={AppIconType.ADD} name="ADD NOTE" />
+          <MyButton iconType={AppIcon.ADD} name="ADD NOTE" />
         </div>
       }
     >

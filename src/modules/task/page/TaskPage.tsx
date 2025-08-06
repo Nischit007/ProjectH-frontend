@@ -1,5 +1,5 @@
 import { MyButton, PageLayout} from "@/components";
-import { AppIconType } from "@/interfaces";
+import { AppIcon } from "@/interfaces";
 
 export default function TaskPage() {
 
@@ -11,7 +11,7 @@ export default function TaskPage() {
              }}
              rightChildren={
                <div>
-                 <MyButton iconType={AppIconType.ADD} name="ADD TASK" />
+                 <MyButton iconType={AppIcon.ADD} name="ADD TASK" />
                </div>
              }
            >

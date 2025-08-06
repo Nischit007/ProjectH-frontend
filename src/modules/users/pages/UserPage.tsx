@@ -1,20 +1,33 @@
-import { MyButton, MyTable } from '@/components';
-import { PageLayout } from '@/components/layouts';
-import { AppIconType, type ITableColumns, type IUser } from '@/interfaces';
+import { useState } from 'react';
+import { Outlet, useNavigate } from 'react-router';
+
+import { PageLinks } from '@/constants';
 import { users } from '@/utils/mock/userData';
+import { PageLayout } from '@/components/layouts';
+import {
+  DateFormatter,
+  EntityCard,
+  MoreOptionMenu,
+  MyButton,
+  MyTable,
+  MyTag,
+} from '@/components';
+import { AppIcon, type ITableColumns, type IUser, Colors } from '@/interfaces';
 
 export default function UserPage() {
+  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const navigate = useNavigate();
   const TableColum: ITableColumns<IUser>[] = [
-    {
-      title: 'S.N.',
-      render: (value, record, index) => {
-        return <div>{index + 1}</div>;
-      },
-    },
     {
       title: 'Name',
       render: (value, record) => {
-        return <div>{record?.full_name}</div>;
+        return (
+          <EntityCard
+            description={record?.user_name}
+            fullName={record?.full_name}
+            profile={record?.photo}
+          />
+        );
       },
     },
     {
@@ -25,14 +38,92 @@ export default function UserPage() {
     },
     {
       title: 'Employee Type',
-      render: (value, record) => {
-        return <div>{record?.employment_type}</div>;
+      render: () => {
+        return (
+          <MyTag
+            value={'fullTime'}
+            options={[
+              {
+                label: 'Full Time',
+                value: 'fullTime',
+                color: Colors.RED,
+              },
+              {
+                label: 'Part Time',
+                value: 'partTime',
+                color: Colors.AMBER,
+              },
+            ]}
+          />
+        );
+      },
+    },
+    {
+      title: 'Group',
+      render: () => {
+        return (
+          <MyTag
+            multipleValue
+            viewMode
+            styles={{
+              width: '200px',
+            }}
+            value={['superAdmin', 'specialist', 'nurse']}
+            options={[
+              {
+                label: 'Super Admin',
+                value: 'superAdmin',
+              },
+              {
+                label: 'Specialist',
+                value: 'specialist',
+              },
+              {
+                label: 'Nurse',
+                value: 'nurse',
+              },
+            ]}
+          />
+        );
       },
     },
     {
       title: 'Designation',
       render: (value, record) => {
         return <div>{record?.designation}</div>;
+      },
+    },
+    {
+      title: 'Joined on',
+      render: (value, record) => {
+        return <DateFormatter date={record?.joinedOn} showTime />;
+      },
+    },
+    {
+      title: 'Actions',
+      render: () => {
+        return (
+          <div className="flex items-center gap-2">
+            <MyButton
+              iconType={AppIcon.EYE}
+              isRounded
+              variant="outlined"
+              size="middle"
+            />
+            <MoreOptionMenu
+              menu={[
+                {
+                  label: 'Update',
+                  onClick: () => {},
+                },
+                {
+                  label: 'Archive',
+                  onClick: () => {},
+                },
+              ]}
+            />
+          </div>
+        );
       },
     },
   ];
@@ -44,11 +135,28 @@ export default function UserPage() {
       }}
       rightChildren={
         <div>
-          <MyButton iconType={AppIconType.ADD} name="Create" />
+          <MyButton
+            onClick={() => navigate(PageLinks.USER.CREATE)}
+            iconType={AppIcon.ADD}
+            name="Create"
+            color="primary"
+          />
         </div>
       }
     >
-      <MyTable data={users} columns={TableColum} />
+      <div className="h-full rounded-lg bg-white p-4">
+        <MyTable
+          rowSelection={{
+            onChange: (keys) => {
+              setSelectedKey(keys);
+            },
+            selectedRowKeys: selectedKeys,
+          }}
+          data={users}
+          columns={TableColum}
+        />
+        <Outlet />
+      </div>
     </PageLayout>
   );
 }
