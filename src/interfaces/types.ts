@@ -13,8 +13,8 @@ export enum AppIcon {
   RIGHT = 'RIGHT',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
-  'ADD' = 'ADD',
-  'EYE' = 'EYE',
+  ADD = 'ADD',
+  EYE = 'EYE',
 }
 
 export enum Colors {

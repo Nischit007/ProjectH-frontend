@@ -59,7 +59,7 @@ export default function LoginPage() {
                 inputType="password"
                 placeholder="Enter password"
               />
-              <MyButton htmlType="submit" block name="LOGIN" />
+              <MyButton color="primary" htmlType="submit" block name="LOGIN" />
               <span className="text-brand-blue text-xs">Forget password?</span>
             </Form>
           </Formik>
