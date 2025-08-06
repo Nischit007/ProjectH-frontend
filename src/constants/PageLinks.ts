@@ -8,4 +8,10 @@ export const PageLinks = {
   USER: {
     LIST: '/users',
   },
+  NOTE:{
+    LIST:'/note',
+  },
+  TASK:{
+    LIST:'/task',
+  }
 };

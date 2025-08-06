@@ -15,12 +15,12 @@ export const NavLinks: { name: string; path: string; icon: AppIconType }[] = [
   {
     name: 'Notes',
     icon: AppIconType.NOTE,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.NOTE.LIST,
   },
   {
     name: 'Tasks',
     icon: AppIconType.TASK,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.TASK.LIST,
   },
   {
     name: 'Residents',

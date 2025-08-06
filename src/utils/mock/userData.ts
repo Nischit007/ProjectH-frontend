@@ -62,19 +62,6 @@ export const users: IUser[] = [
     assigned_manager: 'amina_rahman',
     designation: 'Care Assistant',
   },
-  {
-    full_name: 'Emily Novak',
-    email: 'emily.novak@example.com',
-    user_name: 'emilynovak',
-    phone: '+16135557788',
-    organization: 'Maple Leaf Senior Living',
-    address: '45 Queen St, Toronto, ON, Canada',
-    language: ['English', 'Spanish'],
-    photo: 'https://example.com/photos/emily.jpg',
-    employment_type: EmploymentType.CASUAL,
-    source: 'Job Fair',
-    visibility: UserVisibility.PUBLIC,
-    assigned_manager: 'george_foster',
-    designation: 'Support Worker',
-  },
+  
 ];
+

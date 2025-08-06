@@ -15,7 +15,7 @@ function MyButton({ name, variant, iconType, iconPosition, ...props }: IProps) {
       color={props?.color || 'primary'}
       name={name}
       iconPosition={iconPosition || 'start'}
-      size={props?.size || 'large'}
+      size={props?.size || 'middle'}
       variant={variant || 'solid'}
       disabled={props?.disabled}
       icon={iconType && <Icon />}

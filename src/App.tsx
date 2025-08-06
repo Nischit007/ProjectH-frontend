@@ -4,11 +4,11 @@ import '@ant-design/v5-patch-for-react-19';
 import { ConfigProvider } from 'antd';
 import { Provider } from 'react-redux';
 
-import { store } from '@/store';
+
 
 import AppRoutes from './AppRoutes';
 
-import Routes from './Routes';
+import Routes from './AppRoutes';
 import { store } from '@/store';
 
 
