@@ -1,3 +1,4 @@
+import AuthenticatePageLayout from './AuthenticatePageLayout';
 import PageLayout from './PageLayout';
 
-export { PageLayout };
+export { AuthenticatePageLayout, PageLayout };

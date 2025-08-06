@@ -2,19 +2,14 @@ import { useNavigate } from 'react-router';
 import { Form, Formik } from 'formik';
 import * as yup from 'yup';
 
-import { MyButton, MyInput } from '@/components';
 import { PageLinks } from '@/constants';
-
-import { updateAuthenticationState } from '@/store/app';
-import { useAppSelector, useAppDispatch } from '@/hooks';
+import { useAppDispatch } from '@/hooks';
+import { MyButton, MyInput } from '@/components';
+import { AuthState, updateAuthenticationState } from '@/store/app';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-
-  const appState = useAppSelector((state) => state.app);
-
-  console.log(appState);
 
   const FormikValues = {
     initialValues: {
@@ -28,22 +23,22 @@ export default function LoginPage() {
   };
 
   function onSubmit() {
-    dispatch(updateAuthenticationState());
+    dispatch(updateAuthenticationState(AuthState.AUTHROIZED));
     navigate(PageLinks.SYSTEM.DASHBOARD);
   }
 
   return (
-    <div className="flex items-center justify-center bg-gradient-to-r from-[#e9ecef] from-[50%] to-[#f3f4f7] to-[50%] h-screen w-screen">
-      <div className="grid grid-cols-1 sm:grid-cols-2 bg-white rounded-xl  min-w-[800px] h-[500px] overflow-hidden">
+    <div className="flex h-screen w-screen items-center justify-center bg-gradient-to-r from-[#e9ecef] from-[50%] to-[#f3f4f7] to-[50%]">
+      <div className="grid h-[500px] min-w-[800px] grid-cols-1 overflow-hidden rounded-xl bg-white sm:grid-cols-2">
         {/* Login form container */}
         <div className="flex flex-col gap-5 bg-white p-10">
           <div className="flex flex-col gap-5">
-            <h2 className="font-bold text-xl">Login</h2>
+            <h2 className="text-xl font-bold">Login</h2>
             <div className="flex flex-col gap-2">
-              <span className="font-semibold text-sm">
+              <span className="text-sm font-semibold">
                 Login to you account
               </span>
-              <p className="text-xs text-text-secondary">
+              <p className="text-text-secondary text-xs">
                 Thank you for get back, let's access our system.
               </p>
             </div>
@@ -64,15 +59,15 @@ export default function LoginPage() {
                 inputType="password"
                 placeholder="Enter password"
               />
-              <MyButton htmlType="submit" block name="LOGIN" />
-              <span className="text-xs text-brand-blue">Forget password?</span>
+              <MyButton color="primary" htmlType="submit" block name="LOGIN" />
+              <span className="text-brand-blue text-xs">Forget password?</span>
             </Form>
           </Formik>
         </div>
 
         {/* Login image container */}
-        <div className="relative flex items-center justify-center bg-brand-blue sm:order-last order-first">
-          <div className="shadow-2xl absolute h-[50px] w-[50px] left-[-25px] bg-white p-2 rounded-full">
+        <div className="bg-brand-blue relative order-first flex items-center justify-center sm:order-last">
+          <div className="absolute left-[-25px] h-[50px] w-[50px] rounded-full bg-white p-2 shadow-2xl">
             <img alt="logo" src="images/logo/Logo-sm.svg" />
           </div>
           <img

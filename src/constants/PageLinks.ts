@@ -5,4 +5,8 @@ export const PageLinks = {
   SYSTEM: {
     DASHBOARD: '/dashboard',
   },
+  USER: {
+    LIST: '/users',
+    CREATE: '/users/create',
+  },
 };
