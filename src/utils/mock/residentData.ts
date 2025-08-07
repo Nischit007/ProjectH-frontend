@@ -12,7 +12,8 @@ export const residents: IResident[] = [
     email: 'margaret.collins@example.com',
     phone: '9800000001',
     address: '123 Elm Street, Sydney',
-    photo: '/images/residents/margaret.jpg',
+    photo:
+      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWFsZSUyMHByb2ZpbGV8ZW58MHx8MHx8fDA%3D',
     room: 'A101',
     admission_date: new Date('2023-03-15'),
     group: [

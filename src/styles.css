@@ -49,7 +49,7 @@ body {
 
 /* Style table header cells */
 .ant-table th {
-  @apply border-y text-sm;
+  @apply border-y text-sm whitespace-nowrap;
   border-color: #e5e7eb !important;
   padding-top: 5px !important;
   padding-bottom: 5px !important;
@@ -86,7 +86,6 @@ body {
 }
 
 .ant-modal-content {
-
   padding: 0px !important;
   height: calc(100vh - 70px) !important;
 }
