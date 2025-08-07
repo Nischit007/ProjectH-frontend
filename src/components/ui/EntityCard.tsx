@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 
 interface IEntityCard {
   fullName?: string;
+  subTitle?: string;
   description?: string;
   profile?: string;
   config?: {
@@ -11,6 +12,7 @@ interface IEntityCard {
 export default function EntityCard({
   fullName,
   description,
+  subTitle,
   config,
   profile,
 }: IEntityCard) {
@@ -41,6 +43,9 @@ export default function EntityCard({
         </>
       )}
       <div className="flex flex-col">
+        {subTitle && (
+          <span className="text-text-secondary text-xs">{subTitle}</span>
+        )}
         <span className="text-text-primary text-sm font-medium">
           {fullName}
         </span>

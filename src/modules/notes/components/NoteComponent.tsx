@@ -1,77 +1,137 @@
-import { PiPaperPlane } from 'react-icons/pi';
+import { useState } from 'react';
 import { Formik, Form } from 'formik';
-import { SlStar } from 'react-icons/sl';
-import { PiPaperPlaneTiltLight, PiDotsThreeOutlineFill } from 'react-icons/pi';
 
-import type { INote } from '@/interfaces/note.interface';
-import { EntityCard, MyInput } from '@/components';
+import { dateFormatter } from '@/utils/helpers';
+import { AppIcon, type INote, type INoteComment } from '@/interfaces';
+import { getIconsHandler, NoteCategoryLabels } from '@/utils';
+import { EntityCard, MoreOptionMenu, MyButton, MyInput } from '@/components';
 
 interface NoteProps {
   note: INote;
 }
 
 export default function NoteComponent({ note }: NoteProps) {
+  const MessageIcon = getIconsHandler(AppIcon.CHAT);
+  const StarIcon = getIconsHandler(AppIcon.STAR_OUTLINE);
+  const [showCommentInput, setCommentInput] = useState(false);
+
   return (
-    <div className="mb-4 h-auto w-full max-w-full rounded-xl border-0 bg-white px-4 py-4 shadow-sm">
+    <div className="flex w-full flex-col gap-2 rounded-xl bg-white p-4 shadow-xs">
       <div className="flex items-center justify-between">
         <EntityCard
+          subTitle="Patient"
           fullName={note?.resident?.full_name}
           profile={note?.resident?.photo}
         />
-        <div className="rounded-sm border border-gray-200 p-1">
-          <h3 className="truncate text-sm font-bold">{note?.category}</h3>
+        <div className="border-layout-border rounded-sm border px-2 py-1 text-sm">
+          {NoteCategoryLabels[note?.category]}
         </div>
       </div>
-
-      <div className="mt-3">
-        <p className="text-justify text-sm break-words">{note?.description}</p>
+      <div>
+        <h1 className="text-lg font-medium">{note?.title}</h1>
+        <p className="text-text-primary text-sm">{note?.description}</p>
       </div>
 
-      <div className="mt-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="flex cursor-pointer items-center gap-x-3">
-              <PiPaperPlane size={14} />
-              <span className="text-sm font-light">comment</span>
-              <SlStar size={14} />
-              <PiDotsThreeOutlineFill size={14} />
-            </span>
-          </div>
-          <div className="text-sm font-bold">
-            Written by: {note?.user?.full_name} on
-          </div>
-        </div>
-
-        <div className="mt-2 flex items-center gap-x-2">
-          <Formik
-            initialValues={{ comment: '' }}
-            onSubmit={(values) => {
-              console.log('Comment submitted:', values.comment);
-            }}
+      <div className="flex items-center justify-between">
+        <div className="text-text-secondary flex items-center gap-4">
+          <button
+            onClick={() => setCommentInput((e) => !e)}
+            className="flex cursor-pointer items-center gap-2 text-sm"
           >
-            <Form className="min-w-0 flex-1">
+            <MessageIcon />
+            <span>comment</span>
+          </button>
+          <button className="text-lg">
+            <StarIcon />
+          </button>
+
+          <MoreOptionMenu
+            size="small"
+            varient="text"
+            menu={[
+              {
+                label: 'Edit',
+                onClick: () => {},
+              },
+              {
+                label: 'Delete',
+                onClick: () => {},
+              },
+            ]}
+          />
+        </div>
+        <div className="text-text-secondary text-sm">
+          {note?.user?.full_name} - {note?.user?.designation} on{' '}
+          {dateFormatter(note?.date, { showTime: true })}
+        </div>
+      </div>
+      {showCommentInput && (
+        <Formik
+          initialValues={{ comment: '' }}
+          onSubmit={(values) => {
+            console.log('Comment submitted:', values.comment);
+          }}
+        >
+          <Form className="flex items-center gap-2">
+            <div className="flex-1">
               <MyInput
+                variant="filled"
                 name="comment"
+                inputSize="middle"
                 inputType="text"
-                placeholder="Write a Comment..."
-                className="w-full max-w-full"
+                placeholder="Write a comment..."
               />
-            </Form>
-          </Formik>
+            </div>
 
-          <div className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300">
-            <PiPaperPlaneTiltLight size={14} className="shrink-0" />
+            <MyButton
+              size="middle"
+              isRounded
+              htmlType="submit"
+              variant="outlined"
+              iconType={AppIcon.CHAT}
+            />
+          </Form>
+        </Formik>
+      )}
+      {note?.comments?.length > 0 && (
+        <div className="mt-1 flex flex-col gap-3">
+          <span className="text-sm font-medium">Comments</span>
+          <div className="flex flex-col gap-3">
+            {note?.comments?.map((comment, key) => {
+              return <CommentCard comment={comment} key={key} />;
+            })}
           </div>
         </div>
+      )}
+    </div>
+  );
+}
 
-        <div className="mt-2 px-2">
-          <h3 className="text-sm font-bold">Comments</h3>
-          <div className="mt-3">
-            {/* <p className="text-justify text-sm break-words">
-          {item?.comment}
-        </p> */}
-          </div>
+function CommentCard({ comment }: { comment: INoteComment }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="rounded-md bg-gray-50 p-2 text-sm">
+        <p>{comment?.comment}</p>
+      </div>
+      <div className="flex items-center gap-2 px-2">
+        <div className="text-text-secondary text-sm">
+          {comment?.user?.full_name} - {comment?.user?.designation} on{' '}
+          {dateFormatter(comment?.date, { showTime: true })}
         </div>
+        <MoreOptionMenu
+          size="small"
+          varient="text"
+          menu={[
+            {
+              label: 'Edit',
+              onClick: () => {},
+            },
+            {
+              label: 'Delete',
+              onClick: () => {},
+            },
+          ]}
+        />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import type { IResident } from './resident.interface';
 import type { IUser } from './user.interface';
 
-export interface IComment {
+export interface INoteComment {
   id: number;
   user: Partial<IUser>;
   comment: string;
@@ -9,9 +9,9 @@ export interface IComment {
 }
 
 export enum NoteCategory {
-  CLINICAL_NOTE = 'CLINICAL_NOTE',
-  MEDICAL_NOTE = 'MEDICAL_NOTE',
-  PSYCHOLOGICAL_NOTE = 'PSYCHOLOGICAL_NOTE',
+  CLINICAL = 'CLINICAL',
+  MEDICAL = 'MEDICAL',
+  PSYCHOLOGICAL = 'PSYCHOLOGICAL',
 }
 
 export interface INote {
@@ -26,5 +26,5 @@ export interface INote {
   resident: Partial<IResident>;
   date?: Date;
   user: Partial<IUser>;
-  comments?: IComment[];
+  comments: INoteComment[];
 }
