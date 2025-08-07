@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
 import { incidents } from '@/utils/mock/incidentData';
@@ -8,6 +8,7 @@ import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
+  ExpandableText,
   MyButton,
   MyTable,
   MyTag
@@ -70,16 +71,32 @@ export default function IncidentPage() {
       {
         title: 'DESCRIPTION',
         render: (value, record) => {
-          return <div>{record?.description}</div>;
+          return(
+          <div>
+           <ExpandableText
+          className=""
+          text={record?.description + record?.description}
+        />
+        </div>
+          )
         },
       },
+
 
       {
         title: 'REPORTED BY',
         render: (value, record) => {
-          return <div>{record?.user.full_name}-{record?.user.designation}</div>;
+          return(
+            <div className="flex flex-col">
+          <div className='truncate w-full'>{record?.user.full_name}-{record?.user.designation}</div>
+          <div className='text-text-secondary '>
+         <DateFormatter date={record?.reported_date}  />
+         </div>
+          </div>
+          )
         },
       },
+  
   
     {
       title: 'STATUS',
@@ -96,7 +113,7 @@ export default function IncidentPage() {
               {
                 label: 'In Progress',
                 value: IncidentStatus.INPROGRESS,
-                color: Colors.AMBER,
+                color: Colors.PURPLE,
               },
              
             ]}
@@ -141,7 +158,7 @@ export default function IncidentPage() {
       rightChildren={
         <div>
           <MyButton
-            onClick={() => navigate(PageLinks.RESIDENT.CREATE)}
+            onClick={() => navigate(PageLinks.INCIDENT.CREATE)}
             iconType={AppIcon.ADD}
             name="Create"
             color="primary"
@@ -160,6 +177,7 @@ export default function IncidentPage() {
           data={incidents}
           columns={TableColum}
         />
+        <Outlet />
       </div>
     </PageLayout>
   );

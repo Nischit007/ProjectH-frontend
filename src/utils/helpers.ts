@@ -8,6 +8,6 @@ export function dateFormatter(
   }
 ) {
   return dayjs(date).format(
-    `${!config?.hideDate ? 'DD MMM YYYY' : ''} ${config?.showTime ? 'HH:mm' : ''}`
+    `${!config?.hideDate ? 'DD MMM YYYY' : ''} ${config?.showTime ? 'hh:mm a' : ''}`
   );
 }

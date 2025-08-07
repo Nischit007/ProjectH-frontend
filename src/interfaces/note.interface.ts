@@ -27,4 +27,10 @@ export interface INote {
   date?: Date;
   user: Partial<IUser>;
   comments: INoteComment[];
+
+  flagged?: {
+    user: Partial<IUser>;
+    date: Date;
+    description: string;
+  };
 }

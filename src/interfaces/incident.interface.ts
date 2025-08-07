@@ -20,9 +20,10 @@ export interface IIncident {
   created_at: Date;  
   incident_id: number;
   resident: IResident;
-  type: IncidentType;
+  incident_type: IncidentType;
   location: string;
-  description?: string;
+  description : string;
+  reported_date: Date;
   status: IncidentStatus;
   user: Partial<IUser>;
 
