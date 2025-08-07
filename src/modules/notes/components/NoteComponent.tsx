@@ -95,7 +95,9 @@ export default function NoteComponent({ note }: NoteProps) {
       )}
       {note?.comments?.length > 0 && (
         <div className="mt-1 flex flex-col gap-3">
-          <span className="text-sm font-medium">Comments</span>
+          <span className="text-sm font-medium">
+            Comments ({note?.comments?.length})
+          </span>
           <div className="flex flex-col gap-3">
             {note?.comments?.map((comment, key) => {
               return <CommentCard comment={comment} key={key} />;
