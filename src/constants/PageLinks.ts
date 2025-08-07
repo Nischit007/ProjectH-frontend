@@ -15,4 +15,8 @@ export const PageLinks = {
   TASK: {
     LIST: '/tasks',
   },
+  RESIDENT: {
+    LIST: '/residents',
+    CREATE: '/residents/create',
+  },
 };
