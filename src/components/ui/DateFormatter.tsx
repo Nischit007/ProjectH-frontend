@@ -19,7 +19,7 @@ export default function DateFormatter({
       )}
       {showTime && (
         <span className="whitespace-nowrap">
-          {dayjs(date).format('HH:mm')} hours
+          {dayjs(date).format('hh:mm a')}
         </span>
       )}
     </div>
