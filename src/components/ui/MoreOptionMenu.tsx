@@ -1,4 +1,4 @@
-import { Dropdown, type MenuProps } from 'antd';
+import { Dropdown, type ButtonProps, type MenuProps } from 'antd';
 
 import { AppIcon } from '@/interfaces';
 
@@ -6,6 +6,8 @@ import MyButton from './MyButton';
 
 interface MoreOptionMenu {
   iconType?: AppIcon;
+  size?: ButtonProps['size'];
+  varient?: ButtonProps['variant'];
   menu: {
     label: string;
     onClick: () => void;
@@ -15,6 +17,8 @@ interface MoreOptionMenu {
 export default function MoreOptionMenu({
   iconType = AppIcon.HORIZONTAL_DOT,
   menu,
+  varient,
+  size,
 }: MoreOptionMenu) {
   return (
     <Dropdown
@@ -31,8 +35,8 @@ export default function MoreOptionMenu({
       <MyButton
         iconType={iconType}
         isRounded
-        variant="outlined"
-        size="middle"
+        variant={varient || 'outlined'}
+        size={size || 'middle'}
       />
     </Dropdown>
   );

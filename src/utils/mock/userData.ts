@@ -84,3 +84,4 @@ export const users: IUser[] = [
     joinedOn: new Date(),
   },
 ];
+

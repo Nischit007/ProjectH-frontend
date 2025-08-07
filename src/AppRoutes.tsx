@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, Route, Routes, useNavigate } from 'react-router';
 
-import { AuthRoutes, DashboardRoutes, UserRoutes } from './modules';
+import { AuthRoutes, DashboardRoutes, NoteRoutes, TaskRoutes, UserRoutes } from './modules';
 import { AuthenticatePageLayout } from './components';
 import { useAppSelector } from './hooks';
 import { AuthState } from './store/app';
@@ -14,6 +14,8 @@ export default function AppRoutes() {
       <Route element={<PrivateRoutes />}>
         {DashboardRoutes()}
         {UserRoutes()}
+        {NoteRoutes()}
+        {TaskRoutes()}
       </Route>
     </Routes>
   );
