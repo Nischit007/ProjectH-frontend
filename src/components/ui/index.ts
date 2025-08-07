@@ -6,8 +6,10 @@ import MyTag from './MyTag';
 import EntityCard from './EntityCard';
 import DateFormatter from './DateFormatter';
 import MoreOptionMenu from './MoreOptionMenu';
+import ExpandableText from './ExpandableText';
 
 export {
+  ExpandableText,
   MyButton,
   MyInput,
   MyTable,
