@@ -9,10 +9,14 @@ export const PageLinks = {
     LIST: '/users',
     CREATE: '/users/create',
   },
-  NOTE:{
-    LIST:'/note',
+  NOTE: {
+    LIST: '/notes',
   },
-  TASK:{
-    LIST:'/task',
-  }
+  TASK: {
+    LIST: '/tasks',
+  },
+  RESIDENT: {
+    LIST: '/residents',
+    CREATE: '/residents/create',
+  },
 };

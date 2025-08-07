@@ -8,14 +8,19 @@ import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
-import { IoEyeOutline } from 'react-icons/io5';
+import { TiStarOutline, TiStar } from 'react-icons/ti';
 
+import { IoEyeOutline } from 'react-icons/io5';
 import { AppIcon } from '@/interfaces';
 
 export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.STAR_FILL:
+      return TiStar;
+    case AppIcon.STAR_OUTLINE:
+      return TiStarOutline;
     case AppIcon.EYE:
       return IoEyeOutline;
     case AppIcon.ADD:

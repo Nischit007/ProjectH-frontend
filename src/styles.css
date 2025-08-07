@@ -37,7 +37,7 @@
 body {
   background-color: lightgray;
   @apply bg-layout-background text-text-primary font-sans;
-  overflow-x: hidden;
+ 
 }
 
 /* MARK:Table style 

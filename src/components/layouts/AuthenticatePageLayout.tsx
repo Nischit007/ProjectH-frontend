@@ -10,7 +10,9 @@ interface PageLayoutProps {
 
 export default function PageLayout({ children }: PageLayoutProps) {
   return (
-    <main className={`grid h-screen w-screen grid-cols-[100px_auto]`}>
+    <main
+      className={`grid h-screen w-screen grid-cols-[100px_auto] overflow-scroll`}
+    >
       {/* Sidebar */}
       <aside className="h-full bg-white">
         {/* Logo Section */}
@@ -66,7 +68,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
       </aside>
 
       {/* Main Content Area */}
-      <section>
+      <section className="h-full overflow-scroll">
         {/* Header */}
         <header
           className={`border-layout-border flex h-[70px] items-center border-b bg-white px-4`}

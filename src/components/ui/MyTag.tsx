@@ -14,6 +14,7 @@ interface MyTagProps {
   value: SelectProps['value'];
   onChange?: SelectProps['onChange']; // Callback when value changes
   styles?: React.CSSProperties;
+  maxTagCount?: number;
   multipleValue?: boolean; // Enables multiple selection
   viewMode?: boolean; // Enables read-only mode
 }
@@ -25,6 +26,7 @@ export default function MyTag({
   multipleValue,
   styles,
   viewMode,
+  maxTagCount,
 }: MyTagProps) {
   // Memoized mapping of value to option for quick lookup.
   const optionsObject: Record<string, Option> = useMemo(() => {
@@ -47,6 +49,7 @@ export default function MyTag({
       mode={multipleValue ? 'multiple' : undefined}
       onChange={onChange}
       size="middle"
+      maxTagCount={maxTagCount}
       // Hide dropdown and icons if in view-only mode
       removeIcon={viewMode && null}
       suffixIcon={viewMode && null}

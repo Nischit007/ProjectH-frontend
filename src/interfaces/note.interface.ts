@@ -1,11 +1,30 @@
+import type { IResident } from './resident.interface';
+import type { IUser } from './user.interface';
+
+export interface INoteComment {
+  id: number;
+  user: Partial<IUser>;
+  comment: string;
+  date: Date;
+}
+
+export enum NoteCategory {
+  CLINICAL = 'CLINICAL',
+  MEDICAL = 'MEDICAL',
+  PSYCHOLOGICAL = 'PSYCHOLOGICAL',
+}
+
 export interface INote {
-    id:number;
-    full_name: string;
-    category: string;
-    description: string;
-    written_name: string;
-    image?: string;
-    writtenAt: string;
-    comment?: string;
-  }
-  
+  id: number;
+
+  title: string;
+  description: string;
+  category: NoteCategory;
+
+  is_favouriate?: boolean;
+
+  resident: Partial<IResident>;
+  date?: Date;
+  user: Partial<IUser>;
+  comments: INoteComment[];
+}

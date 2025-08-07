@@ -8,10 +8,11 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
     path: PageLinks.SYSTEM.DASHBOARD,
   },
   {
-    name: 'Reports',
-    icon: AppIcon.REPORT,
-    path: PageLinks.AUTH.LOGIN,
+    name: 'Residents',
+    icon: AppIcon.RESIDENT,
+    path: PageLinks.RESIDENT.LIST,
   },
+
   {
     name: 'Notes',
     icon: AppIcon.NOTE,
@@ -23,15 +24,16 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
     path: PageLinks.TASK.LIST,
   },
   {
-    name: 'Residents',
-    icon: AppIcon.RESIDENT,
+    name: 'Reports',
+    icon: AppIcon.REPORT,
     path: PageLinks.AUTH.LOGIN,
   },
-  {
-    name: 'Chats',
-    icon: AppIcon.CHAT,
-    path: PageLinks.AUTH.LOGIN,
-  },
+
+  // {
+  //   name: 'Chats',
+  //   icon: AppIcon.CHAT,
+  //   path: PageLinks.AUTH.LOGIN,
+  // },
   {
     name: 'Users',
     icon: AppIcon.LEAD,
@@ -47,9 +49,9 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
     icon: AppIcon.KNOWLEDGE_BASE,
     path: PageLinks.AUTH.LOGIN,
   },
-  {
-    name: 'Settings',
-    icon: AppIcon.SETTING,
-    path: PageLinks.AUTH.LOGIN,
-  },
+  // {
+  //   name: 'Settings',
+  //   icon: AppIcon.SETTING,
+  //   path: PageLinks.AUTH.LOGIN,
+  // },
 ];
