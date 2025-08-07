@@ -3,3 +3,4 @@ export * from './user.interface';
 export * from './utils.interface';
 export * from './resident.interface';
 export * from './note.interface';
+export * from './task.interaface';

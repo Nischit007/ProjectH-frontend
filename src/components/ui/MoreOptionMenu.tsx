@@ -10,6 +10,7 @@ interface MoreOptionMenu {
   varient?: ButtonProps['variant'];
   menu: {
     label: string;
+    hide?: boolean;
     onClick: () => void;
   }[];
 }
@@ -25,11 +26,13 @@ export default function MoreOptionMenu({
       overlayClassName="w-[120px]"
       arrow
       menu={{
-        items: menu?.map((e, key) => ({
-          key: key,
-          label: e?.label,
-          onClick: typeof e?.onClick == 'function' ? e?.onClick() : undefined,
-        })) as MenuProps['items'],
+        items: menu
+          ?.filter((e) => !e?.hide)
+          ?.map((e, key) => ({
+            key: key,
+            label: e?.label,
+            onClick: typeof e?.onClick == 'function' ? e?.onClick() : undefined,
+          })) as MenuProps['items'],
       }}
     >
       <MyButton
