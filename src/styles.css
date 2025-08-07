@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import 'tailwindcss';
 
-/* Tailwind css theme */
+/* MARK: Tailwind theme */
 @theme {
   --color-brand-blue: #3454d1;
   --color-brand-black: #151512;
@@ -30,8 +30,85 @@
   --font-sans: 'Inter', ui-sans-serif, sans-serif;
 }
 
-body {
+* {
   box-sizing: border-box;
+}
+
+body {
   background-color: lightgray;
-  @apply bg-layout-background font-sans;
+  @apply bg-layout-background text-text-primary font-sans;
+  overflow-x: hidden;
+}
+
+/* MARK:Table style 
+
+/* Apply spacing between rows (vertical gap) */
+.ant-table table {
+  border-spacing: 0 5px;
+}
+
+/* Style table header cells */
+.ant-table th {
+  @apply border-y text-sm;
+  border-color: #e5e7eb !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+}
+
+/* Style table body cells only inside ant-table */
+.ant-table tbody td {
+  @apply border-layout-border border-y border-dashed;
+  border-style: dashed !important;
+}
+
+/* Round first td of the row */
+.ant-table tbody td:first-child {
+  @apply rounded-l-md border-l;
+}
+
+/* Round last td of the row */
+.ant-table tbody td:last-child {
+  @apply rounded-r-md border-r;
+}
+
+/* MARK: Modal style */
+
+.ant-modal-wrap {
+  overflow: hidden !important;
+}
+
+.ant-modal {
+  position: absolute;
+  right: 0px !important;
+  top: 70px;
+}
+
+.ant-modal-content {
+
+  padding: 0px !important;
+  height: calc(100vh - 70px) !important;
+}
+
+.ant-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 25px !important;
+  margin: 0px !important;
+  height: 70px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.ant-modal-title {
+  font-size: 16px !important;
+}
+
+.ant-modal-close {
+  top: 20px !important;
+}
+
+.ant-modal-body {
+  padding: 10px 25px !important;
+  height: 100%;
 }

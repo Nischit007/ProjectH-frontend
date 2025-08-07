@@ -1,0 +1,80 @@
+import React from 'react';
+import { NavLink } from 'react-router';
+
+import { NavLinks } from '@/constants';
+import { getIconsHandler } from '@/utils';
+
+interface PageLayoutProps {
+  children: React.ReactElement;
+}
+
+export default function PageLayout({ children }: PageLayoutProps) {
+  return (
+    <main
+      className={`grid h-screen w-screen grid-cols-[100px_auto] overflow-scroll`}
+    >
+      {/* Sidebar */}
+      <aside className="h-full bg-white">
+        {/* Logo Section */}
+        <div
+          className={`border-layout-border flex h-[70px] items-center justify-center border-r border-b px-4`}
+        >
+          <img
+            className={'h-[30px]'}
+            alt="logo"
+            src={'/images/logo/Logo-sm.svg'}
+          />
+        </div>
+
+        {/* Navigation Section */}
+        <div
+          className={`border-layout-border z-10 flex h-[calc(100%-70px)] w-[100px] flex-col gap-3 border-r bg-white px-4 py-5`}
+        >
+          <nav className="flex flex-col gap-2">
+            {NavLinks.map(({ path, name, icon }, key) => {
+              const Icon = getIconsHandler(icon);
+              return (
+                <NavLink
+                  key={key}
+                  to={path}
+                  className={`flex flex-col items-center gap-1`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div
+                        className={`rounded-md p-2 ${isActive ? 'bg-gray-200' : ''} hover:bg-gray-200`}
+                      >
+                        <Icon
+                          className={`text-base ${
+                            isActive ? 'text-text-primary' : 'text-[#283c50]'
+                          } hover:text-text-primary`}
+                        />
+                      </div>
+
+                      <span
+                        className={`text-center text-[10px] font-medium ${
+                          isActive ? 'text-text-primary' : 'text-[#283c50]'
+                        } hover:text-text-primary`}
+                      >
+                        {name}
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <section className="h-full overflow-scroll">
+        {/* Header */}
+        <header
+          className={`border-layout-border flex h-[70px] items-center border-b bg-white px-4`}
+        ></header>
+        <div className={`h-[calc(100%-70px)] w-full`}>{children}</div>
+      </section>
+    </main>
+  );
+}
