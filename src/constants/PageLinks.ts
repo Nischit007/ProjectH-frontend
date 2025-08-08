@@ -24,4 +24,8 @@ export const PageLinks = {
     LIST: '/incidents',
     CREATE: '/incidents/create',
   },
+  DOCUMENT: {
+    LIST: '/documents',
+    CREATE: '/documents/create',
+  },
 };

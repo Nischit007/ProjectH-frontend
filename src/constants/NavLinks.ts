@@ -42,7 +42,7 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
   {
     name: 'Documents',
     icon: AppIcon.DOCUMENT,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.DOCUMENT.LIST,
   },
   {
     name: 'Knowledge Base',

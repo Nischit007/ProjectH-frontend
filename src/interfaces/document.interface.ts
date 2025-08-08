@@ -1,0 +1,18 @@
+import type { IResident } from './resident.interface';
+import type { IUser } from './user.interface';
+
+
+
+export enum DocumentCategory {
+    MEDICAL_DOCUMENT = 'medical_document',
+    CLINICAL_DOCUMENT = 'clinical_document',
+  }
+
+export interface IDocument {
+  title: string;
+  category: DocumentCategory;
+  uploaded_on: Date;  
+  resident: IResident;
+  user: Partial<IUser>;
+}
+

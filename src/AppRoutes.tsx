@@ -8,7 +8,8 @@ import {
   ResidentRoutes,
   TaskRoutes,
   UserRoutes,
-  IncidentRoutes
+  IncidentRoutes,
+  DocumentRoutes
 } from '@/modules';
 import { AuthenticatePageLayout } from '@/components';
 import { useAppSelector } from '@/hooks';
@@ -26,6 +27,7 @@ export default function AppRoutes() {
         {TaskRoutes()}
         {ResidentRoutes()}
         {IncidentRoutes()}
+        {DocumentRoutes()}
       </Route>
     </Routes>
   );
