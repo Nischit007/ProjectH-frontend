@@ -8,7 +8,7 @@ import {
   ResidentRoutes,
   TaskRoutes,
   UserRoutes,
-  IncidentRoutes
+  IncidentRoutes,
 } from '@/modules';
 import { AuthenticatePageLayout } from '@/components';
 import { useAppSelector } from '@/hooks';
