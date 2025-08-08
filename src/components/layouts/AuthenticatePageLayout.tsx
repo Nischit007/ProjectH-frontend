@@ -73,7 +73,11 @@ export default function PageLayout({ children }: PageLayoutProps) {
         <header
           className={`border-layout-border flex h-[70px] items-center border-b bg-white px-4`}
         ></header>
-        <div className={`h-[calc(100%-70px)] w-full`}>{children}</div>
+        <div
+          className={`hide-scrollbar h-[calc(100%-70px)] w-full overflow-scroll`}
+        >
+          {children}
+        </div>
       </section>
     </main>
   );

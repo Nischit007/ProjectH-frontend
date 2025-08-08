@@ -159,7 +159,7 @@ export default function IncidentPage() {
         </div>
       }
     >
-      <div className="h-full w-full overflow-scroll rounded-lg bg-white p-4">
+      <div className="h-full w-full overflow-y-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
