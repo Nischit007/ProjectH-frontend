@@ -46,7 +46,7 @@ export default function EntityCard({
         {subTitle && (
           <span className="text-text-secondary text-xs">{subTitle}</span>
         )}
-        <span className="text-text-primary text-sm font-medium">
+        <span className="text-text-primary text-sm font-medium whitespace-nowrap">
           {fullName}
         </span>
         {description && (

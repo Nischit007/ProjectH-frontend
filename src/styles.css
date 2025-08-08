@@ -37,7 +37,6 @@
 body {
   background-color: lightgray;
   @apply bg-layout-background text-text-primary font-sans;
-  overflow-x: hidden;
 }
 
 /* MARK:Table style 
@@ -49,7 +48,7 @@ body {
 
 /* Style table header cells */
 .ant-table th {
-  @apply border-y text-sm;
+  @apply border-y text-sm whitespace-nowrap;
   border-color: #e5e7eb !important;
   padding-top: 5px !important;
   padding-bottom: 5px !important;
@@ -86,7 +85,6 @@ body {
 }
 
 .ant-modal-content {
-
   padding: 0px !important;
   height: calc(100vh - 70px) !important;
 }
@@ -111,4 +109,14 @@ body {
 .ant-modal-body {
   padding: 10px 25px !important;
   height: 100%;
+}
+
+/* MARK: hide scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome, Safari and Edge */
 }

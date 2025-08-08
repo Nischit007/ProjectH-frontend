@@ -1,10 +1,21 @@
 import { useState } from 'react';
 import { Formik, Form } from 'formik';
 
-import { dateFormatter } from '@/utils/helpers';
-import { AppIcon, type INote, type INoteComment } from '@/interfaces';
-import { getIconsHandler, NoteCategoryLabels } from '@/utils';
-import { EntityCard, MoreOptionMenu, MyButton, MyInput } from '@/components';
+import {
+  AppIcon,
+  Colors,
+  NoteCategory,
+  type INote,
+  type INoteComment,
+} from '@/interfaces';
+import { getIconsHandler, NoteCategoryLabels, dateFormatter } from '@/utils';
+import {
+  EntityCard,
+  MoreOptionMenu,
+  MyButton,
+  MyInput,
+  MyTag,
+} from '@/components';
 
 interface NoteProps {
   note: INote;
@@ -23,13 +34,43 @@ export default function NoteComponent({ note }: NoteProps) {
           fullName={note?.resident?.full_name}
           profile={note?.resident?.photo}
         />
-        <div className="border-layout-border rounded-sm border px-2 py-1 text-sm">
-          {NoteCategoryLabels[note?.category]}
-        </div>
+        <MyTag
+          value={note?.category}
+          options={[
+            {
+              label: NoteCategoryLabels[NoteCategory.CLINICAL],
+              value: NoteCategory.CLINICAL,
+              color: Colors.BLUE,
+            },
+            {
+              label: NoteCategoryLabels[NoteCategory.MEDICAL],
+              value: NoteCategory.MEDICAL,
+              color: Colors.AMBER,
+            },
+            {
+              label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
+              value: NoteCategory.PSYCHOLOGICAL,
+              color: Colors.CYAN,
+            },
+          ]}
+        />
       </div>
       <div>
         <h1 className="text-lg font-medium">{note?.title}</h1>
-        <p className="text-text-primary text-sm">{note?.description}</p>
+        <div>
+          <p className={`text-text-primary text-sm`}>
+            {note?.description && (
+              <span
+                className={`${note?.flagged && 'line-through blur-[0.7px]'}`}
+              >
+                {note?.description}
+              </span>
+            )}
+            {note?.flagged?.description && (
+              <span> {note?.flagged?.description}</span>
+            )}
+          </p>
+        </div>
       </div>
 
       <div className="flex items-center justify-between">
@@ -50,19 +91,22 @@ export default function NoteComponent({ note }: NoteProps) {
             varient="text"
             menu={[
               {
-                label: 'Edit',
+                label: 'Flag as error',
+                hide: !!note?.flagged,
                 onClick: () => {},
               },
               {
-                label: 'Delete',
+                label: 'Archive',
                 onClick: () => {},
               },
             ]}
           />
         </div>
         <div className="text-text-secondary text-sm">
-          {note?.user?.full_name} - {note?.user?.designation} on{' '}
-          {dateFormatter(note?.date, { showTime: true })}
+          {note?.flagged ? 'Flagged by ' : ''}
+          {note?.flagged?.user?.full_name || note?.user?.full_name} -{' '}
+          {note?.flagged?.user?.designation || note?.user?.designation} on{' '}
+          {dateFormatter(note?.flagged?.date || note?.date, { showTime: true })}
         </div>
       </div>
       {showCommentInput && (
@@ -94,7 +138,7 @@ export default function NoteComponent({ note }: NoteProps) {
         </Formik>
       )}
       {note?.comments?.length > 0 && (
-        <div className="mt-1 flex flex-col gap-3">
+        <div className="mt-1 flex flex-col gap-2">
           <span className="text-sm font-medium">
             Comments ({note?.comments?.length})
           </span>
@@ -111,30 +155,30 @@ export default function NoteComponent({ note }: NoteProps) {
 
 function CommentCard({ comment }: { comment: INoteComment }) {
   return (
-    <div className="flex flex-col gap-1">
-      <div className="rounded-md bg-gray-50 p-2 text-sm">
-        <p>{comment?.comment}</p>
-      </div>
-      <div className="flex items-center gap-2 px-2">
-        <div className="text-text-secondary text-sm">
-          {comment?.user?.full_name} - {comment?.user?.designation} on{' '}
-          {dateFormatter(comment?.date, { showTime: true })}
+    <div className="flex flex-col gap-1 rounded-md bg-gray-50 p-2">
+      <div className="flex items-center justify-between gap-2 text-sm">
+        <div className="text-text-primary font-medium">
+          {comment?.user?.full_name} - {comment?.user?.designation}
         </div>
-        <MoreOptionMenu
-          size="small"
-          varient="text"
-          menu={[
-            {
-              label: 'Edit',
-              onClick: () => {},
-            },
-            {
-              label: 'Delete',
-              onClick: () => {},
-            },
-          ]}
-        />
+        <div className="text-text-secondary flex items-center gap-2">
+          {dateFormatter(comment?.date, { showTime: true })}
+          <MoreOptionMenu
+            size="small"
+            varient="text"
+            menu={[
+              {
+                label: 'Edit',
+                onClick: () => {},
+              },
+              {
+                label: 'Delete',
+                onClick: () => {},
+              },
+            ]}
+          />
+        </div>
       </div>
+      <p className="text-sm">{comment?.comment}</p>
     </div>
   );
 }

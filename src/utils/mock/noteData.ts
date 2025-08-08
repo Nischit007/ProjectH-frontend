@@ -1,4 +1,5 @@
 import { type INote, NoteCategory } from '@/interfaces/note.interface';
+import { users } from './userData';
 
 export const notes: INote[] = [
   {
@@ -45,6 +46,13 @@ export const notes: INote[] = [
     resident: {
       full_name: 'Chris Hemsworth',
       photo: 'https://randomuser.me/api/portraits/men/85.jpg',
+    },
+
+    flagged: {
+      date: new Date(),
+      user: users[0],
+      description:
+        'The patient consumed 80% of lunch and tolerated oral intake well. Continence was maintained, and personal hygiene care was provided. Skin integrity remains intact. The patient was cooperative during care and communicated needs clearly. Will continue to monitor and reassess pain in 2 hours.',
     },
 
     comments: [
