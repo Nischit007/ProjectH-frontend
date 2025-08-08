@@ -76,12 +76,6 @@ export default function IncidentPage() {
         return <ExpandableText text={record?.description} />;
       },
     },
-    {
-      title: 'DESCRIPTION',
-      render: (value, record) => {
-        return <ExpandableText text={record?.description} />;
-      },
-    },
 
     {
       title: 'REPORTED BY',
