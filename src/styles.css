@@ -37,7 +37,6 @@
 body {
   background-color: lightgray;
   @apply bg-layout-background text-text-primary font-sans;
- 
 }
 
 /* MARK:Table style 
@@ -110,4 +109,14 @@ body {
 .ant-modal-body {
   padding: 10px 25px !important;
   height: 100%;
+}
+
+/* MARK: hide scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome, Safari and Edge */
 }

@@ -3,7 +3,6 @@ import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
 import { incidents } from '@/utils/mock/incidentData';
-import { PageLayout } from '@/components/layouts';
 import {
   DateFormatter,
   EntityCard,
@@ -11,34 +10,35 @@ import {
   ExpandableText,
   MyButton,
   MyTable,
-  MyTag
+  MyTag,
+  PageLayout,
 } from '@/components';
 import {
   AppIcon,
   type ITableColumns,
   Colors,
- 
+  IncidentStatus,
+  type IIncident,
 } from '@/interfaces';
-import { IncidentStatus, type IIncident } from '@/interfaces/incident.interface';
-
+import { dateFormatter, IncidentTypeLabels } from '@/utils';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
   const TableColum: ITableColumns<IIncident>[] = [
     {
-        title: 'Resident',
-        render: (value, record) => {
-          return (
-            <EntityCard
-              description={record?.resident?.room}
-              fullName={record?.resident?.full_name}
-              profile={record?.resident?.photo}
-            />
-          );
-        },
+      title: 'Resident',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            description={record?.resident?.room}
+            fullName={record?.resident?.full_name}
+            profile={record?.resident?.photo}
+          />
+        );
       },
-   
+    },
+
     {
       title: 'DATE',
       render: (value, record) => {
@@ -46,7 +46,7 @@ export default function IncidentPage() {
       },
     },
 
-     {
+    {
       title: 'INCIDENT ID',
       render: (value, record) => {
         return <div>{record?.incident_id}</div>;
@@ -54,50 +54,44 @@ export default function IncidentPage() {
     },
 
     {
-        title: 'TYPE',
-        render: (value, record) => {
-          return <div> {record?.incident_type}</div>;
-        },
+      title: 'TYPE',
+      render: (value, record) => {
+        return (
+          <div className="whitespace-nowrap">
+            {IncidentTypeLabels[record?.incident_type]}
+          </div>
+        );
       },
-
+    },
 
     {
-        title: 'LOCATION',
-        render: (value, record) => {
-          return <div>{record?.location}</div>;
-        },
+      title: 'LOCATION',
+      render: (value, record) => {
+        return <div>{record?.location}</div>;
       },
-
-      {
-        title: 'DESCRIPTION',
-        render: (value, record) => {
-          return(
-          <div>
-           <ExpandableText
-          className=""
-          text={record?.description + record?.description}
-        />
-        </div>
-          )
-        },
+    },
+    {
+      title: 'DESCRIPTION',
+      render: (value, record) => {
+        return <ExpandableText text={record?.description} />;
       },
+    },
 
-
-      {
-        title: 'REPORTED BY',
-        render: (value, record) => {
-          return(
-            <div className="flex flex-col">
-          <div className='truncate w-full'>{record?.user.full_name}-{record?.user.designation}</div>
-          <div className='text-text-secondary '>
-         <DateFormatter date={record?.reported_date}  />
-         </div>
-          </div>
-          )
-        },
+    {
+      title: 'REPORTED BY',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.reported_date)}
+            fullName={`${record?.user.full_name}-${record?.user.designation}`}
+          />
+        );
       },
-  
-  
+    },
+
     {
       title: 'STATUS',
       render: (value, record) => {
@@ -115,7 +109,6 @@ export default function IncidentPage() {
                 value: IncidentStatus.INPROGRESS,
                 color: Colors.PURPLE,
               },
-             
             ]}
           />
         );
@@ -166,7 +159,7 @@ export default function IncidentPage() {
         </div>
       }
     >
-      <div className="h-full rounded-lg bg-white p-4">
+      <div className="h-full w-full overflow-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
