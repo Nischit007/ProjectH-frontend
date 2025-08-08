@@ -20,4 +20,8 @@ export const PageLinks = {
     LIST: '/residents',
     CREATE: '/residents/create',
   },
+  INCIDENT: {
+    LIST: '/incidents',
+    CREATE: '/incidents/create',
+  },
 };

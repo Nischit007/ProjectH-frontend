@@ -17,6 +17,7 @@ export enum AppIcon {
   EYE = 'EYE',
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
+  INCIDENT='INCIDENT'
 }
 
 export enum Colors {

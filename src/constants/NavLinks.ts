@@ -29,11 +29,11 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
     path: PageLinks.AUTH.LOGIN,
   },
 
-  // {
-  //   name: 'Chats',
-  //   icon: AppIcon.CHAT,
-  //   path: PageLinks.AUTH.LOGIN,
-  // },
+  {
+    name: 'Incidents',
+    icon: AppIcon.INCIDENT,
+    path: PageLinks.INCIDENT.LIST,
+  },
   {
     name: 'Users',
     icon: AppIcon.LEAD,
