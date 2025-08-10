@@ -6,7 +6,7 @@ export enum TaskOccurance {
   WEEK = 'week',
   FORTNIGHT = 'fortnight',
   MONTH = 'month',
-  QUATER = 'quarter',
+  QUARTER = 'quarter',
   YEAR = 'year',
   DAY = 'day',
   MULTIPLE = 'multiple',
@@ -23,15 +23,25 @@ export enum TaskStatus {
   OVERDEW = 'overdew',
 }
 
+export enum TaskPriority {
+  HIGH = 'high',
+  MEDIUM = 'medium',
+  LOW = 'low',
+}
+export enum Role {
+  NURSE = 'nurse',
+  STAFF = 'staff',
+  PHYSIO = 'Physio',
+}
 export interface ITask {
   id: number;
   resident: IResident;
   title: string;
   description: string;
-  category: string;
+  priority: TaskPriority;
   status: TaskStatus;
   is_favourite: boolean;
-  assigned_to: string;
+  assigned_to: Role;
   task_occurance: TaskOccurance;
   active_frequency: ActiveFrequency;
   start_date: Date;

@@ -107,16 +107,20 @@ body {
 }
 
 .ant-modal-body {
-  padding: 10px 25px !important;
-  height: 100%;
+  overflow: scroll;
+  /* height = Screen height - Top absoult position - Menu title */
+  height: calc(100vh - 70px - 70px) !important;
 }
 
 /* MARK: hide scrollbar */
 .hide-scrollbar {
-  -ms-overflow-style: none; /* Hide scrollbar for IE and Edge */
-  scrollbar-width: none; /* Hide scrollbar for Firefox */
+  -ms-overflow-style: none;
+  /* Hide scrollbar for IE and Edge */
+  scrollbar-width: none;
+  /* Hide scrollbar for Firefox */
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome, Safari and Edge */
+  display: none;
+  /* Hide scrollbar for Chrome, Safari and Edge */
 }

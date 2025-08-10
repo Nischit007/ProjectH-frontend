@@ -1,7 +1,9 @@
 import { residents } from './residentData';
 import {
   ActiveFrequency,
+  Role,
   TaskOccurance,
+  TaskPriority,
   TaskStatus,
   type ITask,
 } from '@/interfaces';
@@ -14,10 +16,10 @@ export const tasks: ITask[] = [
     description: `Ensure Margaret takes her morning medication as prescribed.
 Monitor for any side effects or unusual reactions. Record the time and dosage administered.
 Check if she has had breakfast before medication. Update logs accordingly.`,
-    category: 'Medication',
+    priority: TaskPriority.LOW,
     status: TaskStatus.UPCOMING,
     is_favourite: true,
-    assigned_to: 'Nurse',
+    assigned_to: Role.PHYSIO,
     task_occurance: TaskOccurance.EVERYDAY,
     active_frequency: ActiveFrequency.MORE_THAN_ONCE,
     start_date: new Date('2025-08-07'),
@@ -33,10 +35,10 @@ Check if she has had breakfast before medication. Update logs accordingly.`,
     description: `Change the dressing on John's lower leg wound and assess for any signs of infection.
 Clean the area using sterile techniques and apply a new dressing.
 Document the wound condition in the chart. Report any concerns to the physician immediately.`,
-    category: 'Wound Care',
+    priority: TaskPriority.MEDIUM,
     status: TaskStatus.INPROGRESS,
     is_favourite: false,
-    assigned_to: 'Nurse',
+    assigned_to: Role.NURSE,
     task_occurance: TaskOccurance.DAY,
     active_frequency: ActiveFrequency.MORE_THAN_ONCE,
     start_date: new Date('2025-08-06'),
@@ -53,10 +55,10 @@ Document the wound condition in the chart. Report any concerns to the physician 
 Engage her with light conversation and encourage participation. 
 Track emotional response before and after the session.
 Notify the activity coordinator if she appears withdrawn or agitated.`,
-    category: 'Recreational Therapy',
+    priority: TaskPriority.MEDIUM,
     status: TaskStatus.OVERDEW,
     is_favourite: true,
-    assigned_to: 'Staff',
+    assigned_to: Role.NURSE,
     task_occurance: TaskOccurance.WEEK,
     active_frequency: ActiveFrequency.ONCE,
     start_date: new Date('2025-08-01'),
@@ -73,10 +75,10 @@ Notify the activity coordinator if she appears withdrawn or agitated.`,
 Encourage gentle movements and provide assistance as needed. 
 Ensure proper posture and use of equipment.
 Document progress and pain level after the session.`,
-    category: 'Physical Therapy',
+    priority: TaskPriority.HIGH,
     status: TaskStatus.UPCOMING,
     is_favourite: false,
-    assigned_to: 'Physio',
+    assigned_to: Role.NURSE,
     task_occurance: TaskOccurance.WEEK,
     active_frequency: ActiveFrequency.ONCE,
     start_date: new Date('2025-08-09'),
@@ -93,10 +95,10 @@ Document progress and pain level after the session.`,
 Ensure the room temperature and lighting are optimal for her rest.
 Speak gently and check if she responds to voice or touch.
 Provide emotional support and note any signs of distress or discomfort.`,
-    category: 'Palliative Care',
+    priority: TaskPriority.LOW,
     status: TaskStatus.INPROGRESS,
     is_favourite: true,
-    assigned_to: 'Care Manager',
+    assigned_to: Role.PHYSIO,
     task_occurance: TaskOccurance.EVERYDAY,
     active_frequency: ActiveFrequency.MORE_THAN_ONCE,
     start_date: new Date('2025-08-07'),

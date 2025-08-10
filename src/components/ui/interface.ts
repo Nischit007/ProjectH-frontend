@@ -30,6 +30,7 @@ export interface IInput extends FormikInputType {
     | 'number'
     | 'switch'
     | 'checkbox'
+    | 'time'
     | 'phone';
   options?: ISelectOption[];
   radioOptions?: { label: string; value: any }[];

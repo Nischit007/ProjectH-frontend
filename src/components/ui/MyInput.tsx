@@ -1,4 +1,12 @@
-import { DatePicker, Input, InputNumber, Select, Radio, Checkbox } from 'antd';
+import {
+  DatePicker,
+  Input,
+  InputNumber,
+  Select,
+  Radio,
+  Checkbox,
+  TimePicker,
+} from 'antd';
 import { useField } from 'formik';
 import dayjs from 'dayjs';
 
@@ -26,11 +34,28 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             status={isError ? 'error' : undefined}
             size={inputSize}
             variant={variant}
+            needConfirm={false}
             className={'bg-transparent'}
             value={field?.value ? dayjs(field.value) : null} // Ensure correct value
             showTime={props?.showTime}
             onChange={(date, dateString) => {
               handleChange(dateString?.toString());
+            }}
+          />
+        );
+      case 'time':
+        return (
+          <TimePicker
+            format={'hh:mm'}
+            status={isError ? 'error' : undefined}
+            size={inputSize}
+            needConfirm={false}
+            variant={variant}
+            className={'bg-transparent'}
+            value={field?.value ? dayjs(`2024-05-08 ${field?.value}`) : null} // Ensure correct value
+            onChange={(date, dateString) => {
+              console.log({ date, dateString });
+              handleChange(dateString);
             }}
           />
         );
@@ -147,7 +172,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex w-full flex-col gap-2">
       {shouldShowLabel && (
         <label className="text-sm">
           {label} {isRequired && <span className="text-red-500">*</span>}
