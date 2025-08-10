@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import type { FieldConfig } from 'formik';
+import type { ISelectOption } from '@/interfaces';
 
 export type SizeType = 'small' | 'middle' | 'large';
 
@@ -12,6 +13,26 @@ export interface IInput extends FormikInputType {
   isRequired?: boolean;
   inputSize?: SizeType;
   variant?: 'borderless' | 'outlined' | 'filled' | 'underlined';
-  inputType?: 'text' | 'password';
+  minDate?: Date;
+  maxDate?: Date;
+  showTime?: boolean;
+  autoSize?: boolean;
+  inputType?:
+    | 'text'
+    | 'date'
+    | 'password'
+    | 'search'
+    | 'text-area'
+    | 'select'
+    | 'radio'
+    | 'checkbox-group'
+    | 'otp'
+    | 'number'
+    | 'switch'
+    | 'checkbox'
+    | 'time'
+    | 'phone';
+  options?: ISelectOption[];
+  radioOptions?: { label: string; value: any }[];
   disabled?: boolean;
 }
