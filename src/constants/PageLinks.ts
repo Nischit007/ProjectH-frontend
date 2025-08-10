@@ -19,6 +19,7 @@ export const PageLinks = {
   RESIDENT: {
     LIST: '/residents',
     CREATE: '/residents/create',
+    DETAILS: (id: string | number) => `/residents/details/${id}`,
   },
   INCIDENT: {
     LIST: '/incidents',

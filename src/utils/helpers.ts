@@ -11,3 +11,7 @@ export function dateFormatter(
     `${!config?.hideDate ? 'DD MMM YYYY' : ''} ${config?.showTime ? 'hh:mm a' : ''}`
   );
 }
+
+export function calculateAge(date?: Date) {
+  return dayjs().diff(date, 'year');
+}

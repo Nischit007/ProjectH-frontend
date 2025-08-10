@@ -2,21 +2,17 @@ import { useMemo } from 'react';
 import { Select } from 'antd';
 import type { SelectProps } from 'antd';
 
-import type { Colors } from '@/interfaces';
+import { type ISelectOption } from '@/interfaces';
 
-interface Option {
-  label: React.ReactNode;
-  value: string | number;
-  color?: Colors;
-}
 interface MyTagProps {
-  options: Option[];
+  options: ISelectOption[];
   value: SelectProps['value'];
   onChange?: SelectProps['onChange']; // Callback when value changes
   styles?: React.CSSProperties;
   maxTagCount?: number;
   multipleValue?: boolean; // Enables multiple selection
   viewMode?: boolean; // Enables read-only mode
+  size?: SelectProps['size'];
 }
 
 export default function MyTag({
@@ -27,9 +23,10 @@ export default function MyTag({
   styles,
   viewMode,
   maxTagCount,
+  size,
 }: MyTagProps) {
   // Memoized mapping of value to option for quick lookup.
-  const optionsObject: Record<string, Option> = useMemo(() => {
+  const optionsObject: Record<string, ISelectOption> = useMemo(() => {
     return options?.reduce(
       (prevVal, currentVal) => {
         const key =
@@ -39,7 +36,7 @@ export default function MyTag({
         prevVal[key] = currentVal;
         return prevVal;
       },
-      {} as Record<string, Option>
+      {} as Record<string, ISelectOption>
     );
   }, [options]);
 
@@ -48,7 +45,7 @@ export default function MyTag({
       value={value}
       mode={multipleValue ? 'multiple' : undefined}
       onChange={onChange}
-      size="middle"
+      size={size || 'middle'}
       maxTagCount={maxTagCount}
       // Hide dropdown and icons if in view-only mode
       removeIcon={viewMode && null}
@@ -60,9 +57,12 @@ export default function MyTag({
         const currentOption = optionsObject[props?.value];
         return (
           <RenderLabel
-            label={props?.label}
-            value={props?.value}
-            color={currentOption?.color}
+            size={size}
+            option={{
+              label: props?.label,
+              value: props?.value as string,
+              color: currentOption?.color,
+            }}
           />
         );
       }}
@@ -71,9 +71,12 @@ export default function MyTag({
         const currentOption = optionsObject[value as string];
         return (
           <RenderLabel
-            label={label}
-            value={value as string}
-            color={currentOption?.color}
+            size={size}
+            option={{
+              label: label,
+              value: value as string,
+              color: currentOption?.color,
+            }}
           />
         );
       }}
@@ -82,18 +85,24 @@ export default function MyTag({
   );
 }
 
-function RenderLabel({ label, color }: Option) {
+function RenderLabel({
+  size,
+  option,
+}: {
+  size: SelectProps['size'];
+  option: ISelectOption;
+}) {
   return (
-    <div className="flex items-center gap-2">
-      {color && (
+    <div className="flex flex-1 items-center gap-2">
+      {option?.color && (
         <div
           style={{
-            backgroundColor: color,
+            backgroundColor: option?.color,
           }}
-          className="h-2 w-2 rounded-full"
+          className={`${size === 'small' ? 'h-1.5 w-1.5' : 'h-2 w-2'} rounded-full`}
         ></div>
       )}
-      <span>{label}</span>
+      <span>{option?.label}</span>
     </div>
   );
 }

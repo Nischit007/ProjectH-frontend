@@ -8,8 +8,12 @@ import DateFormatter from './DateFormatter';
 import MoreOptionMenu from './MoreOptionMenu';
 import ExpandableText from './ExpandableText';
 import FormSubmitButton from './FormSubmitButton';
+import MyTab from './MyTab';
+import EntityImage from './EntityImage';
 
 export {
+  EntityImage,
+  MyTab,
   FormSubmitButton,
   ExpandableText,
   MyButton,
