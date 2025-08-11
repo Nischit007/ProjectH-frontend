@@ -7,8 +7,10 @@ import EntityCard from './EntityCard';
 import DateFormatter from './DateFormatter';
 import MoreOptionMenu from './MoreOptionMenu';
 import ExpandableText from './ExpandableText';
+import FormSubmitButton from './FormSubmitButton';
 
 export {
+  FormSubmitButton,
   ExpandableText,
   MyButton,
   MyInput,

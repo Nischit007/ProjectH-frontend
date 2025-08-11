@@ -9,11 +9,12 @@ export enum DocumentCategory {
   }
 
 export interface IDocument {
+  id: number;
   title: string;
   file_name: string;
   category: DocumentCategory;
   uploaded_on: Date;  
   resident: IResident;
-  user: Partial<IUser>;
+  user: Partial<IUser>; 
 }
 
