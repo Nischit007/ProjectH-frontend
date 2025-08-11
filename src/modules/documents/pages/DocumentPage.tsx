@@ -18,6 +18,7 @@ import {
  
 } from '@/interfaces';
 import type { IDocument } from '@/interfaces/document.interface';
+import { DocumentCategoryLabels } from '@/utils';
 
 
 export default function DocumentPage() {
@@ -49,7 +50,7 @@ export default function DocumentPage() {
      {
       title: 'CATEGORY',
       render: (value, record) => {
-        return <div>{record?.category}</div>;
+        return <div> {DocumentCategoryLabels[record?.category]}</div>;
       },
     },
 
@@ -68,10 +69,13 @@ export default function DocumentPage() {
         title: 'UPDATED BY',
         render: (value, record) => {
           return(  
-            <div>
-            <div>{record?.user?.full_name}</div>
-            <div className='text-text-secondary'>{record?.user?.designation}</div>
-            </div>
+             <EntityCard
+                        config={{
+                          hideProfile: true,
+                        }}
+                        description={record?.user.designation}
+                        fullName={record?.user.full_name}
+                      />
           )
         },
       },

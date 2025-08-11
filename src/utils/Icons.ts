@@ -9,6 +9,7 @@ import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
+import { MdLogout } from "react-icons/md";
 
 import { IoEyeOutline } from 'react-icons/io5';
 import { AppIcon } from '@/interfaces';
@@ -53,6 +54,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return LuSettings;
     case AppIcon.INCIDENT:
       return FiAlertTriangle;
+    case AppIcon.LOGOUT:
+      return MdLogout;
     default:
       return AiFillAccountBook;
   }
