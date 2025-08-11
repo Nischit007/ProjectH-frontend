@@ -137,10 +137,25 @@ body {
   width: 100%;
 }
 
-.ant-tabs-tab {
+.full-width-tabs .ant-tabs-tab {
   flex: 1;
   justify-content: center;
   /* Center the tab text */
+}
+
+.auto-width-tabs .ant-tabs-tab {
+  @apply px-8
+}
+
+.ant-tabs-tab-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.ant-tabs-tab-icon {
+  margin-inline-end: 0px !important;
 }
 
 .ant-tabs-tab-active {

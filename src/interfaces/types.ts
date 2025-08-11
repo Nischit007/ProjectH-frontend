@@ -18,6 +18,10 @@ export enum AppIcon {
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
   INCIDENT = 'INCIDENT',
+
+  BOWEL_CHART = 'BOWEL_CHART',
+  VITAL_SIGN = 'VITAL_SIGN',
+  WOUND_CHART = 'WOUND_CHART',
 }
 
 export enum Colors {
@@ -36,4 +40,10 @@ export enum Colors {
   ROSE = '#F43F5E',
   EMERALD = '#34D399',
   SLATE = '#64748B',
+}
+
+export enum Chart {
+  BOWEL = 'bowel',
+  VITAL_SIGN = 'vital',
+  WOUND = 'wound',
 }

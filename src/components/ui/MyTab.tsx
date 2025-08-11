@@ -6,9 +6,10 @@ interface MyTabProps {
   tabBarExtraContent?: React.ReactNode;
   activeTab: string;
   setActiveTab?(value: string): void;
-  tabs: { label: string | React.ReactNode; key: string }[];
+  tabs: TabsProps['items'];
   control?: 'state' | 'routing';
   size?: TabsProps['size'];
+  isFullWidth?: boolean;
 }
 function MyTab({
   activeTab,
@@ -17,6 +18,7 @@ function MyTab({
   setActiveTab,
   control = 'state',
   size,
+  isFullWidth,
 }: MyTabProps) {
   const navigate = useNavigate();
   return (
@@ -25,6 +27,7 @@ function MyTab({
       type={'line'}
       tabBarExtraContent={tabBarExtraContent}
       activeKey={activeTab}
+      className={isFullWidth ? 'full-width-tabs' : 'auto-width-tabs'}
       onChange={(key) => {
         if (control == 'routing') {
           navigate(key);

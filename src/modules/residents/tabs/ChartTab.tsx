@@ -1,5 +1,41 @@
-import React from 'react';
+import { useState } from 'react';
+
+import { MyTab } from '@/components';
+import { Charts } from '@/constants';
+import { Chart } from '@/interfaces';
+import { getIconsHandler } from '@/utils';
+import { BowelChart, VitalSign, WoundChart } from '../charts';
 
 export default function ChartTab() {
-  return <div>Chart</div>;
+  const [activeChart, setChart] = useState(Chart.WOUND);
+
+  const ActiveChart = (() => {
+    switch (activeChart) {
+      case Chart.BOWEL:
+        return <BowelChart />;
+      case Chart.VITAL_SIGN:
+        return <VitalSign />;
+      case Chart.WOUND:
+        return <WoundChart />;
+    }
+  })();
+
+  return (
+    <div>
+      <MyTab
+        size="middle"
+        setActiveTab={(active: any) => setChart(active)}
+        activeTab={activeChart}
+        tabs={Charts.map((e) => {
+          const Icon = getIconsHandler(e?.icon);
+          return {
+            key: e?.key,
+            label: e?.name,
+            icon: <Icon />,
+          };
+        })}
+      />
+      {ActiveChart}
+    </div>
+  );
 }

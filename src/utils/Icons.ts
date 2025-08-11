@@ -1,5 +1,5 @@
 import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
-import { FiMonitor, FiAlertTriangle  } from 'react-icons/fi';
+import { FiMonitor, FiAlertTriangle } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import { FaChromecast } from 'react-icons/fa';
 import { FaRegNoteSticky } from 'react-icons/fa6';
@@ -9,8 +9,10 @@ import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
-
 import { IoEyeOutline } from 'react-icons/io5';
+import { GiBowels, GiHeartPlus } from 'react-icons/gi';
+import { IoMdPulse } from 'react-icons/io';
+
 import { AppIcon } from '@/interfaces';
 
 export function getIconsHandler(icon?: AppIcon) {
@@ -53,6 +55,12 @@ export function getIconsHandler(icon?: AppIcon) {
       return LuSettings;
     case AppIcon.INCIDENT:
       return FiAlertTriangle;
+    case AppIcon.BOWEL_CHART:
+      return GiBowels;
+    case AppIcon.VITAL_SIGN:
+      return IoMdPulse;
+    case AppIcon.WOUND_CHART:
+      return GiHeartPlus;
     default:
       return AiFillAccountBook;
   }
