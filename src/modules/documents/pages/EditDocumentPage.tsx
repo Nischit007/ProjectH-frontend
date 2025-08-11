@@ -36,7 +36,7 @@ export default function EditDocumentPage() {
                   label="Title"
                   name="title"
                 />
-                <div className="flex w-full items-start gap-4">
+                
                   <MyInput
                     inputType="select"
                     isRequired
@@ -55,9 +55,6 @@ export default function EditDocumentPage() {
                     name="category"
                   />
                   
-                </div>
-
-                <div className="flex w-full items-start gap-4">
                 <MyInput
                   name="documents"
                   label="Upload Documents"
@@ -67,7 +64,6 @@ export default function EditDocumentPage() {
                   maxCount={3}
                   buttonText="Upload Files"
                   />
-                </div>
 
                 <FormSubmitButton
                   discardButton={{

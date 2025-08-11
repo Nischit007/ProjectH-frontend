@@ -1,9 +1,6 @@
 import React from 'react';
 import { Route } from 'react-router';
-import DocumentPage from './pages/DocumentPage';
-import EditDocumentPage from './pages/EditDocumentPage';
-
-
+import {DocumentPage,EditDocumentPage} from './pages';
 
 
 function Index() {
