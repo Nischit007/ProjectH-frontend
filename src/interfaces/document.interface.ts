@@ -10,6 +10,7 @@ export enum DocumentCategory {
 
 export interface IDocument {
   title: string;
+  file_name: string;
   category: DocumentCategory;
   uploaded_on: Date;  
   resident: IResident;

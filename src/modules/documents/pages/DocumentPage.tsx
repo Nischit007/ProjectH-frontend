@@ -19,6 +19,7 @@ import {
 } from '@/interfaces';
 import type { IDocument } from '@/interfaces/document.interface';
 import { DocumentCategoryLabels } from '@/utils';
+import DocumentCard from '@/components/ui/DocumentCard';
 
 
 export default function DocumentPage() {
@@ -29,7 +30,12 @@ export default function DocumentPage() {
     {
         title: 'TITLE',
         render: (value, record) => {
-          return <div>{record?.title} </div>
+          return (
+            <DocumentCard
+            fileName={record?.file_name} 
+            title={record?.title}
+            />
+          )
         },
       },
 

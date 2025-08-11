@@ -7,6 +7,7 @@ export const documents: IDocument[] = [
   {
     title:'Resident Medical Record',
     category: DocumentCategory.MEDICAL_DOCUMENT,
+    file_name:'scan.pdf',
     resident: residents[0],
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {
@@ -19,6 +20,7 @@ export const documents: IDocument[] = [
   {
     title:'Resident Clinical Record',
     category: DocumentCategory.CLINICAL_DOCUMENT,
+    file_name:'scan.doc',
     resident: residents[1],
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {

@@ -18,7 +18,9 @@ export enum AppIcon {
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
   INCIDENT='INCIDENT',
-  LOGOUT='LOGOUT'
+  LOGOUT='LOGOUT',
+  PDF='PDF',
+  WORD='WORD',
 }
 
 export enum Colors {
