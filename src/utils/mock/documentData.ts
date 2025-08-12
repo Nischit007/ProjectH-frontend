@@ -6,6 +6,7 @@ import { residents } from './residentData';
 
 export const documents: IDocument[] = [
   {
+    id: 1,
     title: 'Resident Medical Record',
     category: DocumentCategory.MEDICAL,
     file_name: 'scan.pdf',
@@ -16,8 +17,8 @@ export const documents: IDocument[] = [
       designation: 'Registered Nurse',
     },
   },
-
   {
+    id: 1,
     title: 'Resident Clinical Record',
     category: DocumentCategory.CLINICAL,
     file_name: 'scan.doc',
