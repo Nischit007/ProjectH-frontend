@@ -1,4 +1,4 @@
-import type { IUser } from '@/interfaces';
+import type { IUser, IUserProfile } from '@/interfaces';
 import { EmploymentType, UserVisibility } from '@/interfaces'; // assuming the import path
 
 export const users: IUser[] = [
@@ -85,3 +85,15 @@ export const users: IUser[] = [
   },
 ];
 
+
+
+export const userprofile: IUserProfile[] = [
+  {
+    user: {
+      full_name: "Leonardo Decaprio",
+      designation: "Registered Nurse",
+      photo: "https://randomuser.me/api/portraits/men/75.jpg",
+      email:'leonardo.decaprio@gmail.com'
+    },
+  },
+];
