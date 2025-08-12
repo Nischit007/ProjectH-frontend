@@ -1,7 +1,7 @@
 import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
 import { FiMonitor, FiAlertTriangle } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaChromecast } from 'react-icons/fa';
+import { FaChromecast, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { FaRegNoteSticky } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
@@ -19,6 +19,10 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.DOWN:
+      return FaChevronDown;
+    case AppIcon.UP:
+      return FaChevronUp;
     case AppIcon.STAR_FILL:
       return TiStar;
     case AppIcon.STAR_OUTLINE:

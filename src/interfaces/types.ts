@@ -11,6 +11,8 @@ export enum AppIcon {
   CHAT = 'CHAT',
   MENU = 'MENU',
   RIGHT = 'RIGHT',
+  DOWN = 'DOWN',
+  UP = 'UP',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   ADD = 'ADD',

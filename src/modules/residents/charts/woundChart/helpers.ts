@@ -1,5 +1,12 @@
 import * as yup from 'yup';
-import { BodyDiagram, WoundType, type IWound } from '@/interfaces';
+import {
+  BodyDiagram,
+  Wound_PainType,
+  WoundRecordStatus,
+  WoundType,
+  type IWound,
+  type IWoundRecord,
+} from '@/interfaces';
 
 export const WoundFormik = {
   initialValues: (value?: IWound) => ({
@@ -23,6 +30,74 @@ export const WoundFormik = {
       diagram: yup.string().required(' '),
       label: yup.string().required(' '),
     }),
+  }),
+};
+export const WoundRecordFormik = {
+  initialValues: (value?: IWoundRecord) => ({
+    id: value?.id,
+    date: value?.date || new Date(),
+    size: {
+      length: value?.size?.length,
+      width: value?.size?.width,
+      depth: value?.size?.depth,
+    },
+    pain_level: value?.pain_level || 0,
+    pain_type: value?.pain_type || Wound_PainType.NO_PAIN,
+    status: value?.status || WoundRecordStatus.STATIC,
+    wound_bed_assessment: {
+      tissue_type: {
+        necrotic: value?.wound_bed_assessment?.tissue_type?.necrotic,
+        granulating: value?.wound_bed_assessment?.tissue_type?.granulating,
+        sloughy: value?.wound_bed_assessment?.tissue_type?.sloughy,
+        epithelialising:
+          value?.wound_bed_assessment?.tissue_type?.epithelialising,
+      },
+      exudate: {
+        level: value?.wound_bed_assessment?.exudate?.level,
+        type: value?.wound_bed_assessment?.exudate?.type || [],
+      },
+      infection: {
+        local: value?.wound_bed_assessment.infection?.local || [],
+        spreading: value?.wound_bed_assessment?.infection?.spreading || [],
+      },
+      swab_taken: value?.wound_bed_assessment?.swab_taken || false,
+      swab_result: value?.wound_bed_assessment?.swab_result,
+    },
+    wound_edge_assessment: {
+      maceration: value?.wound_edge_assessment?.maceration,
+      undermining: value?.wound_edge_assessment?.undermining,
+      dehydration: value?.wound_edge_assessment?.dehydration,
+      rolled_edges: value?.wound_edge_assessment?.rolled_edges,
+    },
+    periwound_skin_assessment: {
+      maceration: value?.periwound_skin_assessment?.maceration,
+      excoriation: value?.periwound_skin_assessment?.excoriation,
+      dry_skin: value?.periwound_skin_assessment?.dry_skin,
+      hyperkeratosis: value?.periwound_skin_assessment?.hyperkeratosis,
+      callus: value?.periwound_skin_assessment?.callus,
+      eczema: value?.periwound_skin_assessment?.eczema,
+    },
+    management_goals: {
+      wound_edge_assessment:
+        value?.management_goals?.wound_edge_assessment || [],
+      wound_bed_assessment: value?.management_goals?.wound_bed_assessment || [],
+      periwound_skin_assessment:
+        value?.management_goals?.periwound_skin_assessment || [],
+      other_goal: value?.management_goals?.other_goal,
+    },
+    follow_up: {
+      next_visit: value?.follow_up?.next_visit,
+      next_visit_objective: value?.follow_up?.next_visit_objective,
+      reassessment: value?.follow_up?.reassessment,
+      referral: {
+        required: value?.follow_up?.referral?.required || false,
+        user: value?.follow_up?.referral?.user,
+        date: value?.follow_up?.referral?.date,
+      },
+    },
+  }),
+  validationSchema: yup.object().shape({
+    date: yup.string().required(' '),
   }),
 };
 

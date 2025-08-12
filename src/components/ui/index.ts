@@ -10,8 +10,10 @@ import ExpandableText from './ExpandableText';
 import FormSubmitButton from './FormSubmitButton';
 import MyTab from './MyTab';
 import EntityImage from './EntityImage';
+import MyFormWrapper from './MyFormWrapper';
 
 export {
+  MyFormWrapper,
   EntityImage,
   MyTab,
   FormSubmitButton,

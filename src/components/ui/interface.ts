@@ -17,6 +17,8 @@ export interface IInput extends FormikInputType {
   maxDate?: Date;
   showTime?: boolean;
   autoSize?: boolean;
+  addonBefore?: string;
+  addonAfter?: string;
   inputType?:
     | 'text'
     | 'date'

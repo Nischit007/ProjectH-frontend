@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import type { BodyDiagram } from '@/interfaces';
+import { BodyDiagram } from '@/interfaces';
 
 interface ImageMarkerProps {
-  image: string;
   type: BodyDiagram;
   onSelectPosition?: (x: number, y: number, type: BodyDiagram) => void;
   selectedPosition?: {
@@ -13,12 +12,20 @@ interface ImageMarkerProps {
   clearLocation?: () => void;
 }
 export default function ImageMarker({
-  image,
   selectedPosition,
   type,
   clearLocation,
   onSelectPosition,
 }: ImageMarkerProps) {
+  const BodyDigram: Record<BodyDiagram, string> = {
+    [BodyDiagram.FRONT]: '/images/body/front.svg',
+    [BodyDiagram.BACK]: '/images/body/back.svg',
+    [BodyDiagram.LEFT]: '/images/body/left.svg',
+    [BodyDiagram?.RIGHT]: '/images/body/right.svg',
+    [BodyDiagram.FINGER]: '/images/body/finger.svg',
+    [BodyDiagram.ARM]: '/images/body/arm.svg',
+    [BodyDiagram.TOE]: '/images/body/toe.svg',
+  };
   const imgRef = useRef<any>(null);
   const onClick = (e: any) => {
     const rect = imgRef.current.getBoundingClientRect();
@@ -32,7 +39,7 @@ export default function ImageMarker({
     <div className="relative">
       <img
         ref={imgRef}
-        src={image}
+        src={BodyDigram[type]}
         alt="Clickable"
         onClick={onClick}
         className="h-[350px] w-[150px] cursor-crosshair object-fill"

@@ -25,6 +25,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
     helpers.setValue(value);
     typeof onChange == 'function' && onChange(value);
   };
+  const className = `${props?.className || ''} bg-transparent`;
 
   const InputComponent = () => {
     switch (inputType) {
@@ -35,7 +36,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             size={inputSize}
             variant={variant}
             needConfirm={false}
-            className={'bg-transparent'}
+            className={className}
             value={field?.value ? dayjs(field.value) : null} // Ensure correct value
             showTime={props?.showTime}
             onChange={(date, dateString) => {
@@ -51,7 +52,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             size={inputSize}
             needConfirm={false}
             variant={variant}
-            className={'bg-transparent'}
+            className={className}
             value={field?.value ? dayjs(`2024-05-08 ${field?.value}`) : null} // Ensure correct value
             onChange={(date, dateString) => {
               console.log({ date, dateString });
@@ -67,7 +68,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             status={isError ? 'error' : undefined}
             size={inputSize}
             variant={variant}
-            className={'bg-transparent'}
+            className={className}
             onChange={(e) => handleChange(e.target.value)}
           />
         );
@@ -75,6 +76,8 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
         return (
           <InputNumber
             {...field}
+            addonAfter={props?.addonAfter}
+            addonBefore={props?.addonBefore}
             inputMode={props?.inputMode}
             disabled={props?.disabled}
             variant={variant}
@@ -82,7 +85,8 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             status={isError ? 'error' : undefined}
             placeholder={props?.placeholder}
             size={inputSize}
-            className={`w-full bg-transparent`}
+            className={className}
+            style={props?.style}
             onChange={(e) => {
               handleChange(e);
             }}
@@ -92,7 +96,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
         return (
           <Input.TextArea
             {...field}
-            className={props?.className || 'bg-transparent'}
+            className={className}
             status={isError ? 'error' : undefined}
             size={inputSize}
             autoSize={props?.autoSize}
@@ -112,7 +116,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             variant={variant}
             mode={hasMultipleValues ? 'multiple' : undefined}
             options={props?.options}
-            className={'bg-transparent'}
+            className={className}
             onChange={(e) => {
               handleChange(e);
             }}
@@ -129,7 +133,8 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
               e?.stopPropagation();
               handleChange(e?.target?.value);
             }}
-            className={'bg-transparent'}
+            size={inputSize}
+            className={className}
             options={props?.radioOptions}
           />
         );
@@ -140,7 +145,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             onChange={(e) => {
               handleChange(e);
             }}
-            className={'bg-transparent'}
+            className={className}
             options={props?.radioOptions}
           />
         );

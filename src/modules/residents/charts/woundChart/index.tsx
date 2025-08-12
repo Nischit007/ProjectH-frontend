@@ -1,10 +1,10 @@
-import React from 'react';
-import { EditWoundChart } from './modals';
+import { EditWoundChart, EditWoundRecord } from './modals';
 
 export default function WoundChart() {
   return (
     <div>
       <EditWoundChart />
+      <EditWoundRecord />
     </div>
   );
 }

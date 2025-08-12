@@ -8,17 +8,8 @@ import { WoundClassification, WoundFormik } from '../helpers';
 import { ImageMarker } from '../components';
 
 export default function EditWoundChart() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
-  const BodyPart: Record<BodyDiagram, string> = {
-    [BodyDiagram.FRONT]: '/images/body/front.svg',
-    [BodyDiagram.BACK]: '/images/body/back.svg',
-    [BodyDiagram.LEFT]: '/images/body/left.svg',
-    [BodyDiagram?.RIGHT]: '/images/body/right.svg',
-    [BodyDiagram.FINGER]: '/images/body/finger.svg',
-    [BodyDiagram.ARM]: '/images/body/arm.svg',
-    [BodyDiagram.TOE]: '/images/body/toe.svg',
-  };
   const onSubmit = () => {};
   return (
     <>
@@ -130,7 +121,6 @@ export default function EditWoundChart() {
                           y: values?.location.y,
                         }}
                         type={values?.location?.diagram}
-                        image={BodyPart[values?.location?.diagram]}
                       />
                       <MyInput
                         name="location.label"
