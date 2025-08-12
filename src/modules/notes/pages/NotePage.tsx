@@ -26,7 +26,7 @@ export default function NotePage() {
     >
       <div className="flex flex-col gap-4">
         {notes.map((item) => (
-          <NoteComponent key={item?.id} note={item} />
+          <NoteComponent renderContext="notes" key={item?.id} note={item} />
         ))}
         <Outlet />
       </div>

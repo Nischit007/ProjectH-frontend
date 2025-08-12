@@ -144,7 +144,7 @@ body {
 }
 
 .auto-width-tabs .ant-tabs-tab {
-  @apply px-8
+  @apply px-8;
 }
 
 .ant-tabs-tab-btn {
@@ -159,5 +159,5 @@ body {
 }
 
 .ant-tabs-tab-active {
-  background-color: #F5F6FD !important;
+  background-color: #f5f6fd !important;
 }

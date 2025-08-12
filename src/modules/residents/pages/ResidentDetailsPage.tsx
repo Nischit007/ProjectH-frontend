@@ -34,7 +34,7 @@ export default function EditResidentPage() {
         pageName: PageTitle,
       }}
     >
-      <div className="flex h-full flex-col gap-4">
+      <div className="hide-scrollbar flex h-full flex-col gap-4 overflow-scroll">
         <div className="grid grid-cols-[400px_auto] items-end gap-4">
           <ResidentProfle resident={residents[0]} />
           <MyTab
@@ -65,7 +65,6 @@ export default function EditResidentPage() {
             activeTab={tabKey}
           />
         </div>
-
         <Outlet />
       </div>
     </PageLayout>

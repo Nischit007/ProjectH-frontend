@@ -57,6 +57,141 @@ export const wounds: IWound[] = [
     additional_information:
       'Skin irritation due to prolonged moisture exposure.',
   },
+  {
+    id: 'wound-004',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-005',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-006',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-007',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-008',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-009',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-010',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-011',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
+  {
+    id: 'wound-012',
+    date: new Date('2025-07-30'),
+    wound_type: WoundType.IAD,
+    status: WoundStatus.ACTIVE,
+    wound_classification: 'Mild',
+    location: {
+      diagram: BodyDiagram.FRONT,
+      x: 55,
+      y: 80,
+      label: 'Lower abdomen',
+    },
+    additional_information:
+      'Skin irritation due to prolonged moisture exposure.',
+  },
 ];
 
 export const woundRecords: IWoundRecord[] = [

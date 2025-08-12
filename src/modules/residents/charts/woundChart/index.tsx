@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Tooltip } from 'antd';
 
 import {
   DateFormatter,
@@ -9,9 +10,6 @@ import {
   MyTag,
   NameValueComponent,
 } from '@/components';
-import { woundRecords, wounds } from '@/utils/mock/woundData';
-
-import { EditWoundChart, EditWoundRecord } from './modals';
 import {
   BodyDiagramLabels,
   dateFormatter,
@@ -25,13 +23,16 @@ import {
   type ITableColumns,
   type IWoundRecord,
 } from '@/interfaces';
-import { Tooltip } from 'antd';
+import { woundRecords, wounds } from '@/utils/mock/woundData';
+
+import { EditWoundChart, EditWoundRecord } from './modals';
 import { ImageMarker } from './components';
+import { PainLevelDecorder } from './helpers';
 
 export default function WoundChart() {
   const [selectedWound, setWound] = useState<string>('');
   return (
-    <div className="grid h-full grid-cols-[300px_1fr] gap-5 rounded-md bg-white p-4">
+    <div className="hide-scrollbar g grid h-full grid-cols-[300px_1fr] overflow-scroll rounded-md bg-white">
       <WoundList selectedWound={selectedWound} setWound={setWound} />
       {selectedWound && <WoundDetails />}
     </div>
@@ -46,8 +47,10 @@ function WoundList({
   setWound: (id: string) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <EditWoundChart />
+    <div className="border-layout-border flex h-full flex-col gap-2 overflow-y-scroll border-r p-2">
+      <div>
+        <EditWoundChart />
+      </div>
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Wounds</span>
         <MyTag
@@ -68,7 +71,7 @@ function WoundList({
           ]}
         />
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex h-full flex-col gap-1 overflow-y-scroll">
         {wounds.map((wound, key) => {
           const isSelected = wound?.id == selectedWound;
           return (
@@ -146,7 +149,7 @@ function WoundDetails() {
     {
       title: 'Pain level',
       render: (value, record) => {
-        return <div>{record?.pain_level}</div>;
+        return <div>{PainLevelDecorder(record?.pain_level)}</div>;
       },
     },
     {
@@ -202,7 +205,7 @@ function WoundDetails() {
   ];
   const selectedWound = wounds[0];
   return (
-    <div className="hide-scrollbar flex flex-col gap-5 overflow-x-scroll">
+    <div className="hide-scrollbar flex flex-col gap-5 overflow-scroll p-4">
       <div className="flex flex-col gap-2">
         <div className="flex justify-end">
           <MoreOptionMenu
@@ -220,7 +223,7 @@ function WoundDetails() {
           />
         </div>
         {/* MARK: Wound details */}
-        <div className="border-layout-border grid grid-cols-4 gap-2 rounded-md border p-2">
+        <div className="border-layout-border grid grid-cols-4 gap-2 rounded-md bg-gray-50 p-4">
           <NameValueComponent
             label="Date"
             value={dateFormatter(selectedWound?.date)}

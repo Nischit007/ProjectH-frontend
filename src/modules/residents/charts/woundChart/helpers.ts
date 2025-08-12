@@ -8,6 +8,9 @@ import {
   type IWoundRecord,
 } from '@/interfaces';
 
+export const PainLevelDecorder = (value: number) => {
+  return value <= 2 ? 'No Pain' : value >= 7 ? 'Worst Pain' : 'Moderate Pain';
+};
 export const WoundFormik = {
   initialValues: (value?: IWound) => ({
     id: value?.id,
@@ -110,13 +113,13 @@ export const WoundClassification: Record<
       label: 'Category 1a',
       description:
         'A skin tear where the edges can be realigned to the normal anatomical position (without undue stretching) and the skin or flap colour is not pale, dusky or darkened',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/skin_tear-category_1a.png',
     },
     {
       label: 'Category 1b',
       description:
         'A skin tear where the edges can be realigned to the normal anatomical position (without undue stretching) and the skin or flap colour is pale, dusky or darkened',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/skin_tear-category_1b.png',
     },
     {
       label: 'Category 2a',
@@ -128,58 +131,58 @@ export const WoundClassification: Record<
       label: 'Category 2b',
       description:
         'A skin tear where the edges cannot be realigned to the normal anatomical position and the skin or flap colour is pale, dusky or darkened',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/skin_tear-category_2b.png',
     },
     {
       label: 'Category 3 ',
       description: 'A skin tear where the skin flap is completely absent',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/skin_tear-category_3.png',
     },
   ],
   [WoundType.IAD]: [
     {
-      label: 'No redness and skin intact (at risk)',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      label: 'Category 1 - Skin intact',
+      image: '/images/wound/iad_category1.png',
     },
     {
-      label: 'Category 1 - Red* but skin intact (mild)',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      label: 'Category 2',
+      image: '/images/wound/iad_category2.png',
     },
     {
-      label: 'Category 2 - Red* with skin breakdown (moderate-severe)',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      label: 'Category 3',
+      image: '/images/wound/iad_category3.png',
     },
   ],
   [WoundType.PRESSURE_INJURY]: [
     {
       label: 'Stage 1',
       description: 'Non-blanchable erythema',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-stage_1.png',
     },
     {
       label: 'Stage 2',
       description: 'Partial thickness skin loss',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-stage_2.png',
     },
     {
       label: 'Stage 3',
       description: 'Full thickness skin loss',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-stage_3.png',
     },
     {
       label: 'Stage 4',
       description: 'Full thickness tissue loss',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-stage_4.png',
     },
     {
       label: 'Unstageable ',
       description: '',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-unstageable.png',
     },
     {
-      label: 'Suspecgted deep tissue injury ',
+      label: 'Suspected Deep Tissue Injury (Depth Unknown)',
       description: '',
-      image: '/images/wound/skin_tear-category_2a.jpg',
+      image: '/images/wound/pressure_injury-deep_tissue.png',
     },
   ],
   [WoundType.OTHER]: [],

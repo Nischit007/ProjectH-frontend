@@ -14,6 +14,7 @@ export default function EditWoundChart() {
   return (
     <>
       <MyButton
+        block
         iconType={AppIcon.ADD}
         size="middle"
         color="primary"
@@ -64,72 +65,49 @@ export default function EditWoundChart() {
                     ]}
                   />
                   <WoundClassificationInput />
-                  <MyInput
-                    isRequired
-                    name="location.diagram"
-                    label="Wound Location"
-                    inputType="select"
-                    options={[
-                      {
-                        label: 'Front-body',
-                        value: BodyDiagram.FRONT,
-                      },
-                      {
-                        label: 'Back-body',
-                        value: BodyDiagram.BACK,
-                      },
-                      {
-                        label: 'Left-body',
-                        value: BodyDiagram.LEFT,
-                      },
-                      {
-                        label: 'Right-body',
-                        value: BodyDiagram.RIGHT,
-                      },
-                      {
-                        label: 'Arm',
-                        value: BodyDiagram.ARM,
-                      },
-                      {
-                        label: 'Fingers',
-                        value: BodyDiagram.FINGER,
-                      },
-                      {
-                        label: 'Toe',
-                        value: BodyDiagram.TOE,
-                      },
-                    ]}
-                  />
-                  {values?.location?.diagram && (
-                    <div className="flex flex-col items-center justify-center gap-2 rounded-md bg-gray-50 p-2">
-                      <div className="text-text-secondary text-xs">
-                        Tap the area on the body diagram where the wound is
-                        located
-                      </div>
-                      <ImageMarker
-                        onSelectPosition={(x, y) => {
-                          setFieldValue('location.x', x);
-                          setFieldValue('location.y', y);
-                        }}
-                        clearLocation={() => {
-                          setFieldValue('location.x', undefined);
-                          setFieldValue('location.y', undefined);
-                        }}
-                        selectedPosition={{
-                          type: values?.location?.diagram,
-                          x: values?.location?.x,
-                          y: values?.location.y,
-                        }}
-                        type={values?.location?.diagram}
-                      />
-                      <MyInput
-                        name="location.label"
-                        isRequired
-                        inputSize="middle"
-                        placeholder="Enter the name of the selected body part"
-                      />
+
+                  <div className="flex flex-col items-center justify-center gap-2 rounded-md bg-gray-50 p-2">
+                    <div className="text-text-secondary text-xs">
+                      Tap the area on the body diagram where the wound is
+                      located
                     </div>
-                  )}
+                    <div className="grid grid-cols-2 items-center gap-5">
+                      {[
+                        BodyDiagram.FRONT,
+                        BodyDiagram.BACK,
+                        BodyDiagram.LEFT,
+                        BodyDiagram.RIGHT,
+                      ]?.map((e, key) => {
+                        return (
+                          <ImageMarker
+                            key={key}
+                            onSelectPosition={(x, y, type) => {
+                              setFieldValue('location.x', x);
+                              setFieldValue('location.y', y);
+                              setFieldValue('location.diagram', type);
+                            }}
+                            clearLocation={() => {
+                              setFieldValue('location.x', undefined);
+                              setFieldValue('location.y', undefined);
+                              setFieldValue('location.diagram', undefined);
+                            }}
+                            selectedPosition={{
+                              type: values?.location?.diagram,
+                              x: values?.location?.x,
+                              y: values?.location.y,
+                            }}
+                            type={e}
+                          />
+                        );
+                      })}
+                    </div>
+                    <MyInput
+                      name="location.label"
+                      isRequired
+                      inputSize="middle"
+                      placeholder="Enter the name of the selected body part"
+                    />
+                  </div>
                   <MyInput
                     placeholder="Provide further information if needed…"
                     name="additional_information"
@@ -172,7 +150,7 @@ const WoundClassificationInput = () => {
             >
               <div className="flex items-center gap-2">
                 <img
-                  className="h-[50px] w-[50px] object-contain"
+                  className="h-[50px] w-[50px] rounded-md object-cover"
                   alt="wound"
                   src={e?.image}
                 />

@@ -21,7 +21,7 @@ export default function ChartTab() {
   })();
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="hide-scrollbar flex h-full flex-col overflow-scroll">
       <MyTab
         size="middle"
         setActiveTab={(active: any) => setChart(active)}
