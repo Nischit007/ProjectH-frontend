@@ -20,10 +20,14 @@ export enum AppIcon {
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
   INCIDENT = 'INCIDENT',
-
   BOWEL_CHART = 'BOWEL_CHART',
   VITAL_SIGN = 'VITAL_SIGN',
   WOUND_CHART = 'WOUND_CHART',
+  LOGOUT = 'LOGOUT',
+  PDF = 'PDF',
+  WORD = 'WORD',
+  FILE = 'FILE',
+  PROFILE = 'PROFILE',
 }
 
 export enum Colors {

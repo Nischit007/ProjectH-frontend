@@ -5,6 +5,7 @@ import NoteRoutes from './notes';
 import TaskRoutes from './tasks';
 import ResidentRoutes from './residents';
 import IncidentRoutes from './incidents';
+import DocumentRoutes from './documents';
 
 export {
   AuthRoutes,
@@ -14,4 +15,5 @@ export {
   TaskRoutes,
   ResidentRoutes,
   IncidentRoutes,
+  DocumentRoutes,
 };

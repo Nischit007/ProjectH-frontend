@@ -6,3 +6,4 @@ export * from './note.interface';
 export * from './task.interaface';
 export * from './incident.interface';
 export * from './woundChart.interface';
+export * from './document.interface';

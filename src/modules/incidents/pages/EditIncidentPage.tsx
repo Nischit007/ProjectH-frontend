@@ -8,7 +8,7 @@ export default function EditIncidentPage() {
   return (
     <MyModal
       onCancel={() => navigate(PageLinks.INCIDENT.LIST)}
-      title="Create Incident"
+      title="New Incident"
     >
       <div className="h-full rounded-lg bg-white p-4"></div>
     </MyModal>

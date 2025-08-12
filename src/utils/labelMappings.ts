@@ -4,6 +4,7 @@ import {
   WoundType,
   WoundRecordStatus,
   BodyDiagram,
+  DocumentCategory,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -41,4 +42,8 @@ export const BodyDiagramLabels: Record<BodyDiagram, string> = {
   [BodyDiagram.TOE]: 'Toe',
   [BodyDiagram.RIGHT]: 'Right body',
   [BodyDiagram.LEFT]: 'Left body',
+};
+export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
+  [DocumentCategory.MEDICAL]: 'Medical',
+  [DocumentCategory.CLINICAL]: 'Clinical',
 };
