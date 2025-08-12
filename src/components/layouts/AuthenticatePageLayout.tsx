@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 
 import { NavLinks } from '@/constants';
 import { getIconsHandler } from '@/utils';
-import UserProfile from '@/modules/userprofile/pages/UserProfile';
+import { ProfileMenu } from './component';
 
 interface PageLayoutProps {
   children: React.ReactElement;
@@ -74,8 +74,8 @@ export default function PageLayout({ children }: PageLayoutProps) {
         <header
           className={`border-layout-border flex h-[70px] items-center border-b bg-white px-4`}
         >
-          <div className='flex justify-end w-full'>
-          <UserProfile/>
+          <div className="flex w-full justify-end">
+            <ProfileMenu />
           </div>
         </header>
         <div

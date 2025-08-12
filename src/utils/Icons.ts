@@ -1,5 +1,5 @@
 import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
-import { FiMonitor, FiAlertTriangle } from 'react-icons/fi';
+import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import { FaChromecast, FaFileWord } from 'react-icons/fa';
 import { FaRegNoteSticky, FaFilePdf } from 'react-icons/fa6';
@@ -62,6 +62,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FaFilePdf;
     case AppIcon.WORD:
       return FaFileWord;
+    case AppIcon.PROFILE:
+      return FiUser;
     default:
       return AiFillAccountBook;
   }

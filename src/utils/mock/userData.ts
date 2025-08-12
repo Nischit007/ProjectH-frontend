@@ -1,5 +1,5 @@
-import type { IUser, IUserProfile } from '@/interfaces';
-import { EmploymentType, UserVisibility } from '@/interfaces'; // assuming the import path
+import type { IUser } from '@/interfaces';
+import { EmploymentType, UserVisibility } from '@/interfaces';
 
 export const users: IUser[] = [
   {
@@ -82,18 +82,5 @@ export const users: IUser[] = [
     assigned_manager: 'george_foster',
     designation: 'Support Worker',
     joinedOn: new Date(),
-  },
-];
-
-
-
-export const userprofile: IUserProfile[] = [
-  {
-    user: {
-      full_name: "Leonardo Decaprio",
-      designation: "Registered Nurse",
-      photo: "https://randomuser.me/api/portraits/men/75.jpg",
-      email:'leonardo.decaprio@gmail.com'
-    },
   },
 ];

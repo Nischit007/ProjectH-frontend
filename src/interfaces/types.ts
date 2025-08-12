@@ -22,6 +22,7 @@ export enum AppIcon {
   PDF = 'PDF',
   WORD = 'WORD',
   FILE = 'FILE',
+  PROFILE = 'PROFILE',
 }
 
 export enum Colors {

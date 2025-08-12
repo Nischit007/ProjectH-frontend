@@ -37,37 +37,34 @@ export default function EditDocumentPage() {
             label="Title"
             name="title"
           />
-          <div className="flex w-full items-start gap-4">
-            <MyInput
-              inputType="select"
-              isRequired
-              options={[
-                {
-                  label: 'Medical',
-                  value: DocumentCategory.MEDICAL,
-                },
-                {
-                  label: 'Clinical',
-                  value: DocumentCategory.CLINICAL,
-                },
-              ]}
-              placeholder="Select category"
-              label="Category"
-              name="category"
-            />
-          </div>
 
-          <div className="flex w-full items-start gap-4">
-            <MyInput
-              name="documents"
-              label="Upload Documents"
-              inputType="upload"
-              multiple
-              accept=".png,.jpg,.pdf,.doc"
-              maxCount={3}
-              buttonText="Upload Files"
-            />
-          </div>
+          <MyInput
+            inputType="select"
+            isRequired
+            options={[
+              {
+                label: 'Medical Document',
+                value: DocumentCategory.MEDICAL,
+              },
+              {
+                label: 'Clinical Document',
+                value: DocumentCategory.CLINICAL,
+              },
+            ]}
+            placeholder="Select category"
+            label="Category"
+            name="category"
+          />
+
+          <MyInput
+            name="documents"
+            label="Upload Documents"
+            inputType="upload"
+            multiple
+            accept=".png,.jpg,.pdf,.doc"
+            maxCount={3}
+            buttonText="Upload Files"
+          />
 
           <FormSubmitButton
             discardButton={{
