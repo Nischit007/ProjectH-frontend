@@ -10,12 +10,14 @@ interface ImageMarkerProps {
     y?: number;
   };
   clearLocation?: () => void;
+  disabled?: boolean;
 }
 export default function ImageMarker({
   selectedPosition,
   type,
   clearLocation,
   onSelectPosition,
+  disabled,
 }: ImageMarkerProps) {
   const BodyDigram: Record<BodyDiagram, string> = {
     [BodyDiagram.FRONT]: '/images/body/front.svg',
@@ -42,7 +44,7 @@ export default function ImageMarker({
         src={BodyDigram[type]}
         alt="Clickable"
         onClick={onClick}
-        className="h-[350px] w-[150px] cursor-crosshair object-fill"
+        className={`h-[350px] w-[150px] ${disabled ? 'cursor-auto' : 'cursor-crosshair'} object-fill`}
       />
 
       {/* Markers */}

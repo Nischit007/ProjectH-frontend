@@ -12,7 +12,12 @@ import {
 import { woundRecords, wounds } from '@/utils/mock/woundData';
 
 import { EditWoundChart, EditWoundRecord } from './modals';
-import { dateFormatter, WoundTypeLabels } from '@/utils';
+import {
+  BodyDiagramLabels,
+  dateFormatter,
+  WoundRecordStatusLabels,
+  WoundTypeLabels,
+} from '@/utils';
 import {
   AppIcon,
   Colors,
@@ -20,6 +25,8 @@ import {
   type ITableColumns,
   type IWoundRecord,
 } from '@/interfaces';
+import { Tooltip } from 'antd';
+import { ImageMarker } from './components';
 
 export default function WoundChart() {
   const [selectedWound, setWound] = useState<string>('');
@@ -95,7 +102,8 @@ function WoundList({
               <div className="flex flex-col">
                 <span className="text-text-secondary text-xs">Location</span>
                 <span className="text-text-primary text-xs">
-                  {wound?.location?.diagram} - {wound?.location?.label}
+                  {BodyDiagramLabels[wound?.location?.diagram]} -{' '}
+                  {wound?.location?.label}
                 </span>
               </div>
             </div>
@@ -118,9 +126,19 @@ function WoundDetails() {
       title: 'Size',
       render: (value, record) => {
         return (
-          <div>
-            {record?.size?.length}mm x {record?.size?.width}mm x
-            {record?.size?.depth}mm
+          <div className="flex items-center gap-2">
+            <span className="whitespace-nowrap">
+              <span className="text-text-secondary">length:</span>{' '}
+              {record?.size?.length}mm
+            </span>
+            <span className="whitespace-nowrap">
+              <span className="text-text-secondary">width:</span>{' '}
+              {record?.size?.width}mm
+            </span>
+            <span className="whitespace-nowrap">
+              <span className="text-text-secondary">depth:</span>{' '}
+              {record?.size?.depth}mm
+            </span>
           </div>
         );
       },
@@ -134,7 +152,7 @@ function WoundDetails() {
     {
       title: 'Wound Status',
       render: (value, record) => {
-        return <div>{record?.status}</div>;
+        return <div>{WoundRecordStatusLabels[record?.status]}</div>;
       },
     },
     {
@@ -184,19 +202,80 @@ function WoundDetails() {
   ];
   const selectedWound = wounds[0];
   return (
-    <div className="hide-scrollbar flex flex-col gap-2 overflow-x-scroll">
-      <div>
-        <NameValueComponent
-          label="Date"
-          value={dateFormatter(selectedWound?.date)}
-        />
+    <div className="hide-scrollbar flex flex-col gap-5 overflow-x-scroll">
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-end">
+          <MoreOptionMenu
+            size="small"
+            menu={[
+              {
+                label: 'Edit',
+                onClick: () => {},
+              },
+              {
+                label: 'Archive',
+                onClick: () => {},
+              },
+            ]}
+          />
+        </div>
+        {/* MARK: Wound details */}
+        <div className="border-layout-border grid grid-cols-4 gap-2 rounded-md border p-2">
+          <NameValueComponent
+            label="Date"
+            value={dateFormatter(selectedWound?.date)}
+          />
+          <NameValueComponent
+            label="Classification"
+            value={WoundTypeLabels[selectedWound?.wound_type]}
+          />
+          <NameValueComponent
+            label="Wound Classification"
+            value={selectedWound?.wound_classification || 'N/A'}
+          />
+          <NameValueComponent
+            label="Location"
+            value={`${BodyDiagramLabels[selectedWound?.location?.diagram] || ''} - ${selectedWound?.location?.label}`}
+          >
+            <Tooltip
+              color="white"
+              title={
+                <div>
+                  <ImageMarker
+                    disabled
+                    type={selectedWound?.location?.diagram}
+                    selectedPosition={{
+                      type: selectedWound?.location?.diagram,
+                      x: selectedWound?.location?.x,
+                      y: selectedWound?.location?.y,
+                    }}
+                  />
+                </div>
+              }
+            >
+              <button className="text-brand-blue cursor-pointer text-xs">
+                View diagram
+              </button>
+            </Tooltip>
+          </NameValueComponent>
+          <div className="col-span-2">
+            <NameValueComponent
+              label="Additional Information"
+              value={selectedWound?.additional_information}
+            />
+          </div>
+        </div>
       </div>
-      <div className="flex items-center justify-between">
-        <span className="text-base font-medium">Records</span>
-        <EditWoundRecord />
-      </div>
-      <div className="overflow-x-scroll">
-        <MyTable data={woundRecords} columns={TableColum} />
+
+      {/* MARK:  wound record */}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <span className="text-base font-medium">Records</span>
+          <EditWoundRecord />
+        </div>
+        <div className="overflow-x-scroll">
+          <MyTable data={woundRecords} columns={TableColum} />
+        </div>
       </div>
     </div>
   );

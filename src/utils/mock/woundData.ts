@@ -23,7 +23,7 @@ export const wounds: IWound[] = [
       diagram: BodyDiagram.BACK,
       x: 45,
       y: 70,
-      label: 'Lower back',
+      label: 'Left Shoulder',
     },
     additional_information:
       'Patient reports mild discomfort, likely due to prolonged bed rest.',

@@ -15,6 +15,7 @@ import {
   Wound_InfectionLocalType,
   Wound_InfectionSpreadingType,
   Wound_PainType,
+  WoundRecordStatus,
 } from '@/interfaces';
 
 import { WoundRecordFormik } from '../helpers';
@@ -77,6 +78,31 @@ const IntroSection = memo(() => {
         name="date"
         label="Date"
         inputType="date"
+      />
+      <MyInput
+        name="status"
+        inputType="radio"
+        isRequired
+        inputSize="middle"
+        label="Status"
+        radioOptions={[
+          {
+            label: 'First Visit (N/A)',
+            value: WoundRecordStatus.FIRST_VISIT,
+          },
+          {
+            label: 'Static',
+            value: WoundRecordStatus.STATIC,
+          },
+          {
+            label: 'Improving',
+            value: WoundRecordStatus.IMPROVING,
+          },
+          {
+            label: 'Deteriorating',
+            value: WoundRecordStatus.DETERIORATING,
+          },
+        ]}
       />
       {/* Size */}
       <div className="flex flex-col gap-2">
@@ -165,6 +191,7 @@ const IntroSection = memo(() => {
           <span>Worst Pain</span>
         </div>
       </div>
+
       {/* Pain type */}
       <MyInput
         name="pain_type"
