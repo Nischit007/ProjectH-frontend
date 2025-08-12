@@ -42,6 +42,7 @@ export enum Colors {
   ROSE = '#F43F5E',
   EMERALD = '#34D399',
   SLATE = '#64748B',
+  GRAY = '#BCBCC2',
 }
 
 export enum Chart {

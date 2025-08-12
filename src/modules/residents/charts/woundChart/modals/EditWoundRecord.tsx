@@ -20,7 +20,7 @@ import {
 import { WoundRecordFormik } from '../helpers';
 
 export default function EditWoundRecord() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   const onSubmit = () => {};
   return (

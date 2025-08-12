@@ -21,7 +21,7 @@ export default function ChartTab() {
   })();
 
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <MyTab
         size="middle"
         setActiveTab={(active: any) => setChart(active)}

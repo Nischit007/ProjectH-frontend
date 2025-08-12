@@ -10,9 +10,11 @@ import ExpandableText from './ExpandableText';
 import FormSubmitButton from './FormSubmitButton';
 import MyTab from './MyTab';
 import EntityImage from './EntityImage';
+import NameValueComponent from './NameValueComponent';
 import MyFormWrapper from './MyFormWrapper';
 
 export {
+  NameValueComponent,
   MyFormWrapper,
   EntityImage,
   MyTab,

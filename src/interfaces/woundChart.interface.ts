@@ -14,11 +14,15 @@ export enum WoundType {
   PRESSURE_INJURY = 'pressure_injury',
   OTHER = 'other',
 }
-
+export enum WoundStatus {
+  ACTIVE = 'active',
+  COMPLETED = 'completed',
+}
 export interface IWound {
   id: string;
   date: Date;
   wound_type: WoundType;
+  status: WoundStatus;
   wound_classification?: string;
   location: {
     diagram: BodyDiagram;

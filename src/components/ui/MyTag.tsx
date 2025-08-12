@@ -102,7 +102,9 @@ function RenderLabel({
           className={`${size === 'small' ? 'h-1.5 w-1.5' : 'h-2 w-2'} rounded-full`}
         ></div>
       )}
-      <span>{option?.label}</span>
+      <span className={`${size === 'small' ? 'text-xs' : 'text-sm'}`}>
+        {option?.label}
+      </span>
     </div>
   );
 }
