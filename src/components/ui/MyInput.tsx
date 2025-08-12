@@ -158,28 +158,28 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             {label}
           </Checkbox>
         );
-        case 'upload':
-          return (
-            <Upload
-              name={props?.name || 'file'}
-              multiple={props?.multiple || false}
-              beforeUpload={() => false} 
-              fileList={field?.value || []}
-              onChange={({ fileList }) => {
-                handleChange(fileList);
-              }}
-              maxCount={props?.maxCount}
-              accept={props?.accept}
-              className="bg-transparent"
+      case 'upload':
+        return (
+          <Upload
+            name={props?.name || 'file'}
+            multiple={props?.multiple || false}
+            beforeUpload={() => false}
+            fileList={field?.value || []}
+            onChange={({ fileList }) => {
+              handleChange(fileList);
+            }}
+            maxCount={props?.maxCount}
+            accept={props?.accept}
+            className="bg-transparent"
+          >
+            <button
+              type="button"
+              className="flex items-center gap-1 rounded border px-3 py-2 hover:border-blue-500"
             >
-              <button
-                type="button"
-                className="flex items-center gap-1 px-3 py-2 border rounded hover:border-blue-500"
-              >
-                <UploadOutlined /> {props?.buttonText || 'Click to Upload'}
-              </button>
-            </Upload>
-          );
+              <UploadOutlined /> {props?.buttonText || 'Click to Upload'}
+            </button>
+          </Upload>
+        );
       default:
         return (
           <Input
