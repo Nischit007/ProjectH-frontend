@@ -1,8 +1,6 @@
 import { NoteCategory, type INote } from '@/interfaces';
 import * as yup from 'yup';
 
-
-
 export const NoteFormik = {
   initialValues: (values?: Partial<INote>) => ({
     ...(values?.id ? { id: values?.id } : {}),

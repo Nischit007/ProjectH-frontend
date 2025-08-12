@@ -11,7 +11,7 @@ export const PageLinks = {
   },
   NOTE: {
     LIST: '/notes',
-    CREATE:'/notes/create',
+    CREATE: '/notes/create',
   },
   TASK: {
     LIST: '/tasks',

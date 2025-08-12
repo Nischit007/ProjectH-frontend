@@ -20,8 +20,3 @@ export interface IUser {
   designation: string;
   joinedOn: Date;
 }
-
-
-export interface IUserProfile {
-  user: Partial<IUser>;
-}

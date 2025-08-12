@@ -6,8 +6,6 @@ import { PageLayout, MyButton } from '@/components';
 import { NoteComponent } from '../components';
 import { PageLinks } from '@/constants';
 
-
-
 export default function NotePage() {
   const navigate = useNavigate();
   return (
@@ -18,11 +16,11 @@ export default function NotePage() {
       }}
       rightChildren={
         <div>
-          <MyButton 
-          onClick={() => navigate(PageLinks.NOTE.CREATE)}
-          color="primary" 
-          iconType={AppIcon.ADD} 
-          name="Add" 
+          <MyButton
+            onClick={() => navigate(PageLinks.NOTE.CREATE)}
+            color="primary"
+            iconType={AppIcon.ADD}
+            name="Add"
           />
         </div>
       }
@@ -31,7 +29,7 @@ export default function NotePage() {
         {notes.map((item) => (
           <NoteComponent key={item?.id} note={item} />
         ))}
-        <Outlet/>
+        <Outlet />
       </div>
     </PageLayout>
   );
