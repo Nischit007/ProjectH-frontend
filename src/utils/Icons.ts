@@ -1,5 +1,5 @@
 import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
-import { FiMonitor, FiAlertTriangle  } from 'react-icons/fi';
+import { FiMonitor, FiAlertTriangle ,FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import { FaChromecast,FaFileWord } from 'react-icons/fa';
 import { FaRegNoteSticky,FaFilePdf } from 'react-icons/fa6';
@@ -10,6 +10,7 @@ import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdLogout } from "react-icons/md";
+
 
 import { IoEyeOutline } from 'react-icons/io5';
 import { AppIcon } from '@/interfaces';
@@ -60,6 +61,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FaFilePdf;  
     case AppIcon.WORD:
       return FaFileWord;  
+    case AppIcon.PROFILE:
+      return FiUser; 
     default:
       return AiFillAccountBook;
   }
