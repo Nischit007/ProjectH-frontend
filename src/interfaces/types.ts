@@ -17,11 +17,12 @@ export enum AppIcon {
   EYE = 'EYE',
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
-  INCIDENT='INCIDENT',
-  LOGOUT='LOGOUT',
-  PDF='PDF',
-  WORD='WORD',
-  PROFILE='PROFILE'
+  INCIDENT = 'INCIDENT',
+  LOGOUT = 'LOGOUT',
+  PDF = 'PDF',
+  WORD = 'WORD',
+  FILE = 'FILE',
+  PROFILE = 'PROFILE',
 }
 
 export enum Colors {

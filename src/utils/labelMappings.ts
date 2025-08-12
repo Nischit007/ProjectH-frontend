@@ -14,6 +14,6 @@ export const IncidentTypeLabels: Record<IncidentType, string> = {
 };
 
 export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
-  [DocumentCategory.MEDICAL_DOCUMENT]: 'Medical Document',
-  [DocumentCategory.CLINICAL_DOCUMENT]: 'Clinical Document',
+  [DocumentCategory.MEDICAL]: 'Medical',
+  [DocumentCategory.CLINICAL]: 'Clinical',
 };

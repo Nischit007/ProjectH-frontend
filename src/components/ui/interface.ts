@@ -34,11 +34,11 @@ export interface IInput extends FormikInputType {
     | 'phone'
     | 'upload';
 
-  accept?: string; 
+  accept?: string;
   multiple?: boolean;
   options?: ISelectOption[];
   radioOptions?: { label: string; value: any }[];
   disabled?: boolean;
-  buttonText?: string
+  buttonText?: string;
   maxCount?: number;
 }

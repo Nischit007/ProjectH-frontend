@@ -3,91 +3,73 @@ import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
 import { documents } from '@/utils/mock/documentData';
-import { PageLayout } from '@/components/layouts';
 import {
+  PageLayout,
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
   MyButton,
   MyTable,
 } from '@/components';
-import {
-  AppIcon,
-  type ITableColumns,
-  Colors,
- 
-} from '@/interfaces';
-import type { IDocument } from '@/interfaces/document.interface';
+import { AppIcon, type ITableColumns, type IDocument } from '@/interfaces';
 import { DocumentCategoryLabels } from '@/utils';
-import DocumentCard from '@/components/ui/DocumentCard';
-
+import { DocumentCard } from '../components';
 
 export default function DocumentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
   const TableColum: ITableColumns<IDocument>[] = [
+    {
+      title: 'TITLE',
+      render: (value, record) => {
+        return (
+          <DocumentCard fileName={record?.file_name} title={record?.title} />
+        );
+      },
+    },
 
     {
-        title: 'TITLE',
-        render: (value, record) => {
-          return (
-            <DocumentCard
-            fileName={record?.file_name} 
-            title={record?.title}
-            />
-          )
-        },
+      title: 'Resident',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            description={record?.resident?.room}
+            fullName={record?.resident?.full_name}
+            profile={record?.resident?.photo}
+          />
+        );
       },
+    },
 
     {
-        title: 'Resident',
-        render: (value, record) => {
-          return (
-            <EntityCard
-              description={record?.resident?.room}
-              fullName={record?.resident?.full_name}
-              profile={record?.resident?.photo}
-            />
-          );
-        },
-      },
-   
-
-     {
       title: 'CATEGORY',
       render: (value, record) => {
         return <div> {DocumentCategoryLabels[record?.category]}</div>;
       },
     },
 
-
-
-      {
-        title: 'UPLOADED ON',
-        render: (value, record) => {
-          return(  
-         <DateFormatter date={record?.uploaded_on} showTime />
-          )
-        },
+    {
+      title: 'UPLOADED ON',
+      render: (value, record) => {
+        return <DateFormatter date={record?.uploaded_on} showTime />;
       },
+    },
 
-      {
-        title: 'UPDATED BY',
-        render: (value, record) => {
-          return(  
-             <EntityCard
-                        config={{
-                          hideProfile: true,
-                        }}
-                        description={record?.user.designation}
-                        fullName={record?.user.full_name}
-                      />
-          )
-        },
+    {
+      title: 'UPDATED BY',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={record?.user.designation}
+            fullName={record?.user.full_name}
+          />
+        );
       },
-  
-  
-   
+    },
+
     {
       title: 'Actions',
       render: () => {
