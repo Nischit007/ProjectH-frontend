@@ -91,7 +91,7 @@ export const userprofile: IUserProfile[] = [
   {
     user: {
       full_name: "Leonardo Decaprio",
-      designation: "Registered Nurse",
+      designation: "RN",
       photo: "https://randomuser.me/api/portraits/men/75.jpg",
       email:'leonardo.decaprio@gmail.com'
     },

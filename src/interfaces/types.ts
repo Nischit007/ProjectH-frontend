@@ -21,6 +21,7 @@ export enum AppIcon {
   LOGOUT='LOGOUT',
   PDF='PDF',
   WORD='WORD',
+  PROFILE='PROFILE'
 }
 
 export enum Colors {
