@@ -1,8 +1,6 @@
 import { AppIcon } from '@/interfaces';
 import { notes } from '@/utils/mock/noteData';
-import { PageLayout, MyButton } from '@/components';
-
-import { NoteComponent } from '../components';
+import { PageLayout, MyButton, NoteComponent } from '@/components';
 
 export default function NotePage() {
   return (

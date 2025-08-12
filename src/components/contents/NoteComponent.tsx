@@ -19,44 +19,53 @@ import {
 
 interface NoteProps {
   note: INote;
+  renderContext?: 'resident' | 'notes';
 }
 
-export default function NoteComponent({ note }: NoteProps) {
+export default function NoteComponent({ note, renderContext }: NoteProps) {
   const MessageIcon = getIconsHandler(AppIcon.CHAT);
   const StarIcon = getIconsHandler(AppIcon.STAR_OUTLINE);
   const [showCommentInput, setCommentInput] = useState(false);
+  const CategoryComponent = (
+    <MyTag
+      value={note?.category}
+      options={[
+        {
+          label: NoteCategoryLabels[NoteCategory.CLINICAL],
+          value: NoteCategory.CLINICAL,
+          color: Colors.BLUE,
+        },
+        {
+          label: NoteCategoryLabels[NoteCategory.MEDICAL],
+          value: NoteCategory.MEDICAL,
+          color: Colors.AMBER,
+        },
+        {
+          label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
+          value: NoteCategory.PSYCHOLOGICAL,
+          color: Colors.CYAN,
+        },
+      ]}
+    />
+  );
 
   return (
     <div className="flex w-full flex-col gap-2 rounded-xl bg-white p-4 shadow-xs">
-      <div className="flex items-center justify-between">
-        <EntityCard
-          subTitle="Patient"
-          fullName={note?.resident?.full_name}
-          profile={note?.resident?.photo}
-        />
-        <MyTag
-          value={note?.category}
-          options={[
-            {
-              label: NoteCategoryLabels[NoteCategory.CLINICAL],
-              value: NoteCategory.CLINICAL,
-              color: Colors.BLUE,
-            },
-            {
-              label: NoteCategoryLabels[NoteCategory.MEDICAL],
-              value: NoteCategory.MEDICAL,
-              color: Colors.AMBER,
-            },
-            {
-              label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
-              value: NoteCategory.PSYCHOLOGICAL,
-              color: Colors.CYAN,
-            },
-          ]}
-        />
-      </div>
-      <div>
-        <h1 className="text-lg font-medium">{note?.title}</h1>
+      {renderContext == 'notes' && (
+        <div className="flex items-center justify-between">
+          <EntityCard
+            subTitle="Resident"
+            fullName={note?.resident?.full_name}
+            profile={note?.resident?.photo}
+          />
+          {CategoryComponent}
+        </div>
+      )}
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center justify-between">
+          <h1 className="text-lg font-medium">{note?.title}</h1>
+          {renderContext == 'resident' && CategoryComponent}
+        </div>
         <div>
           <p className={`text-text-primary text-sm`}>
             {note?.description && (

@@ -36,7 +36,7 @@ export default function EditResidentPage() {
     >
       <div className="flex h-full flex-col gap-4">
         <div className="grid grid-cols-[400px_auto] items-end gap-4">
-          <ResidentProfle resident={residents[1]} />
+          <ResidentProfle resident={residents[0]} />
           <MyTab
             isFullWidth
             control="routing"
