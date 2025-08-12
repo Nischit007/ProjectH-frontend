@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Form, Formik, useFormikContext } from 'formik';
+import { memo, useState } from 'react';
+import { Form, Formik } from 'formik';
 
 import {
   FormSubmitButton,
@@ -10,7 +10,6 @@ import {
 } from '@/components';
 import {
   AppIcon,
-  type IWoundRecord,
   Wound_ExudateLevel,
   Wound_ExudateType,
   Wound_InfectionLocalType,
@@ -40,19 +39,27 @@ export default function EditWoundRecord() {
             initialValues={WoundRecordFormik.initialValues()}
             validationSchema={WoundRecordFormik.validationSchema}
           >
-            <Form className="flex flex-col gap-4">
-              <IntroSection />
-              <WoundBedAssessmentSection />
-              <WoundEdgeAssessmentSection />
-              <PreiwoundSkinAssessmentSection />
-              <ManagementGoalSection />
-              <FollowUpPlanSection />
-              <FormSubmitButton
-                discardButton={{
-                  onClick: () => setOpen(false),
-                }}
-              />
-            </Form>
+            {({ values }) => {
+              return (
+                <Form className="flex flex-col gap-4">
+                  <IntroSection />
+                  <WoundBedAssessmentSection
+                    isSwabTaken={values?.wound_bed_assessment?.swab_taken}
+                  />
+                  <WoundEdgeAssessmentSection />
+                  <PreiwoundSkinAssessmentSection />
+                  <ManagementGoalSection />
+                  <FollowUpPlanSection
+                    isReferralRequired={values?.follow_up?.referral?.required}
+                  />
+                  <FormSubmitButton
+                    discardButton={{
+                      onClick: () => setOpen(false),
+                    }}
+                  />
+                </Form>
+              );
+            }}
           </Formik>
         </MyModal>
       )}
@@ -61,7 +68,7 @@ export default function EditWoundRecord() {
 }
 
 // Intro Section
-const IntroSection = () => {
+const IntroSection = memo(() => {
   return (
     <>
       <MyInput
@@ -182,244 +189,245 @@ const IntroSection = () => {
       />
     </>
   );
-};
+});
 
 // Wound Bed Assessment section
-const WoundBedAssessmentSection = () => {
-  const { values } = useFormikContext<IWoundRecord>();
-  const TissueType = [
-    {
-      label: 'Nectotic',
-      key: 'necrotic',
-    },
-    {
-      label: 'Granulating',
-      key: 'granulating',
-    },
-    {
-      label: 'Sloughy',
-      key: 'sloughy',
-    },
-    {
-      label: 'Epithelialising',
-      key: 'epithelialising',
-    },
-  ];
+const WoundBedAssessmentSection = memo(
+  ({ isSwabTaken }: { isSwabTaken: boolean }) => {
+    const TissueType = [
+      {
+        label: 'Nectotic',
+        key: 'necrotic',
+      },
+      {
+        label: 'Granulating',
+        key: 'granulating',
+      },
+      {
+        label: 'Sloughy',
+        key: 'sloughy',
+      },
+      {
+        label: 'Epithelialising',
+        key: 'epithelialising',
+      },
+    ];
 
-  const ExudateLevelOptions = [
-    {
-      label: 'Dry',
-      value: Wound_ExudateLevel.DRY,
-    },
-    {
-      label: 'Low',
-      value: Wound_ExudateLevel.LOW,
-    },
-    {
-      label: 'Medium',
-      value: Wound_ExudateLevel.MEDIUM,
-    },
-    {
-      label: 'High',
-      value: Wound_ExudateLevel.HIGH,
-    },
-  ];
-  const ExudateTypeOptions = [
-    {
-      label: 'Think/watery',
-      value: Wound_ExudateType.THIN_WATERY,
-    },
-    {
-      label: 'Cloudy',
-      value: Wound_ExudateType.CLOUDY,
-    },
-    {
-      label: 'Thick',
-      value: Wound_ExudateType.THICK,
-    },
-    {
-      label: 'Purulent',
-      value: Wound_ExudateType.PURULENT,
-    },
-    {
-      label: 'Clear',
-      value: Wound_ExudateType.CLEAR,
-    },
-    {
-      label: 'Pink/red',
-      value: Wound_ExudateType.PINK_RED,
-    },
-  ];
+    const ExudateLevelOptions = [
+      {
+        label: 'Dry',
+        value: Wound_ExudateLevel.DRY,
+      },
+      {
+        label: 'Low',
+        value: Wound_ExudateLevel.LOW,
+      },
+      {
+        label: 'Medium',
+        value: Wound_ExudateLevel.MEDIUM,
+      },
+      {
+        label: 'High',
+        value: Wound_ExudateLevel.HIGH,
+      },
+    ];
+    const ExudateTypeOptions = [
+      {
+        label: 'Think/watery',
+        value: Wound_ExudateType.THIN_WATERY,
+      },
+      {
+        label: 'Cloudy',
+        value: Wound_ExudateType.CLOUDY,
+      },
+      {
+        label: 'Thick',
+        value: Wound_ExudateType.THICK,
+      },
+      {
+        label: 'Purulent',
+        value: Wound_ExudateType.PURULENT,
+      },
+      {
+        label: 'Clear',
+        value: Wound_ExudateType.CLEAR,
+      },
+      {
+        label: 'Pink/red',
+        value: Wound_ExudateType.PINK_RED,
+      },
+    ];
 
-  const InfectionLocalTypeOptions = [
-    {
-      label: 'Increased pain',
-      value: Wound_InfectionLocalType.INCREASED_PAIN,
-    },
-    {
-      label: 'Erythema',
-      value: Wound_InfectionLocalType.ERYTHEMA,
-    },
-    {
-      label: 'Oedema',
-      value: Wound_InfectionLocalType.OEDEMA,
-    },
-    {
-      label: 'Local warmth',
-      value: Wound_InfectionLocalType.LOCAL_WARMTH,
-    },
-    {
-      label: 'Increased exudate',
-      value: Wound_InfectionLocalType.INCREASED_EXUDATE,
-    },
-    {
-      label: 'Delayed healing',
-      value: Wound_InfectionLocalType.DELAYED_HEALING,
-    },
-    {
-      label: 'Friable granulation tissue',
-      value: Wound_InfectionLocalType.FRIABLE_GRANULATION_TISSUE,
-    },
-    {
-      label: 'Malodour',
-      value: Wound_InfectionLocalType.MALODOUR,
-    },
-    {
-      label: 'Pocketing',
-      value: Wound_InfectionLocalType.POCKETING,
-    },
-  ];
+    const InfectionLocalTypeOptions = [
+      {
+        label: 'Increased pain',
+        value: Wound_InfectionLocalType.INCREASED_PAIN,
+      },
+      {
+        label: 'Erythema',
+        value: Wound_InfectionLocalType.ERYTHEMA,
+      },
+      {
+        label: 'Oedema',
+        value: Wound_InfectionLocalType.OEDEMA,
+      },
+      {
+        label: 'Local warmth',
+        value: Wound_InfectionLocalType.LOCAL_WARMTH,
+      },
+      {
+        label: 'Increased exudate',
+        value: Wound_InfectionLocalType.INCREASED_EXUDATE,
+      },
+      {
+        label: 'Delayed healing',
+        value: Wound_InfectionLocalType.DELAYED_HEALING,
+      },
+      {
+        label: 'Friable granulation tissue',
+        value: Wound_InfectionLocalType.FRIABLE_GRANULATION_TISSUE,
+      },
+      {
+        label: 'Malodour',
+        value: Wound_InfectionLocalType.MALODOUR,
+      },
+      {
+        label: 'Pocketing',
+        value: Wound_InfectionLocalType.POCKETING,
+      },
+    ];
 
-  const InfectionSpreadingTypeOptions = [
-    {
-      label: 'Increased erythema',
-      value: Wound_InfectionSpreadingType.INCREASED_ERYTHEMA,
-    },
-    {
-      label: 'Pyrexia',
-      value: Wound_InfectionSpreadingType.PYREXIA,
-    },
-    {
-      label: 'Abscess/pus',
-      value: Wound_InfectionSpreadingType.ABSCESS_PUS,
-    },
-    {
-      label: 'Wound breakdown',
-      value: Wound_InfectionSpreadingType.WOUND_BREAKDOWN,
-    },
-    {
-      label: 'Cellulitis',
-      value: Wound_InfectionSpreadingType.CELLULITIS,
-    },
-    {
-      label: 'General malaise',
-      value: Wound_InfectionSpreadingType.GENERAL_MALAISE,
-    },
-    {
-      label: 'Raised WBC count',
-      value: Wound_InfectionSpreadingType.RAISED_WBC_COUNT,
-    },
-    {
-      label: 'Lymphangitis',
-      value: Wound_InfectionSpreadingType.LYMPHANGITIS,
-    },
-  ];
+    const InfectionSpreadingTypeOptions = [
+      {
+        label: 'Increased erythema',
+        value: Wound_InfectionSpreadingType.INCREASED_ERYTHEMA,
+      },
+      {
+        label: 'Pyrexia',
+        value: Wound_InfectionSpreadingType.PYREXIA,
+      },
+      {
+        label: 'Abscess/pus',
+        value: Wound_InfectionSpreadingType.ABSCESS_PUS,
+      },
+      {
+        label: 'Wound breakdown',
+        value: Wound_InfectionSpreadingType.WOUND_BREAKDOWN,
+      },
+      {
+        label: 'Cellulitis',
+        value: Wound_InfectionSpreadingType.CELLULITIS,
+      },
+      {
+        label: 'General malaise',
+        value: Wound_InfectionSpreadingType.GENERAL_MALAISE,
+      },
+      {
+        label: 'Raised WBC count',
+        value: Wound_InfectionSpreadingType.RAISED_WBC_COUNT,
+      },
+      {
+        label: 'Lymphangitis',
+        value: Wound_InfectionSpreadingType.LYMPHANGITIS,
+      },
+    ];
 
-  return (
-    <MyFormWrapper title="Wound Bed Assessment">
-      <div className="flex flex-col gap-4">
-        {/* Tissue type */}
-        <div className="flex flex-col gap-2">
-          <span className="text-brand-blue font-medium">Tissue Type</span>
-          <div className="grid grid-cols-2 gap-2">
-            {TissueType?.map(({ key, label }) => {
-              return (
-                <div key={key} className="flex items-center text-sm">
-                  <span className="w-[100px]">{label}</span>
-                  <div className="w-[100px]">
-                    <MyInput
-                      inputSize="middle"
-                      inputType="number"
-                      placeholder="00"
-                      name={`wound_bed_assessment.tissue_type.${key}`}
-                      addonAfter="%"
-                    />
+    return (
+      <MyFormWrapper title="Wound Bed Assessment">
+        <div className="flex flex-col gap-4">
+          {/* Tissue type */}
+          <div className="flex flex-col gap-2">
+            <span className="text-brand-blue font-medium">Tissue Type</span>
+            <div className="grid grid-cols-2 gap-2">
+              {TissueType?.map(({ key, label }) => {
+                return (
+                  <div key={key} className="flex items-center text-sm">
+                    <span className="w-[100px]">{label}</span>
+                    <div className="w-[100px]">
+                      <MyInput
+                        inputSize="middle"
+                        inputType="number"
+                        placeholder="00"
+                        name={`wound_bed_assessment.tissue_type.${key}`}
+                        addonAfter="%"
+                      />
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* Exudate */}
-        <div className="flex flex-col gap-2">
-          <span className="text-brand-blue font-medium">Exudate</span>
+          {/* Exudate */}
+          <div className="flex flex-col gap-2">
+            <span className="text-brand-blue font-medium">Exudate</span>
+            <MyInput
+              label="Level"
+              inputType="radio"
+              radioOptions={ExudateLevelOptions}
+              name="wound_bed_assessment.exudate.level"
+            />
+            <MyInput
+              label="Type"
+              inputType="checkbox-group"
+              radioOptions={ExudateTypeOptions}
+              name="wound_bed_assessment.exudate.type"
+            />
+          </div>
+          {/* Infection */}
+          <div className="flex flex-col gap-2">
+            <span className="text-brand-blue font-medium">Infection</span>
+            <MyInput
+              label="Local"
+              inputType="select"
+              placeholder="Select infections"
+              inputSize="middle"
+              options={InfectionLocalTypeOptions}
+              name="wound_bed_assessment.infection.local"
+            />
+            <MyInput
+              label="Spreading/systemic"
+              inputType="select"
+              inputSize="middle"
+              placeholder="Select spreading/systemic"
+              options={InfectionSpreadingTypeOptions}
+              name="wound_bed_assessment.infection.spreading"
+            />
+          </div>
+
+          {/* Swap */}
           <MyInput
-            label="Level"
             inputType="radio"
-            radioOptions={ExudateLevelOptions}
-            name="wound_bed_assessment.exudate.level"
+            label="Swap Taken"
+            radioOptions={[
+              {
+                label: 'Yes',
+                value: true,
+              },
+              {
+                label: 'No',
+                value: false,
+              },
+            ]}
+            name="wound_bed_assessment.swab_taken"
           />
-          <MyInput
-            label="Type"
-            inputType="checkbox-group"
-            radioOptions={ExudateTypeOptions}
-            name="wound_bed_assessment.exudate.type"
-          />
+          {isSwabTaken && (
+            <MyInput
+              inputType="text"
+              inputSize="middle"
+              label="Swap Result"
+              placeholder="Enter swap result"
+              name="wound_bed_assessment.swab_result"
+            />
+          )}
         </div>
-        {/* Infection */}
-        <div className="flex flex-col gap-2">
-          <span className="text-brand-blue font-medium">Infection</span>
-          <MyInput
-            label="Local"
-            inputType="select"
-            placeholder="Select infections"
-            inputSize="middle"
-            options={InfectionLocalTypeOptions}
-            name="wound_bed_assessment.infection.local"
-          />
-          <MyInput
-            label="Spreading/systemic"
-            inputType="select"
-            inputSize="middle"
-            placeholder="Select spreading/systemic"
-            options={InfectionSpreadingTypeOptions}
-            name="wound_bed_assessment.infection.spreading"
-          />
-        </div>
-
-        {/* Swap */}
-        <MyInput
-          inputType="radio"
-          label="Swap Taken"
-          radioOptions={[
-            {
-              label: 'Yes',
-              value: true,
-            },
-            {
-              label: 'No',
-              value: false,
-            },
-          ]}
-          name="wound_bed_assessment.swab_taken"
-        />
-        {values?.wound_bed_assessment?.swab_taken && (
-          <MyInput
-            inputType="text"
-            inputSize="middle"
-            label="Swap Result"
-            placeholder="Enter swap result"
-            name="wound_bed_assessment.swab_result"
-          />
-        )}
-      </div>
-    </MyFormWrapper>
-  );
-};
+      </MyFormWrapper>
+    );
+  }
+);
 
 // Wound Edge Assessment section
-const WoundEdgeAssessmentSection = () => {
+const WoundEdgeAssessmentSection = memo(() => {
   const WoundEdgeOption = [
     {
       label: 'Maceration',
@@ -462,10 +470,10 @@ const WoundEdgeAssessmentSection = () => {
       </div>
     </MyFormWrapper>
   );
-};
+});
 
 // Preiwound skin Assessment section
-const PreiwoundSkinAssessmentSection = () => {
+const PreiwoundSkinAssessmentSection = memo(() => {
   const WoundEdgeOption = [
     {
       label: 'Maceration',
@@ -520,10 +528,10 @@ const PreiwoundSkinAssessmentSection = () => {
       </div>
     </MyFormWrapper>
   );
-};
+});
 
 // Management Goals
-const ManagementGoalSection = () => {
+const ManagementGoalSection = memo(() => {
   const WoundBedAssessmentGoals = [
     'Remove non-viable tissue',
     'Manage exudate',
@@ -587,63 +595,64 @@ const ManagementGoalSection = () => {
       </div>
     </MyFormWrapper>
   );
-};
+});
 
 // Follow up section
-const FollowUpPlanSection = () => {
-  const { values } = useFormikContext<IWoundRecord>();
-  return (
-    <MyFormWrapper title="Follow up plan">
-      <div className="flex flex-col gap-2">
-        <MyInput
-          inputType="date"
-          inputSize="middle"
-          label="Date of next visit"
-          name="follow_up.next_visit"
-        />
-        <MyInput
-          inputType="text"
-          inputSize="middle"
-          label="Main objective of next visit"
-          name="follow_up.next_visit_objective"
-        />
-        <MyInput
-          inputType="date"
-          inputSize="middle"
-          label="Date of reassessment"
-          name="follow_up.reassessment"
-        />
-        <MyInput
-          inputType="radio"
-          radioOptions={[
-            {
-              label: 'Yes',
-              value: true,
-            },
-            {
-              label: 'No',
-              value: false,
-            },
-          ]}
-          label="Refferal needed"
-          name="follow_up.referral.required"
-        />
-        {values?.follow_up?.referral?.required && (
-          <>
-            <MyInput
-              inputSize="middle"
-              label="Referall Person"
-              name="follow_up.referral.user"
-            />
-            <MyInput
-              inputSize="middle"
-              label="Referall Date"
-              inputType="date"
-              name="follow_up.referral.date"
-            />
-          </>
-        )}
-      </div>
-    </MyFormWrapper>
-  );
-};
+const FollowUpPlanSection = memo(
+  ({ isReferralRequired }: { isReferralRequired: boolean }) => {
+    return (
+      <MyFormWrapper title="Follow up plan">
+        <div className="flex flex-col gap-2">
+          <MyInput
+            inputType="date"
+            inputSize="middle"
+            label="Date of next visit"
+            name="follow_up.next_visit"
+          />
+          <MyInput
+            inputType="text"
+            inputSize="middle"
+            label="Main objective of next visit"
+            name="follow_up.next_visit_objective"
+          />
+          <MyInput
+            inputType="date"
+            inputSize="middle"
+            label="Date of reassessment"
+            name="follow_up.reassessment"
+          />
+          <MyInput
+            inputType="radio"
+            radioOptions={[
+              {
+                label: 'Yes',
+                value: true,
+              },
+              {
+                label: 'No',
+                value: false,
+              },
+            ]}
+            label="Refferal needed"
+            name="follow_up.referral.required"
+          />
+          {isReferralRequired && (
+            <>
+              <MyInput
+                inputSize="middle"
+                label="Referall Person"
+                name="follow_up.referral.user"
+              />
+              <MyInput
+                inputSize="middle"
+                label="Referall Date"
+                inputType="date"
+                name="follow_up.referral.date"
+              />
+            </>
+          )}
+        </div>
+      </MyFormWrapper>
+    );
+  }
+);
