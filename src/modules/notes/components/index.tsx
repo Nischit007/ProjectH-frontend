@@ -1,3 +1,1 @@
-import NoteComponent from './NoteComponent';
-
-export { NoteComponent };
+export {};

@@ -124,3 +124,55 @@ body {
   display: none;
   /* Hide scrollbar for Chrome, Safari and Edge */
 }
+
+/* MARK: Tab */
+
+.ant-tabs-nav-wrap {
+  background-color: white;
+}
+
+/* Make each tab flex equally */
+.ant-tabs-nav-list {
+  display: flex;
+  width: 100%;
+}
+
+.full-width-tabs .ant-tabs-tab {
+  flex: 1;
+  justify-content: center;
+  /* Center the tab text */
+}
+
+.auto-width-tabs .ant-tabs-tab {
+  @apply px-8;
+}
+
+.ant-tabs-tab-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.ant-tabs-tab-icon {
+  margin-inline-end: 0px !important;
+}
+
+.ant-tabs-tab-active {
+  background-color: #f5f6fd !important;
+}
+
+/*MARK: loader*/
+.loader {
+  width: 120px;
+  height: 20px;
+  background: linear-gradient(90deg, #000 50%, #ddd 50%);
+  background-size: 200% 100%;
+  animation: l1 1.3s infinite linear;
+}
+
+@keyframes l1 {
+  100% {
+    background-position: -100% 0;
+  }
+}

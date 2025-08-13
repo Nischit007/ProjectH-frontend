@@ -1,22 +1,37 @@
 import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
-import { FiMonitor, FiAlertTriangle  } from 'react-icons/fi';
+import {
+  FaChromecast,
+  FaChevronDown,
+  FaChevronUp,
+  FaFileWord,
+} from 'react-icons/fa';
+import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaChromecast } from 'react-icons/fa';
-import { FaRegNoteSticky } from 'react-icons/fa6';
+import { FaRegNoteSticky, FaFilePdf } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
+import { MdLogout } from 'react-icons/md';
 
 import { IoEyeOutline } from 'react-icons/io5';
+import { GiBowels, GiHeartPlus } from 'react-icons/gi';
+import { IoMdPulse } from 'react-icons/io';
+
 import { AppIcon } from '@/interfaces';
 
 export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.DOWN:
+      return FaChevronDown;
+    case AppIcon.UP:
+      return FaChevronUp;
+    case AppIcon.FILE:
+      return FaFileWord;
     case AppIcon.STAR_FILL:
       return TiStar;
     case AppIcon.STAR_OUTLINE:
@@ -53,6 +68,20 @@ export function getIconsHandler(icon?: AppIcon) {
       return LuSettings;
     case AppIcon.INCIDENT:
       return FiAlertTriangle;
+    case AppIcon.BOWEL_CHART:
+      return GiBowels;
+    case AppIcon.VITAL_SIGN:
+      return IoMdPulse;
+    case AppIcon.WOUND_CHART:
+      return GiHeartPlus;
+    case AppIcon.LOGOUT:
+      return MdLogout;
+    case AppIcon.PDF:
+      return FaFilePdf;
+    case AppIcon.WORD:
+      return FaFileWord;
+    case AppIcon.PROFILE:
+      return FiUser;
     default:
       return AiFillAccountBook;
   }

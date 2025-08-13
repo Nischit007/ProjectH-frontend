@@ -17,6 +17,8 @@ export interface IInput extends FormikInputType {
   maxDate?: Date;
   showTime?: boolean;
   autoSize?: boolean;
+  addonBefore?: string;
+  addonAfter?: string;
   inputType?:
     | 'text'
     | 'date'
@@ -31,8 +33,14 @@ export interface IInput extends FormikInputType {
     | 'switch'
     | 'checkbox'
     | 'time'
-    | 'phone';
+    | 'phone'
+    | 'upload';
+
+  accept?: string;
+  multiple?: boolean;
   options?: ISelectOption[];
   radioOptions?: { label: string; value: any }[];
   disabled?: boolean;
+  buttonText?: string;
+  maxCount?: number;
 }

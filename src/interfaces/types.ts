@@ -11,13 +11,23 @@ export enum AppIcon {
   CHAT = 'CHAT',
   MENU = 'MENU',
   RIGHT = 'RIGHT',
+  DOWN = 'DOWN',
+  UP = 'UP',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   ADD = 'ADD',
   EYE = 'EYE',
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
-  INCIDENT='INCIDENT'
+  INCIDENT = 'INCIDENT',
+  BOWEL_CHART = 'BOWEL_CHART',
+  VITAL_SIGN = 'VITAL_SIGN',
+  WOUND_CHART = 'WOUND_CHART',
+  LOGOUT = 'LOGOUT',
+  PDF = 'PDF',
+  WORD = 'WORD',
+  FILE = 'FILE',
+  PROFILE = 'PROFILE',
 }
 
 export enum Colors {
@@ -36,4 +46,11 @@ export enum Colors {
   ROSE = '#F43F5E',
   EMERALD = '#34D399',
   SLATE = '#64748B',
+  GRAY = '#BCBCC2',
+}
+
+export enum Chart {
+  BOWEL = 'bowel',
+  VITAL_SIGN = 'vital',
+  WOUND = 'wound',
 }

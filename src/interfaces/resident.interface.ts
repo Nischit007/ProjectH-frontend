@@ -24,6 +24,7 @@ export interface IResident {
   photo: string;
   room: string;
   admission_date: Date;
+  birth_date?: Date;
   group: ResidentGroupEnum[];
   status: ResidentStatusEnum;
 }

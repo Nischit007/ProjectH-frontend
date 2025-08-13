@@ -1,19 +1,20 @@
-import type React from 'react';
+import React, { Suspense } from 'react';
 import '@ant-design/v5-patch-for-react-19';
-
 import { ConfigProvider } from 'antd';
 import { Provider } from 'react-redux';
+import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
-
-import { store } from '@/store';
+import { MyLoader } from './components';
 
 function App() {
   return (
     <AntConfigProvider>
-      <Provider store={store}>
-        <AppRoutes />
-      </Provider>
+      <Suspense fallback={<MyLoader />}>
+        <Provider store={store}>
+          <AppRoutes />
+        </Provider>
+      </Suspense>
     </AntConfigProvider>
   );
 }
