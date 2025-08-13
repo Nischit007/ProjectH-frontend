@@ -1,4 +1,5 @@
 import { AppIcon } from '@/interfaces';
+
 import { PageLinks } from './PageLinks';
 
 export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
@@ -26,7 +27,7 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
   {
     name: 'Reports',
     icon: AppIcon.REPORT,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.REPORT.LIST,
   },
 
   {
@@ -47,7 +48,7 @@ export const NavLinks: { name: string; path: string; icon: AppIcon }[] = [
   {
     name: 'Knowledge Base',
     icon: AppIcon.KNOWLEDGE_BASE,
-    path: PageLinks.AUTH.LOGIN,
+    path: PageLinks.KNOWLEDGE_BASE.LIST,
   },
   // {
   //   name: 'Settings',

@@ -9,7 +9,9 @@ import {
   TaskRoutes,
   UserRoutes,
   IncidentRoutes,
-  DocumentRoutes
+  DocumentRoutes,
+  ReportRoutes,
+  KnowledgeBaseRoutes,
 } from '@/modules';
 import { AuthenticatePageLayout } from '@/components';
 import { useAppSelector } from '@/hooks';
@@ -28,6 +30,8 @@ export default function AppRoutes() {
         {ResidentRoutes()}
         {IncidentRoutes()}
         {DocumentRoutes()}
+        {ReportRoutes()}
+        {KnowledgeBaseRoutes()}
       </Route>
     </Routes>
   );

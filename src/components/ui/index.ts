@@ -12,8 +12,10 @@ import MyTab from './MyTab';
 import EntityImage from './EntityImage';
 import NameValueComponent from './NameValueComponent';
 import MyFormWrapper from './MyFormWrapper';
+import MyLoader from './MyLoader';
 
 export {
+  MyLoader,
   NameValueComponent,
   MyFormWrapper,
   EntityImage,

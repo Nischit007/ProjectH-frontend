@@ -6,6 +6,8 @@ import TaskRoutes from './tasks';
 import ResidentRoutes from './residents';
 import IncidentRoutes from './incidents';
 import DocumentRoutes from './documents';
+import ReportRoutes from './reports';
+import KnowledgeBaseRoutes from './knowledgeBase';
 
 export {
   AuthRoutes,
@@ -16,4 +18,6 @@ export {
   ResidentRoutes,
   IncidentRoutes,
   DocumentRoutes,
+  ReportRoutes,
+  KnowledgeBaseRoutes,
 };

@@ -13,6 +13,12 @@ export const PageLinks = {
     LIST: '/notes',
     CREATE: '/notes/create',
   },
+  REPORT: {
+    LIST: '/reports',
+  },
+  KNOWLEDGE_BASE: {
+    LIST: '/knowledge-base',
+  },
   TASK: {
     LIST: '/tasks',
     CREATE: '/tasks/create',
