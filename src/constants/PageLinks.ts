@@ -11,6 +11,13 @@ export const PageLinks = {
   },
   NOTE: {
     LIST: '/notes',
+    CREATE: '/notes/create',
+  },
+  REPORT: {
+    LIST: '/reports',
+  },
+  KNOWLEDGE_BASE: {
+    LIST: '/knowledge-base',
   },
   TASK: {
     LIST: '/tasks',
@@ -19,9 +26,14 @@ export const PageLinks = {
   RESIDENT: {
     LIST: '/residents',
     CREATE: '/residents/create',
+    DETAILS: (id: string | number) => `/residents/details/${id}`,
   },
   INCIDENT: {
     LIST: '/incidents',
     CREATE: '/incidents/create',
+  },
+  DOCUMENT: {
+    LIST: '/documents',
+    CREATE: '/documents/create',
   },
 };

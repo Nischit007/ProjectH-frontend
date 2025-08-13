@@ -1,5 +1,5 @@
 import type { IUser } from '@/interfaces';
-import { EmploymentType, UserVisibility } from '@/interfaces'; // assuming the import path
+import { EmploymentType, UserVisibility } from '@/interfaces';
 
 export const users: IUser[] = [
   {
@@ -84,4 +84,3 @@ export const users: IUser[] = [
     joinedOn: new Date(),
   },
 ];
-

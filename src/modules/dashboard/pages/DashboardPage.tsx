@@ -1,5 +1,6 @@
 import { PageLayout } from '@/components/layouts';
 
+
 export default function DashboardPage() {
   return (
     <PageLayout
@@ -8,7 +9,10 @@ export default function DashboardPage() {
         pageName: 'List',
       }}
     >
-      <div>Dashboard</div>
+      <div>Dashboard
+      </div>
+    
     </PageLayout>
+     
   );
 }

@@ -1,0 +1,111 @@
+import { Outlet, useParams } from 'react-router';
+
+import { useRouting } from '@/hooks';
+import type { IResident, Params } from '@/interfaces';
+import { residents } from '@/utils/mock/residentData';
+import { EntityImage, MyTab, MyTag, PageLayout } from '@/components';
+import { calculateAge, dateFormatter, getResidentStatusOptions } from '@/utils';
+
+export default function EditResidentPage() {
+  const { id } = useParams<Params>();
+  const { getLastSegment } = useRouting();
+  const activeTab = getLastSegment();
+  const tabKey = activeTab == id ? '' : activeTab;
+
+  const PageTitle = (() => {
+    switch (tabKey) {
+      case 'forms':
+        return 'Forms';
+      case 'charts':
+        return 'Charts';
+      case 'notes':
+        return 'Notes';
+      case 'care-plan':
+        return 'Care Plan';
+      default:
+        return 'Overview';
+    }
+  })();
+
+  return (
+    <PageLayout
+      title={{
+        moduleName: 'Residents',
+        pageName: PageTitle,
+      }}
+    >
+      <div className="hide-scrollbar flex h-full flex-col gap-4 overflow-scroll">
+        <div className="grid grid-cols-[400px_auto] items-end gap-4">
+          <ResidentProfle resident={residents[0]} />
+          <MyTab
+            isFullWidth
+            control="routing"
+            tabs={[
+              {
+                key: '',
+                label: 'Overview',
+              },
+              {
+                key: 'forms',
+                label: 'Forms',
+              },
+              {
+                key: 'charts',
+                label: 'Charts',
+              },
+              {
+                key: 'notes',
+                label: 'Notes',
+              },
+              {
+                key: 'care-plan',
+                label: 'Care Plan',
+              },
+            ]}
+            activeTab={tabKey}
+          />
+        </div>
+        <Outlet />
+      </div>
+    </PageLayout>
+  );
+}
+
+function ResidentProfle({ resident }: { resident: IResident }) {
+  return (
+    <div className="flex items-start gap-4 rounded-md bg-white p-3">
+      <EntityImage
+        fullName={resident?.full_name}
+        profile={resident?.photo}
+        size="large"
+      />
+      <div className="flex flex-1 flex-col gap-1">
+        <div className="flex items-center justify-between">
+          <span className="text-base font-medium">{resident?.full_name}</span>
+          <MyTag
+            size="small"
+            options={getResidentStatusOptions()}
+            value={resident?.status}
+          />
+        </div>
+        <div className="text-text-secondary flex flex-col text-sm">
+          <span>
+            Birth date:{' '}
+            <span className="text-text-primary">
+              {dateFormatter(resident?.birth_date)} (
+              {calculateAge(resident?.birth_date)} yrs)
+            </span>
+          </span>
+          <div className="flex items-center justify-between">
+            <span>
+              Room: <span className="text-text-primary">{resident?.room}</span>
+            </span>
+            <span>
+              Level: <span className="text-text-primary">{resident?.room}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

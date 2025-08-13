@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
 import { residents } from '@/utils/mock/residentData';
-import { PageLayout } from '@/components/layouts';
 import {
   DateFormatter,
   EntityCard,
@@ -11,6 +10,7 @@ import {
   MyButton,
   MyTable,
   MyTag,
+  PageLayout,
 } from '@/components';
 import {
   AppIcon,
@@ -18,8 +18,8 @@ import {
   Colors,
   type IResident,
   ResidentGroupEnum,
-  ResidentStatusEnum,
 } from '@/interfaces';
+import { getResidentStatusOptions } from '@/utils';
 
 export default function ResidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
@@ -95,47 +95,19 @@ export default function ResidentPage() {
       title: 'Status',
       render: (value, record) => {
         return (
-          <MyTag
-            value={record?.status}
-            options={[
-              {
-                label: 'Active',
-                value: ResidentStatusEnum.ACTIVE,
-                color: Colors.GREEN,
-              },
-              {
-                label: 'Deseased',
-                value: ResidentStatusEnum.DECEASED,
-                color: Colors.AMBER,
-              },
-              {
-                label: 'Discharged',
-                value: ResidentStatusEnum.DISCHARGED,
-                color: Colors.ORANGE,
-              },
-              {
-                label: 'Hospital',
-                value: ResidentStatusEnum.HOSPITAL,
-                color: Colors.PINK,
-              },
-              {
-                label: 'Social Leave',
-                value: ResidentStatusEnum.SOCIAL_LEAVE,
-                color: Colors.RED,
-              },
-            ]}
-          />
+          <MyTag value={record?.status} options={getResidentStatusOptions()} />
         );
       },
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
               iconType={AppIcon.EYE}
               isRounded
+              onClick={() => navigate(PageLinks.RESIDENT.DETAILS(record.id))}
               variant="outlined"
               size="middle"
             />
@@ -173,7 +145,7 @@ export default function ResidentPage() {
         </div>
       }
     >
-      <div className="h-full rounded-lg bg-white p-4">
+      <div className="h-full overflow-x-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
