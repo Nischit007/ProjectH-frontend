@@ -135,7 +135,7 @@ export default function BowelChart() {
           <span className="text-base font-medium">Records</span>
           <EditBowelRecord />
         </div>
-        <div className="overflow-x-scroll">
+        <div className="">
           <MyTable data={bowelRecords} columns={TableColum} />
         </div>
       </div>
