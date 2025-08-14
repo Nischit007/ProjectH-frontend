@@ -1,4 +1,4 @@
-import BowelChart from './BowelChart';
+import BowelChart from './bowelChart/index';
 import VitalSign from './VitalSign';
 import WoundChart from './woundChart/index';
 

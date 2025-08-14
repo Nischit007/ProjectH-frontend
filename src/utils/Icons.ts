@@ -7,7 +7,7 @@ import {
 } from 'react-icons/fa';
 import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaRegNoteSticky, FaFilePdf } from 'react-icons/fa6';
+import { FaRegNoteSticky, FaFilePdf,FaFile } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
@@ -31,7 +31,7 @@ export function getIconsHandler(icon?: AppIcon) {
     case AppIcon.UP:
       return FaChevronUp;
     case AppIcon.FILE:
-      return FaFileWord;
+      return FaFile;
     case AppIcon.STAR_FILL:
       return TiStar;
     case AppIcon.STAR_OUTLINE:
