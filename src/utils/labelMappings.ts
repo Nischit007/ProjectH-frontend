@@ -5,6 +5,12 @@ import {
   WoundRecordStatus,
   BodyDiagram,
   DocumentCategory,
+  BowelContinenceStatus,
+  Type,
+  BowelQuantity,
+  Color,
+  BowelOdour,
+  BowelUrgency,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -46,4 +52,64 @@ export const BodyDiagramLabels: Record<BodyDiagram, string> = {
 export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
   [DocumentCategory.MEDICAL]: 'Medical',
   [DocumentCategory.CLINICAL]: 'Clinical',
+};
+
+export const BowelContinenceStatusLabels: Record<
+  BowelContinenceStatus,
+  string
+> = {
+  [BowelContinenceStatus.CONTINENT]: 'Continent',
+  [BowelContinenceStatus.BOWEL_OPENED_ON_BEDPAN]: 'Bowel opened on bedpan',
+  [BowelContinenceStatus.BOWEL_OPENED_DURING_SCHEDULED_TOILETING]:
+    'Bowel opened during scheduled toileting',
+  [BowelContinenceStatus.INCONTINENCE_INTO_PAD_BRIEF]:
+    'Incontinence into pad/brief',
+  [BowelContinenceStatus.INCONTINENCE_IN_BED_CLOTHING]:
+    'Incontinence in bed/clothing',
+  [BowelContinenceStatus.INCONTINENCE_OF_FAECES]: 'Incontinence of faeces',
+  [BowelContinenceStatus.OTHER]: 'Other',
+};
+
+export const BowelTypeLabels: Record<Type, string> = {
+  [Type.TYPE_1]: 'Type 1',
+  [Type.TYPE_2]: 'Type 2',
+  [Type.TYPE_3]: 'Type 3',
+  [Type.TYPE_4]: 'Type 4',
+  [Type.TYPE_5]: 'Type 5',
+  [Type.TYPE_6]: 'Type 6',
+  [Type.TYPE_7]: 'Type 7',
+};
+
+export const BowelQuantityLabels: Record<BowelQuantity, string> = {
+  [BowelQuantity.LESS_THAN_QUARTER_CUP]: 'Less than ¼ cup',
+  [BowelQuantity.QUARTER_CUP]: '¼ cup',
+  [BowelQuantity.HALF_CUP]: '½ cup',
+  [BowelQuantity.THREE_QUARTER_CUP]: '¾ cup',
+  [BowelQuantity.ONE_CUP]: '1 cup',
+  [BowelQuantity.ONE_AND_HALF_CUPS]: '1½ cups',
+  [BowelQuantity.TWO_CUPS_OR_MORE]: '2 cups or more',
+};
+
+export const BowelColorLabels: Record<Color, string> = {
+  [Color.BROWN]: 'Brown',
+  [Color.BLACK]: 'Black',
+  [Color.GREEN]: 'Green',
+  [Color.PALE]: 'Pale',
+  [Color.RED]: 'Red',
+};
+
+export const BowelOdourLabels: Record<BowelOdour, string> = {
+  [BowelOdour.NORMAL]: 'Normal',
+  [BowelOdour.FOUL]: 'Foul',
+  [BowelOdour.STRONG]: 'Strong',
+  [BowelOdour.UNUSUALLY_OFFENSIVE]: 'Unusually Offensive',
+  [BowelOdour.OTHER]: 'Other',
+};
+
+export const BowelUrgencyLabels: Record<BowelUrgency, string> = {
+  [BowelUrgency.NONE]: 'None',
+  [BowelUrgency.MILD]: 'Mild',
+  [BowelUrgency.MODERATE]: 'Moderate',
+  [BowelUrgency.SEVERE]: 'Severe',
+  [BowelUrgency.ACCIDENTAL]: 'Accidental',
 };

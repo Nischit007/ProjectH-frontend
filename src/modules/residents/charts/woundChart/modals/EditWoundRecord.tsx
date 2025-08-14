@@ -612,7 +612,7 @@ const ManagementGoalSection = memo(() => {
             label: e,
             value: e,
           }))}
-          name={`management_goals.wound_bed_assessment`}
+          name={`management_goals.periwound_skin_assessment`}
         />
         <MyInput
           inputType="text-area"
