@@ -21,6 +21,7 @@ import {
 
 import {
   ContributingFactorsOptions,
+  IncidentEnvironmentOptions,
   IncidentFormik,
   IncidentLocations,
   IncidentTypeClassification,
@@ -103,7 +104,7 @@ const GeneralSection = memo(
           name="resident"
           inputType="select"
           isRequired
-          placeholder="Select resident"
+          placeholder={'Select resident'}
           label="Resident"
           options={decodeResidentOptions(residents)}
         />
@@ -191,6 +192,7 @@ const GeneralSection = memo(
               value: e,
             }))}
             isRequired
+            placeholder="Select incident classification"
             name="type_classification"
             label="Incident Classification"
           />
@@ -289,6 +291,7 @@ const GeneralSection = memo(
                     label: e,
                     value: e,
                   }))}
+                  placeholder="Select SIRS category"
                   name="sirs_category"
                   label="SIRS Category"
                 />
@@ -345,9 +348,10 @@ const IncidentSummerySection = memo(
             name="immediate_action"
             label="What immediate actions were taken following the incident?"
           />
-          {/* MARK: update the options */}
           <MyInput
+            options={IncidentEnvironmentOptions}
             inputType="select"
+            placeholder="Select environment conditions"
             name="environmental_conditions"
             label="What were the environment conditions at the time of the incident?"
           />
@@ -374,8 +378,9 @@ const IncidentSummerySection = memo(
                 label: e,
                 value: e,
               }))}
+              placeholder="Select type of condition changes"
               name="pre_incident_condition_change_details"
-              label="What type of"
+              label="What type of condition change?"
             />
           )}
         </div>
@@ -459,6 +464,7 @@ const CorrectiveActionSection = memo(
                     inputType="text"
                     name="manager_name"
                     label="Manager name"
+                    placeholder="Enter manager name"
                   />
                 </>
               )}
@@ -489,6 +495,7 @@ const ContributingFactors = memo(
               label: e,
               value: e,
             }))}
+            placeholder="Select contributing factors"
             name="contributing_factors"
             label="What were the contributing factors to this incident occuring? (select all that apply?)"
           />
@@ -566,6 +573,7 @@ const SignOffSection = memo(
           {follow_up_required && (
             <>
               <MyInput
+                placeholder="Enter person/people to follow up "
                 inputType="text"
                 name="follow_up_responsible_person"
                 label="Name of person/people to follow up"
@@ -575,6 +583,7 @@ const SignOffSection = memo(
 
           <MyInput
             inputType="text"
+            placeholder="Enter name of investigator"
             name="investigator_name"
             label="Name of Investigator"
           />
