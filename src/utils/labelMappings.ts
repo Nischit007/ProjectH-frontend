@@ -20,10 +20,12 @@ export const NoteCategoryLabels: Record<NoteCategory, string> = {
 };
 
 export const IncidentTypeLabels: Record<IncidentType, string> = {
-  [IncidentType.SKIN_TEAR]: 'Skin tear',
-  [IncidentType.MEDICATION_ERROR]: 'Medical error',
-  [IncidentType.WOUND]: 'Wound',
+  [IncidentType.SKIN_WOUND]: 'Skin/Wound',
+  [IncidentType.BEHAVIOURAL_PSYCHOLOGICAL]: 'Behavioural / Psychological',
   [IncidentType.FALL]: 'Fall',
+  [IncidentType.ENVIRONMENTAL_FACILITY]: 'Environmental facility',
+  [IncidentType.FINANCIAL_ADMINISTRATIVE]: 'Financial / Administrative',
+  [IncidentType.MEDICATION]: 'Medication',
 };
 
 export const WoundTypeLabels: Record<WoundType, string> = {
