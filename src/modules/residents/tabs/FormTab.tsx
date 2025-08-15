@@ -1,5 +1,9 @@
-import React from 'react';
+import FormPage from '../forms/FormPage';
 
 export default function FormTab() {
-  return <div>Form</div>;
+  return (
+    <div>
+      <FormPage />
+    </div>
+  );
 }
