@@ -11,6 +11,8 @@ import {
   Color,
   BowelOdour,
   BowelUrgency,
+  OxygenTherapy,
+  ConsciousState,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -114,4 +116,18 @@ export const BowelUrgencyLabels: Record<BowelUrgency, string> = {
   [BowelUrgency.MODERATE]: 'Moderate',
   [BowelUrgency.SEVERE]: 'Severe',
   [BowelUrgency.ACCIDENTAL]: 'Accidental',
+};
+
+export const OxygenTherapyLabels: Record<OxygenTherapy, string> = {
+  [OxygenTherapy.NP]: 'NP (Nasal Cannula)',
+  [OxygenTherapy.HUDSON_MASK]: 'Hudson Mask',
+  [OxygenTherapy.RA]: 'RA (Reservoir Cannula)',
+  [OxygenTherapy.OTHER]: 'Other',
+};
+
+export const ConsciousStateLabel: Record<ConsciousState, string> = {
+  [ConsciousState.ALERT]: 'Alert',
+  [ConsciousState.PAIN]: 'Pain',
+  [ConsciousState.UNRESPONSIVE]: 'Unresponsive',
+  [ConsciousState.VERBAL]: 'Verbal',
 };
