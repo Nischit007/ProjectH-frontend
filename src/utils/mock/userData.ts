@@ -1,7 +1,7 @@
 import type { IUser } from '@/interfaces';
 import { EmploymentType, UserVisibility } from '@/interfaces';
 
-export const users: IUser[] = [
+export const users: Partial<IUser>[] = [
   {
     full_name: 'Sophie Turner',
     email: 'sophie.turner@example.com',

@@ -114,7 +114,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             showSearch
             autoFocus={props?.autoFocus}
             status={isError ? 'error' : undefined}
-            value={field?.value}
+            value={field?.value && field?.value}
             variant={variant}
             mode={hasMultipleValues ? 'multiple' : undefined}
             options={props?.options}

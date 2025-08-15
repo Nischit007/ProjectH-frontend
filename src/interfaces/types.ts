@@ -10,6 +10,7 @@ export enum AppIcon {
   SETTING = 'SETTING',
   CHAT = 'CHAT',
   MENU = 'MENU',
+  SEARCH = 'SEARCH',
   RIGHT = 'RIGHT',
   DOWN = 'DOWN',
   UP = 'UP',
