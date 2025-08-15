@@ -13,6 +13,7 @@ import {
   BowelUrgency,
   OxygenTherapy,
   ConsciousState,
+  FormType,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -130,4 +131,22 @@ export const ConsciousStateLabel: Record<ConsciousState, string> = {
   [ConsciousState.PAIN]: 'Pain',
   [ConsciousState.UNRESPONSIVE]: 'Unresponsive',
   [ConsciousState.VERBAL]: 'Verbal',
+};
+
+export const FormTypeLabel: Record<FormType, string> = {
+  [FormType.ORAL_HEALTH_ASSESSMENT_TOOL]: 'Oral Health Assessment Tool (OHAT)',
+  [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
+  [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
+  [FormType.BRADEN_SCALE]: 'Braden Scale',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
+    'MNA (Mini Nutritional Assessment - Long Form)',
+  [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',
+  [FormType.MOBILITY_AND_TRANSFER_ASSESSMENT]:
+    'Mobility and Transfer Assessment',
+  [FormType.BEHAVIOUR_SUPPORT_PLAN]:
+    'Behaviour Support Plan (Restrictive Practice)',
+  [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
+    'Self-Administration of Medication (SAM)',
+  [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
 };
