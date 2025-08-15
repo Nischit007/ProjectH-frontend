@@ -20,7 +20,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
 
   const shouldShowLabel = label && inputType !== 'checkbox';
   const hasMultipleValues = Array.isArray(field?.value);
-  const inputSize = props.inputSize ? props?.inputSize : 'large';
+  const inputSize = props.inputSize ? props?.inputSize : 'middle';
   const variant = props.variant ? props?.variant : 'outlined';
   const handleChange = (value: any) => {
     helpers.setTouched(true);
