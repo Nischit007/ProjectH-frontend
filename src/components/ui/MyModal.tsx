@@ -3,7 +3,7 @@ import { Modal } from 'antd';
 
 interface IProps extends ModalProps {}
 
-function MyModal({ title, children, onCancel, width }: IProps) {
+function MyModal({ title, children, onCancel, width, className }: IProps) {
   return (
     <Modal
       open
@@ -14,7 +14,9 @@ function MyModal({ title, children, onCancel, width }: IProps) {
       title={title}
       onCancel={onCancel}
     >
-      <div className="hide-scrollbar h-full overflow-scroll px-5 py-4">
+      <div
+        className={`hide-scrollbar h-full overflow-scroll px-5 py-4 ${className}`}
+      >
         {children}
       </div>
     </Modal>
