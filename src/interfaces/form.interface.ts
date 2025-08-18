@@ -68,7 +68,7 @@ export interface MobilityTransferAssessmentForm {
     posture: string;
   };
   interventions_and_goals: {
-    planned_interventions: string;
+    planned_interventions: string[];
     referrals_required: string;
     resident_preferences: string;
     associated_risks: string;

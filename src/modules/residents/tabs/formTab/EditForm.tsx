@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-import { MyButton, MyModal, MyTag } from '@/components';
 import { FormType } from '@/interfaces';
 import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
+import { MyButton, MyModal, MyTag } from '@/components';
 
 import { MobilityTransferAssessment } from '../../forms';
 
@@ -18,7 +18,7 @@ export default function EditForm() {
       case FormType.MOBILITY_AND_TRANSFER_ASSESSMENT:
         return <MobilityTransferAssessment />;
       default:
-        return <MobilityTransferAssessment />;
+        return <></>;
     }
   })();
 
@@ -45,6 +45,7 @@ export default function EditForm() {
       </div>
       {open && (
         <MyModal
+          width={799}
           onCancel={() => setOpen(false)}
           title={`Create ${FormTypeLabel[selectedForm] || ''}`}
         >

@@ -1,3 +1,3 @@
-import MobilityTransferAssessment from './MobilityTransferAssessment';
+import MobilityTransferAssessment from './mobilityTransferAssessment';
 
 export { MobilityTransferAssessment };

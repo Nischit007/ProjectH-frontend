@@ -1,4 +1,9 @@
+import { memo } from 'react';
+
 import { Formik, Form } from 'formik';
+
+import { FormSubmitButton, MyFormWrapper, MyInput } from '@/components';
+
 import {
   BedMobilityEquipmentOptions,
   MobilityStatusOptions,
@@ -15,9 +20,8 @@ import {
   SitToStandEquipmentOptions,
   ChairToChiarEquipmentOptions,
   MobilityAidsEquipmentOptions,
+  PlannedInteventions,
 } from './helpers';
-import { memo } from 'react';
-import { FormSubmitButton, MyFormWrapper, MyInput } from '@/components';
 
 export default function MobilityTransferAssessment() {
   const onSubmit = () => {};
@@ -418,7 +422,16 @@ const PlannedInterventionSection = memo(
       <MyFormWrapper title="Planned invertentions">
         <div className="flex flex-col gap-4">
           <MyInput
-            name="referral_required"
+            name="interventions_and_goals.planned_interventions"
+            label="Planned interventions"
+            inputType="select"
+            options={PlannedInteventions?.map((e) => ({
+              label: e,
+              value: e,
+            }))}
+          />
+          <MyInput
+            name="interventions_and_goals.referral_required"
             label="Are referrals required to support the resident’s mobility?"
             inputType="radio"
             radioOptions={[
@@ -435,7 +448,7 @@ const PlannedInterventionSection = memo(
           {referral_required && (
             <MyInput
               label="Mobility-Related Professionals"
-              name="referral_professionals"
+              name="interventions_and_goals.referral_professionals"
               inputType="select"
               options={ReferralsProfessionals.map((e) => ({
                 label: e,
