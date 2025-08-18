@@ -4,11 +4,7 @@ import { Route } from 'react-router';
 import { Params } from '@/interfaces';
 
 import { ResidentPage, EditResidentPage, ResidentDetailsPage } from './pages';
-import OverviewTab from './tabs/OverviewTab';
-import FormTab from './tabs/FormTab';
-import NoteTab from './tabs/NoteTab';
-import ChartTab from './tabs/ChartTab';
-import CareplanTab from './tabs/CareplanTab';
+import { OverviewTab, FormTab, NoteTab, ChartTab, CareplanTab } from './tabs';
 
 function Index() {
   return (

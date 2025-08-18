@@ -14,6 +14,7 @@ import {
   OxygenTherapy,
   ConsciousState,
   FormType,
+  IncidentSeverityLevel,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -150,3 +151,11 @@ export const FormTypeLabel: Record<FormType, string> = {
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
 };
+
+export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
+  {
+    [IncidentSeverityLevel.MILD]: 'Mild',
+    [IncidentSeverityLevel.MODERATE]: 'Moderate',
+    [IncidentSeverityLevel.NEAR_MISS]: 'Near Miss',
+    [IncidentSeverityLevel.SEVERE]: 'Severe',
+  };

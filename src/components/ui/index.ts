@@ -1,5 +1,5 @@
 import MyButton from './MyButton';
-import MyInput from './MyInput';
+import MyInput from './myInput';
 import MyTable from './MyTable';
 import MyModal from './MyModal';
 import MyTag from './MyTag';
@@ -13,8 +13,10 @@ import EntityImage from './EntityImage';
 import NameValueComponent from './NameValueComponent';
 import MyFormWrapper from './MyFormWrapper';
 import MyLoader from './MyLoader';
+import InputFieldWrapper from './InputFieldWrapper';
 
 export {
+  InputFieldWrapper,
   MyLoader,
   NameValueComponent,
   MyFormWrapper,
