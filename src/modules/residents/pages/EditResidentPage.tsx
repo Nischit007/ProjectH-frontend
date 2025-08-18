@@ -24,10 +24,10 @@ export default function EditResidentPage() {
           validationSchema={ResidentFormik.validationSchema}
           initialValues={ResidentFormik.initialValues()}
         >
-          <Form className="mt-2 flex flex-col gap-4">
-            <div className="flex-col gap-2">
+          <Form className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               <h2 className="text-xl font-semibold">Resident Info</h2>
-              <p className="text-text-secondary text-sm">General Information</p>
+              <p className="text-text-secondary text-xs">General Information</p>
             </div>
             <div className="text-text-secondary grid grid-cols-12 gap-4">
               <div className="col-span-3 flex items-center">
@@ -35,36 +35,40 @@ export default function EditResidentPage() {
                   Full Name:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="Name" name="full_name" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Email:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="abc@gmail.com" name="email" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Phone No.:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="+61 " name="phone" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Address:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="Address" name="address" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
@@ -72,7 +76,7 @@ export default function EditResidentPage() {
                 </span>
               </div>
 
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
@@ -123,13 +127,14 @@ export default function EditResidentPage() {
                   name="gender"
                 />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Date of Birth:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   isRequired
                   inputType="date"
@@ -137,31 +142,34 @@ export default function EditResidentPage() {
                   name="birth_date"
                 />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Languages:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="Languages" name="languages" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Room No.:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput isRequired placeholder="Room Number" name="room" />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Level:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
@@ -187,12 +195,14 @@ export default function EditResidentPage() {
                   name="level"
                 />
               </div>
+              <div className="col-span-4"></div>
+
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Group:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
@@ -222,13 +232,14 @@ export default function EditResidentPage() {
                   name="group"
                 />
               </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Status:
                 </span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
@@ -258,6 +269,8 @@ export default function EditResidentPage() {
                   name="status"
                 />
               </div>
+              <div className="col-span-4"></div>
+
               <div className="col-span-3 flex items-center">
                 <span className="text-sm font-medium whitespace-nowrap">
                   Photo:

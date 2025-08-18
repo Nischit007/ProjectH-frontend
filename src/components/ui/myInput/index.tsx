@@ -2,7 +2,6 @@ import {
   DatePicker,
   Input,
   InputNumber,
-  Select,
   Radio,
   Checkbox,
   TimePicker,
@@ -12,14 +11,14 @@ import { UploadOutlined } from '@ant-design/icons';
 import { useField } from 'formik';
 import dayjs from 'dayjs';
 
-import type { IInput } from './interface';
+import type { IInput } from '../interface';
+import SelectInput from './SelectInput';
 
 function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
   const [field, meta, helpers] = useField(props);
   const isError = meta.touched && typeof meta?.error === 'string';
 
   const shouldShowLabel = label && inputType !== 'checkbox';
-  const hasMultipleValues = Array.isArray(field?.value);
   const inputSize = props.inputSize ? props?.inputSize : 'middle';
   const variant = props.variant ? props?.variant : 'outlined';
   const handleChange = (value: any) => {
@@ -109,22 +108,11 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
         );
       case 'select':
         return (
-          <Select
-            disabled={props?.disabled}
-            showSearch
-            autoFocus={props?.autoFocus}
-            status={isError ? 'error' : undefined}
-            value={field?.value && field?.value}
-            variant={variant}
-            mode={hasMultipleValues ? 'multiple' : undefined}
-            options={props?.options}
-            className={className}
-            onChange={(e) => {
-              handleChange(e);
-            }}
-            notFoundContent={<span>No options</span>}
-            placeholder={props?.placeholder}
-            size={inputSize}
+          <SelectInput
+            isRequired={isRequired}
+            inputSize={inputSize}
+            onChange={(e) => handleChange(e)}
+            {...props}
           />
         );
       case 'radio':

@@ -1,0 +1,60 @@
+import { useState } from 'react';
+
+import { FormType } from '@/interfaces';
+import { Forms } from '@/constants';
+import { FormTypeLabel } from '@/utils';
+import { MyButton, MyModal, MyTag } from '@/components';
+
+import { BehaviourSupportPlan, MobilityTransferAssessment } from '../../forms';
+
+export default function EditForm() {
+  const [open, setOpen] = useState(true);
+  const [selectedForm, setSelectedForm] = useState<FormType>(
+    FormType.BEHAVIOUR_SUPPORT_PLAN
+  );
+
+  const FormRender = (() => {
+    switch (selectedForm) {
+      case FormType.MOBILITY_AND_TRANSFER_ASSESSMENT:
+        return <MobilityTransferAssessment />;
+      case FormType.BEHAVIOUR_SUPPORT_PLAN:
+        return <BehaviourSupportPlan />;
+      default:
+        return <></>;
+    }
+  })();
+
+  return (
+    <>
+      <div className="border-layout-border flex items-center gap-2 rounded-md border bg-gray-100 p-1">
+        <MyTag
+          styles={{
+            minWidth: 200,
+          }}
+          value={selectedForm}
+          onChange={(e: any) => setSelectedForm(e)}
+          options={Forms?.map((e) => ({
+            label: e?.name,
+            value: e?.key,
+          }))}
+        />
+        <MyButton
+          onClick={() => setOpen(true)}
+          name="Create"
+          size="middle"
+          color="primary"
+        />
+      </div>
+      {open && (
+        <MyModal
+          width={799}
+          className="bg-gray-50"
+          onCancel={() => setOpen(false)}
+          title={`Create ${FormTypeLabel[selectedForm] || ''}`}
+        >
+          {FormRender}
+        </MyModal>
+      )}
+    </>
+  );
+}
