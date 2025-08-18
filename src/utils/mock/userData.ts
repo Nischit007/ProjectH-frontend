@@ -1,7 +1,7 @@
 import type { IUser } from '@/interfaces';
-import { EmploymentType, UserVisibility } from '@/interfaces';
+import { EmploymentType, Source, UserVisibility } from '@/interfaces';
 
-export const users: IUser[] = [
+export const users: Partial<IUser>[] = [
   {
     full_name: 'Sophie Turner',
     email: 'sophie.turner@example.com',
@@ -13,7 +13,7 @@ export const users: IUser[] = [
     photo:
       'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWFsZSUyMHByb2ZpbGV8ZW58MHx8MHx8fDA%3D',
     employment_type: EmploymentType.CASUAL,
-    source: 'LinkedIn',
+    source: Source.SAME_ORGANISATION,
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'michael_scott',
     designation: 'Nurse Assistant',
@@ -29,7 +29,8 @@ export const users: IUser[] = [
     language: ['Nepali', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Employee Referral',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'anita_bhattarai',
     designation: 'Field Worker',
@@ -45,7 +46,8 @@ export const users: IUser[] = [
     language: ['Mandarin', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Indeed',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'li_wei',
     designation: 'Therapy Aide',
@@ -61,7 +63,8 @@ export const users: IUser[] = [
     language: ['Arabic', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Company Website',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'amina_rahman',
     designation: 'Care Assistant',
@@ -77,7 +80,8 @@ export const users: IUser[] = [
     language: ['English', 'Spanish'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Job Fair',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'george_foster',
     designation: 'Support Worker',

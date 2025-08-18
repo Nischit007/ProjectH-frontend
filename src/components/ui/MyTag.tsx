@@ -33,7 +33,7 @@ export default function MyTag({
           typeof currentVal?.value == 'number'
             ? String(currentVal?.value)
             : currentVal?.value;
-        prevVal[key] = currentVal;
+        prevVal[key as string] = currentVal;
         return prevVal;
       },
       {} as Record<string, ISelectOption>

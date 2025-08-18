@@ -1,0 +1,165 @@
+import { useState } from 'react';
+import Select, { type Props } from 'react-select';
+import Creatable from 'react-select/creatable';
+import { useField } from 'formik';
+
+import type { IInput } from '../interface';
+
+export default function SelectInput({
+  options,
+  placeholder,
+  isCreatable,
+  inputSize,
+  ...props
+}: IInput) {
+  const [field, meta, helpers] = useField(props);
+  const isError = meta.touched && typeof meta?.error === 'string';
+  const hasMultipleValues = Array.isArray(field?.value);
+  const [cacheOptions, setOptions] = useState(options);
+
+  const getSelectedValue = () => {
+    let value: any;
+    if (hasMultipleValues) {
+      if (
+        cacheOptions &&
+        cacheOptions?.length < 1 &&
+        field?.value?.length > 0
+      ) {
+        value = field?.value?.map((e: any) => {
+          return {
+            label: e,
+            value: e,
+          };
+        });
+      } else {
+        value = cacheOptions?.filter((e) => {
+          return field.value?.some((value: any) => e?.value == value);
+        });
+      }
+    } else {
+      value = cacheOptions?.find((e) => {
+        return e?.value == field.value;
+      });
+    }
+    return value;
+  };
+
+  const onCreateChange = async (value: any) => {
+    setOptions((e) => [
+      ...(e || []),
+      {
+        label: value,
+        value: value,
+      },
+    ]);
+    const tempValues = [...(field?.value || []), value];
+    helpers?.setValue(hasMultipleValues ? tempValues : value);
+  };
+
+  const SelectProps: Props = {
+    isMulti: hasMultipleValues,
+    isDisabled: props?.disabled,
+    className: 'react-select-container',
+    classNamePrefix: 'custom-react-select',
+
+    value: getSelectedValue() || (hasMultipleValues ? [] : ''),
+    options: cacheOptions?.map((e) => ({
+      label: e?.label,
+      value: e?.value,
+    })),
+    name: props?.name,
+    placeholder:
+      placeholder || (hasMultipleValues ? 'Select options' : 'Select option'),
+    onChange: (newValue: any) => {
+      helpers?.setTouched(true, true);
+      if (Array.isArray(newValue)) {
+        helpers.setValue(newValue?.map((e) => e?.value));
+      } else {
+        helpers.setValue(newValue?.value || '');
+      }
+    },
+    onFocus: () => {
+      helpers?.setTouched(true);
+    },
+    styles: {
+      control: (provided: any, state: any) => ({
+        ...provided,
+        border: isError
+          ? '1px solid red'
+          : state.isFocused
+            ? '1px solid #3454d1'
+            : '1px solid #e5e7eb',
+        borderRadius: '4px',
+        boxShadow: 'none',
+        minHeight:
+          inputSize === 'small'
+            ? '30px'
+            : inputSize === 'middle'
+              ? '35px'
+              : '40px',
+        borderColor: '#e5e7eb',
+        '&:hover': {
+          borderColor: '#3454d1',
+        },
+      }),
+      valueContainer: (provided: any) => ({
+        ...provided,
+        padding: '0 10px',
+        fontSize:
+          inputSize === 'small'
+            ? '12px'
+            : inputSize === 'middle'
+              ? '14px'
+              : '16px',
+      }),
+      input: (provided: any) => ({
+        ...provided,
+        margin: '0px',
+        outline: 'none',
+        boxShadow: 'none',
+      }),
+      placeholder: (provided: any) => ({
+        ...provided,
+        whiteSpace: 'nowrap',
+        color: '#cecece',
+      }),
+      indicatorSeparator: (state: any) => ({
+        ...state,
+        display: 'none',
+        padding: '0px 0px',
+      }),
+
+      clearIndicator: (state: any) => ({
+        ...state,
+        padding: '0px 0px',
+      }),
+      dropdownIndicator: (state: any) => ({
+        ...state,
+        padding: '0px 5px',
+      }),
+      indicatorsContainer: (provided: any) => ({
+        ...provided,
+        padding: '0px 0px',
+      }),
+      menuPortal: (base: any) => ({ ...base, zIndex: 9999 }),
+    },
+  };
+
+  if (isCreatable) {
+    return (
+      <Creatable
+        name={props?.name}
+        onCreateOption={onCreateChange}
+        placeholder={placeholder || 'Select options'}
+        {...SelectProps}
+      />
+    );
+  }
+  return (
+    <Select
+      name={props?.name}
+      placeholder={placeholder || 'Select options'}
+      {...SelectProps}
+    />
+  );
+}

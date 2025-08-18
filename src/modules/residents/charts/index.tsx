@@ -1,5 +1,5 @@
-import BowelChart from './BowelChart';
-import VitalSign from './VitalSign';
+import BowelChart from './bowelChart/index';
+import VitalSign from './vitalSignsChart/index';
 import WoundChart from './woundChart/index';
 
 export { BowelChart, VitalSign, WoundChart };

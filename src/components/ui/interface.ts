@@ -19,6 +19,7 @@ export interface IInput extends FormikInputType {
   autoSize?: boolean;
   addonBefore?: string;
   addonAfter?: string;
+  isCreatable?: boolean;
   inputType?:
     | 'text'
     | 'date'
