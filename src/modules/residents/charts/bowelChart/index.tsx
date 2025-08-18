@@ -8,7 +8,6 @@ import {
 } from '@/components';
 import { AppIcon, type IBowel, type ITableColumns } from '@/interfaces';
 import { bowelRecords } from '@/utils/mock/bowelData';
-import EditBowelRecord from './EditBowelRecord';
 import {
   BowelColorLabels,
   BowelContinenceStatusLabels,
@@ -17,6 +16,8 @@ import {
   BowelTypeLabels,
   BowelUrgencyLabels,
 } from '@/utils';
+
+import EditBowelRecord from './EditBowelRecord';
 
 export default function BowelChart() {
   const TableColum: ITableColumns<IBowel>[] = [
@@ -31,13 +32,7 @@ export default function BowelChart() {
       title: 'Continence Status',
       render: (value, record) => {
         return (
-          <div>
-            {
-              BowelContinenceStatusLabels[
-                record?.bowel_opened.continence_status
-              ]
-            }
-          </div>
+          <div>{BowelContinenceStatusLabels[record.continence_status]}</div>
         );
       },
     },
@@ -45,35 +40,35 @@ export default function BowelChart() {
     {
       title: 'Type of Bowel Movement',
       render: (value, record) => {
-        return <div> {BowelTypeLabels[record?.bowel_opened.type]}</div>;
+        return <div> {BowelTypeLabels[record.type]}</div>;
       },
     },
 
     {
       title: 'Quantity',
       render: (value, record) => {
-        return <div> {BowelQuantityLabels[record?.bowel_opened.quantity]}</div>;
+        return <div> {BowelQuantityLabels[record.quantity]}</div>;
       },
     },
 
     {
       title: 'Colour',
       render: (value, record) => {
-        return <div> {BowelColorLabels[record?.bowel_opened.color]}</div>;
+        return <div> {BowelColorLabels[record.color]}</div>;
       },
     },
 
     {
       title: 'Odour',
       render: (value, record) => {
-        return <div> {BowelOdourLabels[record?.bowel_opened.odour]}</div>;
+        return <div> {BowelOdourLabels[record.odour]}</div>;
       },
     },
 
     {
       title: 'Urgency',
       render: (value, record) => {
-        return <div> {BowelUrgencyLabels[record?.bowel_opened.urgency]}</div>;
+        return <div> {BowelUrgencyLabels[record.urgency]}</div>;
       },
     },
 
@@ -129,10 +124,10 @@ export default function BowelChart() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-2">
+    <div className="h-full rounded-md bg-white p-4">
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <span className="text-base font-medium">Records</span>
+        <div className="flex items-center justify-end">
+          {/* <span className="text-base font-medium">Records</span> */}
           <EditBowelRecord />
         </div>
         <div className="">

@@ -10,6 +10,7 @@ import { AppIcon, type ITableColumns, type IVitalSign } from '@/interfaces';
 
 import { vitalSigns } from '@/utils/mock/vitalData';
 import EditVitalSigns from './EditVitalSigns';
+import { ConsciousStateLabel, OxygenTherapyLabels } from '@/utils';
 
 export default function VitalSign() {
   const TableColum: ITableColumns<IVitalSign>[] = [
@@ -23,77 +24,77 @@ export default function VitalSign() {
     {
       title: 'Temperature',
       render: (value, record) => {
-        return <div>{record?.temperature}</div>;
+        return <div>{record?.temperature} °C</div>;
       },
     },
 
     {
       title: 'Heart Rate',
       render: (value, record) => {
-        return <div> {record?.heart_rate}</div>;
+        return <div> {record?.heart_rate} bpm</div>;
       },
     },
 
     {
       title: 'Respiratory Rate',
       render: (value, record) => {
-        return <div> {record?.respiratory_rate}</div>;
+        return <div> {record?.respiratory_rate} bpm</div>;
       },
     },
 
     {
       title: 'Blood Pressure (Systolic)',
       render: (value, record) => {
-        return <div> {record?.blood_pressure?.systolic}</div>;
+        return <div> {record?.blood_pressure?.systolic} mmHg</div>;
       },
     },
 
     {
       title: 'Blood Pressure (Diastolic)',
       render: (value, record) => {
-        return <div> {record?.blood_pressure?.diastolic}</div>;
+        return <div> {record?.blood_pressure?.diastolic} mmHg</div>;
       },
     },
 
     {
       title: 'O₂ Saturation',
       render: (value, record) => {
-        return <div> {record?.o2_saturation}</div>;
+        return <div> {record?.o2_saturation}%</div>;
       },
     },
 
     {
       title: 'Oxygen Therapy',
       render: (value, record) => {
-        return <div> {record?.oxygen_therapy}</div>;
+        return <div> {OxygenTherapyLabels[record?.oxygen_therapy]}</div>;
       },
     },
 
     {
       title: 'O₂ flow Rate',
       render: (value, record) => {
-        return <div> {record?.o2_flow_rate}</div>;
+        return <div> {record?.o2_flow_rate}L/min</div>;
       },
     },
 
     {
       title: 'Weight',
       render: (value, record) => {
-        return <div> {record?.weight}</div>;
+        return <div> {record?.weight}kg</div>;
       },
     },
 
     {
       title: 'BGL',
       render: (value, record) => {
-        return <div> {record?.bgl}</div>;
+        return <div> {record?.bgl}mmol/l</div>;
       },
     },
 
     {
       title: 'Conscious State',
       render: (value, record) => {
-        return <div> {record?.conscious_state}</div>;
+        return <div> {ConsciousStateLabel[record?.conscious_state]}</div>;
       },
     },
 
@@ -149,10 +150,9 @@ export default function VitalSign() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-2">
+    <div className="h-full rounded-md bg-white p-4">
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <span className="text-base font-medium">Records</span>
+        <div className="flex items-center justify-end">
           <EditVitalSigns />
         </div>
         <div className="overflow-x-scroll">

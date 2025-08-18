@@ -11,6 +11,9 @@ import {
   Color,
   BowelOdour,
   BowelUrgency,
+  OxygenTherapy,
+  ConsciousState,
+  FormType,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -20,10 +23,12 @@ export const NoteCategoryLabels: Record<NoteCategory, string> = {
 };
 
 export const IncidentTypeLabels: Record<IncidentType, string> = {
-  [IncidentType.SKIN_TEAR]: 'Skin tear',
-  [IncidentType.MEDICATION_ERROR]: 'Medical error',
-  [IncidentType.WOUND]: 'Wound',
+  [IncidentType.SKIN_WOUND]: 'Skin/Wound',
+  [IncidentType.BEHAVIOURAL_PSYCHOLOGICAL]: 'Behavioural / Psychological',
   [IncidentType.FALL]: 'Fall',
+  [IncidentType.ENVIRONMENTAL_FACILITY]: 'Environmental facility',
+  [IncidentType.FINANCIAL_ADMINISTRATIVE]: 'Financial / Administrative',
+  [IncidentType.MEDICATION]: 'Medication',
 };
 
 export const WoundTypeLabels: Record<WoundType, string> = {
@@ -54,12 +59,18 @@ export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
   [DocumentCategory.CLINICAL]: 'Clinical',
 };
 
-export const BowelContinenceStatusLabels: Record<BowelContinenceStatus, string> = {
+export const BowelContinenceStatusLabels: Record<
+  BowelContinenceStatus,
+  string
+> = {
   [BowelContinenceStatus.CONTINENT]: 'Continent',
   [BowelContinenceStatus.BOWEL_OPENED_ON_BEDPAN]: 'Bowel opened on bedpan',
-  [BowelContinenceStatus.BOWEL_OPENED_DURING_SCHEDULED_TOILETING]: 'Bowel opened during scheduled toileting',
-  [BowelContinenceStatus.INCONTINENCE_INTO_PAD_BRIEF]: 'Incontinence into pad/brief',
-  [BowelContinenceStatus.INCONTINENCE_IN_BED_CLOTHING]: 'Incontinence in bed/clothing',
+  [BowelContinenceStatus.BOWEL_OPENED_DURING_SCHEDULED_TOILETING]:
+    'Bowel opened during scheduled toileting',
+  [BowelContinenceStatus.INCONTINENCE_INTO_PAD_BRIEF]:
+    'Incontinence into pad/brief',
+  [BowelContinenceStatus.INCONTINENCE_IN_BED_CLOTHING]:
+    'Incontinence in bed/clothing',
   [BowelContinenceStatus.INCONTINENCE_OF_FAECES]: 'Incontinence of faeces',
   [BowelContinenceStatus.OTHER]: 'Other',
 };
@@ -72,7 +83,7 @@ export const BowelTypeLabels: Record<Type, string> = {
   [Type.TYPE_5]: 'Type 5',
   [Type.TYPE_6]: 'Type 6',
   [Type.TYPE_7]: 'Type 7',
-}
+};
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
   [BowelQuantity.LESS_THAN_QUARTER_CUP]: 'Less than ¼ cup',
@@ -82,7 +93,7 @@ export const BowelQuantityLabels: Record<BowelQuantity, string> = {
   [BowelQuantity.ONE_CUP]: '1 cup',
   [BowelQuantity.ONE_AND_HALF_CUPS]: '1½ cups',
   [BowelQuantity.TWO_CUPS_OR_MORE]: '2 cups or more',
-}
+};
 
 export const BowelColorLabels: Record<Color, string> = {
   [Color.BROWN]: 'Brown',
@@ -90,7 +101,7 @@ export const BowelColorLabels: Record<Color, string> = {
   [Color.GREEN]: 'Green',
   [Color.PALE]: 'Pale',
   [Color.RED]: 'Red',
-}
+};
 
 export const BowelOdourLabels: Record<BowelOdour, string> = {
   [BowelOdour.NORMAL]: 'Normal',
@@ -98,7 +109,7 @@ export const BowelOdourLabels: Record<BowelOdour, string> = {
   [BowelOdour.STRONG]: 'Strong',
   [BowelOdour.UNUSUALLY_OFFENSIVE]: 'Unusually Offensive',
   [BowelOdour.OTHER]: 'Other',
-}
+};
 
 export const BowelUrgencyLabels: Record<BowelUrgency, string> = {
   [BowelUrgency.NONE]: 'None',
@@ -106,7 +117,36 @@ export const BowelUrgencyLabels: Record<BowelUrgency, string> = {
   [BowelUrgency.MODERATE]: 'Moderate',
   [BowelUrgency.SEVERE]: 'Severe',
   [BowelUrgency.ACCIDENTAL]: 'Accidental',
-}
+};
 
+export const OxygenTherapyLabels: Record<OxygenTherapy, string> = {
+  [OxygenTherapy.NP]: 'NP (Nasal Cannula)',
+  [OxygenTherapy.HUDSON_MASK]: 'Hudson Mask',
+  [OxygenTherapy.RA]: 'RA (Reservoir Cannula)',
+  [OxygenTherapy.OTHER]: 'Other',
+};
 
+export const ConsciousStateLabel: Record<ConsciousState, string> = {
+  [ConsciousState.ALERT]: 'Alert',
+  [ConsciousState.PAIN]: 'Pain',
+  [ConsciousState.UNRESPONSIVE]: 'Unresponsive',
+  [ConsciousState.VERBAL]: 'Verbal',
+};
 
+export const FormTypeLabel: Record<FormType, string> = {
+  [FormType.ORAL_HEALTH_ASSESSMENT_TOOL]: 'Oral Health Assessment Tool (OHAT)',
+  [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
+  [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
+  [FormType.BRADEN_SCALE]: 'Braden Scale',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
+    'MNA (Mini Nutritional Assessment - Long Form)',
+  [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',
+  [FormType.MOBILITY_AND_TRANSFER_ASSESSMENT]:
+    'Mobility and Transfer Assessment',
+  [FormType.BEHAVIOUR_SUPPORT_PLAN]:
+    'Behaviour Support Plan (Restrictive Practice)',
+  [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
+    'Self-Administration of Medication (SAM)',
+  [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
+};

@@ -43,9 +43,7 @@ export default function EditBowelRecord() {
                     label="Date"
                     inputType="date"
                   />
-                  <Bowel
-                    isBowelOpened={values?.bowel_opened?.bowel_opened_today}
-                  />
+                  <Bowel isBowelOpened={values?.bowel_opened_today} />
                   <MyInput
                     inputSize="middle"
                     isRequired
@@ -85,7 +83,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
           },
         ]}
         label="Bowel Opened Today?"
-        name="bowel_opened.bowel_opened_today"
+        name="bowel_opened_today"
       />
       {isBowelOpened && (
         <>
@@ -125,7 +123,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Continence Status"
             label="Continence Status"
-            name="bowel_opened.continence_status"
+            name="continence_status"
           />
 
           <MyInput
@@ -163,7 +161,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Type Of Bowel Movement"
             label="Type Of Bowel Movement"
-            name="bowel_opened.type"
+            name="type"
           />
 
           <MyInput
@@ -201,7 +199,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Quantity"
             label="Quantity"
-            name="bowel_opened.quantity"
+            name="quantity"
           />
 
           <MyInput
@@ -231,7 +229,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Color"
             label="Color"
-            name="bowel_opened.color"
+            name="color"
           />
 
           <MyInput
@@ -261,7 +259,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Odour"
             label="Odour"
-            name="bowel_opened.odour"
+            name="odour"
           />
 
           <MyInput
@@ -291,7 +289,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Urgency"
             label="Urgency"
-            name="bowel_opened.urgency"
+            name="urgency"
           />
         </>
       )}

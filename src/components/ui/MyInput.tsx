@@ -20,7 +20,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
 
   const shouldShowLabel = label && inputType !== 'checkbox';
   const hasMultipleValues = Array.isArray(field?.value);
-  const inputSize = props.inputSize ? props?.inputSize : 'large';
+  const inputSize = props.inputSize ? props?.inputSize : 'middle';
   const variant = props.variant ? props?.variant : 'outlined';
   const handleChange = (value: any) => {
     helpers.setTouched(true);
@@ -114,7 +114,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             showSearch
             autoFocus={props?.autoFocus}
             status={isError ? 'error' : undefined}
-            value={field?.value}
+            value={field?.value && field?.value}
             variant={variant}
             mode={hasMultipleValues ? 'multiple' : undefined}
             options={props?.options}
@@ -170,12 +170,12 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             multiple={props?.multiple || false}
             beforeUpload={() => false}
             fileList={field?.value || []}
+            className={className}
             onChange={({ fileList }) => {
               handleChange(fileList);
             }}
             maxCount={props?.maxCount}
             accept={props?.accept}
-            className="bg-transparent"
           >
             <button
               type="button"

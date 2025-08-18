@@ -9,4 +9,4 @@ export * from './woundChart.interface';
 export * from './document.interface';
 export * from './bowelChart.interface';
 export * from './vitalSignChart.interface';
-export * from './formSummary.interface';
+export * from './form.interface';

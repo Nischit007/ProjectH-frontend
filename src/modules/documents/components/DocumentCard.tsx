@@ -21,9 +21,9 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
 
   const { text, badgeBgColor } = useMemo(() => {
     if (fileExtension === 'pdf') {
-      return { 
+      return {
         text: 'PDF',
-        badgeBgColor: 'bg-red-500'
+        badgeBgColor: 'bg-red-500',
       };
     }
     if (
@@ -31,14 +31,14 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
       fileExtension === 'doc' ||
       fileExtension === 'docx'
     ) {
-      return { 
+      return {
         text: 'DOCX',
-        badgeBgColor: 'bg-blue-500'
+        badgeBgColor: 'bg-blue-500',
       };
     }
-    return { 
+    return {
       text: '',
-      badgeBgColor: 'bg-gray-500'
+      badgeBgColor: 'bg-gray-500',
     };
   }, [fileExtension]);
 
@@ -46,31 +46,23 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
     <div className="flex items-center gap-3">
       {!config?.hideIcon && (
         <div className="relative">
-          <FileIcon className='h-10 w-10 text-gray-200' />
+          <FileIcon className="h-8 w-8 text-gray-200" />
           {text && (
-            <span className={`
-              absolute 
-              top-4
-              ${badgeBgColor}
-              text-white 
-              font-medium 
-              px-1 
-              py-0.5 
-              text-[8px] 
-              whitespace-nowrap
-            `}>
+            <span
+              className={`absolute top-4 ${badgeBgColor} px-1 py-0.5 text-[7px] font-medium whitespace-nowrap text-white`}
+            >
               {text}
             </span>
           )}
         </div>
       )}
-       <div className="flex flex-col">
- <span className="text-text-primary text-sm font-medium whitespace-nowrap">
+      <div className="flex flex-col">
+        <span className="text-text-primary text-sm font-medium whitespace-nowrap">
           {title}
         </span>
-        {fileName && (
+        {/* {fileName && (
           <span className="text-text-secondary text-xs">{fileName}</span>
-        )}
+        )} */}
       </div>
     </div>
   );
