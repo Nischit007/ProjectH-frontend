@@ -13,17 +13,14 @@ import { PageLinks } from '@/constants';
 
 import { decodeResidentOptions } from '@/utils';
 import { residents } from '@/utils/mock/residentData';
-import {
-  IncidentType,
-  InicidentSeverityLevel,
-  SIRSPriority,
-} from '@/interfaces';
+import { IncidentType, SIRSPriority } from '@/interfaces';
 
 import {
   ContributingFactorsOptions,
   IncidentEnvironmentOptions,
   IncidentFormik,
   IncidentLocations,
+  IncidentSeverityOptions,
   IncidentTypeClassification,
   MedicalAttentions,
   PreIncidentConditionChangeOptions,
@@ -43,10 +40,12 @@ export default function EditIncidentPage() {
         initialValues={IncidentFormik.initialValues()}
         validationSchema={IncidentFormik?.validationSchema}
       >
-        {({ values }) => {
+        {({ values, setFieldValue }) => {
           return (
             <Form className="flex flex-col gap-4">
               <GeneralSection
+                setFieldValue={setFieldValue}
+                severity_level={values?.severity_level}
                 incident_type={values?.incident_type}
                 medical_attention_administered={
                   values?.medical_attention_administered
@@ -86,17 +85,21 @@ export default function EditIncidentPage() {
 // General section
 const GeneralSection = memo(
   ({
+    setFieldValue,
     witness,
     medical_attention_administered,
     sirs_applicable,
     incident_type,
     sirs_priority_level,
+    severity_level,
   }: {
     witness: boolean;
     medical_attention_administered: boolean;
     sirs_applicable: boolean;
     incident_type: IncidentType;
     sirs_priority_level: SIRSPriority;
+    severity_level: string;
+    setFieldValue: (fieldName: string, value: string) => void;
   }) => {
     return (
       <div className="flex flex-col gap-4">
@@ -126,31 +129,31 @@ const GeneralSection = memo(
           name="location_description"
           label="Location of Incident"
         />
-        <MyInput
-          inputType="select"
-          options={[
-            {
-              label: 'Near Miss',
-              value: InicidentSeverityLevel.NEAR_MISS,
-            },
-            {
-              label: 'Mild',
-              value: InicidentSeverityLevel.MILD,
-            },
-            {
-              label: 'Moderate',
-              value: InicidentSeverityLevel.MODERATE,
-            },
-            {
-              label: 'Severe',
-              value: InicidentSeverityLevel.SEVERE,
-            },
-          ]}
-          isRequired
-          placeholder="Select incident severity"
-          name="severity_level"
-          label="Incident Severity"
-        />
+        <div className="flex flex-col gap-2">
+          <span className="text-sm">
+            Incident Severity <span className="text-red-500">*</span>
+          </span>
+          <div className="flex flex-col gap-2">
+            {IncidentSeverityOptions?.map((e, key) => {
+              const isSelected = severity_level == e?.value;
+              return (
+                <button
+                  type="button"
+                  onClick={() => setFieldValue('severity_level', e?.value)}
+                  key={key}
+                  className={`${isSelected ? 'border-brand-blue bg-brand-blue/5' : 'border-layout-border'} cursor-pointer rounded-md border p-2`}
+                >
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm font-medium">{e?.label}</span>
+                    <p className="text-text-secondary text-left text-xs">
+                      {e?.description}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <MyInput
           inputType="select"
           options={[

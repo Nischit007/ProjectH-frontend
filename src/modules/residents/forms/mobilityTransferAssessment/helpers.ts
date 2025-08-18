@@ -26,7 +26,7 @@ export const MobilityTransferFormik = {
       },
       interventions_and_goals: {
         planned_interventions:
-          values?.interventions_and_goals?.planned_interventions,
+          values?.interventions_and_goals?.planned_interventions || [],
         referrals_required: values?.interventions_and_goals?.referrals_required,
         resident_preferences:
           values?.interventions_and_goals?.resident_preferences,
@@ -174,4 +174,15 @@ export const MobilityAidsEquipmentOptions = [
   'Lifter (Full Hoist)',
   'Overhead Hoist',
   'Standing Hoist',
+];
+
+export const PlannedInteventions = [
+  'Provide supervision and hands-on assistance during all transfers to ensure safe mobility.',
+  'Encourage and support daily ambulation using prescribed mobility aid.',
+  'Educate resident on safe and correct use of mobility aid during ambulation and transfers.',
+  'Facilitate daily engagement in mobility-promoting activities (e.g., walks, exercises).',
+  'Provide verbal prompts and physical cues to reinforce safe mobilisation techniques.',
+  'Monitor for signs of fatigue, pain, or unsteadiness during mobility tasks.',
+  'Ensure environment is free from obstacles and equipment is correctly positioned.',
+  'Encourage use of call bell before attempting to move independently.',
 ];
