@@ -1,22 +1,17 @@
-import { useState } from 'react';
-
 import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
   MyButton,
   MyTable,
-  MyTag,
 } from '@/components';
-import { Forms } from '@/constants';
-import { AppIcon, FormType, type Form, type ITableColumns } from '@/interfaces';
+import { AppIcon, type Form, type ITableColumns } from '@/interfaces';
 import { FormTypeLabel } from '@/utils';
 import { forms } from '@/utils/mock/formData';
 
+import EditForm from './EditForm';
+
 export default function FormTab() {
-  const [selectedForm, setSelectedForm] = useState<FormType>(
-    FormType.ABOUT_ME_ASSESSMENT
-  );
   const TableColum: ITableColumns<Form>[] = [
     {
       title: 'Date',
@@ -85,20 +80,7 @@ export default function FormTab() {
     <div className="h-full rounded-md bg-white p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-end">
-          <div className="border-layout-border flex items-center gap-2 rounded-md border bg-gray-100 p-1">
-            <MyTag
-              styles={{
-                minWidth: 200,
-              }}
-              value={selectedForm}
-              onChange={(e: any) => setSelectedForm(e)}
-              options={Forms?.map((e) => ({
-                label: e?.name,
-                value: e?.key,
-              }))}
-            />
-            <MyButton name="Create" size="middle" color="primary" />
-          </div>
+          <EditForm />
         </div>
         <div className="">
           <MyTable data={forms} columns={TableColum} />
