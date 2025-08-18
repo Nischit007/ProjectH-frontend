@@ -5,6 +5,7 @@ export enum UserVisibility {
   PUBLIC = 'public',
 }
 export interface IUser {
+  id: number;
   full_name: string;
   email: string;
   user_name: string;

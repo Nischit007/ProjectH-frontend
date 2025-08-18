@@ -8,6 +8,7 @@ export const PageLinks = {
   USER: {
     LIST: '/users',
     CREATE: '/users/create',
+    DETAILS: (id: string | number) => `/users/details/${id}`,
   },
   NOTE: {
     LIST: '/notes',
