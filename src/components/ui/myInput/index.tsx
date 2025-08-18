@@ -158,12 +158,12 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
             multiple={props?.multiple || false}
             beforeUpload={() => false}
             fileList={field?.value || []}
+            className={className}
             onChange={({ fileList }) => {
               handleChange(fileList);
             }}
             maxCount={props?.maxCount}
             accept={props?.accept}
-            className="bg-transparent"
           >
             <button
               type="button"
