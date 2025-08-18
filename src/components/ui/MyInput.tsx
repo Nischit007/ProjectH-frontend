@@ -123,7 +123,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
               handleChange(e);
             }}
             notFoundContent={<span>No options</span>}
-            placeholder={props?.placeholder}
+            placeholder={props?.placeholder || 'Select options'}
             size={inputSize}
           />
         );
