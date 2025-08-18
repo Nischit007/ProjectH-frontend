@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { BodyDiagram } from '@/interfaces';
+import { BodyDiagramLabels } from '@/utils';
 
 interface ImageMarkerProps {
   type: BodyDiagram;
@@ -44,9 +45,11 @@ export default function ImageMarker({
         src={BodyDigram[type]}
         alt="Clickable"
         onClick={onClick}
-        className={`h-[350px] w-[150px] ${disabled ? 'cursor-auto' : 'cursor-crosshair'} object-fill`}
+        className={`h-[350px] min-w-[150px] ${disabled ? 'cursor-auto' : 'cursor-crosshair'} object-fill`}
       />
-
+      <div className="text-text-secondary text-center text-xs">
+        {BodyDiagramLabels[type]}
+      </div>
       {/* Markers */}
       {type === selectedPosition?.type &&
         typeof selectedPosition?.x == 'number' &&

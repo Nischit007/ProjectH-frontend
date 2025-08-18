@@ -1,24 +1,26 @@
 import { useState } from 'react';
 
-import { MyButton, MyModal, MyTag } from '@/components';
 import { FormType } from '@/interfaces';
 import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
+import { MyButton, MyModal, MyTag } from '@/components';
 
-import { MobilityTransferAssessment } from '../../forms';
+import { BehaviourSupportPlan, MobilityTransferAssessment } from '../../forms';
 
 export default function EditForm() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [selectedForm, setSelectedForm] = useState<FormType>(
-    FormType.MOBILITY_AND_TRANSFER_ASSESSMENT
+    FormType.BEHAVIOUR_SUPPORT_PLAN
   );
 
   const FormRender = (() => {
     switch (selectedForm) {
       case FormType.MOBILITY_AND_TRANSFER_ASSESSMENT:
         return <MobilityTransferAssessment />;
+      case FormType.BEHAVIOUR_SUPPORT_PLAN:
+        return <BehaviourSupportPlan />;
       default:
-        return <MobilityTransferAssessment />;
+        return <></>;
     }
   })();
 
@@ -45,6 +47,8 @@ export default function EditForm() {
       </div>
       {open && (
         <MyModal
+          width={799}
+          className="bg-gray-50"
           onCancel={() => setOpen(false)}
           title={`Create ${FormTypeLabel[selectedForm] || ''}`}
         >

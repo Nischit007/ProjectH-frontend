@@ -30,7 +30,7 @@ export default function EditWoundChart() {
           >
             {({ values, setFieldValue }) => {
               return (
-                <Form className="flex flex-col gap-4">
+                <Form className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
                   <MyInput
                     isRequired
                     name="date"
@@ -66,12 +66,12 @@ export default function EditWoundChart() {
                   />
                   <WoundClassificationInput />
 
-                  <div className="flex flex-col items-center justify-center gap-2 rounded-md bg-gray-50 p-2">
+                  <div className="hide-scrollbar flex flex-col items-center justify-center gap-2 overflow-scroll rounded-md bg-gray-50 p-2">
                     <div className="text-text-secondary text-xs">
                       Tap the area on the body diagram where the wound is
                       located
                     </div>
-                    <div className="grid grid-cols-2 items-center gap-5">
+                    <div className="flex w-full gap-5 overflow-x-scroll">
                       {[
                         BodyDiagram.FRONT,
                         BodyDiagram.BACK,
