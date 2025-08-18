@@ -14,7 +14,9 @@ function MyModal({ title, children, onCancel, width }: IProps) {
       title={title}
       onCancel={onCancel}
     >
-      <div className="h-full overflow-scroll px-5 py-4">{children}</div>
+      <div className="hide-scrollbar h-full overflow-scroll px-5 py-4">
+        {children}
+      </div>
     </Modal>
   );
 }
