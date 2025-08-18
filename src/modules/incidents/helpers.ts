@@ -1,10 +1,12 @@
 import * as yup from 'yup';
 import {
   IncidentType,
+  IncidentSeverityLevel,
   SIRSPriority,
   type Incident,
   type ISelectOption,
 } from '@/interfaces';
+import { IncidentSeverityLevelLabel } from '@/utils';
 
 export const IncidentFormik = {
   initialValues: (values?: Partial<Incident>) => ({
@@ -20,7 +22,7 @@ export const IncidentFormik = {
 
     // Incident details
     location_description: values?.location_description,
-    severity_level: values?.severity_level,
+    severity_level: values?.severity_level || IncidentSeverityLevel.MILD,
     incident_type: values?.incident_type || IncidentType.FALL,
     type_classification: values?.type_classification,
     description: values?.description,
@@ -331,5 +333,32 @@ export const IncidentEnvironmentOptions: ISelectOption[] = [
         value: 'Delayed call bell response time',
       },
     ],
+  },
+];
+
+export const IncidentSeverityOptions = [
+  {
+    label: IncidentSeverityLevelLabel[IncidentSeverityLevel.NEAR_MISS],
+    description:
+      'No injury but incident could have resulted in harm. Eg: Resident almost fell but was caught by staff. No physical injury or psychological trauma.',
+    value: IncidentSeverityLevel.NEAR_MISS,
+  },
+  {
+    label: IncidentSeverityLevelLabel[IncidentSeverityLevel.MILD],
+    description:
+      'Minor injury or distress. Eg: Small bruise, superficial skin tear. No medical treatment needed.',
+    value: IncidentSeverityLevel.MILD,
+  },
+  {
+    label: IncidentSeverityLevelLabel[IncidentSeverityLevel.MODERATE],
+    description:
+      'Injury or event requiring minor treatment. Eg: Skin tear needing dressing, distress requiring emotional support.',
+    value: IncidentSeverityLevel.MODERATE,
+  },
+  {
+    label: IncidentSeverityLevelLabel[IncidentSeverityLevel.SEVERE],
+    description:
+      'Serious injury or harm requiring hospitalisation or urgent medical care. Eg: Facture, head trauma, suspected abuse with psychological impact.',
+    value: IncidentSeverityLevel.SEVERE,
   },
 ];

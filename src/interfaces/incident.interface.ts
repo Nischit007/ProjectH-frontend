@@ -14,7 +14,7 @@ export enum IncidentType {
   ENVIRONMENTAL_FACILITY = 'environmental_facility',
   FINANCIAL_ADMINISTRATIVE = 'financial_administrative',
 }
-export enum InicidentSeverityLevel {
+export enum IncidentSeverityLevel {
   NEAR_MISS = 'near_miss',
   MILD = 'mild',
   MODERATE = 'moderate',
@@ -42,7 +42,7 @@ export interface Incident {
 
   // Incident details
   location_description: string;
-  severity_level: InicidentSeverityLevel;
+  severity_level: IncidentSeverityLevel;
   incident_type: IncidentType;
   type_classification: string;
   description: string;
