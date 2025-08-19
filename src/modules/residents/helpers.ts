@@ -1,10 +1,10 @@
 import * as yup from 'yup';
 
 import {
-    ResidentGender,
-    ResidentGroupEnum,
-    ResidentLevel, 
-    ResidentStatusEnum,
+  ResidentGender,
+  ResidentGroupEnum,
+  ResidentLevel,
+  ResidentStatusEnum,
   type IResident,
 } from '@/interfaces';
 
@@ -16,17 +16,14 @@ export const ResidentFormik = {
     phone: values?.phone,
     address: values?.address,
     languages: values?.languages,
-    photo:values?.photo,
+    photo: values?.photo,
     level: values?.level || ResidentLevel.FLOOR_1,
-    room:values?.room,
-    gender:values?.gender || ResidentGender.MALE,
-    admission_date:values?.admission_date,
-    birth_date:values?.birth_date,
+    room: values?.room,
+    gender: values?.gender || ResidentGender.MALE,
+    admission_date: values?.admission_date,
+    birth_date: values?.birth_date,
     group: values?.group || ResidentGroupEnum.PERMANENT,
-    status:values?.status || ResidentStatusEnum.ACTIVE
-
-
-
+    status: values?.status || ResidentStatusEnum.ACTIVE,
   }),
   validationSchema: yup.object().shape({
     full_name: yup.string().required(' '),
@@ -34,7 +31,7 @@ export const ResidentFormik = {
     phone: yup.string().required(' '),
     address: yup.string().required(' '),
     languages: yup.string().required(' '),
-    photo : yup.string().required(' '),
+    photo: yup.string().required(' '),
     level: yup.string().required(' '),
     room: yup.string().required(' '),
     gender: yup.string().required(' '),
