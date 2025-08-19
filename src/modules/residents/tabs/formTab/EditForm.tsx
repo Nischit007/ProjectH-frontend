@@ -5,10 +5,14 @@ import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
 import { MyButton, MyModal, MyTag } from '@/components';
 
-import { BehaviourSupportPlan, MobilityTransferAssessment } from '../../forms';
+import {
+  AboutMeAssessmemnt,
+  BehaviourSupportPlan,
+  MobilityTransferAssessment,
+} from '../../forms';
 
 export default function EditForm() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.BEHAVIOUR_SUPPORT_PLAN
   );
@@ -19,6 +23,8 @@ export default function EditForm() {
         return <MobilityTransferAssessment />;
       case FormType.BEHAVIOUR_SUPPORT_PLAN:
         return <BehaviourSupportPlan />;
+      case FormType.ABOUT_ME_ASSESSMENT:
+        return <AboutMeAssessmemnt />;
       default:
         return <></>;
     }
