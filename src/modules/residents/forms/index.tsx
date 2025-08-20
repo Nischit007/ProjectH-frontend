@@ -1,5 +1,11 @@
 import MobilityTransferAssessment from './mobilityTransferAssessment';
 import BehaviourSupportPlan from './behaviourSupportPlan';
 import AboutMeAssessmemnt from './aboutMeAssessmemnt';
+import SelfAdministration from './selfAdministration';
 
-export { MobilityTransferAssessment, BehaviourSupportPlan, AboutMeAssessmemnt };
+export {
+  SelfAdministration,
+  MobilityTransferAssessment,
+  BehaviourSupportPlan,
+  AboutMeAssessmemnt,
+};

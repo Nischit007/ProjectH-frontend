@@ -7,14 +7,14 @@ import {
 } from 'react-icons/fa';
 import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaRegNoteSticky, FaFilePdf,FaFile } from 'react-icons/fa6';
+import { FaRegNoteSticky, FaFilePdf, FaFile } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
-import { MdLogout } from 'react-icons/md';
+import { MdDeleteOutline, MdLogout } from 'react-icons/md';
 
 import { IoEyeOutline, IoSearchOutline } from 'react-icons/io5';
 import { GiBowels, GiHeartPlus } from 'react-icons/gi';
@@ -30,6 +30,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return IoSearchOutline;
     case AppIcon.DOWN:
       return FaChevronDown;
+    case AppIcon.DELETE:
+      return MdDeleteOutline;
     case AppIcon.UP:
       return FaChevronUp;
     case AppIcon.FILE:
