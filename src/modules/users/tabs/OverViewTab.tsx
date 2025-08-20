@@ -1,4 +1,4 @@
-import { DateFormatter, MoreOptionMenu, MyTable, MyTag } from '@/components';
+import { DateFormatter, MyTable, MyTag } from '@/components';
 import {
   type ITableColumns,
   Colors,
@@ -53,25 +53,6 @@ export default function OverViewTab() {
       title: 'Issued By',
       render: (value, record) => {
         return <div>{record?.issued_by}</div>;
-      },
-    },
-    {
-      title: 'Actions',
-      render: (values, record) => {
-        return (
-          <MoreOptionMenu
-            menu={[
-              {
-                label: 'Update',
-                onClick: () => {},
-              },
-              {
-                label: 'Archive',
-                onClick: () => {},
-              },
-            ]}
-          />
-        );
       },
     },
   ];
