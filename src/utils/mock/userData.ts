@@ -21,7 +21,23 @@ export const users: Partial<IUser>[] = [
     description:'I am a dedicated and compassionate Registered Nurse with a strong commitment to delivering high-quality, patient-centered care. With a focus on empathy, professionalism, and clinical expertise, I strive to support individuals and their families through every stage of their health journey. I value teamwork, clear communication, and continuous learning to ensure the best possible outcomes for those under my care. My goal is to make a meaningful difference in the lives of patients by combining clinical skills with genuine compassion and respect.',
     joinedOn: new Date(),
     background_image:'https://static.vecteezy.com/system/resources/previews/044/635/311/non_2x/macrame-plant-hangers-displaying-green-ivy-white-wall-background-with-empty-space-for-text-photo.jpg',
+    certification_summary: [
+      {
+        certification: "CPR (level 2)",
+        status: UserStatus.ACTIVE,
+        issue_date: new Date("2019-05-01"),
+        expiry_date: new Date("2026-04-10"),
+        issued_by: "Red Cross",
       },
+      {
+        certification: "Police Check",
+        status: UserStatus.ACTIVE,
+        issue_date: new Date("2019-05-01"),
+        expiry_date: new Date("2022-05-01"),
+        issued_by: "NSW Police",
+      },
+    ], 
+  },
 
   {
     id:2,

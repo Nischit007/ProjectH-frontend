@@ -1,14 +1,17 @@
 import { DateFormatter, MyTable, MyTag } from '@/components';
-import {
-  type ITableColumns,
-  Colors,
-  UserStatus,
-  type ICertification,
-} from '@/interfaces';
-import { userCertification } from '@/utils/mock/userCertificationData';
+import { type ITableColumns, Colors, UserStatus } from '@/interfaces';
+import { users } from '@/utils/mock/userData';
 
 export default function OverViewTab() {
-  const TableColum: ITableColumns<ICertification>[] = [
+  type CertificationItem = {
+    certification: string;
+    status: UserStatus;
+    issue_date: Date;
+    expiry_date: Date;
+    issued_by: string;
+  };
+
+  const TableColum: ITableColumns<CertificationItem>[] = [
     {
       title: 'Certification',
       render: (value, record) => {
@@ -40,13 +43,13 @@ export default function OverViewTab() {
     {
       title: 'Issue Date',
       render: (value, record) => {
-        return <DateFormatter date={record?.issue_date} />;
+        return <DateFormatter date={record.issue_date} />;
       },
     },
     {
       title: 'Expiry Date',
       render: (value, record) => {
-        return <DateFormatter date={record?.expiry_date} />;
+        return <DateFormatter date={record.expiry_date} />;
       },
     },
     {
@@ -59,7 +62,10 @@ export default function OverViewTab() {
   return (
     <div className="flex h-full flex-col gap-2 rounded-lg bg-white p-4">
       <h3 className="font-semibold">Certification Summary</h3>
-      <MyTable data={userCertification} columns={TableColum} />
+      <MyTable
+        data={users[0]?.certification_summary || []}
+        columns={TableColum}
+      />
     </div>
   );
 }
