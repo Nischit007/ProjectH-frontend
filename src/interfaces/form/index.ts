@@ -14,3 +14,4 @@ export * from './behaviourSupportPlanForm.interface';
 export * from './mobilityTransferAssessmentForm.interface';
 export * from './selfAdministrationMedication.interface';
 export * from './barthelIndex.interface';
+export * from './bradenScale.interface';
