@@ -6,8 +6,10 @@ import BarthelIndex from './barthelIndex';
 import BradenScale from './bradenScale';
 import OralHealthAssessment from './oralHealthAssessment';
 import FallRiskAssessment from './fallRiskAssessment';
+import MiniNutritionAssessment from './miniNutritionAssessment';
 
 export {
+  MiniNutritionAssessment,
   OralHealthAssessment,
   FallRiskAssessment,
   SelfAdministration,
