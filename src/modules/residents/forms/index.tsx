@@ -3,6 +3,7 @@ import BehaviourSupportPlan from './behaviourSupportPlan';
 import AboutMeAssessmemnt from './aboutMeAssessmemnt';
 import SelfAdministration from './selfAdministration';
 import BarthelIndex from './barthelIndex';
+import BradenScale from './bradenScale';
 
 export {
   SelfAdministration,
@@ -10,4 +11,5 @@ export {
   BehaviourSupportPlan,
   AboutMeAssessmemnt,
   BarthelIndex,
+  BradenScale,
 };
