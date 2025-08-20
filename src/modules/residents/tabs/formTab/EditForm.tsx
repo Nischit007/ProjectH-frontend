@@ -12,6 +12,7 @@ import {
   MobilityTransferAssessment,
   SelfAdministration,
   BradenScale,
+  FallRiskAssessment,
 } from '../../forms';
 
 export default function EditForm() {
@@ -34,6 +35,8 @@ export default function EditForm() {
         return <BarthelIndex />;
       case FormType.BRADEN_SCALE:
         return <BradenScale />;
+      case FormType.FALL_RISK_ASSESSMENT_TOOL:
+        return <FallRiskAssessment />;
       default:
         return <></>;
     }
