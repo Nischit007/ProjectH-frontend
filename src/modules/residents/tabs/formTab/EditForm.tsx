@@ -7,6 +7,7 @@ import { MyButton, MyModal, MyTag } from '@/components';
 
 import {
   AboutMeAssessmemnt,
+  BarthelIndex,
   BehaviourSupportPlan,
   MobilityTransferAssessment,
   SelfAdministration,
@@ -28,6 +29,8 @@ export default function EditForm() {
         return <AboutMeAssessmemnt />;
       case FormType.SELF_ADMINISTRATION_OF_MEDICATION:
         return <SelfAdministration />;
+      case FormType.THE_BARTHEL_INDEX:
+        return <BarthelIndex />;
       default:
         return <></>;
     }

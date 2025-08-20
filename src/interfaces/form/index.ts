@@ -13,3 +13,4 @@ export * from './aboutMeAssessmentForm.interface';
 export * from './behaviourSupportPlanForm.interface';
 export * from './mobilityTransferAssessmentForm.interface';
 export * from './selfAdministrationMedication.interface';
+export * from './barthelIndex.interface';
