@@ -9,6 +9,7 @@ import {
   AboutMeAssessmemnt,
   BehaviourSupportPlan,
   MobilityTransferAssessment,
+  SelfAdministration,
 } from '../../forms';
 
 export default function EditForm() {
@@ -25,6 +26,8 @@ export default function EditForm() {
         return <BehaviourSupportPlan />;
       case FormType.ABOUT_ME_ASSESSMENT:
         return <AboutMeAssessmemnt />;
+      case FormType.SELF_ADMINISTRATION_OF_MEDICATION:
+        return <SelfAdministration />;
       default:
         return <></>;
     }
