@@ -10,13 +10,13 @@ import {
   MyInput,
   MyTable,
 } from '@/components';
-
-import { SelfAdministrationFormik, allOptions } from './helpers';
 import {
   AppIcon,
   type ITableColumns,
   type SelfAdministrationForm,
 } from '@/interfaces';
+
+import { SelfAdministrationFormik, allOptions } from './helpers';
 
 export default function SelfAdministration() {
   const onSubmit = () => {};
@@ -152,6 +152,7 @@ const SelfMedicationSection = memo(
                                 <MyButton
                                   variant="outlined"
                                   size="middle"
+                                  color="primary"
                                   onClick={() =>
                                     insert(
                                       key + 1,
