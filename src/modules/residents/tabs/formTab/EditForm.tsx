@@ -11,6 +11,7 @@ import {
   BehaviourSupportPlan,
   MobilityTransferAssessment,
   SelfAdministration,
+  BradenScale,
 } from '../../forms';
 
 export default function EditForm() {
@@ -31,6 +32,8 @@ export default function EditForm() {
         return <SelfAdministration />;
       case FormType.THE_BARTHEL_INDEX:
         return <BarthelIndex />;
+      case FormType.BRADEN_SCALE:
+        return <BradenScale />;
       default:
         return <></>;
     }
