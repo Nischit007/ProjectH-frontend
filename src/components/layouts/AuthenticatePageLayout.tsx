@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 
 import { NavLinks } from '@/constants';
 import { getIconsHandler } from '@/utils';
-import { ProfileMenu } from './component';
+import { ProfileMenu, ResidentSearch } from './component';
 
 interface PageLayoutProps {
   children: React.ReactElement;
@@ -72,11 +72,10 @@ export default function PageLayout({ children }: PageLayoutProps) {
       <section className="hide-scrollbar h-full overflow-scroll">
         {/* Header */}
         <header
-          className={`border-layout-border flex h-[70px] items-center border-b bg-white px-4`}
+          className={`border-layout-border flex h-[70px] items-center justify-between border-b bg-white px-4`}
         >
-          <div className="flex w-full justify-end">
-            <ProfileMenu />
-          </div>
+          <ResidentSearch />
+          <ProfileMenu />
         </header>
         <div
           className={`hide-scrollbar h-[calc(100%-70px)] w-full overflow-scroll`}

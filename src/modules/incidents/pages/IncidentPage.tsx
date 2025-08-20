@@ -18,14 +18,14 @@ import {
   type ITableColumns,
   Colors,
   IncidentStatus,
-  type IIncident,
+  type Incident,
 } from '@/interfaces';
-import { dateFormatter, IncidentTypeLabels } from '@/utils';
+import { IncidentTypeLabels } from '@/utils';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
-  const TableColum: ITableColumns<IIncident>[] = [
+  const TableColum: ITableColumns<Incident>[] = [
     {
       title: 'Resident',
       render: (value, record) => {
@@ -67,7 +67,7 @@ export default function IncidentPage() {
     {
       title: 'LOCATION',
       render: (value, record) => {
-        return <div>{record?.location}</div>;
+        return <div>{record?.location_description}</div>;
       },
     },
     {
@@ -77,20 +77,20 @@ export default function IncidentPage() {
       },
     },
 
-    {
-      title: 'REPORTED BY',
-      render: (value, record) => {
-        return (
-          <EntityCard
-            config={{
-              hideProfile: true,
-            }}
-            description={dateFormatter(record?.reported_date)}
-            fullName={`${record?.user.full_name}-${record?.user.designation}`}
-          />
-        );
-      },
-    },
+    // {
+    //   title: 'REPORTED BY',
+    //   render: (value, record) => {
+    //     return (
+    //       <EntityCard
+    //         config={{
+    //           hideProfile: true,
+    //         }}
+    //         description={dateFormatter(record?.reported_date)}
+    //         fullName={`${record?.user.full_name}-${record?.user.designation}`}
+    //       />
+    //     );
+    //   },
+    // },
 
     {
       title: 'STATUS',

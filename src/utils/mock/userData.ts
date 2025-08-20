@@ -1,8 +1,9 @@
 import type { IUser } from '@/interfaces';
-import { EmploymentType, UserVisibility } from '@/interfaces';
+import { EmploymentType, Source, UserStatus, UserVisibility } from '@/interfaces';
 
-export const users: IUser[] = [
+export const users: Partial<IUser>[] = [
   {
+    id:1,
     full_name: 'Sophie Turner',
     email: 'sophie.turner@example.com',
     user_name: 'sophie_t',
@@ -13,13 +14,17 @@ export const users: IUser[] = [
     photo:
       'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWFsZSUyMHByb2ZpbGV8ZW58MHx8MHx8fDA%3D',
     employment_type: EmploymentType.CASUAL,
-    source: 'LinkedIn',
+    source: Source.SAME_ORGANISATION,
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'michael_scott',
     designation: 'Nurse Assistant',
+    description:'I am a dedicated and compassionate Registered Nurse with a strong commitment to delivering high-quality, patient-centered care. With a focus on empathy, professionalism, and clinical expertise, I strive to support individuals and their families through every stage of their health journey. I value teamwork, clear communication, and continuous learning to ensure the best possible outcomes for those under my care. My goal is to make a meaningful difference in the lives of patients by combining clinical skills with genuine compassion and respect.',
     joinedOn: new Date(),
-  },
+    background_image:'https://static.vecteezy.com/system/resources/previews/044/635/311/non_2x/macrame-plant-hangers-displaying-green-ivy-white-wall-background-with-empty-space-for-text-photo.jpg',
+      },
+
   {
+    id:2,
     full_name: 'Rajesh Hamal',
     email: 'rajesh.hamal@example.com',
     user_name: 'rajesh_h',
@@ -29,13 +34,15 @@ export const users: IUser[] = [
     language: ['Nepali', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Employee Referral',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'anita_bhattarai',
     designation: 'Field Worker',
     joinedOn: new Date(),
   },
   {
+    id:3,
     full_name: 'Isla Chen',
     email: 'isla.chen@example.com',
     user_name: 'islachen88',
@@ -45,13 +52,15 @@ export const users: IUser[] = [
     language: ['Mandarin', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Indeed',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'li_wei',
     designation: 'Therapy Aide',
     joinedOn: new Date(),
   },
   {
+    id:4,
     full_name: 'Mohamed Al-Farsi',
     email: 'mohamed.farsi@example.com',
     user_name: 'mohamed_af',
@@ -61,13 +70,15 @@ export const users: IUser[] = [
     language: ['Arabic', 'English'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Company Website',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'amina_rahman',
     designation: 'Care Assistant',
     joinedOn: new Date(),
   },
   {
+    id:5,
     full_name: 'Emily Novak',
     email: 'emily.novak@example.com',
     user_name: 'emilynovak',
@@ -77,7 +88,8 @@ export const users: IUser[] = [
     language: ['English', 'Spanish'],
     photo: '',
     employment_type: EmploymentType.CASUAL,
-    source: 'Job Fair',
+    source: Source.SAME_ORGANISATION,
+
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'george_foster',
     designation: 'Support Worker',
