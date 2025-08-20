@@ -13,6 +13,7 @@ import {
   SelfAdministration,
   BradenScale,
   FallRiskAssessment,
+  OralHealthAssessment,
 } from '../../forms';
 
 export default function EditForm() {
@@ -37,6 +38,8 @@ export default function EditForm() {
         return <BradenScale />;
       case FormType.FALL_RISK_ASSESSMENT_TOOL:
         return <FallRiskAssessment />;
+      case FormType.ORAL_HEALTH_ASSESSMENT_TOOL:
+        return <OralHealthAssessment />;
       default:
         return <></>;
     }
