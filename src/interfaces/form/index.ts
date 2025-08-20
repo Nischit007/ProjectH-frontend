@@ -16,3 +16,4 @@ export * from './selfAdministrationMedication.interface';
 export * from './barthelIndex.interface';
 export * from './bradenScale.interface';
 export * from './fallRisk.interface';
+export * from './oralHealthAssessment.interface';
