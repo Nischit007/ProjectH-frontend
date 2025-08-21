@@ -1,9 +1,14 @@
 import type { IUser } from '@/interfaces';
-import { EmploymentType, Source, UserStatus, UserVisibility } from '@/interfaces';
+import {
+  EmploymentType,
+  Source,
+  CertificateStatus,
+  UserVisibility,
+} from '@/interfaces';
 
 export const users: Partial<IUser>[] = [
   {
-    id:1,
+    id: 1,
     full_name: 'Sophie Turner',
     email: 'sophie.turner@example.com',
     user_name: 'sophie_t',
@@ -18,13 +23,30 @@ export const users: Partial<IUser>[] = [
     visibility: UserVisibility.PUBLIC,
     assigned_manager: 'michael_scott',
     designation: 'Nurse Assistant',
-    description:'I am a dedicated and compassionate Registered Nurse with a strong commitment to delivering high-quality, patient-centered care. With a focus on empathy, professionalism, and clinical expertise, I strive to support individuals and their families through every stage of their health journey. I value teamwork, clear communication, and continuous learning to ensure the best possible outcomes for those under my care. My goal is to make a meaningful difference in the lives of patients by combining clinical skills with genuine compassion and respect.',
+    description:
+      'I am a dedicated and compassionate Registered Nurse with a strong commitment to delivering high-quality, patient-centered care. With a focus on empathy, professionalism, and clinical expertise, I strive to support individuals and their families through every stage of their health journey. I value teamwork, clear communication, and continuous learning to ensure the best possible outcomes for those under my care. My goal is to make a meaningful difference in the lives of patients by combining clinical skills with genuine compassion and respect.',
     joinedOn: new Date(),
-    background_image:'https://static.vecteezy.com/system/resources/previews/044/635/311/non_2x/macrame-plant-hangers-displaying-green-ivy-white-wall-background-with-empty-space-for-text-photo.jpg',
+    background_image:
+      'https://static.vecteezy.com/system/resources/previews/044/635/311/non_2x/macrame-plant-hangers-displaying-green-ivy-white-wall-background-with-empty-space-for-text-photo.jpg',
+    certification_summary: [
+      {
+        certification: 'CPR (level 2)',
+        status: CertificateStatus.ACTIVE,
+        issue_date: new Date('2019-05-01'),
+        expiry_date: new Date('2026-04-10'),
+        issued_by: 'Red Cross',
       },
-
+      {
+        certification: 'Police Check',
+        status: CertificateStatus.ACTIVE,
+        issue_date: new Date('2019-05-01'),
+        expiry_date: new Date('2022-05-01'),
+        issued_by: 'NSW Police',
+      },
+    ],
+  },
   {
-    id:2,
+    id: 2,
     full_name: 'Rajesh Hamal',
     email: 'rajesh.hamal@example.com',
     user_name: 'rajesh_h',
@@ -42,7 +64,7 @@ export const users: Partial<IUser>[] = [
     joinedOn: new Date(),
   },
   {
-    id:3,
+    id: 3,
     full_name: 'Isla Chen',
     email: 'isla.chen@example.com',
     user_name: 'islachen88',
@@ -60,7 +82,7 @@ export const users: Partial<IUser>[] = [
     joinedOn: new Date(),
   },
   {
-    id:4,
+    id: 4,
     full_name: 'Mohamed Al-Farsi',
     email: 'mohamed.farsi@example.com',
     user_name: 'mohamed_af',
@@ -78,7 +100,7 @@ export const users: Partial<IUser>[] = [
     joinedOn: new Date(),
   },
   {
-    id:5,
+    id: 5,
     full_name: 'Emily Novak',
     email: 'emily.novak@example.com',
     user_name: 'emilynovak',

@@ -77,13 +77,9 @@ export const BowelContinenceStatusLabels: Record<
 };
 
 export const BowelTypeLabels: Record<Type, string> = {
-  [Type.TYPE_1]: 'Type 1',
-  [Type.TYPE_2]: 'Type 2',
-  [Type.TYPE_3]: 'Type 3',
-  [Type.TYPE_4]: 'Type 4',
-  [Type.TYPE_5]: 'Type 5',
-  [Type.TYPE_6]: 'Type 6',
-  [Type.TYPE_7]: 'Type 7',
+  [Type.CONSTIPATION]: 'Constipation',
+  [Type.NORMAL]: 'Normal',
+  [Type.DIARRHEA]: 'Diarrhea',
 };
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
@@ -139,7 +135,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
   [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
   [FormType.BRADEN_SCALE]: 'Braden Scale',
-  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screening',
   [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
     'MNA (Mini Nutritional Assessment - Long Form)',
   [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',

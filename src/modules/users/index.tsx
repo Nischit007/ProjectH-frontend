@@ -1,10 +1,10 @@
-import { Params } from '@/interfaces';
-
 import React from 'react';
 import { Route } from 'react-router';
-import { UserPage, EditUserPage } from './pages';
-import UserDetailsPage from './pages/UserDetailsPage';
-import OverViewTab from './tabs/OverViewTab';
+
+import { Params } from '@/interfaces';
+
+import { UserPage, EditUserPage, UserDetailsPage } from './pages';
+import { OverViewTab } from './tabs';
 
 function Index() {
   return (
@@ -15,7 +15,7 @@ function Index() {
         path={`details/:${Params.ID}`}
         element={(<UserDetailsPage />) as React.ReactNode}
       >
-        <Route path="overview" element={<OverViewTab />} />
+        <Route path="" element={<OverViewTab />} />
       </Route>
     </Route>
   );
