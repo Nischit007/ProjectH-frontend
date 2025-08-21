@@ -1,17 +1,16 @@
 import { DateFormatter, MyTable, MyTag } from '@/components';
-import { type ITableColumns, Colors, UserStatus } from '@/interfaces';
+import {
+  type ITableColumns,
+  type IUser,
+  CertificateStatus,
+  Colors,
+} from '@/interfaces';
 import { users } from '@/utils/mock/userData';
 
 export default function OverViewTab() {
-  type CertificationItem = {
-    certification: string;
-    status: UserStatus;
-    issue_date: Date;
-    expiry_date: Date;
-    issued_by: string;
-  };
-
-  const TableColum: ITableColumns<CertificationItem>[] = [
+  const TableColum: ITableColumns<
+    NonNullable<IUser['certification_summary']>[number]
+  >[] = [
     {
       title: 'Certification',
       render: (value, record) => {
@@ -27,12 +26,12 @@ export default function OverViewTab() {
             options={[
               {
                 label: 'Active',
-                value: UserStatus.ACTIVE,
+                value: CertificateStatus.ACTIVE,
                 color: Colors.GREEN,
               },
               {
                 label: 'Expired',
-                value: UserStatus.EXPIRED,
+                value: CertificateStatus.EXPIRED,
                 color: Colors.RED,
               },
             ]}

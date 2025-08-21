@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Formik, Form, FieldArray } from 'formik';
 
 import {
@@ -9,6 +10,7 @@ import {
 } from '@/components';
 import {
   AppIcon,
+  CertificateStatus,
   EmploymentType,
   Source,
   UserVisibility,
@@ -17,7 +19,6 @@ import {
 } from '@/interfaces';
 
 import { UserFormik } from '../helpers';
-import { memo } from 'react';
 
 export default function EditUserPage() {
   const onSubmit = () => {};
@@ -285,16 +286,17 @@ export default function EditUserPage() {
                 </div>
                 <div className="col-span-4"></div>
               </div>
-
-              <div className="flex-col gap-1">
-                <h2 className="text-xl font-semibold">User Certification</h2>
-                <p className="text-text-secondary text-xs">
-                  Certification Summary
-                </p>
+              <div className="flex flex-col gap-2">
+                <div className="flex-col gap-1">
+                  <h2 className="text-xl font-semibold">User Certification</h2>
+                  <p className="text-text-secondary text-xs">
+                    Certification Summary
+                  </p>
+                </div>
+                <CertificationSummary
+                  certification_summary={values?.certification_summary}
+                />
               </div>
-              <CertificationSummary
-                certification_summary={values?.certification_summary}
-              />
               <FormSubmitButton />
             </Form>
           )}
@@ -311,7 +313,7 @@ const CertificationSummary = memo(
     certification_summary: IUser['certification_summary'];
   }) => {
     return (
-      <div className="flex flex-col gap-4 rounded-md bg-white p-2">
+      <div className="flex flex-col gap-4 rounded-md bg-white">
         <FieldArray name="certification_summary">
           {({ insert, remove, push }) => {
             const TableCoumns: ITableColumns<any>[] = [
@@ -321,6 +323,7 @@ const CertificationSummary = memo(
                   return (
                     <MyInput
                       inputType="text"
+                      placeholder="Enter certification name"
                       name={`certification_summary.${key}.certification`}
                     />
                   );
@@ -335,11 +338,11 @@ const CertificationSummary = memo(
                       options={[
                         {
                           label: 'Active',
-                          value: 'active',
+                          value: CertificateStatus.ACTIVE,
                         },
                         {
                           label: 'Expiry',
-                          value: 'expiry',
+                          value: CertificateStatus.EXPIRED,
                         },
                       ]}
                       name={`certification_summary.${key}.status`}
@@ -375,7 +378,10 @@ const CertificationSummary = memo(
                 title: 'Issued By',
                 render: (value, record, key) => {
                   return (
-                    <MyInput name={`certification_summary.${key}.issued_by`} />
+                    <MyInput
+                      placeholder="Enter issued by name"
+                      name={`certification_summary.${key}.issued_by`}
+                    />
                   );
                 },
               },
