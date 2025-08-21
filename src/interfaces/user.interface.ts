@@ -26,15 +26,6 @@ export enum UserStatus {
   EXPIRED='expired'
 }
 
-export interface ICertification {
-  certification: string;
-  status: UserStatus;
-  issue_date: Date;
-  expiry_date: Date;
-  issued_by: string;
-}
-
-
 export interface IUser {
   id: number;
   full_name: string;
@@ -53,4 +44,12 @@ export interface IUser {
   description: string;
   joinedOn: Date;
   background_image?: string,
+
+  certification_summary:{
+    certification: string;
+    status: UserStatus;
+    issue_date: Date;
+    expiry_date: Date;
+    issued_by: string;
+  }[];
 }

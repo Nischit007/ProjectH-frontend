@@ -15,7 +15,7 @@ function Index() {
         path={`details/:${Params.ID}`}
         element={(<UserDetailsPage />) as React.ReactNode}
       >
-        <Route path="overview" element={<OverViewTab />} />
+        <Route path="" element={<OverViewTab />} />
       </Route>
     </Route>
   );

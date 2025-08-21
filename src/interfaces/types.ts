@@ -14,6 +14,7 @@ export enum AppIcon {
   RIGHT = 'RIGHT',
   DOWN = 'DOWN',
   UP = 'UP',
+  DELETE = 'DELETE',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   ADD = 'ADD',
