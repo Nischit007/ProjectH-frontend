@@ -17,3 +17,4 @@ export * from './barthelIndex.interface';
 export * from './bradenScale.interface';
 export * from './fallRisk.interface';
 export * from './oralHealthAssessment.interface';
+export * from './miniNutritionAssessment.interface';

@@ -14,6 +14,7 @@ import {
   BradenScale,
   FallRiskAssessment,
   OralHealthAssessment,
+  MiniNutritionAssessment,
 } from '../../forms';
 
 export default function EditForm() {
@@ -40,6 +41,8 @@ export default function EditForm() {
         return <FallRiskAssessment />;
       case FormType.ORAL_HEALTH_ASSESSMENT_TOOL:
         return <OralHealthAssessment />;
+      case FormType.MINI_NUTRITIONAL_ASSESSMENT:
+        return <MiniNutritionAssessment />;
       default:
         return <></>;
     }
