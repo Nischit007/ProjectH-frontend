@@ -8,6 +8,7 @@ import OralHealthAssessment from './oralHealthAssessment';
 import FallRiskAssessment from './fallRiskAssessment';
 import MiniNutritionAssessment from './miniNutritionAssessment';
 import DeMortonMobilityIndex from './deMortonMobilityIndex';
+import DeliriumScreening from './deliriumScreening';
 
 export {
   DeMortonMobilityIndex,
@@ -20,4 +21,5 @@ export {
   AboutMeAssessmemnt,
   BarthelIndex,
   BradenScale,
+  DeliriumScreening,
 };

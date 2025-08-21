@@ -16,12 +16,13 @@ import {
   OralHealthAssessment,
   MiniNutritionAssessment,
   DeMortonMobilityIndex,
+  DeliriumScreening,
 } from '../../forms';
 
 export default function EditForm() {
   const [open, setOpen] = useState(false);
   const [selectedForm, setSelectedForm] = useState<FormType>(
-    FormType.BEHAVIOUR_SUPPORT_PLAN
+    FormType.ORAL_HEALTH_ASSESSMENT_TOOL
   );
 
   const FormRender = (() => {
@@ -46,6 +47,8 @@ export default function EditForm() {
         return <MiniNutritionAssessment />;
       case FormType.DE_MORTON_MOBILITY_INDEX:
         return <DeMortonMobilityIndex />;
+      case FormType.DELIRIUM_SCREEN:
+        return <DeliriumScreening />;
       default:
         return <></>;
     }
