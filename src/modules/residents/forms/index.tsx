@@ -7,8 +7,10 @@ import BradenScale from './bradenScale';
 import OralHealthAssessment from './oralHealthAssessment';
 import FallRiskAssessment from './fallRiskAssessment';
 import MiniNutritionAssessment from './miniNutritionAssessment';
+import DeMortonMobilityIndex from './deMortonMobilityIndex';
 
 export {
+  DeMortonMobilityIndex,
   MiniNutritionAssessment,
   OralHealthAssessment,
   FallRiskAssessment,
