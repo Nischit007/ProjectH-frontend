@@ -18,5 +18,6 @@ export * from './bradenScale.interface';
 export * from './fallRisk.interface';
 export * from './oralHealthAssessment.interface';
 export * from './miniNutritionAssessment.interface';
+export * from './deMortonMobility.interface';
+export * from './deliriumScreening.interface';
 export * from './admissionIntake.interface';
-
