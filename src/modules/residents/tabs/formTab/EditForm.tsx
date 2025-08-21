@@ -5,10 +5,21 @@ import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
 import { MyButton, MyModal, MyTag } from '@/components';
 
-import { BehaviourSupportPlan, MobilityTransferAssessment } from '../../forms';
+import {
+  AboutMeAssessmemnt,
+  BarthelIndex,
+  BehaviourSupportPlan,
+  MobilityTransferAssessment,
+  SelfAdministration,
+  BradenScale,
+  FallRiskAssessment,
+  OralHealthAssessment,
+  MiniNutritionAssessment,
+  AdmissionIntake,
+} from '../../forms';
 
 export default function EditForm() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.BEHAVIOUR_SUPPORT_PLAN
   );
@@ -19,6 +30,22 @@ export default function EditForm() {
         return <MobilityTransferAssessment />;
       case FormType.BEHAVIOUR_SUPPORT_PLAN:
         return <BehaviourSupportPlan />;
+      case FormType.ABOUT_ME_ASSESSMENT:
+        return <AboutMeAssessmemnt />;
+      case FormType.SELF_ADMINISTRATION_OF_MEDICATION:
+        return <SelfAdministration />;
+      case FormType.THE_BARTHEL_INDEX:
+        return <BarthelIndex />;
+      case FormType.BRADEN_SCALE:
+        return <BradenScale />;
+      case FormType.FALL_RISK_ASSESSMENT_TOOL:
+        return <FallRiskAssessment />;
+      case FormType.ORAL_HEALTH_ASSESSMENT_TOOL:
+        return <OralHealthAssessment />;
+      case FormType.MINI_NUTRITIONAL_ASSESSMENT:
+        return <MiniNutritionAssessment />;
+      case FormType.ADMISSION_AND_INTAKE:
+        return <AdmissionIntake />;
       default:
         return <></>;
     }
