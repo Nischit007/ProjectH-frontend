@@ -135,7 +135,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
   [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
   [FormType.BRADEN_SCALE]: 'Braden Scale',
-  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screening',
   [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
     'MNA (Mini Nutritional Assessment - Long Form)',
   [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',
