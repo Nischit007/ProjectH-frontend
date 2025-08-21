@@ -15,6 +15,7 @@ import {
   FallRiskAssessment,
   OralHealthAssessment,
   MiniNutritionAssessment,
+  DeMortonMobilityIndex,
 } from '../../forms';
 
 export default function EditForm() {
@@ -43,6 +44,8 @@ export default function EditForm() {
         return <OralHealthAssessment />;
       case FormType.MINI_NUTRITIONAL_ASSESSMENT:
         return <MiniNutritionAssessment />;
+      case FormType.DE_MORTON_MOBILITY_INDEX:
+        return <DeMortonMobilityIndex />;
       default:
         return <></>;
     }
