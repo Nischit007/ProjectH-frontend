@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 interface IEntityImage {
   fullName?: string;
   profile?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'extralarge';
 }
 export default function EntityImage({ fullName, profile, size }: IEntityImage) {
   const [imageLoadError, setImageLoadError] = useState(false);
@@ -15,6 +15,8 @@ export default function EntityImage({ fullName, profile, size }: IEntityImage) {
 
   const ImageSize = (() => {
     switch (size) {
+      case 'extralarge':
+        return 'h-32 w-32 text-lg';
       case 'large':
         return 'h-18 w-18 text-lg';
       case 'medium':

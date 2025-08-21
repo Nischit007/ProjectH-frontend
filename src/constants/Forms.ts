@@ -62,6 +62,11 @@ const Forms: {
     key: FormType.ABOUT_ME_ASSESSMENT,
     description: 'To capture resident preferences and personal background.',
   },
+  {
+    name: FormTypeLabel[FormType.ADMISSION_AND_INTAKE],
+    key: FormType.ADMISSION_AND_INTAKE,
+    description: 'To capture resident preferences and personal background.',
+  },
 ];
 
 export default Forms;

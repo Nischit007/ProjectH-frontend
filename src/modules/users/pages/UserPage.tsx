@@ -101,12 +101,13 @@ export default function UserPage() {
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
               iconType={AppIcon.EYE}
               isRounded
+              onClick={() => navigate(PageLinks.USER.DETAILS(record.id))}
               variant="outlined"
               size="middle"
             />
