@@ -77,13 +77,9 @@ export const BowelContinenceStatusLabels: Record<
 };
 
 export const BowelTypeLabels: Record<Type, string> = {
-  [Type.TYPE_1]: 'Type 1',
-  [Type.TYPE_2]: 'Type 2',
-  [Type.TYPE_3]: 'Type 3',
-  [Type.TYPE_4]: 'Type 4',
-  [Type.TYPE_5]: 'Type 5',
-  [Type.TYPE_6]: 'Type 6',
-  [Type.TYPE_7]: 'Type 7',
+  [Type.CONSTIPATION]: 'Constipation',
+  [Type.NORMAL]: 'Normal',
+  [Type.DIARRHEA]: 'Diarrhea',
 };
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
