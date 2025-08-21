@@ -40,7 +40,11 @@ export default function BowelChart() {
     {
       title: 'Type of Bowel Movement',
       render: (value, record) => {
-        return <div> {BowelTypeLabels[record.type]}</div>;
+        return (
+          <div>
+            {BowelTypeLabels[record.type]}-{''} {record?.classification}
+          </div>
+        );
       },
     },
 

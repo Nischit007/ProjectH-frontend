@@ -16,7 +16,7 @@ import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdDeleteOutline, MdLogout } from 'react-icons/md';
 
-import { IoEyeOutline, IoSearchOutline } from 'react-icons/io5';
+import { IoEyeOutline, IoSearchOutline, IoTimeOutline } from 'react-icons/io5';
 import { GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
 
@@ -26,6 +26,8 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.TIME:
+      return IoTimeOutline;
     case AppIcon.SEARCH:
       return IoSearchOutline;
     case AppIcon.DOWN:

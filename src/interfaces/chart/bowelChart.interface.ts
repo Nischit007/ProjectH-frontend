@@ -11,13 +11,9 @@ export enum BowelContinenceStatus {
 }
 
 export enum Type {
-  TYPE_1 = 'type_1',
-  TYPE_2 = 'type_2',
-  TYPE_3 = 'type_3',
-  TYPE_4 = 'type_4',
-  TYPE_5 = 'type_5',
-  TYPE_6 = 'type_6',
-  TYPE_7 = 'type_7',
+  CONSTIPATION = 'Constipation',
+  NORMAL = 'Normal',
+  DIARRHEA='Diarrhea'
 }
 
 export enum Color {
@@ -60,6 +56,7 @@ export interface IBowel {
   bowel_opened_today: boolean;
   continence_status: BowelContinenceStatus;
   type: Type;
+  classification?:string;
   quantity: BowelQuantity;
   color: Color;
   odour: BowelOdour;
