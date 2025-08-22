@@ -65,7 +65,7 @@ const Forms: {
   {
     name: FormTypeLabel[FormType.ADMISSION_AND_INTAKE],
     key: FormType.ADMISSION_AND_INTAKE,
-    description: 'To capture resident preferences and personal background.',
+    description: 'To collect and centralize all essential personal, medical, and administrative information about a resident.',
   },
 ];
 
