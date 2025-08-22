@@ -7,16 +7,17 @@ import {
 } from 'react-icons/fa';
 import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaRegNoteSticky, FaFilePdf,FaFile } from 'react-icons/fa6';
+import { FaRegNoteSticky, FaFilePdf, FaFile } from 'react-icons/fa6';
 import { GrCircleAlert } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
-import { MdLogout } from 'react-icons/md';
+import { MdDeleteOutline, MdLogout } from 'react-icons/md';
+import { PiBrain } from "react-icons/pi";
 
-import { IoEyeOutline, IoSearchOutline } from 'react-icons/io5';
+import { IoEyeOutline, IoSearchOutline, IoTimeOutline } from 'react-icons/io5';
 import { GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
 
@@ -26,10 +27,14 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.TIME:
+      return IoTimeOutline;
     case AppIcon.SEARCH:
       return IoSearchOutline;
     case AppIcon.DOWN:
       return FaChevronDown;
+    case AppIcon.DELETE:
+      return MdDeleteOutline;
     case AppIcon.UP:
       return FaChevronUp;
     case AppIcon.FILE:
@@ -84,6 +89,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FaFileWord;
     case AppIcon.PROFILE:
       return FiUser;
+    case AppIcon.NEUROLOGICAL:
+      return PiBrain;  
     default:
       return AiFillAccountBook;
   }

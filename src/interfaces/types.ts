@@ -10,10 +10,12 @@ export enum AppIcon {
   SETTING = 'SETTING',
   CHAT = 'CHAT',
   MENU = 'MENU',
+  TIME = 'TIME',
   SEARCH = 'SEARCH',
   RIGHT = 'RIGHT',
   DOWN = 'DOWN',
   UP = 'UP',
+  DELETE = 'DELETE',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   ADD = 'ADD',
@@ -29,6 +31,7 @@ export enum AppIcon {
   WORD = 'WORD',
   FILE = 'FILE',
   PROFILE = 'PROFILE',
+  NEUROLOGICAL='NEUROLOGICAL'
 }
 
 export enum Colors {
@@ -54,6 +57,7 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
+  NEUROLOGICAL='neurological',
 }
 
 export enum FormType {
@@ -68,4 +72,5 @@ export enum FormType {
   BEHAVIOUR_SUPPORT_PLAN = 'BEHAVIOUR_SUPPORT_PLAN',
   SELF_ADMINISTRATION_OF_MEDICATION = 'SELF_ADMINISTRATION_OF_MEDICATION',
   ABOUT_ME_ASSESSMENT = 'ABOUT_ME_ASSESSMENT',
+  ADMISSION_AND_INTAKE = 'ADMISSION_AND_INTAKE',
 }

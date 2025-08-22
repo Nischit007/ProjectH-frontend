@@ -20,6 +20,11 @@ const Charts: {
     key: Chart.WOUND,
     icon: AppIcon.WOUND_CHART,
   },
+  {
+    name: 'Neurological Chart',
+    key: Chart.NEUROLOGICAL,
+    icon: AppIcon.NEUROLOGICAL,
+  },
 ];
 
 export default Charts;

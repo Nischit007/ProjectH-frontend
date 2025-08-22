@@ -15,6 +15,15 @@ import {
   ConsciousState,
   FormType,
   IncidentSeverityLevel,
+  RightEye,
+  LeftEye,
+  LeftArm,
+  RightArm,
+  RightLeg,
+  LeftLeg,
+  Speech,
+  Behavior,
+  DeliriumIndicators,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -77,13 +86,9 @@ export const BowelContinenceStatusLabels: Record<
 };
 
 export const BowelTypeLabels: Record<Type, string> = {
-  [Type.TYPE_1]: 'Type 1',
-  [Type.TYPE_2]: 'Type 2',
-  [Type.TYPE_3]: 'Type 3',
-  [Type.TYPE_4]: 'Type 4',
-  [Type.TYPE_5]: 'Type 5',
-  [Type.TYPE_6]: 'Type 6',
-  [Type.TYPE_7]: 'Type 7',
+  [Type.CONSTIPATION]: 'Constipation',
+  [Type.NORMAL]: 'Normal',
+  [Type.DIARRHEA]: 'Diarrhea',
 };
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
@@ -139,7 +144,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
   [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
   [FormType.BRADEN_SCALE]: 'Braden Scale',
-  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screening',
   [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
     'MNA (Mini Nutritional Assessment - Long Form)',
   [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',
@@ -150,6 +155,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
+  [FormType.ADMISSION_AND_INTAKE]: 'Admission and Intake Form',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
@@ -159,3 +165,68 @@ export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
     [IncidentSeverityLevel.NEAR_MISS]: 'Near Miss',
     [IncidentSeverityLevel.SEVERE]: 'Severe',
   };
+
+  export const RightEyeLabels: Record<RightEye, string> = {
+    [RightEye.NORMAL]: 'Normal',
+    [RightEye.SLOW]: 'Slow',
+    [RightEye.NO]: 'No',
+  };
+
+  export const LeftEyeLabels: Record<LeftEye, string> = {
+    [LeftEye.NORMAL]: 'Normal',
+    [LeftEye.SLOW]: 'Slow',
+    [LeftEye.NO]: 'No',
+  };
+
+  export const RightArmLabels: Record<RightArm, string> = {
+    [RightArm.NORMAL]: 'Normal',
+    [RightArm.BASELINE]: 'Baseline',
+    [RightArm.WEAK]: 'Weak',
+    [RightArm.NO]: 'No',
+  };
+
+  export const LeftArmLabels: Record<LeftArm, string> = {
+    [LeftArm.NORMAL]: 'Normal',
+    [LeftArm.BASELINE]: 'Baseline',
+    [LeftArm.WEAK]: 'Weak',
+    [LeftArm.NO]: 'No',
+  };
+
+  export const RightLegLabels: Record<RightLeg, string> = {
+    [RightLeg.NORMAL]: 'Normal',
+    [RightLeg.BASELINE]: 'Baseline',
+    [RightLeg.WEAK]: 'Weak',
+    [RightLeg.NO]: 'No',
+  };
+
+  export const LeftLegLabels: Record<LeftLeg, string> = {
+    [LeftLeg.NORMAL]: 'Normal',
+    [LeftLeg.BASELINE]: 'Baseline',
+    [LeftLeg.WEAK]: 'Weak',
+    [LeftLeg.NO]: 'No',
+  };
+
+  export const SpeechLabels: Record<Speech, string> = {
+    [Speech.CLEAR]: 'Clear',
+    [Speech.SLURRED]: 'Slurred',
+    [Speech.INCOHERENT]: 'Incoherent',
+    [Speech.NON_VERBAL]: 'Non-Verbal',
+  };
+
+  export const BehaviorLabels: Record<Behavior, string> = {
+    [Behavior.ALERT]: 'Alert',
+    [Behavior.DROWSY]: 'Drowsy',
+    [Behavior.AGITATED]: 'Agitated',
+    [Behavior.DISORIENTED]: 'Disoriented',
+    [Behavior.LETHARGIC]: 'Lethargic',
+    [Behavior.UNRESPONSIVE]: 'Unresponsive',
+  };
+
+  export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
+    [DeliriumIndicators.NONE]: 'None',
+    [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
+    [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
+    [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
+  };
+
+
