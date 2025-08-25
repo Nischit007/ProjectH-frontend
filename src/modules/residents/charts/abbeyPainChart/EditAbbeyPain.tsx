@@ -25,33 +25,38 @@ export default function EditAbbeyPain() {
         name="New Record"
       />
       {open && (
-        <MyModal onCancel={() => setOpen(false)} title="Add Abbey Pain Record">
-          <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium">
-              For measurement of pain in people with dementia or who cannot
-              verbalise. How to use scale: While observing the resident, score
-              questions 1 to 6
-            </p>
-            <Formik
-              onSubmit={onSubmit}
-              initialValues={AbbeyPainFormik.initialValues({})}
-              validationSchema={AbbeyPainFormik.validationSchema}
-            >
-              {({ values }) => (
-                <Form className="flex flex-col gap-4">
-                  <AbbeyPain
-                    vocalisation={values?.vocalisation}
-                    facial_expression={values?.facial_expression}
-                    body_language_change={values?.body_language_change}
-                    behavioural_change={values?.behavioural_change}
-                    physiological_change={values?.physiological_change}
-                    physical_change={values?.physical_change}
-                  />
-                  <FormSubmitButton discardButton={{ hide: true }} />
-                </Form>
-              )}
-            </Formik>
-          </div>
+        <MyModal
+          className="bg-gray-50"
+          onCancel={() => setOpen(false)}
+          title="Add Abbey Pain Record"
+        >
+          <Formik
+            onSubmit={onSubmit}
+            initialValues={AbbeyPainFormik.initialValues({})}
+            validationSchema={AbbeyPainFormik.validationSchema}
+          >
+            {({ values }) => (
+              <Form className="flex flex-col gap-4">
+                <div className="bg-gray-100 p-2">
+                  <p className="text-text-secondary text-xs">
+                    For measurement of pain in people with dementia or who
+                    cannot verbalise. How to use scale: While observing the
+                    resident, score questions 1 to 6
+                  </p>
+                </div>
+
+                <AbbeyPain
+                  vocalisation={values?.vocalisation}
+                  facial_expression={values?.facial_expression}
+                  body_language_change={values?.body_language_change}
+                  behavioural_change={values?.behavioural_change}
+                  physiological_change={values?.physiological_change}
+                  physical_change={values?.physical_change}
+                />
+                <FormSubmitButton discardButton={{ hide: true }} />
+              </Form>
+            )}
+          </Formik>
         </MyModal>
       )}
     </>
@@ -111,14 +116,14 @@ const AbbeyPain = memo(
 
     return (
       <div className="flex flex-col gap-4">
-        <InputFieldWrapper>
-          <MyInput
-            inputType="date"
-            name="date"
-            label="Date"
-            placeholder="Select date"
-          />
-        </InputFieldWrapper>
+        <MyInput
+          inputType="date"
+          name="date"
+          label="Date and Time"
+          showTime
+          isRequired
+          placeholder="Select date"
+        />
 
         {AbbeyPainFields?.map((values, key) => {
           return (
