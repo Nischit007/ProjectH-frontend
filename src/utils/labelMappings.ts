@@ -15,6 +15,7 @@ import {
   ConsciousState,
   FormType,
   IncidentSeverityLevel,
+  TypeOfPain,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -155,4 +156,11 @@ export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
     [IncidentSeverityLevel.MODERATE]: 'Moderate',
     [IncidentSeverityLevel.NEAR_MISS]: 'Near Miss',
     [IncidentSeverityLevel.SEVERE]: 'Severe',
+  };
+
+  export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
+    [TypeOfPain.CHRONIC]: 'Chronic',
+    [TypeOfPain.ACUTE]: 'Acute',
+    [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
+
   };
