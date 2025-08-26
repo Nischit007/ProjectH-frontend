@@ -63,6 +63,27 @@ export enum RightEye {
     HALLUCINATIONS= 'hallucinations',
   }
 
+  export enum RightEyeSize { 
+    ONE = 'one',
+    TWO  = 'two ',
+    THREE='three',
+    FOUR= 'four',
+    FIVE='five',
+    SIX ='six',
+    SEVEN='seven'
+  }
+
+  export enum LeftEyeSize { 
+    ONE = 'one',
+    TWO  = 'two ',
+    THREE='three',
+    FOUR= 'four',
+    FIVE='five',
+    SIX ='six',
+    SEVEN='seven'
+  }
+
+
 
 export interface NeurologicalChart {
   date: Date;
@@ -70,9 +91,10 @@ export interface NeurologicalChart {
   verbal_response: 0 | 1 | 2 | 3 | 4 | 5;
   motor_response: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   total: number;
-  eye: number;
-  right_eye: RightEye;
-  left_eye : LeftEye;
+  right_eye_size: RightEyeSize;
+  left_eye_size: LeftEyeSize;
+  right_eye_reaction: RightEye;
+  left_eye_reaction : LeftEye;
   right_arm: RightArm;
   left_arm: LeftArm;
   right_leg: RightLeg;

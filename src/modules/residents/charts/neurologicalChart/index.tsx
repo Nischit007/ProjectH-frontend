@@ -63,23 +63,29 @@ export default function Neurological() {
     },
 
     {
-      title: 'Eye Size',
+      title: 'Right Eye Size',
       render: (value, record) => {
-        return <div> {record?.eye}</div>;
+        return <div> {record?.right_eye_size}</div>;
+      },
+    },
+    {
+      title: 'Left Eye Size',
+      render: (value, record) => {
+        return <div> {record?.left_eye_size}</div>;
       },
     },
 
     {
       title: 'Right Eye',
       render: (value, record) => {
-        return <div> {RightEyeLabels[record?.right_eye]}</div>;
+        return <div> {RightEyeLabels[record?.right_eye_reaction]}</div>;
       },
     },
 
     {
       title: 'Left Eye',
       render: (value, record) => {
-        return <div> {LeftEyeLabels[record?.left_eye]}</div>;
+        return <div> {LeftEyeLabels[record?.left_eye_reaction]}</div>;
       },
     },
 

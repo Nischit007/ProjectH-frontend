@@ -1,4 +1,4 @@
-import { Behavior, DeliriumIndicators, LeftArm, LeftEye, LeftLeg, RightArm, RightEye, RightLeg, Speech, type NeurologicalChart } from "@/interfaces";
+import { Behavior, DeliriumIndicators, LeftArm, LeftEye, LeftEyeSize, LeftLeg, RightArm, RightEye, RightEyeSize, RightLeg, Speech, type NeurologicalChart } from "@/interfaces";
 
 
 
@@ -9,9 +9,10 @@ export const neurological: NeurologicalChart[] = [
         verbal_response: 5,
         motor_response: 6,
         total: 15,
-        eye: 4,
-        right_eye: RightEye.NORMAL,
-        left_eye: LeftEye.NORMAL,
+        right_eye_size: RightEyeSize.THREE,
+        left_eye_size: LeftEyeSize.SIX,
+        right_eye_reaction: RightEye.NORMAL,
+        left_eye_reaction: LeftEye.NORMAL,
         right_arm: RightArm.NORMAL,
         left_arm: LeftArm.NORMAL,
         right_leg: RightLeg.NORMAL,
@@ -31,9 +32,10 @@ export const neurological: NeurologicalChart[] = [
         verbal_response: 3,
         motor_response: 4,
         total: 10,
-        eye: 3,
-        right_eye: RightEye.SLOW,
-        left_eye: LeftEye.SLOW,
+        right_eye_size: RightEyeSize.THREE,
+        left_eye_size: LeftEyeSize.SIX,
+        right_eye_reaction: RightEye.SLOW,
+        left_eye_reaction: LeftEye.SLOW,
         right_arm: RightArm.WEAK,
         left_arm: LeftArm.BASELINE,
         right_leg: RightLeg.BASELINE,
@@ -41,28 +43,6 @@ export const neurological: NeurologicalChart[] = [
         speech: Speech.SLURRED,
         behavior: Behavior.DROWSY,
         delirium_indicators: DeliriumIndicators.FLUCTUATING_ATTENTION,
-        notes: 'Neurological chart is done',
-        user: {
-            full_name:'Chis Hemsworth',
-            designation:'Registered Nurse',
-          },
-      },
-      {
-        date: new Date('2023-10-03T14:15:00'),
-        eye_opening: 1,
-        verbal_response: 2,
-        motor_response: 3,
-        total: 6,
-        eye: 1,
-        right_eye: RightEye.NO,
-        left_eye: LeftEye.SLOW,
-        right_arm: RightArm.NO,
-        left_arm: LeftArm.WEAK,
-        right_leg: RightLeg.NO,
-        left_leg: LeftLeg.BASELINE,
-        speech: Speech.INCOHERENT,
-        behavior: Behavior.AGITATED,
-        delirium_indicators: DeliriumIndicators.ALTERED_PERCEPTION,
         notes: 'Neurological chart is done',
         user: {
             full_name:'Chis Hemsworth',
