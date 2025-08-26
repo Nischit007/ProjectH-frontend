@@ -1,3 +1,4 @@
+import type { IResident } from '@/interfaces';
 import dayjs from 'dayjs';
 
 export function dateFormatter(
@@ -14,4 +15,8 @@ export function dateFormatter(
 
 export function calculateAge(date?: Date) {
   return dayjs().diff(date, 'year');
+}
+
+export function getResidentNameWithTitle(resident: Partial<IResident>) {
+  return `${resident?.title || ''} ${resident?.full_name}`?.trim();
 }

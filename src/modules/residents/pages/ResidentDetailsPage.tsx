@@ -4,7 +4,12 @@ import { useRouting } from '@/hooks';
 import type { IResident, Params } from '@/interfaces';
 import { residents } from '@/utils/mock/residentData';
 import { EntityImage, MyTab, MyTag, PageLayout } from '@/components';
-import { calculateAge, dateFormatter, getResidentStatusOptions } from '@/utils';
+import {
+  calculateAge,
+  dateFormatter,
+  getResidentNameWithTitle,
+  getResidentStatusOptions,
+} from '@/utils';
 
 export default function EditResidentPage() {
   const { id } = useParams<Params>();
@@ -81,7 +86,9 @@ function ResidentProfle({ resident }: { resident: IResident }) {
       />
       <div className="flex flex-1 flex-col gap-1">
         <div className="flex items-center justify-between">
-          <span className="text-base font-medium">{resident?.full_name}</span>
+          <span className="text-base font-medium">
+            {getResidentNameWithTitle(resident)}
+          </span>
           <MyTag
             size="small"
             options={getResidentStatusOptions()}
