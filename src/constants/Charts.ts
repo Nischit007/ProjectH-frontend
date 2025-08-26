@@ -20,6 +20,12 @@ const Charts: {
     key: Chart.WOUND,
     icon: AppIcon.WOUND_CHART,
   },
+  {
+    name: 'Abbey Pain Scale',
+    key: Chart.ABBEY,
+    icon: AppIcon.WOUND_CHART,
+  },
+
 ];
 
 export default Charts;
