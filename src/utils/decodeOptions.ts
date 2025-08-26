@@ -1,9 +1,11 @@
 import {
   Colors,
   ResidentStatusEnum,
+  TaskStatus,
   type IResident,
   type ISelectOption,
 } from '@/interfaces';
+import { TaskColors } from './helpers';
 
 export const decodeResidentOptions = (
   options: IResident[]
@@ -40,6 +42,26 @@ export const getResidentStatusOptions = (): ISelectOption[] => {
       label: 'Social Leave',
       value: ResidentStatusEnum.SOCIAL_LEAVE,
       color: Colors.RED,
+    },
+  ];
+};
+
+export const getTaskStatusOptions = () => {
+  return [
+    {
+      label: 'InProgress',
+      value: TaskStatus.INPROGRESS,
+      color: TaskColors[TaskStatus.INPROGRESS],
+    },
+    {
+      label: 'Upcoming',
+      value: TaskStatus.UPCOMING,
+      color: TaskColors[TaskStatus.UPCOMING],
+    },
+    {
+      label: 'Overdew',
+      value: TaskStatus.OVERDEW,
+      color: TaskColors[TaskStatus.OVERDEW],
     },
   ];
 };

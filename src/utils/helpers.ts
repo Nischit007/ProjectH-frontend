@@ -1,4 +1,4 @@
-import type { IResident } from '@/interfaces';
+import { Colors, TaskStatus, type IResident } from '@/interfaces';
 import dayjs from 'dayjs';
 
 export function dateFormatter(
@@ -20,3 +20,9 @@ export function calculateAge(date?: Date) {
 export function getResidentNameWithTitle(resident: Partial<IResident>) {
   return `${resident?.title || ''} ${resident?.full_name}`?.trim();
 }
+
+export const TaskColors: Record<TaskStatus, Colors> = {
+  [TaskStatus.INPROGRESS]: Colors.PURPLE,
+  [TaskStatus.UPCOMING]: Colors.AMBER,
+  [TaskStatus.OVERDEW]: Colors.YELLOW,
+};
