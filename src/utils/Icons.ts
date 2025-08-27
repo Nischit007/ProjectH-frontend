@@ -1,4 +1,4 @@
-import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
+import { AiFillAccountBook } from 'react-icons/ai';
 import {
   FaChromecast,
   FaChevronDown,
@@ -16,9 +16,16 @@ import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdDeleteOutline, MdLogout } from 'react-icons/md';
 
-import { IoEyeOutline, IoSearchOutline, IoTimeOutline } from 'react-icons/io5';
+import {
+  IoClose,
+  IoEyeOutline,
+  IoSearchOutline,
+  IoTimeOutline,
+  IoAddOutline,
+} from 'react-icons/io5';
 import { GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
+import { FaCheck } from 'react-icons/fa';
 
 import { AppIcon } from '@/interfaces';
 
@@ -26,8 +33,12 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.CLOSE:
+      return IoClose;
     case AppIcon.EDIT:
       return FiEdit3;
+    case AppIcon.SUCCESS:
+      return FaCheck;
     case AppIcon.TIMELINE:
       return GrTime;
     case AppIcon.TIME:
@@ -49,7 +60,7 @@ export function getIconsHandler(icon?: AppIcon) {
     case AppIcon.EYE:
       return IoEyeOutline;
     case AppIcon.ADD:
-      return AiOutlinePlus;
+      return IoAddOutline;
     case AppIcon.RIGHT:
       return HiArrowSmallRight;
     case AppIcon.HORIZONTAL_DOT:
