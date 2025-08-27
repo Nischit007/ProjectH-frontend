@@ -16,12 +16,8 @@ import EditNeurological from './EditNeurological';
 import {
   BehaviorLabels,
   DeliriumIndicatorsLabels,
-  LeftArmLabels,
-  LeftEyeLabels,
-  LeftLegLabels,
-  RightArmLabels,
-  RightEyeLabels,
-  RightLegLabels,
+  EyeReactionLabel,
+  StrengthLabel,
   SpeechLabels,
 } from '@/utils';
 
@@ -63,51 +59,57 @@ export default function Neurological() {
     },
 
     {
-      title: 'Eye Size',
+      title: 'Right Eye Size',
       render: (value, record) => {
-        return <div> {record?.eye}</div>;
+        return <div> {record?.right_eye_size}mm</div>;
+      },
+    },
+    {
+      title: 'Left Eye Size',
+      render: (value, record) => {
+        return <div> {record?.left_eye_size}mm</div>;
       },
     },
 
     {
       title: 'Right Eye',
       render: (value, record) => {
-        return <div> {RightEyeLabels[record?.right_eye]}</div>;
+        return <div> {EyeReactionLabel[record?.right_eye_reaction]}</div>;
       },
     },
 
     {
       title: 'Left Eye',
       render: (value, record) => {
-        return <div> {LeftEyeLabels[record?.left_eye]}</div>;
+        return <div> {EyeReactionLabel[record?.left_eye_reaction]}</div>;
       },
     },
 
     {
       title: 'Right Arm',
       render: (value, record) => {
-        return <div> {RightArmLabels[record?.right_arm]}</div>;
+        return <div> {StrengthLabel[record?.right_arm]}</div>;
       },
     },
 
     {
       title: 'Left Arm',
       render: (value, record) => {
-        return <div>{LeftArmLabels[record?.left_arm]}</div>;
+        return <div>{StrengthLabel[record?.left_arm]}</div>;
       },
     },
 
     {
       title: 'Right Leg',
       render: (value, record) => {
-        return <div>{RightLegLabels[record?.right_leg]}</div>;
+        return <div>{StrengthLabel[record?.right_leg]}</div>;
       },
     },
 
     {
       title: 'Left Leg',
       render: (value, record) => {
-        return <div>{LeftLegLabels[record?.left_leg]}</div>;
+        return <div>{StrengthLabel[record?.left_leg]}</div>;
       },
     },
 

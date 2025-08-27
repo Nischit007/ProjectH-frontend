@@ -15,12 +15,8 @@ import {
   ConsciousState,
   FormType,
   IncidentSeverityLevel,
-  RightEye,
-  LeftEye,
-  LeftArm,
-  RightArm,
-  RightLeg,
-  LeftLeg,
+  EyeReaction,
+  Strength,
   Speech,
   Behavior,
   DeliriumIndicators,
@@ -166,67 +162,38 @@ export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
     [IncidentSeverityLevel.SEVERE]: 'Severe',
   };
 
-  export const RightEyeLabels: Record<RightEye, string> = {
-    [RightEye.NORMAL]: 'Normal',
-    [RightEye.SLOW]: 'Slow',
-    [RightEye.NO]: 'No',
-  };
+export const EyeReactionLabel: Record<EyeReaction, string> = {
+  [EyeReaction.NORMAL]: 'Normal',
+  [EyeReaction.SLOW]: 'Slow',
+  [EyeReaction.NO]: 'No',
+};
 
-  export const LeftEyeLabels: Record<LeftEye, string> = {
-    [LeftEye.NORMAL]: 'Normal',
-    [LeftEye.SLOW]: 'Slow',
-    [LeftEye.NO]: 'No',
-  };
+export const StrengthLabel: Record<Strength, string> = {
+  [Strength.NORMAL]: 'Normal',
+  [Strength.BASELINE]: 'Baseline',
+  [Strength.WEAK]: 'Weak',
+  [Strength.NO]: 'No',
+};
 
-  export const RightArmLabels: Record<RightArm, string> = {
-    [RightArm.NORMAL]: 'Normal',
-    [RightArm.BASELINE]: 'Baseline',
-    [RightArm.WEAK]: 'Weak',
-    [RightArm.NO]: 'No',
-  };
+export const SpeechLabels: Record<Speech, string> = {
+  [Speech.CLEAR]: 'Clear',
+  [Speech.SLURRED]: 'Slurred',
+  [Speech.INCOHERENT]: 'Incoherent',
+  [Speech.NON_VERBAL]: 'Non-Verbal',
+};
 
-  export const LeftArmLabels: Record<LeftArm, string> = {
-    [LeftArm.NORMAL]: 'Normal',
-    [LeftArm.BASELINE]: 'Baseline',
-    [LeftArm.WEAK]: 'Weak',
-    [LeftArm.NO]: 'No',
-  };
+export const BehaviorLabels: Record<Behavior, string> = {
+  [Behavior.ALERT]: 'Alert',
+  [Behavior.DROWSY]: 'Drowsy',
+  [Behavior.AGITATED]: 'Agitated',
+  [Behavior.DISORIENTED]: 'Disoriented',
+  [Behavior.LETHARGIC]: 'Lethargic',
+  [Behavior.UNRESPONSIVE]: 'Unresponsive',
+};
 
-  export const RightLegLabels: Record<RightLeg, string> = {
-    [RightLeg.NORMAL]: 'Normal',
-    [RightLeg.BASELINE]: 'Baseline',
-    [RightLeg.WEAK]: 'Weak',
-    [RightLeg.NO]: 'No',
-  };
-
-  export const LeftLegLabels: Record<LeftLeg, string> = {
-    [LeftLeg.NORMAL]: 'Normal',
-    [LeftLeg.BASELINE]: 'Baseline',
-    [LeftLeg.WEAK]: 'Weak',
-    [LeftLeg.NO]: 'No',
-  };
-
-  export const SpeechLabels: Record<Speech, string> = {
-    [Speech.CLEAR]: 'Clear',
-    [Speech.SLURRED]: 'Slurred',
-    [Speech.INCOHERENT]: 'Incoherent',
-    [Speech.NON_VERBAL]: 'Non-Verbal',
-  };
-
-  export const BehaviorLabels: Record<Behavior, string> = {
-    [Behavior.ALERT]: 'Alert',
-    [Behavior.DROWSY]: 'Drowsy',
-    [Behavior.AGITATED]: 'Agitated',
-    [Behavior.DISORIENTED]: 'Disoriented',
-    [Behavior.LETHARGIC]: 'Lethargic',
-    [Behavior.UNRESPONSIVE]: 'Unresponsive',
-  };
-
-  export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
-    [DeliriumIndicators.NONE]: 'None',
-    [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
-    [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
-    [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
-  };
-
-
+export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
+  [DeliriumIndicators.NONE]: 'None',
+  [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
+  [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
+  [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
+};
