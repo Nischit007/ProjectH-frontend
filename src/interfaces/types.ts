@@ -58,6 +58,7 @@ export enum Chart {
   WOUND = 'wound',
   ABBEY='abbey',
   NEUROLOGICAL='neurological',
+  FLUID_INTAKE='fluid_intake',
 }
 
 export enum FormType {

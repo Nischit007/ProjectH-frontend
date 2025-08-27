@@ -25,6 +25,11 @@ const Charts: {
     key: Chart.ABBEY,
     icon: AppIcon.WOUND_CHART,
   },
+  {
+    name: 'Fluid Intake',
+    key: Chart.FLUID_INTAKE,
+    icon: AppIcon.WOUND_CHART,
+  },
 
 ];
 
