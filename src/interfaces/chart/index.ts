@@ -4,3 +4,4 @@ export * from './woundChart.interface';
 export * from './neurologicalChart.interface';
 export * from './abbeyPainChart.interface';
 export * from './fluidBalance.interface';
+export * from './foodFluidChart.interface';
