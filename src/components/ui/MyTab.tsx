@@ -10,6 +10,7 @@ interface MyTabProps {
   control?: 'state' | 'routing';
   size?: TabsProps['size'];
   isFullWidth?: boolean;
+  tabPosition?: TabsProps['tabPosition'];
 }
 function MyTab({
   activeTab,
@@ -19,12 +20,14 @@ function MyTab({
   control = 'state',
   size,
   isFullWidth,
+  tabPosition,
 }: MyTabProps) {
   const navigate = useNavigate();
   return (
     <Tabs
       size={size || 'large'}
       type={'line'}
+      tabPosition={tabPosition || 'top'}
       tabBarExtraContent={tabBarExtraContent}
       activeKey={activeTab}
       className={isFullWidth ? 'full-width-tabs' : 'auto-width-tabs'}

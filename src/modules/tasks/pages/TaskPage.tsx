@@ -13,14 +13,8 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import {
-  AppIcon,
-  type ITableColumns,
-  Colors,
-  type ITask,
-  TaskStatus,
-} from '@/interfaces';
-import { getIconsHandler } from '@/utils';
+import { AppIcon, type ITableColumns, type ITask } from '@/interfaces';
+import { getIconsHandler, getTaskStatusOptions } from '@/utils';
 
 export default function TaskPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
@@ -68,26 +62,7 @@ export default function TaskPage() {
       title: 'Status',
       render: (value, record) => {
         return (
-          <MyTag
-            value={record?.status}
-            options={[
-              {
-                label: 'InProgress',
-                value: TaskStatus.INPROGRESS,
-                color: Colors.PURPLE,
-              },
-              {
-                label: 'Upcoming',
-                value: TaskStatus.UPCOMING,
-                color: Colors.AMBER,
-              },
-              {
-                label: 'Overdew',
-                value: TaskStatus.OVERDEW,
-                color: Colors.YELLOW,
-              },
-            ]}
-          />
+          <MyTag value={record?.status} options={getTaskStatusOptions()} />
         );
       },
     },

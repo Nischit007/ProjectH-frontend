@@ -24,31 +24,40 @@ export default function ChartTab() {
         return <VitalSign />;
       case Chart.WOUND:
         return <WoundChart />;
-      case Chart.NEUROLOGICAL:
-        return <NeurologicalChart />;
+      case Chart.FLUID_INTAKE:
+        return <></>;
+      case Chart.FOOD_FLUIDS:
+        return <></>;
       case Chart.ABBEY:
         return <AbbeyPain />;
+      case Chart.NEUROLOGICAL:
+        return <NeurologicalChart />;
       case Chart.FLUID_BALANCE:
         return <FluidBalanceChart />;
+      default:
+        return <></>;
     }
   })();
 
   return (
-    <div className="hide-scrollbar flex h-full flex-col overflow-scroll">
-      <MyTab
-        size="middle"
-        setActiveTab={(active: any) => setChart(active)}
-        activeTab={activeChart}
-        tabs={Charts.map((e) => {
-          const Icon = getIconsHandler(e?.icon);
-          return {
-            key: e?.key,
-            label: e?.name,
-            icon: <Icon />,
-          };
-        })}
-      />
-      {ActiveChart}
+    <div className="hide-scrollbar grid h-full grid-cols-[220px_1fr] gap-2 overflow-scroll">
+      <div className="hide-scrollbar h-full overflow-y-scroll bg-white">
+        <MyTab
+          tabPosition="left"
+          size="middle"
+          setActiveTab={(active: any) => setChart(active)}
+          activeTab={activeChart}
+          tabs={Charts.map((e) => {
+            const Icon = getIconsHandler(e?.icon);
+            return {
+              key: e?.key,
+              label: e?.name,
+              icon: <Icon />,
+            };
+          })}
+        />
+      </div>
+      <div className="hide-scrollbar overflow-scroll">{ActiveChart}</div>
     </div>
   );
 }
