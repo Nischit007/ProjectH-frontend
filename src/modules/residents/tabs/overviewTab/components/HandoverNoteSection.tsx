@@ -5,7 +5,7 @@ import { dateFormatter } from '@/utils';
 export default function HandoverNoteSection() {
   return (
     <div className="overflow-hidden rounded-md bg-white">
-      <div className="border-layout-border flex items-center justify-between border-b p-3">
+      <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
         <span className="text-sm font-medium">Hand Over Notes</span>
         <div className="flex items-center gap-2">
           <MyButton

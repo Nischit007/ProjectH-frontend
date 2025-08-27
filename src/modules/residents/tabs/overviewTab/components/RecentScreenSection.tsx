@@ -115,7 +115,7 @@ export default function RecentScreenSection() {
   ];
   return (
     <div className="overflow-hidden rounded-md bg-white">
-      <div className="border-layout-border flex items-center justify-between border-b p-3">
+      <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
         <span className="text-sm font-medium">Recent Screen</span>
       </div>
       <div className="border-layout-border m-3 max-h-[40vh] overflow-y-scroll">

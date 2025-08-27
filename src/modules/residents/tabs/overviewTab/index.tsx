@@ -10,19 +10,19 @@ import {
 
 export default function OverviewTab() {
   return (
-    <div className="grid h-full grid-cols-[400px_auto] gap-4">
+    <div className="hide-scrollbar grid h-full grid-cols-[400px_auto] gap-4 overflow-scroll">
       {/* information section */}
       <ResidentInformationSection />
-      <div className="grid grid-cols-2 gap-4">
+      <div className="hide-scrollbar grid grid-cols-2 gap-4 overflow-scroll">
         <div className="flex flex-col gap-4">
           <AboutSection />
+          <AlertSection />
           <RecentScreenSection />
-          <TaskSection />
         </div>
         <div className="flex flex-col gap-4">
           <HandoverNoteSection />
-          <AlertSection />
           <ChartSection />
+          <TaskSection />
         </div>
       </div>
     </div>

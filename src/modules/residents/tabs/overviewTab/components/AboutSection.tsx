@@ -136,7 +136,7 @@ export default function AboutSection() {
   };
   return (
     <div className="overflow-hidden rounded-md bg-white">
-      <div className="border-layout-border flex items-center justify-between border-b p-3 py-2">
+      <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3 py-2">
         <span className="text-sm font-medium">About Resident</span>
         <MoreOptionMenu
           varient="text"

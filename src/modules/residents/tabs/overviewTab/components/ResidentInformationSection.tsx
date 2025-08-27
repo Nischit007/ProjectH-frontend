@@ -97,10 +97,10 @@ export default function ResdientInformationSection() {
     ],
   };
   return (
-    <div className="flex h-full flex-col gap-4 rounded-md bg-white p-2">
+    <div className="hide-scrollbar flex h-full flex-col gap-4 overflow-scroll rounded-md bg-white p-2">
       {/* Resident Information */}
-      <div className="border-layout-border overflow-hidden rounded-md border">
-        <div className="border-layout-border flex items-center justify-between border-b bg-gray-100 p-3 py-2">
+      <div className="border-layout-border rounded-md border">
+        <div className="border-layout-border flex h-[50px] items-center justify-between border-b bg-gray-100 p-3 py-2">
           <span className="text-sm font-medium">Resident Info</span>
           <MoreOptionMenu
             varient="text"
@@ -159,8 +159,8 @@ export default function ResdientInformationSection() {
       </div>
 
       {/* Medical Information */}
-      <div className="border-layout-border overflow-hidden rounded-md border">
-        <div className="border-layout-border flex items-center justify-between border-b bg-gray-50 p-3 py-2">
+      <div className="border-layout-border rounded-md border">
+        <div className="border-layout-border flex h-[50px] items-center justify-between border-b bg-gray-50 p-3 py-2">
           <span className="text-sm font-medium">Medical History</span>
           <MoreOptionMenu
             size="small"

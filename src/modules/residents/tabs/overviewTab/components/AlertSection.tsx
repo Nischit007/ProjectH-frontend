@@ -59,14 +59,16 @@ export default function AlertSection() {
     },
   ];
   return (
-    <div className="overflow-hidden rounded-md bg-white">
-      <div className="border-layout-border flex items-center justify-between border-b p-3">
+    <div className="overflow-scroll rounded-md bg-white">
+      <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
         <span className="text-sm font-medium">Alerts</span>
       </div>
-      <div className="flex flex-col gap-1 p-3">
-        {alertsData?.map((e, key) => {
-          return <AlertCard data={e} key={key} />;
-        })}
+      <div className="h-[150px] overflow-y-scroll">
+        <div className="flex flex-col gap-1 p-3">
+          {alertsData?.map((e, key) => {
+            return <AlertCard data={e} key={key} />;
+          })}
+        </div>
       </div>
     </div>
   );
