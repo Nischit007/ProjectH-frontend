@@ -22,7 +22,7 @@ export default function FluidBalanceChart() {
       render: (value, record) => {
         return record.fluid_intake.map((intake, index) => (
           <div key={index}>
-            <DateFormatter date={intake.time} showTime />
+            <DateFormatter hideDate date={intake.time} showTime />
           </div>
         ));
       },
@@ -56,7 +56,7 @@ export default function FluidBalanceChart() {
       render: (value, record) => {
         return record.fluid_output.map((output, index) => (
           <div key={index}>
-            <DateFormatter date={output.time} showTime />
+            <DateFormatter hideDate date={output.time} showTime />
           </div>
         ));
       },
