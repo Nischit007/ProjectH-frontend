@@ -5,6 +5,8 @@ export enum AppIcon {
   RESIDENT = 'RESIDENT',
   NOTE = 'NOTE',
   TASK = 'TASK',
+  EDIT = 'EDIT',
+  TIMELINE = 'TIMELINE',
   DOCUMENT = 'DOCUMENT',
   KNOWLEDGE_BASE = 'KNOWLEDGE_BASE',
   SETTING = 'SETTING',
@@ -56,8 +58,8 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
-  ABBEY='abbey',
-  NEUROLOGICAL='neurological',
+  ABBEY = 'abbey',
+  NEUROLOGICAL = 'neurological',
 }
 
 export enum FormType {

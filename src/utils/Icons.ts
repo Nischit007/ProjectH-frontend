@@ -5,10 +5,10 @@ import {
   FaChevronUp,
   FaFileWord,
 } from 'react-icons/fa';
-import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
+import { FiMonitor, FiAlertTriangle, FiUser, FiEdit3 } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import { FaRegNoteSticky, FaFilePdf, FaFile } from 'react-icons/fa6';
-import { GrCircleAlert } from 'react-icons/gr';
+import { GrCircleAlert, GrTime } from 'react-icons/gr';
 import { TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
@@ -26,6 +26,10 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.EDIT:
+      return FiEdit3;
+    case AppIcon.TIMELINE:
+      return GrTime;
     case AppIcon.TIME:
       return IoTimeOutline;
     case AppIcon.SEARCH:

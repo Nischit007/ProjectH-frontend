@@ -5,6 +5,7 @@ import {
   ResidentInformationSection,
   RecentScreenSection,
   TaskSection,
+  AlertSection,
 } from './components';
 
 export default function OverviewTab() {
@@ -18,8 +19,9 @@ export default function OverviewTab() {
           <RecentScreenSection />
           <TaskSection />
         </div>
-        <div>
+        <div className="flex flex-col gap-4">
           <HandoverNoteSection />
+          <AlertSection />
           <ChartSection />
         </div>
       </div>
