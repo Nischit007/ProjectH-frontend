@@ -15,6 +15,7 @@ import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdDeleteOutline, MdLogout } from 'react-icons/md';
+import { PiBrain } from "react-icons/pi";
 
 import {
   IoClose,
@@ -103,6 +104,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FaFileWord;
     case AppIcon.PROFILE:
       return FiUser;
+    case AppIcon.NEUROLOGICAL:
+      return PiBrain;  
     default:
       return AiFillAccountBook;
   }

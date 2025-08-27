@@ -21,6 +21,11 @@ const Charts: {
     icon: AppIcon.WOUND_CHART,
   },
   {
+    name: 'Neurological Chart',
+    key: Chart.NEUROLOGICAL,
+    icon: AppIcon.NEUROLOGICAL,
+  },
+  {
     name: 'Abbey Pain Scale',
     key: Chart.ABBEY,
     icon: AppIcon.WOUND_CHART,
