@@ -8,6 +8,12 @@ import {
 import { AppIcon, type IFoodFluid, type ITableColumns } from '@/interfaces';
 import { foodFluidRecords } from '@/utils/mock/foodFluidData';
 import EditFoodFluid from './EditFoodFluid';
+import {
+  AmountItemLabels,
+  BreakfastFoodItemLabels,
+  LunchDinnerItemLabels,
+  TeaItemLabels,
+} from '@/utils';
 
 export default function FoodFluidChart() {
   const TableColum: ITableColumns<IFoodFluid>[] = [
@@ -22,8 +28,9 @@ export default function FoodFluidChart() {
       title: 'Breakfast',
       render: (value, record) => {
         return record.breakfast.map((food, index) => (
-          <span key={index}>
-            {food.food_item}({food.amount})
+          <span key={index} className="whitespace-nowrap">
+            {BreakfastFoodItemLabels[food.food_item]}-
+            {AmountItemLabels[food.amount]}
           </span>
         ));
       },
@@ -33,8 +40,8 @@ export default function FoodFluidChart() {
       title: 'Morning Tea',
       render: (value, record) => {
         return record.morning_tea.map((food, index) => (
-          <div key={index}>
-            {food.food_item}-{food.amount}
+          <div key={index} className="whitespace-nowrap">
+            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
           </div>
         ));
       },
@@ -44,8 +51,9 @@ export default function FoodFluidChart() {
       title: 'Lunch',
       render: (value, record) => {
         return record.lunch.map((food, index) => (
-          <div key={index}>
-            {food.food_item}-{food.amount}
+          <div key={index} className="whitespace-nowrap">
+            {LunchDinnerItemLabels[food.food_item]}-
+            {AmountItemLabels[food.amount]}
           </div>
         ));
       },
@@ -55,8 +63,8 @@ export default function FoodFluidChart() {
       title: 'Afternoon Tea',
       render: (value, record) => {
         return record.afternoon_tea.map((food, index) => (
-          <div key={index}>
-            {food.food_item}-{food.amount}
+          <div key={index} className="whitespace-nowrap">
+            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
           </div>
         ));
       },
@@ -66,8 +74,9 @@ export default function FoodFluidChart() {
       title: 'Dinner',
       render: (value, record) => {
         return record.dinner.map((food, index) => (
-          <div key={index}>
-            {food.food_item}-{food.amount}
+          <div key={index} className="whitespace-nowrap">
+            {LunchDinnerItemLabels[food.food_item]}-
+            {AmountItemLabels[food.amount]}
           </div>
         ));
       },
@@ -77,8 +86,8 @@ export default function FoodFluidChart() {
       title: 'Supper',
       render: (value, record) => {
         return record.supper.map((food, index) => (
-          <div key={index}>
-            {food.food_item}-{food.amount}
+          <div key={index} className="whitespace-nowrap">
+            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
           </div>
         ));
       },

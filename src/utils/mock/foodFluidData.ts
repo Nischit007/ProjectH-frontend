@@ -10,11 +10,6 @@ export const foodFluidRecords: IFoodFluid[] = [
           amount: Amount.ONE,
           comment: 'Added honey',
         },
-        {
-          food_item: BreakfastItem.CEREAL,
-          amount: Amount.ONE,
-          comment: 'Added honey',
-        },
       ],
       morning_tea: [
         {
