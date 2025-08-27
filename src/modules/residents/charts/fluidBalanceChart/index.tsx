@@ -1,104 +1,57 @@
+import { DateFormatter, MoreOptionMenu, MyButton, MyTable } from '@/components';
 import {
-  DateFormatter,
-  EntityCard,
-  MoreOptionMenu,
-  MyButton,
-  MyTable,
-} from '@/components';
-import { AppIcon, type IFluidBalance, type ITableColumns } from '@/interfaces';
-import { fluidBalance } from '@/utils/mock/fluidBalanceData';
+  AppIcon,
+  type IFluidBalanceList,
+  type ITableColumns,
+} from '@/interfaces';
+import { fluidBalanceList } from '@/utils/mock/fluidBalanceData';
 import EditFluidBalance from './EditFluidBalance';
 
 export default function FluidBalanceChart() {
-  const TableColum: ITableColumns<IFluidBalance>[] = [
+  const TableColum: ITableColumns<IFluidBalanceList>[] = [
     {
       title: 'Date',
       render: (value, record) => {
-        return <DateFormatter date={record?.date} showTime />;
+        return <DateFormatter date={record?.date} />;
       },
     },
     {
-      title: 'Intake Time',
-      render: (value, record) => {
-        return record.fluid_intake.map((intake, index) => (
-          <div key={index}>
-            <DateFormatter hideDate date={intake.time} showTime />
-          </div>
-        ));
-      },
-    },
-    {
-      title: 'Intake Type',
-      render: (value, record) => {
-        return record.fluid_intake.map((intake, index) => (
-          <div key={index}>{intake.intake_type.join(', ')}</div>
-        ));
-      },
-    },
-    {
-      title: 'Intake Amount',
-      render: (value, record) => {
-        return record.fluid_intake.map((intake, index) => (
-          <div key={index}>{intake.amount} ml</div>
-        ));
-      },
-    },
-    {
-      title: 'Intake Comment',
-      render: (value, record) => {
-        return record.fluid_intake.map((intake, index) => (
-          <div key={index}>{intake.comment}</div>
-        ));
-      },
-    },
-    {
-      title: 'Output Time',
-      render: (value, record) => {
-        return record.fluid_output.map((output, index) => (
-          <div key={index}>
-            <DateFormatter hideDate date={output.time} showTime />
-          </div>
-        ));
-      },
-    },
-    {
-      title: 'Output Type',
-      render: (value, record) => {
-        return record.fluid_output.map((output, index) => (
-          <div key={index}>{output.output_type.join(', ')}</div>
-        ));
-      },
-    },
-    {
-      title: 'Output Amount',
-      render: (value, record) => {
-        return record.fluid_output.map((output, index) => (
-          <div key={index}>{output.amount} ml</div>
-        ));
-      },
-    },
-    {
-      title: 'Output Comment',
-      render: (value, record) => {
-        return record.fluid_output.map((output, index) => (
-          <div key={index}>{output.comment}</div>
-        ));
-      },
-    },
-    {
-      title: 'Staff Name',
+      title: 'Day',
       render: (value, record) => {
         return (
-          <EntityCard
-            config={{
-              hideProfile: true,
-            }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
-          />
+          <div className="flex flex-col text-xs">
+            <span className="text-text-secondary">
+              Total Intake: {record?.day?.total_intake} ml
+            </span>
+            <span className="text-text-secondary">
+              Total Output: {record?.day?.total_output} ml
+            </span>
+            <span className="font-medium">
+              Balance: {record?.day?.balance} ml
+            </span>
+          </div>
         );
       },
     },
+    {
+      title: 'Night',
+      render: (value, record) => {
+        return (
+          <div className="flex flex-col text-xs">
+            <span className="text-text-secondary">
+              Total Intake: {record?.night?.total_intake} ml
+            </span>
+            <span className="text-text-secondary">
+              Total Output: {record?.night?.total_output} ml
+            </span>
+            <span className="font-medium">
+              Balance: {record?.night?.balance} ml
+            </span>
+          </div>
+        );
+      },
+    },
+
     {
       title: 'Actions',
       render: () => {
@@ -136,7 +89,7 @@ export default function FluidBalanceChart() {
           <EditFluidBalance />
         </div>
         <div className="overflow-x-scroll">
-          <MyTable data={fluidBalance} columns={TableColum} />
+          <MyTable data={fluidBalanceList} columns={TableColum} />
         </div>
       </div>
     </div>

@@ -1,31 +1,32 @@
-import type { IFluidBalance } from "@/interfaces";
+import type { IFluidBalanceList } from '@/interfaces';
 
-
-export const fluidBalance: Partial<IFluidBalance>[] = [
+export const fluidBalanceList: IFluidBalanceList[] = [
   {
-    id: 1,
-    date: new Date('2019-05-01'),
-    fluid_intake: [
-      {
-        time: new Date('2019-05-01T13:00:00'),
-        intake_type: ['Water,Tea'],
-        amount: 200,
-        comment: 'Intake chart'
-      },
-      
-    ],
-    fluid_output: [
-        {
-          time: new Date('2019-05-01T13:00:00'),
-          output_type: ['Voided Urine,Vomit'],
-          amount: 200,
-          comment: 'Output chart'
-        },
-        
-      ],
-    user: {
-        full_name: 'Chis Hemsworth',
-        designation: 'Registered Nurse',
-      },  
+    id: '1',
+    date: new Date('2025-08-25'),
+    day: {
+      total_intake: 1200,
+      total_output: 900,
+      balance: 300,
+    },
+    night: {
+      total_intake: 800,
+      total_output: 700,
+      balance: 100,
+    },
   },
-]
+  {
+    id: '2',
+    date: new Date('2025-08-26'),
+    day: {
+      total_intake: 1500,
+      total_output: 1100,
+      balance: 400,
+    },
+    night: {
+      total_intake: 950,
+      total_output: 1000,
+      balance: -50,
+    },
+  },
+];

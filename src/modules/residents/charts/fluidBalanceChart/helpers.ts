@@ -1,9 +1,6 @@
 import * as yup from 'yup';
 
-import {
-
-  type IFluidBalance,
-} from '@/interfaces';
+import { type IFluidBalance } from '@/interfaces';
 
 export const FluidBalanceFormik = {
   intakeValues: (
@@ -11,18 +8,17 @@ export const FluidBalanceFormik = {
   ) => {
     return {
       time: values?.time,
-      intake_type: values?.intake_type || [],
+      type: values?.type || [],
       amount: values?.amount || 0,
       comment: values?.comment,
     };
   },
-
   outputValues: (
     values?: NonNullable<IFluidBalance['fluid_output']>[number]
   ) => {
     return {
       time: values?.time,
-      output_type: values?.output_type || [],
+      type: values?.type || [],
       amount: values?.amount || 0,
       comment: values?.comment,
     };
@@ -30,7 +26,7 @@ export const FluidBalanceFormik = {
 
   initialValues: (values?: Partial<IFluidBalance>) => ({
     ...(values?.id ? { id: values?.id } : {}),
-    date: values?.date, 
+    date: values?.date,
     fluid_intake: values?.fluid_intake || [],
     fluid_output: values?.fluid_output || [],
   }),
