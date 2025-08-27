@@ -15,7 +15,7 @@ import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdDeleteOutline, MdLogout } from 'react-icons/md';
-import { PiBrain } from "react-icons/pi";
+import { PiBrain } from 'react-icons/pi';
 
 import {
   IoClose,
@@ -24,7 +24,7 @@ import {
   IoTimeOutline,
   IoAddOutline,
 } from 'react-icons/io5';
-import { GiBowels, GiHeartPlus } from 'react-icons/gi';
+import { GiBackPain, GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
 import { FaCheck } from 'react-icons/fa';
 
@@ -34,6 +34,8 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.ABBEY_PAIN:
+      return GiBackPain;
     case AppIcon.CLOSE:
       return IoClose;
     case AppIcon.EDIT:
@@ -105,7 +107,7 @@ export function getIconsHandler(icon?: AppIcon) {
     case AppIcon.PROFILE:
       return FiUser;
     case AppIcon.NEUROLOGICAL:
-      return PiBrain;  
+      return PiBrain;
     default:
       return AiFillAccountBook;
   }

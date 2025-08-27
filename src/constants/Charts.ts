@@ -21,14 +21,14 @@ const Charts: {
     icon: AppIcon.WOUND_CHART,
   },
   {
-    name: 'Neurological Chart',
+    name: 'Neurological',
     key: Chart.NEUROLOGICAL,
     icon: AppIcon.NEUROLOGICAL,
   },
   {
     name: 'Abbey Pain Scale',
     key: Chart.ABBEY,
-    icon: AppIcon.WOUND_CHART,
+    icon: AppIcon.ABBEY_PAIN,
   },
   {
     name: 'Fluid Balance',
@@ -43,11 +43,6 @@ const Charts: {
   {
     name: 'Food Fluids',
     key: Chart.FOOD_FLUIDS,
-    icon: AppIcon.WOUND_CHART,
-  },
-  {
-    name: 'Neurological',
-    key: Chart.NEUROLOGICAL,
     icon: AppIcon.WOUND_CHART,
   },
 ];
