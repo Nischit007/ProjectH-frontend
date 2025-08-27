@@ -31,6 +31,7 @@ export enum AppIcon {
   WORD = 'WORD',
   FILE = 'FILE',
   PROFILE = 'PROFILE',
+  NEUROLOGICAL = 'NEUROLOGICAL',
 }
 
 export enum Colors {
@@ -56,8 +57,8 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
-  ABBEY='abbey',
-  NEUROLOGICAL='neurological',
+  ABBEY = 'abbey',
+  NEUROLOGICAL = 'neurological',
 }
 
 export enum FormType {

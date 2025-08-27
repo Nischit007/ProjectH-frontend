@@ -4,7 +4,13 @@ import { MyTab } from '@/components';
 import { Charts } from '@/constants';
 import { Chart } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
-import { BowelChart, VitalSign, WoundChart, AbbeyPain } from '../charts';
+import {
+  BowelChart,
+  VitalSign,
+  WoundChart,
+  AbbeyPain,
+  NeurologicalChart,
+} from '../charts';
 
 export default function ChartTab() {
   const [activeChart, setChart] = useState(Chart.WOUND);
@@ -17,6 +23,8 @@ export default function ChartTab() {
         return <VitalSign />;
       case Chart.WOUND:
         return <WoundChart />;
+      case Chart.NEUROLOGICAL:
+        return <NeurologicalChart />;
       case Chart.ABBEY:
         return <AbbeyPain />;
     }
