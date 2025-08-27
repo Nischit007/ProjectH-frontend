@@ -27,7 +27,7 @@ export default function FluidIntakeChart() {
     {
       title: 'Date',
       render: (value, record) => {
-        return <DateFormatter date={record?.date} showTime />;
+        return <DateFormatter date={record?.date} />;
       },
     },
     {

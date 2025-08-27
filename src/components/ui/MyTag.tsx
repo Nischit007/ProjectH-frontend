@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
-import { Select } from 'antd';
-import type { SelectProps } from 'antd';
+import { Select, type SelectProps } from 'antd';
 
 import { type ISelectOption } from '@/interfaces';
 
@@ -13,6 +12,7 @@ interface MyTagProps {
   multipleValue?: boolean; // Enables multiple selection
   viewMode?: boolean; // Enables read-only mode
   size?: SelectProps['size'];
+  placeholder?: string;
 }
 
 export default function MyTag({
@@ -24,6 +24,7 @@ export default function MyTag({
   viewMode,
   maxTagCount,
   size,
+  placeholder,
 }: MyTagProps) {
   // Memoized mapping of value to option for quick lookup.
   const optionsObject: Record<string, ISelectOption> = useMemo(() => {
@@ -52,6 +53,7 @@ export default function MyTag({
       suffixIcon={viewMode && null}
       open={viewMode ? false : undefined}
       style={styles}
+      placeholder={placeholder || 'Select options'}
       // Custom label rendering inside the tag
       labelRender={(props) => {
         const currentOption = optionsObject[props?.value];

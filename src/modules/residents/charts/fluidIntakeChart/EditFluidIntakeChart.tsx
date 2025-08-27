@@ -26,6 +26,7 @@ export default function EditFluidIntakeChart() {
       />
       {open && (
         <MyModal
+          width={800}
           className="bg-gray-50"
           onCancel={() => setOpen(false)}
           title="Add Fluid Intake Record"
@@ -87,117 +88,115 @@ const FluidIntakeRecord = memo(
   }) => {
     return (
       <MyFormWrapper title="Fluid Intake Record">
-        <div className="overflow-x-scroll">
-          <FieldArray name="fluid_intake_record">
-            {({ insert, remove, push }) => {
-              const TableCoumns: ITableColumns<any>[] = [
-                {
-                  title: 'Time',
-                  render: (value, record, key) => {
-                    return (
-                      <div className="w-[80px]">
-                        <MyInput
-                          inputType="time"
-                          name={`fluid_intake_record.${key}.time`}
-                        />
-                      </div>
-                    );
-                  },
+        <FieldArray name="fluid_intake_record">
+          {({ insert, remove, push }) => {
+            const TableCoumns: ITableColumns<any>[] = [
+              {
+                title: 'Time',
+                render: (value, record, key) => {
+                  return (
+                    <div className="w-[80px]">
+                      <MyInput
+                        inputType="time"
+                        name={`fluid_intake_record.${key}.time`}
+                      />
+                    </div>
+                  );
                 },
-                {
-                  title: 'Intake type',
-                  render: (value, record, key) => {
-                    return (
-                      <div className="min-w-[150px]">
-                        <MyInput
-                          inputType="select"
-                          isCreatable
-                          options={[
-                            'Tea',
-                            'Coffee',
-                            'Juice',
-                            'Milk',
-                            'Soup / Broth',
-                            'Oral Nutritional Supplement',
-                            'Soft Drink (e.g., Coke, Sprite)',
-                            'Smoothie',
-                            'Ice Cream / Custard',
-                            'Jelly',
-                            'Yoghurt',
-                            'Thickened Fluids – Mildly Thick',
-                            'Thickened Fluids – Moderately Thick',
-                            'Thickened Fluids – Extremely Thick (Pudding)',
-                          ]?.map((e) => ({
-                            label: e,
-                            value: e,
-                          }))}
-                          name={`fluid_intake_record.${key}.fluid_type`}
-                        />
-                      </div>
-                    );
-                  },
+              },
+              {
+                title: 'Intake type',
+                render: (value, record, key) => {
+                  return (
+                    <div className="min-w-[150px]">
+                      <MyInput
+                        inputType="select"
+                        isCreatable
+                        options={[
+                          'Tea',
+                          'Coffee',
+                          'Juice',
+                          'Milk',
+                          'Soup / Broth',
+                          'Oral Nutritional Supplement',
+                          'Soft Drink (e.g., Coke, Sprite)',
+                          'Smoothie',
+                          'Ice Cream / Custard',
+                          'Jelly',
+                          'Yoghurt',
+                          'Thickened Fluids – Mildly Thick',
+                          'Thickened Fluids – Moderately Thick',
+                          'Thickened Fluids – Extremely Thick (Pudding)',
+                        ]?.map((e) => ({
+                          label: e,
+                          value: e,
+                        }))}
+                        name={`fluid_intake_record.${key}.fluid_type`}
+                      />
+                    </div>
+                  );
                 },
-                {
-                  title: 'Amount(ml)',
-                  render: (value, record, key) => {
-                    return (
-                      <div className="w-[100px]">
-                        <MyInput
-                          addonAfter="ml"
-                          inputType="number"
-                          name={`fluid_intake_record.${key}.amount`}
-                        />
-                      </div>
-                    );
-                  },
+              },
+              {
+                title: 'Amount(ml)',
+                render: (value, record, key) => {
+                  return (
+                    <div className="w-[100px]">
+                      <MyInput
+                        addonAfter="ml"
+                        inputType="number"
+                        name={`fluid_intake_record.${key}.amount`}
+                      />
+                    </div>
+                  );
                 },
+              },
 
-                {
-                  title: 'Action',
-                  render: (value, record, key) => {
-                    return (
-                      <div className="flex items-center gap-2">
-                        <MyButton
-                          variant="outlined"
-                          size="middle"
-                          color="primary"
-                          onClick={() =>
-                            insert(key + 1, FluidIntakeFormik.intakeValues())
-                          }
-                          iconType={AppIcon.ADD}
-                        />
-                        <MyButton
-                          onClick={() => remove(key)}
-                          variant="outlined"
-                          size="middle"
-                          color="red"
-                          iconType={AppIcon.DELETE}
-                        />
-                      </div>
-                    );
-                  },
+              {
+                title: 'Action',
+                render: (value, record, key) => {
+                  return (
+                    <div className="flex items-center gap-2">
+                      <MyButton
+                        variant="outlined"
+                        size="middle"
+                        color="primary"
+                        onClick={() =>
+                          insert(key + 1, FluidIntakeFormik.intakeValues())
+                        }
+                        iconType={AppIcon.ADD}
+                      />
+                      <MyButton
+                        onClick={() => remove(key)}
+                        variant="outlined"
+                        size="middle"
+                        color="red"
+                        iconType={AppIcon.DELETE}
+                      />
+                    </div>
+                  );
                 },
-              ];
-              return (
-                <div>
-                  <MyTable
-                    columns={TableCoumns}
-                    data={fluid_intake_record || []}
+              },
+            ];
+            return (
+              <div>
+                <MyTable
+                  columns={TableCoumns}
+                  data={fluid_intake_record || []}
+                />
+                {!fluid_intake_record?.length && (
+                  <MyButton
+                    size="middle"
+                    onClick={() => push(FluidIntakeFormik.intakeValues())}
+                    name="Add Fluid Intake Record"
+                    iconType={AppIcon.ADD}
+                    variant="outlined"
                   />
-                  {!fluid_intake_record?.length && (
-                    <MyButton
-                      size="middle"
-                      onClick={() => push(FluidIntakeFormik.intakeValues())}
-                      name="Add Fluid Intake Record"
-                      iconType={AppIcon.ADD}
-                      variant="outlined"
-                    />
-                  )}
-                </div>
-              );
-            }}
-          </FieldArray>
-        </div>
+                )}
+              </div>
+            );
+          }}
+        </FieldArray>
       </MyFormWrapper>
     );
   }

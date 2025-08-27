@@ -15,6 +15,11 @@ import {
   ConsciousState,
   FormType,
   IncidentSeverityLevel,
+  EyeReaction,
+  Strength,
+  Speech,
+  Behavior,
+  DeliriumIndicators,
   TypeOfPain,
 } from '@/interfaces';
 
@@ -147,7 +152,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
-  [FormType.ADMISSION_AND_INTAKE]:'Admission Intake Form',
+  [FormType.ADMISSION_AND_INTAKE]: 'Admission Intake Form',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
@@ -158,9 +163,43 @@ export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
     [IncidentSeverityLevel.SEVERE]: 'Severe',
   };
 
-  export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
-    [TypeOfPain.CHRONIC]: 'Chronic',
-    [TypeOfPain.ACUTE]: 'Acute',
-    [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
+export const EyeReactionLabel: Record<EyeReaction, string> = {
+  [EyeReaction.NORMAL]: 'Normal',
+  [EyeReaction.SLOW]: 'Slow',
+  [EyeReaction.NO]: 'No',
+};
 
-  };
+export const StrengthLabel: Record<Strength, string> = {
+  [Strength.NORMAL]: 'Normal',
+  [Strength.BASELINE]: 'Baseline',
+  [Strength.WEAK]: 'Weak',
+  [Strength.NO]: 'No',
+};
+
+export const SpeechLabels: Record<Speech, string> = {
+  [Speech.CLEAR]: 'Clear',
+  [Speech.SLURRED]: 'Slurred',
+  [Speech.INCOHERENT]: 'Incoherent',
+  [Speech.NON_VERBAL]: 'Non-Verbal',
+};
+
+export const BehaviorLabels: Record<Behavior, string> = {
+  [Behavior.ALERT]: 'Alert',
+  [Behavior.DROWSY]: 'Drowsy',
+  [Behavior.AGITATED]: 'Agitated',
+  [Behavior.DISORIENTED]: 'Disoriented',
+  [Behavior.LETHARGIC]: 'Lethargic',
+  [Behavior.UNRESPONSIVE]: 'Unresponsive',
+};
+
+export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
+  [DeliriumIndicators.NONE]: 'None',
+  [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
+  [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
+  [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
+};
+export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
+  [TypeOfPain.CHRONIC]: 'Chronic',
+  [TypeOfPain.ACUTE]: 'Acute',
+  [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
+};
