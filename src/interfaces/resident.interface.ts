@@ -36,17 +36,19 @@ export enum ResidentLevel {
 
 export interface IResident {
   id: number;
+  title?: string; // MR.,  MRs.,  Dr, Other
   unique_id?: string;
   full_name: string;
   email: string;
   phone: string;
   address: string;
   photo: string;
-  level?: ResidentLevel;
+  level?: string;
   room: string;
   gender?: ResidentGender;
   admission_date: Date;
   languages?: string[];
+  marital_status?: string;
   birth_date?: Date;
   group?: ResidentGroupEnum[];
   status?: ResidentStatusEnum;

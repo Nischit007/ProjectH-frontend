@@ -2,9 +2,12 @@ export enum AppIcon {
   DASHBOARD = 'DASHBOARD',
   REPORT = 'REPORT',
   LEAD = 'LEAD',
+  CLOSE = 'CLOSE',
   RESIDENT = 'RESIDENT',
   NOTE = 'NOTE',
   TASK = 'TASK',
+  EDIT = 'EDIT',
+  TIMELINE = 'TIMELINE',
   DOCUMENT = 'DOCUMENT',
   KNOWLEDGE_BASE = 'KNOWLEDGE_BASE',
   SETTING = 'SETTING',
@@ -14,6 +17,7 @@ export enum AppIcon {
   SEARCH = 'SEARCH',
   RIGHT = 'RIGHT',
   DOWN = 'DOWN',
+  SUCCESS = 'SUCCESS',
   UP = 'UP',
   DELETE = 'DELETE',
   VERTICAL_DOT = 'VERTICAL_DOT',
@@ -31,6 +35,8 @@ export enum AppIcon {
   WORD = 'WORD',
   FILE = 'FILE',
   PROFILE = 'PROFILE',
+  NEUROLOGICAL = 'NEUROLOGICAL',
+  ABBEY_PAIN = 'ABBEY_PAIN',
 }
 
 export enum Colors {
@@ -56,8 +62,11 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
-  ABBEY='abbey',
-  NEUROLOGICAL='neurological',
+  FLUID_INTAKE = 'fluid_intake',
+  FOOD_FLUIDS = 'food_fluids',
+  ABBEY = 'abbey',
+  NEUROLOGICAL = 'neurological',
+  FLUID_BALANCE = 'fluid_balance',
 }
 
 export enum FormType {

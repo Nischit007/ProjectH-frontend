@@ -7,6 +7,8 @@ import {
 export const residents: IResident[] = [
   {
     id: 1,
+    title: 'Mr.',
+    marital_status: 'Single',
     unique_id: 'RES-0001',
     full_name: 'Margaret Collins',
     email: 'margaret.collins@example.com',
@@ -27,6 +29,8 @@ export const residents: IResident[] = [
   },
   {
     id: 2,
+    title: 'Mr.',
+    marital_status: 'Single',
     unique_id: 'RES-0002',
     full_name: 'John Peterson',
     email: 'john.peterson@example.com',
@@ -47,6 +51,8 @@ export const residents: IResident[] = [
   {
     id: 3,
     unique_id: 'RES-0003',
+    title: 'Mr.',
+    marital_status: 'Single',
     full_name: 'Asha Rai',
     email: 'asha.rai@example.com',
     phone: '9800000003',
@@ -61,6 +67,8 @@ export const residents: IResident[] = [
     id: 4,
     unique_id: 'RES-0004',
     full_name: 'George Lee',
+    title: 'Mr.',
+    marital_status: 'Single',
     email: 'george.lee@example.com',
     phone: '9800000004',
     address: '78 Riverbank Blvd, Adelaide',
@@ -76,6 +84,8 @@ export const residents: IResident[] = [
     full_name: 'Meera Shrestha',
     email: 'meera.shrestha@example.com',
     phone: '9800000005',
+    title: 'Mr.',
+    marital_status: 'Single',
     address: 'Green Heights, Pokhara',
     photo: '/images/residents/meera.jpg',
     room: 'E120',
