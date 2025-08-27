@@ -25,6 +25,11 @@ const Charts: {
     key: Chart.ABBEY,
     icon: AppIcon.WOUND_CHART,
   },
+  {
+    name: 'Fluid Balance Chart',
+    key: Chart.FLUID_BALANCE,
+    icon: AppIcon.WOUND_CHART,
+  },
 
 ];
 
