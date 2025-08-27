@@ -7,8 +7,22 @@ import {
 } from '@/components';
 import { AppIcon, type IFluidIntake, type ITableColumns } from '@/interfaces';
 import { fluidIntake } from '@/utils/mock/fluidIntakeData';
+import EditFluidIntakeChart from './EditFluidIntakeChart';
 
 export default function FluidIntakeChart() {
+  const getStatusClass = (status: string) => {
+    switch (status) {
+      case 'normal':
+        return 'bg-green-400';
+      case 'overhydration':
+        return 'bg-red-500';
+      case 'underhydration':
+        return 'bg-blue-400';
+      default:
+        return 'bg-gray-100';
+    }
+  };
+
   const TableColum: ITableColumns<IFluidIntake>[] = [
     {
       title: 'Date',
@@ -32,38 +46,15 @@ export default function FluidIntakeChart() {
       title: 'Status',
       render: (value, record) => {
         return (
-          <div className="rounded-lg bg-green-400 p-1 text-xs text-white">
-            <div className="text-center">Normal</div>
+          <div
+            className={`w-3/4 rounded-lg p-1 text-xs font-medium text-white ${getStatusClass(record.status)}`}
+          >
+            <div className="text-center">{record?.status}</div>
           </div>
         );
       },
     },
-    {
-      title: 'Time',
-      render: (value, record) => {
-        return record.fluid_intake_record.map((intake, index) => (
-          <div key={index}>
-            <DateFormatter hideDate date={intake.time} showTime />
-          </div>
-        ));
-      },
-    },
-    {
-      title: 'Fluid Type',
-      render: (value, record) => {
-        return record.fluid_intake_record.map((intake, index) => (
-          <div key={index}>{intake.fluid_type.join(', ')}</div>
-        ));
-      },
-    },
-    {
-      title: 'Intake Amount',
-      render: (value, record) => {
-        return record.fluid_intake_record.map((intake, index) => (
-          <div key={index}>{intake.amount} ml</div>
-        ));
-      },
-    },
+
     {
       title: 'Staff Name',
       render: (value, record) => {
@@ -112,7 +103,7 @@ export default function FluidIntakeChart() {
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-end">
           {/* <span className="text-base font-medium">Records</span>  */}
-          {/* <EditFluidBalance /> */}
+          <EditFluidIntakeChart />
         </div>
         <div className="overflow-x-scroll">
           <MyTable data={fluidIntake} columns={TableColum} />
