@@ -20,6 +20,7 @@ import {
   Speech,
   Behavior,
   DeliriumIndicators,
+  TypeOfPain,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -151,7 +152,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
-  [FormType.ADMISSION_AND_INTAKE]: 'Admission and Intake Form',
+  [FormType.ADMISSION_AND_INTAKE]: 'Admission Intake Form',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
@@ -196,4 +197,9 @@ export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
   [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
   [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
   [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
+};
+export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
+  [TypeOfPain.CHRONIC]: 'Chronic',
+  [TypeOfPain.ACUTE]: 'Acute',
+  [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
 };

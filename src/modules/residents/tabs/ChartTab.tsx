@@ -6,9 +6,10 @@ import { Chart } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import {
   BowelChart,
-  NeurologicalChart,
   VitalSign,
   WoundChart,
+  AbbeyPain,
+  NeurologicalChart,
 } from '../charts';
 
 export default function ChartTab() {
@@ -24,6 +25,8 @@ export default function ChartTab() {
         return <WoundChart />;
       case Chart.NEUROLOGICAL:
         return <NeurologicalChart />;
+      case Chart.ABBEY:
+        return <AbbeyPain />;
     }
   })();
 

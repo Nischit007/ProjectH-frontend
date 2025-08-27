@@ -25,6 +25,11 @@ const Charts: {
     key: Chart.NEUROLOGICAL,
     icon: AppIcon.NEUROLOGICAL,
   },
+  {
+    name: 'Abbey Pain Scale',
+    key: Chart.ABBEY,
+    icon: AppIcon.WOUND_CHART,
+  },
 ];
 
 export default Charts;
