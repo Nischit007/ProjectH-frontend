@@ -10,6 +10,7 @@ import {
   WoundChart,
   AbbeyPain,
   FluidBalanceChart,
+  NeurologicalChart,
 } from '../charts';
 
 export default function ChartTab() {
@@ -23,6 +24,8 @@ export default function ChartTab() {
         return <VitalSign />;
       case Chart.WOUND:
         return <WoundChart />;
+      case Chart.NEUROLOGICAL:
+        return <NeurologicalChart />;
       case Chart.ABBEY:
         return <AbbeyPain />;
       case Chart.FLUID_BALANCE:

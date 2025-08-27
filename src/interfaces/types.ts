@@ -31,6 +31,7 @@ export enum AppIcon {
   WORD = 'WORD',
   FILE = 'FILE',
   PROFILE = 'PROFILE',
+  NEUROLOGICAL = 'NEUROLOGICAL',
 }
 
 export enum Colors {
