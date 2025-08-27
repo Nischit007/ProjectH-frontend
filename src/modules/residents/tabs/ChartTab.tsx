@@ -17,8 +17,18 @@ export default function ChartTab() {
         return <VitalSign />;
       case Chart.WOUND:
         return <WoundChart />;
+      case Chart.FLUID_BALANCE:
+        return <></>;
+      case Chart.FLUID_INTAKE:
+        return <></>;
+      case Chart.FOOD_FLUIDS:
+        return <></>;
+      case Chart.NEUROLOGICAL:
+        return <></>;
       case Chart.ABBEY:
         return <AbbeyPain />;
+      default:
+        return <></>;
     }
   })();
 

@@ -1,7 +1,6 @@
 import { MyButton } from '@/components';
 import { AppIcon } from '@/interfaces';
 import { dateFormatter } from '@/utils';
-import React from 'react';
 
 export default function HandoverNoteSection() {
   return (

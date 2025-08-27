@@ -59,6 +59,9 @@ export enum Chart {
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
   ABBEY = 'abbey',
+  FLUID_BALANCE = 'fluid_balance',
+  FLUID_INTAKE = 'fluid_intake',
+  FOOD_FLUIDS = 'food_fluids',
   NEUROLOGICAL = 'neurological',
 }
 
