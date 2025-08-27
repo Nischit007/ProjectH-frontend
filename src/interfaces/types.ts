@@ -57,8 +57,9 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
-  ABBEY = 'abbey',
-  NEUROLOGICAL = 'neurological',
+  ABBEY='abbey',
+  NEUROLOGICAL='neurological',
+  FLUID_BALANCE='fluid_balance'
 }
 
 export enum FormType {

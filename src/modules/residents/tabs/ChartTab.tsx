@@ -9,6 +9,7 @@ import {
   VitalSign,
   WoundChart,
   AbbeyPain,
+  FluidBalanceChart,
   NeurologicalChart,
 } from '../charts';
 
@@ -27,6 +28,8 @@ export default function ChartTab() {
         return <NeurologicalChart />;
       case Chart.ABBEY:
         return <AbbeyPain />;
+      case Chart.FLUID_BALANCE:
+        return <FluidBalanceChart />;
     }
   })();
 
