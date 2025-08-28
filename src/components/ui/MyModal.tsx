@@ -6,6 +6,7 @@ import MyButton from './MyButton';
 
 interface IProps extends ModalProps {
   stepConroller?: StepController;
+  headerRightChildren?: React.ReactElement;
 }
 
 function MyModal({
@@ -15,6 +16,7 @@ function MyModal({
   width,
   className,
   stepConroller,
+  headerRightChildren,
 }: IProps) {
   return (
     <Modal
@@ -28,6 +30,7 @@ function MyModal({
           <StepControllerHeader
             title={title as string}
             stepController={stepConroller}
+            rightChildren={headerRightChildren}
           />
         ) : (
           title
@@ -47,33 +50,43 @@ function MyModal({
 const StepControllerHeader = ({
   stepController,
   title,
+  rightChildren,
 }: {
   stepController: StepController;
   title?: string;
+  rightChildren?: React.ReactElement;
 }) => {
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex items-center gap-2">
-        <MyButton
-          color="primary"
-          iconType={AppIcon.UP}
-          size="middle"
-          onClick={() => stepController?.onChange(-1)}
-        />
-        <MyButton
-          color="primary"
-          size="middle"
-          iconType={AppIcon.DOWN}
-          onClick={() => stepController?.onChange(1)}
-        />
+    <div
+      style={{
+        width: '100%',
+      }}
+      className="flex w-full items-center justify-between pr-5"
+    >
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <MyButton
+            color="primary"
+            iconType={AppIcon.UP}
+            size="middle"
+            onClick={() => stepController?.onChange(-1)}
+          />
+          <MyButton
+            color="primary"
+            size="middle"
+            iconType={AppIcon.DOWN}
+            onClick={() => stepController?.onChange(1)}
+          />
+        </div>
+        <div className="flex flex-col">
+          <span className="text-base font-medium">{title || ''}</span>
+          <span className="text-text-secondary text-xs font-medium">
+            {(stepController?.currentIndex as number) + 1} of{' '}
+            {stepController?.total} Entries
+          </span>
+        </div>
       </div>
-      <div className="flex flex-col">
-        <span className="text-base font-medium">{title || ''}</span>
-        <span className="text-text-secondary text-xs font-medium">
-          {(stepController?.currentIndex as number) + 1} of{' '}
-          {stepController?.total} Entries
-        </span>
-      </div>
+      {rightChildren && rightChildren}
     </div>
   );
 };

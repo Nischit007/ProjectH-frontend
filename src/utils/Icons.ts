@@ -23,6 +23,7 @@ import {
   IoSearchOutline,
   IoTimeOutline,
   IoAddOutline,
+  IoPrintSharp,
 } from 'react-icons/io5';
 import { GiBackPain, GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
@@ -36,6 +37,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return RiMenuFold2Line;
     case AppIcon.ABBEY_PAIN:
       return GiBackPain;
+    case AppIcon.PRINT:
+      return IoPrintSharp;
     case AppIcon.CLOSE:
       return IoClose;
     case AppIcon.EDIT:
