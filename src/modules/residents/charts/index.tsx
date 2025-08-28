@@ -3,6 +3,7 @@ import VitalSign from './vitalSignsChart/index';
 import WoundChart from './woundChart/index';
 import NeurologicalChart from './neurologicalChart/index';
 import AbbeyPain from './abbeyPainChart';
+import FluidIntakeChart from './fluidIntakeChart';
 import FluidBalanceChart from './fluidBalanceChart';
 import FoodFluidChart from './foodFluidChart';
 
@@ -11,7 +12,8 @@ export {
   VitalSign,
   WoundChart,
   AbbeyPain,
-  FluidBalanceChart,
+  FluidIntakeChart,
   NeurologicalChart,
   FoodFluidChart,
+  FluidBalanceChart,
 };

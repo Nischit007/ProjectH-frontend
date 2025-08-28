@@ -9,6 +9,7 @@ import {
   VitalSign,
   WoundChart,
   AbbeyPain,
+  FluidIntakeChart,
   FluidBalanceChart,
   NeurologicalChart,
   FoodFluidChart,
@@ -25,12 +26,12 @@ export default function ChartTab() {
         return <VitalSign />;
       case Chart.WOUND:
         return <WoundChart />;
-      case Chart.FLUID_INTAKE:
-        return <></>;
       case Chart.FOOD_FLUIDS:
         return <FoodFluidChart />;
       case Chart.ABBEY:
         return <AbbeyPain />;
+      case Chart.FLUID_INTAKE:
+        return <FluidIntakeChart />;
       case Chart.NEUROLOGICAL:
         return <NeurologicalChart />;
       case Chart.FLUID_BALANCE:

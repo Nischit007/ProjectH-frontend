@@ -45,6 +45,7 @@ const Charts: {
     key: Chart.FOOD_FLUIDS,
     icon: AppIcon.WOUND_CHART,
   },
+
 ];
 
 export default Charts;
