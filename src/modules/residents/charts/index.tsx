@@ -5,6 +5,7 @@ import NeurologicalChart from './neurologicalChart/index';
 import AbbeyPain from './abbeyPainChart';
 import FluidIntakeChart from './fluidIntakeChart';
 import FluidBalanceChart from './fluidBalanceChart';
+import FoodFluidChart from './foodFluidChart';
 
 export {
   BowelChart,
@@ -13,5 +14,6 @@ export {
   AbbeyPain,
   FluidIntakeChart,
   NeurologicalChart,
+  FoodFluidChart,
   FluidBalanceChart,
 };

@@ -12,6 +12,7 @@ import {
   FluidIntakeChart,
   FluidBalanceChart,
   NeurologicalChart,
+  FoodFluidChart,
 } from '../charts';
 
 export default function ChartTab() {
@@ -26,7 +27,7 @@ export default function ChartTab() {
       case Chart.WOUND:
         return <WoundChart />;
       case Chart.FOOD_FLUIDS:
-        return <></>;
+        return <FoodFluidChart />;
       case Chart.ABBEY:
         return <AbbeyPain />;
       case Chart.FLUID_INTAKE:
