@@ -1,4 +1,5 @@
 export interface DeMortonMobility {
+  date: Date;
   // Bed Mobility
   bridge: number;
   roll_onto_side: number;
