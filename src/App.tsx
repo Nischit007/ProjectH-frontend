@@ -39,6 +39,10 @@ function AntConfigProvider({ children }: { children: React.ReactElement }) {
             headerBg: 'transparent',
             headerBorderRadius: 0,
           },
+          Radio: {
+            dotColorDisabled: '#3454d1',
+            colorTextDisabled: '#0c1e2d',
+          },
         },
       }}
     >

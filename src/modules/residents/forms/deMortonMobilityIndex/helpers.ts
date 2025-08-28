@@ -4,6 +4,7 @@ import type { DeMortonMobility } from '@/interfaces';
 export const DeMortonMobilityFormik = {
   initialValues: (values: Partial<DeMortonMobility>) => {
     return {
+      date: values?.date,
       // Bed Mobility
       bridge: values?.bridge,
       roll_onto_side: values?.roll_onto_side,

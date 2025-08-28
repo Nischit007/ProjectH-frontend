@@ -2,6 +2,7 @@ import type { FormType } from '../types';
 import type { IUser } from '../user.interface';
 
 export interface Form {
+  id: string;
   type: FormType;
   number: string;
   conducted_by: Partial<IUser>;

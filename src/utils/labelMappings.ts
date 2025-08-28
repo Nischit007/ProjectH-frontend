@@ -21,6 +21,7 @@ import {
   Behavior,
   DeliriumIndicators,
   TypeOfPain,
+  FoodFluidAmount,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -203,4 +204,12 @@ export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
   [TypeOfPain.CHRONIC]: 'Chronic',
   [TypeOfPain.ACUTE]: 'Acute',
   [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
+};
+
+export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
+  [FoodFluidAmount.ONE]: 'All',
+  [FoodFluidAmount.POINT_FIVE]: '1/2',
+  [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
+  [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
+  [FoodFluidAmount.ZERO]: 'None',
 };

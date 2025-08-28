@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import {
   DateFormatter,
   EntityCard,
@@ -6,12 +8,17 @@ import {
   MyTable,
 } from '@/components';
 import { AppIcon, type Form, type ITableColumns } from '@/interfaces';
-import { FormTypeLabel } from '@/utils';
+import { FormTypeLabel, getNextStepIndex } from '@/utils';
 import { forms } from '@/utils/mock/formData';
 
 import EditForm from './EditForm';
+import ViewForm from './ViewForm';
 
 export default function FormTab() {
+  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+
+  const [openDetails, setOpenDetails] = useState(false);
+
   const TableColum: ITableColumns<Form>[] = [
     {
       title: 'Date',
@@ -49,7 +56,7 @@ export default function FormTab() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
@@ -57,6 +64,10 @@ export default function FormTab() {
               isRounded
               variant="outlined"
               size="middle"
+              onClick={() => {
+                setOpenDetails(true);
+                setSelectedKey([index]);
+              }}
             />
             <MoreOptionMenu
               menu={[
@@ -83,8 +94,38 @@ export default function FormTab() {
           <EditForm />
         </div>
         <div className="">
-          <MyTable data={forms} columns={TableColum} />
+          <MyTable
+            rowSelection={{
+              onChange: (keys) => {
+                setSelectedKey(keys);
+              },
+              selectedRowKeys: selectedKeys,
+            }}
+            data={forms}
+            columns={TableColum}
+          />
         </div>
+        {openDetails && selectedKeys?.length > 0 && (
+          <ViewForm
+            id={forms[selectedKeys[0] as number]?.id}
+            type={forms[selectedKeys[0] as number]?.type}
+            onClose={() => {
+              setOpenDetails(false);
+            }}
+            stepController={{
+              total: forms?.length,
+              currentIndex: selectedKeys?.[0],
+              onChange: (delta) => {
+                const nextIndex = getNextStepIndex(
+                  delta,
+                  forms?.length,
+                  selectedKeys?.[0] as number
+                );
+                setSelectedKey([nextIndex]);
+              },
+            }}
+          />
+        )}
       </div>
     </div>
   );

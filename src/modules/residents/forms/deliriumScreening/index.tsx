@@ -15,28 +15,68 @@ import {
   DeliriumScreeningFormik,
 } from './helpers';
 
-export default function DeliriumScreening() {
+export default function DeliriumScreening({
+  view,
+}: {
+  view?: {
+    id: string;
+  };
+}) {
+  const isViewMode = !!view?.id;
+  const dummyData: DeliriumScreening = {
+    date: new Date('2025-08-28T10:00:00Z'),
+    age: true,
+    time: false,
+    address: true,
+    year: false,
+    place_name: true,
+    recognize_people: true,
+    birth_date: true,
+    world_war_2_end: false,
+    pm_of_australia: false,
+    count_backwards: true,
+    clinical_interpretation: true,
+    age_greater_than_70: true,
+    visual_impairment: false,
+    severe_illness: true,
+    cognitive_impairment: true,
+    dehydration: false,
+    acute_onset_and_fluctuating_course: 1,
+    inattention: 1,
+    disorganised_thinking: 0,
+    altered_level_of_consciousness: 'alert',
+    has_deliruium_symptoms: true,
+    medical_officer_notified: true,
+  };
   const onSubmit = () => {};
   return (
     <Formik
+      enableReinitialize
       onSubmit={onSubmit}
-      initialValues={DeliriumScreeningFormik.initialValues({})}
+      initialValues={DeliriumScreeningFormik.initialValues(
+        isViewMode ? dummyData : {}
+      )}
       validationSchema={DeliriumScreeningFormik.validationSchema}
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
           <div>
             <MyInput
+              isViewMode={isViewMode}
               isRequired
               name="date"
               inputType="date"
               label="Date of activity"
             />
           </div>
-          <AssessmentSecton values={values} />
-          <ClinicalFollowUpSection />
-          {values?.clinical_interpretation ? <CAMSection /> : <DRATSection />}
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <AssessmentSecton isViewMode={isViewMode} values={values} />
+          <ClinicalFollowUpSection isViewMode={isViewMode} />
+          {values?.clinical_interpretation ? (
+            <CAMSection isViewMode={isViewMode} />
+          ) : (
+            <DRATSection isViewMode={isViewMode} />
+          )}
+          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
         </Form>
       )}
     </Formik>
@@ -44,7 +84,13 @@ export default function DeliriumScreening() {
 }
 
 const AssessmentSecton = memo(
-  ({ values }: { values: Partial<DeliriumScreening> }) => {
+  ({
+    values,
+    isViewMode,
+  }: {
+    values: Partial<DeliriumScreening>;
+    isViewMode: boolean;
+  }) => {
     const TotalScore = useMemo(() => {
       return [
         values?.age,
@@ -80,6 +126,7 @@ const AssessmentSecton = memo(
             return (
               <InputFieldWrapper key={key}>
                 <MyInput
+                  isViewMode={isViewMode}
                   isRequired
                   inputType="radio"
                   name={values?.name || ''}
@@ -108,43 +155,47 @@ const AssessmentSecton = memo(
   }
 );
 
-const ClinicalFollowUpSection = memo(() => {
-  return (
-    <MyFormWrapper title="Clinical Follow-up Question">
-      <div>
-        <InputFieldWrapper>
-          <div className="flex flex-col gap-2">
-            <div>
-              Does the person have a history of any recent or sudden change in:
-              <ol>
-                <li>- Behaviour</li>
-                <li>- Cognition</li>
-                <li>- Loss of consciousnes</li>
-                <li>- Functional ability?</li>
-              </ol>
+const ClinicalFollowUpSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    return (
+      <MyFormWrapper title="Clinical Follow-up Question">
+        <div>
+          <InputFieldWrapper>
+            <div className="flex flex-col gap-2">
+              <div>
+                Does the person have a history of any recent or sudden change
+                in:
+                <ol>
+                  <li>- Behaviour</li>
+                  <li>- Cognition</li>
+                  <li>- Loss of consciousnes</li>
+                  <li>- Functional ability?</li>
+                </ol>
+              </div>
+              <MyInput
+                name="clinical_interpretation"
+                inputType="radio"
+                isViewMode={isViewMode}
+                radioOptions={[
+                  {
+                    label: 'Yes',
+                    value: true,
+                  },
+                  {
+                    label: 'No',
+                    value: false,
+                  },
+                ]}
+              />
             </div>
-            <MyInput
-              name="clinical_interpretation"
-              inputType="radio"
-              radioOptions={[
-                {
-                  label: 'Yes',
-                  value: true,
-                },
-                {
-                  label: 'No',
-                  value: false,
-                },
-              ]}
-            />
-          </div>
-        </InputFieldWrapper>
-      </div>
-    </MyFormWrapper>
-  );
-});
+          </InputFieldWrapper>
+        </div>
+      </MyFormWrapper>
+    );
+  }
+);
 
-const DRATSection = memo(() => {
+const DRATSection = memo(({ isViewMode }: { isViewMode: boolean }) => {
   return (
     <MyFormWrapper title="Delirium Risk Assessment Tool (DRAT)">
       <div className="flex flex-col gap-4">
@@ -164,22 +215,26 @@ const DRATSection = memo(() => {
             </span>
             <div className="flex flex-col gap-2">
               <MyInput
+                isViewMode={isViewMode}
                 inputType="checkbox"
                 label="Age ≥ 70 years"
                 name="age_greater_than_70"
               />
               <MyInput
+                isViewMode={isViewMode}
                 inputType="checkbox"
                 label="Visual impairment (e.g., unable to read large print on a newspaper with glasses)"
                 name="visual_impairment"
               />
               <MyInput
+                isViewMode={isViewMode}
                 inputType="checkbox"
                 label="Severe illness (as assessed by nursing staff; includes physical or mental illness such as depression)"
                 name="severe_illness"
               />
               <div>
                 <MyInput
+                  isViewMode={isViewMode}
                   inputType="checkbox"
                   label="Cognitive impairment:"
                   name="cognitive_impairment"
@@ -194,6 +249,7 @@ const DRATSection = memo(() => {
               </div>
 
               <MyInput
+                isViewMode={isViewMode}
                 inputType="checkbox"
                 label="Dehydration (indicators may include: concentrated or scanty urine, fever, thirst, dry mucous membranes, or elevated creatinine/urea)"
                 name="dehydration"
@@ -240,7 +296,7 @@ const DRATSection = memo(() => {
   );
 });
 
-const CAMSection = memo(() => {
+const CAMSection = memo(({ isViewMode }: { isViewMode: boolean }) => {
   return (
     <MyFormWrapper title="CONFUSION ASSESSMENT METHOD (CAM)">
       <div className="flex flex-col gap-4">
@@ -262,6 +318,7 @@ const CAMSection = memo(() => {
                 </span>
                 <p>{e?.description}</p>
                 <MyInput
+                  isViewMode={isViewMode}
                   inputType="radio"
                   name={e?.name}
                   label={e?.subDescription}
@@ -295,11 +352,13 @@ const CAMSection = memo(() => {
                   value: true,
                 },
               ]}
+              isViewMode={isViewMode}
               inputType="radio"
               label="Deliruium Symptoms"
               name="has_deliruium_symptoms"
             />
             <MyInput
+              isViewMode={isViewMode}
               radioOptions={[
                 {
                   label: 'Yes',

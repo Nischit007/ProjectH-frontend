@@ -4,61 +4,13 @@ import { FormType } from '@/interfaces';
 import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
 import { MyButton, MyModal, MyTag } from '@/components';
-
-import {
-  AboutMeAssessmemnt,
-  BarthelIndex,
-  BehaviourSupportPlan,
-  MobilityTransferAssessment,
-  SelfAdministration,
-  BradenScale,
-  FallRiskAssessment,
-  OralHealthAssessment,
-  MiniNutritionAssessment,
-  AdmissionIntake,
-  DeMortonMobilityIndex,
-  DeliriumScreening,
-  ModifiedResident,
-} from '../../forms';
+import { FormRenders } from './helpers';
 
 export default function EditForm() {
   const [open, setOpen] = useState(false);
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.ORAL_HEALTH_ASSESSMENT_TOOL
   );
-
-  const FormRender = (() => {
-    switch (selectedForm) {
-      case FormType.MOBILITY_AND_TRANSFER_ASSESSMENT:
-        return <MobilityTransferAssessment />;
-      case FormType.BEHAVIOUR_SUPPORT_PLAN:
-        return <BehaviourSupportPlan />;
-      case FormType.ABOUT_ME_ASSESSMENT:
-        return <AboutMeAssessmemnt />;
-      case FormType.SELF_ADMINISTRATION_OF_MEDICATION:
-        return <SelfAdministration />;
-      case FormType.THE_BARTHEL_INDEX:
-        return <BarthelIndex />;
-      case FormType.BRADEN_SCALE:
-        return <BradenScale />;
-      case FormType.FALL_RISK_ASSESSMENT_TOOL:
-        return <FallRiskAssessment />;
-      case FormType.ORAL_HEALTH_ASSESSMENT_TOOL:
-        return <OralHealthAssessment />;
-      case FormType.MINI_NUTRITIONAL_ASSESSMENT:
-        return <MiniNutritionAssessment />;
-      case FormType.ADMISSION_AND_INTAKE:
-        return <AdmissionIntake />;
-      case FormType.DELIRIUM_SCREEN:
-        return <DeliriumScreening />;
-      case FormType.DE_MORTON_MOBILITY_INDEX:
-        return <DeMortonMobilityIndex />;
-      case FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN:
-        return <ModifiedResident />;
-      default:
-        return <></>;
-    }
-  })();
 
   return (
     <>
@@ -88,7 +40,7 @@ export default function EditForm() {
           onCancel={() => setOpen(false)}
           title={`Create ${FormTypeLabel[selectedForm] || ''}`}
         >
-          {FormRender}
+          {FormRenders(selectedForm)}
         </MyModal>
       )}
     </>
