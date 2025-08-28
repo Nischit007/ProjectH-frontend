@@ -10,8 +10,9 @@ import {
   MyTable,
 } from '@/components';
 
-import { FallRiskFormik, RiskFactorFields, fallRiskFields } from './helpers';
 import { AppIcon, type FallRisk, type ITableColumns } from '@/interfaces';
+
+import { FallRiskFormik, RiskFactorFields, fallRiskFields } from './helpers';
 
 export default function FallRisk({
   view,
@@ -23,7 +24,7 @@ export default function FallRisk({
   const isViewMode = !!view?.id;
   const dummyData: FallRisk = {
     date: new Date('2025-08-28T10:00:00Z'),
-    recent_falls: 1,
+    recent_falls: 2,
     medications: 2,
     psychological: 1,
     cognitive_status: 3,
@@ -45,6 +46,7 @@ export default function FallRisk({
       },
     ],
     strategies: [
+      'Use of 4-Wheel Walker (4WW) at all times',
       'regular mobility exercises',
       'review medications',
       'remove trip hazards',
@@ -302,36 +304,41 @@ const FallHistorySection = memo(
                   },
                 },
 
-                {
-                  title: 'Action',
-                  render: (value, record, key) => {
-                    return (
-                      <div className="flex items-center gap-2">
-                        <MyButton
-                          variant="outlined"
-                          size="middle"
-                          color="primary"
-                          onClick={() =>
-                            insert(key + 1, FallRiskFormik.fallHistoryValues())
-                          }
-                          iconType={AppIcon.ADD}
-                        />
-                        <MyButton
-                          onClick={() => remove(key)}
-                          variant="outlined"
-                          size="middle"
-                          color="red"
-                          iconType={AppIcon.DELETE}
-                        />
-                      </div>
-                    );
-                  },
-                },
+                !isViewMode
+                  ? {
+                      title: 'Action',
+                      render: (value, record, key) => {
+                        return (
+                          <div className="flex items-center gap-2">
+                            <MyButton
+                              variant="outlined"
+                              size="middle"
+                              color="primary"
+                              onClick={() =>
+                                insert(
+                                  key + 1,
+                                  FallRiskFormik.fallHistoryValues()
+                                )
+                              }
+                              iconType={AppIcon.ADD}
+                            />
+                            <MyButton
+                              onClick={() => remove(key)}
+                              variant="outlined"
+                              size="middle"
+                              color="red"
+                              iconType={AppIcon.DELETE}
+                            />
+                          </div>
+                        );
+                      },
+                    }
+                  : {},
               ];
               return (
                 <div>
                   <MyTable columns={TableCoumns} data={fall_history || []} />
-                  {!fall_history?.length && (
+                  {!fall_history?.length && !isViewMode && (
                     <MyButton
                       size="middle"
                       onClick={() => push(FallRiskFormik.fallHistoryValues())}

@@ -100,6 +100,13 @@ function MyInput({
           />
         );
       case 'number':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <InputNumber
             {...field}
@@ -120,6 +127,13 @@ function MyInput({
           />
         );
       case 'text-area':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <Input.TextArea
             {...field}
@@ -202,6 +216,13 @@ function MyInput({
           </Upload>
         );
       default:
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <Input
             {...field}

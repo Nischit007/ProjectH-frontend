@@ -4,6 +4,7 @@ import Creatable from 'react-select/creatable';
 import { useField } from 'formik';
 
 import type { IInput } from '../interface';
+import type { ISelectOption } from '@/interfaces';
 
 export default function SelectInput({
   options,
@@ -18,29 +19,23 @@ export default function SelectInput({
   const hasMultipleValues = Array.isArray(field?.value);
   const [cacheOptions, setOptions] = useState(options);
 
-  const getSelectedValue = () => {
+  const getSelectedValue = (): ISelectOption | ISelectOption[] => {
     let value: any;
     if (hasMultipleValues) {
-      if (
-        cacheOptions &&
-        cacheOptions?.length < 1 &&
-        field?.value?.length > 0
-      ) {
-        value = field?.value?.map((e: any) => {
-          return {
-            label: e,
-            value: e,
-          };
-        });
-      } else {
-        value = cacheOptions?.filter((e) => {
-          return field.value?.some((value: any) => e?.value == value);
-        });
-      }
+      value = field?.value?.map((e: any) => {
+        const optionDetails = cacheOptions?.find((_e) => _e?.value == e);
+        return {
+          label: optionDetails ? optionDetails?.label : e,
+          value: optionDetails ? optionDetails?.value : e,
+        };
+      });
     } else {
       value = cacheOptions?.find((e) => {
         return e?.value == field.value;
-      });
+      }) || {
+        label: field?.value,
+        value: field?.value,
+      };
     }
     return value;
   };
@@ -148,14 +143,29 @@ export default function SelectInput({
 
   if (isViewMode) {
     const selectedValue = getSelectedValue();
-    if (hasMultipleValues) {
-      return <span></span>;
+    if (Array.isArray(selectedValue) && hasMultipleValues) {
+      return (
+        <div className="flex flex-wrap items-center gap-1">
+          {Array.isArray(selectedValue) &&
+            selectedValue?.map((e, key) => {
+              return (
+                <div
+                  key={key}
+                  className="rounded-sm bg-gray-100 p-2 px-3 text-sm"
+                >
+                  {e?.label || 'N/A'}
+                </div>
+              );
+            })}
+        </div>
+      );
+    } else {
+      return (
+        <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+          {!Array.isArray(selectedValue) && (selectedValue?.label || 'N/A')}
+        </div>
+      );
     }
-    return (
-      <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
-        {selectedValue?.label || 'N/A'}
-      </div>
-    );
   }
 
   if (isCreatable) {
