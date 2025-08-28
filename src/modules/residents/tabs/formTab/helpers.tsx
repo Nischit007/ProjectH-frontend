@@ -16,7 +16,7 @@ import {
   ModifiedResident,
 } from '../../forms';
 
-export const FormRenders = (
+export const FormRender = (
   type: FormType,
   view?: {
     id: string;

@@ -4,7 +4,7 @@ import { FormType } from '@/interfaces';
 import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
 import { MyButton, MyModal, MyTag } from '@/components';
-import { FormRenders } from './helpers';
+import { FormRender } from './helpers';
 
 export default function EditForm() {
   const [open, setOpen] = useState(false);
@@ -40,7 +40,7 @@ export default function EditForm() {
           onCancel={() => setOpen(false)}
           title={`Create ${FormTypeLabel[selectedForm] || ''}`}
         >
-          {FormRenders(selectedForm)}
+          {FormRender(selectedForm)}
         </MyModal>
       )}
     </>
