@@ -18,7 +18,7 @@ export const BradenScaleFormik = {
 
 export const bradenScaleFields = [
   {
-    key: 'sensory_perception',
+    key: 'sensor_perception',
     label:
       'Sensory Perception (Ability to respond meaningfully to pressure-related discomfort)',
     options: [

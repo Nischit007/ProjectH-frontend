@@ -10,6 +10,7 @@ export default function SelectInput({
   placeholder,
   isCreatable,
   inputSize,
+  isViewMode,
   ...props
 }: IInput) {
   const [field, meta, helpers] = useField(props);
@@ -145,6 +146,18 @@ export default function SelectInput({
     },
   };
 
+  if (isViewMode) {
+    const selectedValue = getSelectedValue();
+    if (hasMultipleValues) {
+      return <span></span>;
+    }
+    return (
+      <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+        {selectedValue?.label || 'N/A'}
+      </div>
+    );
+  }
+
   if (isCreatable) {
     return (
       <Creatable
@@ -155,6 +168,7 @@ export default function SelectInput({
       />
     );
   }
+
   return (
     <Select
       name={props?.name}
