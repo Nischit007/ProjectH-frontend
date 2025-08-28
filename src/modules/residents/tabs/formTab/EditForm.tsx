@@ -18,6 +18,7 @@ import {
   AdmissionIntake,
   DeMortonMobilityIndex,
   DeliriumScreening,
+  ModifiedResident,
 } from '../../forms';
 
 export default function EditForm() {
@@ -52,6 +53,8 @@ export default function EditForm() {
         return <DeliriumScreening />;
       case FormType.DE_MORTON_MOBILITY_INDEX:
         return <DeMortonMobilityIndex />;
+      case FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN:
+        return <ModifiedResident />;
       default:
         return <></>;
     }
