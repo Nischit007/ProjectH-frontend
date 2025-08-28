@@ -7,15 +7,27 @@ import {
 } from '@/components';
 import { AppIcon, type IFoodFluid, type ITableColumns } from '@/interfaces';
 import { foodFluidRecords } from '@/utils/mock/foodFluidData';
+
 import EditFoodFluid from './EditFoodFluid';
-import {
-  AmountItemLabels,
-  BreakfastFoodItemLabels,
-  LunchDinnerItemLabels,
-  TeaItemLabels,
-} from '@/utils';
+import { FoodFluidAmountLabels } from '@/utils';
 
 export default function FoodFluidChart() {
+  const LabelFormatter = ({ items }: { items: IFoodFluid['breakfast'] }) => {
+    return (
+      <div className="flex max-w-[250px] flex-wrap gap-1">
+        {items?.map((e, key) => {
+          return (
+            <span
+              className="text-text-secondary rounded-sm bg-gray-100 px-2 py-1 text-xs"
+              key={key}
+            >
+              {e?.item} ({FoodFluidAmountLabels[e?.amount]})
+            </span>
+          );
+        })}
+      </div>
+    );
+  };
   const TableColum: ITableColumns<IFoodFluid>[] = [
     {
       title: 'Date',
@@ -27,69 +39,42 @@ export default function FoodFluidChart() {
     {
       title: 'Breakfast',
       render: (value, record) => {
-        return record.breakfast.map((food, index) => (
-          <span key={index} className="whitespace-nowrap">
-            {BreakfastFoodItemLabels[food.food_item]}-
-            {AmountItemLabels[food.amount]}
-          </span>
-        ));
+        return <LabelFormatter items={record?.breakfast} />;
       },
     },
 
     {
       title: 'Morning Tea',
       render: (value, record) => {
-        return record.morning_tea.map((food, index) => (
-          <div key={index} className="whitespace-nowrap">
-            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
-          </div>
-        ));
+        return <LabelFormatter items={record?.morning_tea} />;
       },
     },
 
     {
       title: 'Lunch',
       render: (value, record) => {
-        return record.lunch.map((food, index) => (
-          <div key={index} className="whitespace-nowrap">
-            {LunchDinnerItemLabels[food.food_item]}-
-            {AmountItemLabels[food.amount]}
-          </div>
-        ));
+        return <LabelFormatter items={record?.lunch} />;
       },
     },
 
     {
       title: 'Afternoon Tea',
       render: (value, record) => {
-        return record.afternoon_tea.map((food, index) => (
-          <div key={index} className="whitespace-nowrap">
-            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
-          </div>
-        ));
+        return <LabelFormatter items={record?.afternoon_tea} />;
       },
     },
 
     {
       title: 'Dinner',
       render: (value, record) => {
-        return record.dinner.map((food, index) => (
-          <div key={index} className="whitespace-nowrap">
-            {LunchDinnerItemLabels[food.food_item]}-
-            {AmountItemLabels[food.amount]}
-          </div>
-        ));
+        return <LabelFormatter items={record?.dinner} />;
       },
     },
 
     {
       title: 'Supper',
       render: (value, record) => {
-        return record.supper.map((food, index) => (
-          <div key={index} className="whitespace-nowrap">
-            {TeaItemLabels[food.food_item]}- {AmountItemLabels[food.amount]}
-          </div>
-        ));
+        return <LabelFormatter items={record?.supper} />;
       },
     },
 

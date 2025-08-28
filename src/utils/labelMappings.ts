@@ -21,10 +21,7 @@ import {
   Behavior,
   DeliriumIndicators,
   TypeOfPain,
-  BreakfastItem,
-  TeaItem,
-  LunchDinnerItem,
-  Amount,
+  FoodFluidAmount,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -208,42 +205,10 @@ export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
   [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
 };
 
-export const BreakfastFoodItemLabels: Record<BreakfastItem, string> = {
-  [BreakfastItem.CEREAL]: 'Cereal',
-  [BreakfastItem.MILK]: 'Milk',
-  [BreakfastItem.YOGHURT]: 'Yoghurt',
-  [BreakfastItem.HOT_BREAKFAST]: 'Hot Breakfast',
-  [BreakfastItem.BREAD]: 'Bread',
-  [BreakfastItem.FRUIT]: 'Fruit',
-  [BreakfastItem.JUICE]: 'Juice',
-  [BreakfastItem.SUPPLEMENT]: 'Supplement',
- 
+export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
+  [FoodFluidAmount.ONE]: 'All',
+  [FoodFluidAmount.POINT_FIVE]: '1/2',
+  [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
+  [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
+  [FoodFluidAmount.ZERO]: 'None',
 };
-
-export const TeaItemLabels: Record<TeaItem, string> = {
-  [TeaItem.SNACK]: 'Snack',
-  [TeaItem.JUICE_TEA_COFFEE]: 'Juice/Tea/Coffee',
-  [TeaItem.SUPPLEMENT]: 'Supplement',
-};
-
-export const LunchDinnerItemLabels: Record<LunchDinnerItem, string> = {
-  [LunchDinnerItem.SOUP]: 'Soup',
-  [LunchDinnerItem.MEAT]: 'Meat',
-  [LunchDinnerItem.POTATO_RICE]: 'Potato/Rice',
-  [LunchDinnerItem.VEGIES_SALAD]: 'Vegies Salad',
-  [LunchDinnerItem.BREAD]: 'Bread',
-  [LunchDinnerItem.FRUIT]: 'Fruit',
-  [LunchDinnerItem.DESSERT]: 'Dessert',
-  [LunchDinnerItem.JUICE]: 'Juice',
-  [LunchDinnerItem.SUPPLEMENT]: 'Supplement',
-  [LunchDinnerItem.SANDWICH]: 'SandWich', 
-};
-
-export const AmountItemLabels: Record<Amount, string> = {
-  [Amount.ONE]: 'All',
-  [Amount.POINT_FIVE]: '1/2',
-  [Amount.POINT_SEVEN_FIVE]: '3/4',
-  [Amount.POINT_TWO_FIVE]: '1/4',
-  [Amount.ZERO]: 'None',
-};
-

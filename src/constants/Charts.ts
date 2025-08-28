@@ -41,7 +41,7 @@ const Charts: {
     icon: AppIcon.WOUND_CHART,
   },
   {
-    name: 'Food Fluids',
+    name: 'Food and Fluids',
     key: Chart.FOOD_FLUIDS,
     icon: AppIcon.WOUND_CHART,
   },
