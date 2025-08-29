@@ -10,21 +10,60 @@ import {
   MyTable,
 } from '@/components';
 
-import { FallRiskFormik, RiskFactorFields, fallRiskFields } from './helpers';
 import { AppIcon, type FallRisk, type ITableColumns } from '@/interfaces';
 
-export default function FallRisk() {
+import { FallRiskFormik, RiskFactorFields, fallRiskFields } from './helpers';
+
+export default function FallRisk({
+  view,
+}: {
+  view?: {
+    id: string;
+  };
+}) {
+  const isViewMode = !!view?.id;
+  const dummyData: FallRisk = {
+    date: new Date('2025-08-28T10:00:00Z'),
+    recent_falls: 2,
+    medications: 2,
+    psychological: 1,
+    cognitive_status: 3,
+    vision: true,
+    transfers: false,
+    mobility: true,
+    behaviours: false,
+    activities_of_daily_living: true,
+    environment: true,
+    nutrition: false,
+    continence: false,
+    other: 'History of stroke',
+    fall_history: [
+      {
+        last_fall: new Date('2025-08-20T10:00:00Z'),
+        fall_type: 'slip',
+        how: 'slipped on wet floor',
+        where: 'kitchen',
+      },
+    ],
+    strategies: [
+      'Use of 4-Wheel Walker (4WW) at all times',
+      'regular mobility exercises',
+      'review medications',
+      'remove trip hazards',
+    ],
+  };
   const onSubmit = () => {};
   return (
     <Formik
       onSubmit={onSubmit}
-      initialValues={FallRiskFormik.initialValues({})}
+      initialValues={FallRiskFormik.initialValues(isViewMode ? dummyData : {})}
       validationSchema={FallRiskFormik.validationSchema}
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
           <div>
             <MyInput
+              isViewMode={isViewMode}
               isRequired
               name="date"
               inputType="date"
@@ -32,15 +71,19 @@ export default function FallRisk() {
             />
           </div>
           <FallRiskSection
+            isViewMode={isViewMode}
             recent_falls={values?.recent_falls}
             medications={values?.medications}
             psychological={values?.psychological}
             cognitive_status={values?.cognitive_status}
           />
-          <RiskFactorCheckListSection />
-          <FallHistorySection fall_history={values?.fall_history} />
-          <ActionPlanSection />
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <RiskFactorCheckListSection isViewMode={isViewMode} />
+          <FallHistorySection
+            isViewMode={isViewMode}
+            fall_history={values?.fall_history}
+          />
+          <ActionPlanSection isViewMode={isViewMode} />
+          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
         </Form>
       )}
     </Formik>
@@ -54,11 +97,13 @@ const FallRiskSection = memo(
     cognitive_status,
     medications,
     psychological,
+    isViewMode,
   }: {
     recent_falls?: number;
     medications?: number;
     psychological?: number;
     cognitive_status?: number;
+    isViewMode: boolean;
   }) => {
     const TotalScore = useMemo(() => {
       return [
@@ -89,6 +134,7 @@ const FallRiskSection = memo(
             return (
               <InputFieldWrapper key={key}>
                 <MyInput
+                  isViewMode={isViewMode}
                   isRequired
                   inputType="select"
                   name={values?.key}
@@ -117,43 +163,57 @@ const FallRiskSection = memo(
 );
 
 // Risk Factor Checklist section
-const RiskFactorCheckListSection = memo(() => {
-  return (
-    <MyFormWrapper title="Risk Factor Checklist">
-      <div className="flex flex-col gap-4">
-        {RiskFactorFields?.map((values, key) => {
-          return (
-            <InputFieldWrapper key={key}>
-              <MyInput
-                isRequired
-                inputType="radio"
-                name={values?.key}
-                label={values?.label}
-                radioOptions={[
-                  {
-                    label: 'Yes',
-                    value: true,
-                  },
-                  {
-                    label: 'No',
-                    value: false,
-                  },
-                ]}
-              />
-            </InputFieldWrapper>
-          );
-        })}
-        <InputFieldWrapper>
-          <MyInput inputType="text-area" name={'other'} label={'Other'} />
-        </InputFieldWrapper>
-      </div>
-    </MyFormWrapper>
-  );
-});
+const RiskFactorCheckListSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    return (
+      <MyFormWrapper title="Risk Factor Checklist">
+        <div className="flex flex-col gap-4">
+          {RiskFactorFields?.map((values, key) => {
+            return (
+              <InputFieldWrapper key={key}>
+                <MyInput
+                  isViewMode={isViewMode}
+                  isRequired
+                  inputType="radio"
+                  name={values?.key}
+                  label={values?.label}
+                  radioOptions={[
+                    {
+                      label: 'Yes',
+                      value: true,
+                    },
+                    {
+                      label: 'No',
+                      value: false,
+                    },
+                  ]}
+                />
+              </InputFieldWrapper>
+            );
+          })}
+          <InputFieldWrapper>
+            <MyInput
+              inputType="text-area"
+              isViewMode={isViewMode}
+              name={'other'}
+              label={'Other'}
+            />
+          </InputFieldWrapper>
+        </div>
+      </MyFormWrapper>
+    );
+  }
+);
 
 // FallHistory section
 const FallHistorySection = memo(
-  ({ fall_history }: { fall_history: FallRisk['fall_history'] }) => {
+  ({
+    fall_history,
+    isViewMode,
+  }: {
+    fall_history: FallRisk['fall_history'];
+    isViewMode: boolean;
+  }) => {
     return (
       <MyFormWrapper title="History of Falls">
         <div className="flex flex-col gap-4 rounded-md bg-white p-2">
@@ -165,6 +225,7 @@ const FallHistorySection = memo(
                   render: (value, record, key) => {
                     return (
                       <MyInput
+                        isViewMode={isViewMode}
                         inputType="date"
                         name={`fall_history.${key}.last_fall`}
                       />
@@ -176,6 +237,7 @@ const FallHistorySection = memo(
                   render: (value, record, key) => {
                     return (
                       <MyInput
+                        isViewMode={isViewMode}
                         inputType="select"
                         options={[
                           {
@@ -205,6 +267,7 @@ const FallHistorySection = memo(
                   render: (value, record, key) => {
                     return (
                       <MyInput
+                        isViewMode={isViewMode}
                         inputType="select"
                         options={[
                           {
@@ -232,40 +295,50 @@ const FallHistorySection = memo(
                 {
                   title: 'Where?',
                   render: (value, record, key) => {
-                    return <MyInput name={`fall_history.${key}.where`} />;
-                  },
-                },
-
-                {
-                  title: 'Action',
-                  render: (value, record, key) => {
                     return (
-                      <div className="flex items-center gap-2">
-                        <MyButton
-                          variant="outlined"
-                          size="middle"
-                          color="primary"
-                          onClick={() =>
-                            insert(key + 1, FallRiskFormik.fallHistoryValues())
-                          }
-                          iconType={AppIcon.ADD}
-                        />
-                        <MyButton
-                          onClick={() => remove(key)}
-                          variant="outlined"
-                          size="middle"
-                          color="red"
-                          iconType={AppIcon.DELETE}
-                        />
-                      </div>
+                      <MyInput
+                        isViewMode={isViewMode}
+                        name={`fall_history.${key}.where`}
+                      />
                     );
                   },
                 },
+
+                !isViewMode
+                  ? {
+                      title: 'Action',
+                      render: (value, record, key) => {
+                        return (
+                          <div className="flex items-center gap-2">
+                            <MyButton
+                              variant="outlined"
+                              size="middle"
+                              color="primary"
+                              onClick={() =>
+                                insert(
+                                  key + 1,
+                                  FallRiskFormik.fallHistoryValues()
+                                )
+                              }
+                              iconType={AppIcon.ADD}
+                            />
+                            <MyButton
+                              onClick={() => remove(key)}
+                              variant="outlined"
+                              size="middle"
+                              color="red"
+                              iconType={AppIcon.DELETE}
+                            />
+                          </div>
+                        );
+                      },
+                    }
+                  : {},
               ];
               return (
                 <div>
                   <MyTable columns={TableCoumns} data={fall_history || []} />
-                  {!fall_history?.length && (
+                  {!fall_history?.length && !isViewMode && (
                     <MyButton
                       size="middle"
                       onClick={() => push(FallRiskFormik.fallHistoryValues())}
@@ -285,7 +358,7 @@ const FallHistorySection = memo(
 );
 
 // Action Plan
-const ActionPlanSection = memo(() => {
+const ActionPlanSection = memo(({ isViewMode }: { isViewMode: boolean }) => {
   const strategyOptions = [
     'Use of 4-Wheel Walker (4WW) at all times',
     'Supervised mobility during transfers',
@@ -304,6 +377,7 @@ const ActionPlanSection = memo(() => {
     <MyFormWrapper title="Action Plan">
       <InputFieldWrapper>
         <MyInput
+          isViewMode={isViewMode}
           name="strategies"
           isCreatable
           inputType="select"

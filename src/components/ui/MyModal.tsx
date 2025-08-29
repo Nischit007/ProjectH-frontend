@@ -1,9 +1,23 @@
-import type { ModalProps } from 'antd';
-import { Modal } from 'antd';
+import { Modal, type ModalProps } from 'antd';
 
-interface IProps extends ModalProps {}
+import { AppIcon, type StepController } from '@/interfaces';
 
-function MyModal({ title, children, onCancel, width, className }: IProps) {
+import MyButton from './MyButton';
+
+interface IProps extends ModalProps {
+  stepConroller?: StepController;
+  headerRightChildren?: React.ReactElement;
+}
+
+function MyModal({
+  title,
+  children,
+  onCancel,
+  width,
+  className,
+  stepConroller,
+  headerRightChildren,
+}: IProps) {
   return (
     <Modal
       open
@@ -11,7 +25,17 @@ function MyModal({ title, children, onCancel, width, className }: IProps) {
       width={width}
       closable={typeof onCancel === 'function'}
       footer={<></>}
-      title={title}
+      title={
+        stepConroller ? (
+          <StepControllerHeader
+            title={title as string}
+            stepController={stepConroller}
+            rightChildren={headerRightChildren}
+          />
+        ) : (
+          title
+        )
+      }
       onCancel={onCancel}
     >
       <div
@@ -23,4 +47,47 @@ function MyModal({ title, children, onCancel, width, className }: IProps) {
   );
 }
 
+const StepControllerHeader = ({
+  stepController,
+  title,
+  rightChildren,
+}: {
+  stepController: StepController;
+  title?: string;
+  rightChildren?: React.ReactElement;
+}) => {
+  return (
+    <div
+      style={{
+        width: '100%',
+      }}
+      className="flex w-full items-center justify-between pr-5"
+    >
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <MyButton
+            color="primary"
+            iconType={AppIcon.UP}
+            size="middle"
+            onClick={() => stepController?.onChange(-1)}
+          />
+          <MyButton
+            color="primary"
+            size="middle"
+            iconType={AppIcon.DOWN}
+            onClick={() => stepController?.onChange(1)}
+          />
+        </div>
+        <div className="flex flex-col">
+          <span className="text-base font-medium">{title || ''}</span>
+          <span className="text-text-secondary text-xs font-medium">
+            {(stepController?.currentIndex as number) + 1} of{' '}
+            {stepController?.total} Entries
+          </span>
+        </div>
+      </div>
+      {rightChildren && rightChildren}
+    </div>
+  );
+};
 export default MyModal;

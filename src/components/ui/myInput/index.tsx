@@ -13,8 +13,16 @@ import dayjs from 'dayjs';
 
 import type { IInput } from '../interface';
 import SelectInput from './SelectInput';
+import { dateFormatter } from '@/utils';
 
-function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
+function MyInput({
+  isRequired,
+  label,
+  inputType,
+  onChange,
+  isViewMode,
+  ...props
+}: IInput) {
   const [field, meta, helpers] = useField(props);
   const isError = meta.touched && typeof meta?.error === 'string';
 
@@ -31,6 +39,15 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
   const InputComponent = () => {
     switch (inputType) {
       case 'date':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {dateFormatter(field?.value, {
+                showTime: props?.showTime,
+              })}
+            </div>
+          );
+        }
         return (
           <DatePicker
             status={isError ? 'error' : undefined}
@@ -46,6 +63,15 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
           />
         );
       case 'time':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {dateFormatter(field?.value, {
+                hideDate: true,
+              })}
+            </div>
+          );
+        }
         return (
           <TimePicker
             format={'hh:mm'}
@@ -74,6 +100,13 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
           />
         );
       case 'number':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <InputNumber
             {...field}
@@ -94,6 +127,13 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
           />
         );
       case 'text-area':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <Input.TextArea
             {...field}
@@ -109,6 +149,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
       case 'select':
         return (
           <SelectInput
+            isViewMode={isViewMode}
             isRequired={isRequired}
             inputSize={inputSize}
             onChange={(e) => handleChange(e)}
@@ -123,6 +164,7 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
               e?.stopPropagation();
               handleChange(e?.target?.value);
             }}
+            disabled={isViewMode || props?.disabled}
             size={inputSize}
             className={className}
             options={props?.radioOptions}
@@ -174,6 +216,13 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
           </Upload>
         );
       default:
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {field?.value}
+            </div>
+          );
+        }
         return (
           <Input
             {...field}
@@ -192,7 +241,8 @@ function MyInput({ isRequired, label, inputType, onChange, ...props }: IInput) {
     <div className="flex w-full flex-col gap-2">
       {shouldShowLabel && (
         <label className="text-sm">
-          {label} {isRequired && <span className="text-red-500">*</span>}
+          {label}{' '}
+          {isRequired && !isViewMode && <span className="text-red-500">*</span>}
         </label>
       )}
       <div className="flex flex-col gap-1">

@@ -15,18 +15,55 @@ import {
   mobilityAssessmentFields,
 } from './helpers';
 
-export default function DeMortonMobilityIndex() {
+export default function DeMortonMobilityIndex({
+  view,
+}: {
+  view?: {
+    id: string;
+  };
+}) {
+  const isViewMode = !!view?.id;
+  const dummyData: DeMortonMobility = {
+    date: new Date(),
+    bridge: 1,
+    roll_onto_side: 1,
+    lying_to_sitting: 1,
+    sit_unsupported_in_chair: 0,
+    sit_to_stand_from_chair: 1,
+    sit_to_stand_without_arms: 0,
+    stand_unsupported: 0,
+    stand_feet_together: 1,
+    stand_on_toes: 0,
+    tandem_stand_eyes_closed: 0,
+    gait_aid_used: 'stick',
+    walking_distance: 1,
+    walking_independence: 0,
+    pick_up_pen: 1,
+    walks_backwards: 1,
+    jump: 0,
+  };
   const onSubmit = () => {};
   return (
     <Formik
       onSubmit={onSubmit}
-      initialValues={DeMortonMobilityFormik.initialValues({})}
+      initialValues={DeMortonMobilityFormik.initialValues(
+        isViewMode ? dummyData : {}
+      )}
       validationSchema={DeMortonMobilityFormik.validationSchema}
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
-          <AdlSections values={values} />
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <div>
+            <MyInput
+              isRequired
+              isViewMode={isViewMode}
+              name="date"
+              inputType="date"
+              label="Date of activity"
+            />
+          </div>
+          <AdlSections isViewMode={isViewMode} values={values} />
+          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
         </Form>
       )}
     </Formik>
@@ -34,7 +71,13 @@ export default function DeMortonMobilityIndex() {
 }
 
 const AdlSections = memo(
-  ({ values }: { values: Partial<DeMortonMobility> }) => {
+  ({
+    values,
+    isViewMode,
+  }: {
+    values: Partial<DeMortonMobility>;
+    isViewMode: boolean;
+  }) => {
     const RawScore = useMemo(() => {
       return Object.values({ ...values }).reduce((pre: number, curr) => {
         if (typeof curr == 'number') {
@@ -74,6 +117,7 @@ const AdlSections = memo(
                             {currentCount}. {e?.label} - {e?.description}
                           </span>
                           <MyInput
+                            isViewMode={isViewMode}
                             name={'gait_aid_used'}
                             label={`Gait Aid Used:`}
                             inputType="select"
@@ -94,6 +138,7 @@ const AdlSections = memo(
                             ]}
                           />
                           <MyInput
+                            isViewMode={isViewMode}
                             name={e?.name}
                             label={`Distance Walked:`}
                             inputType="select"
@@ -109,6 +154,7 @@ const AdlSections = memo(
                   return (
                     <InputFieldWrapper key={index}>
                       <MyInput
+                        isViewMode={isViewMode}
                         name={e?.name}
                         label={`${currentCount}. ${e?.label} - ${e?.description}`}
                         inputType="select"

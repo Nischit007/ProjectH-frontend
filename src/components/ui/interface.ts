@@ -9,6 +9,7 @@ type FormikInputType = React.InputHTMLAttributes<undefined> &
   FieldConfig<undefined>;
 
 export interface IInput extends FormikInputType {
+  isViewMode?: boolean;
   label?: string;
   isRequired?: boolean;
   inputSize?: SizeType;

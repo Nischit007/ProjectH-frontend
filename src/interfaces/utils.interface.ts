@@ -13,3 +13,9 @@ export interface ISelectOption {
 export enum Params {
   ID = 'id',
 }
+
+export interface StepController {
+  currentIndex: React.Key;
+  total: number;
+  onChange: (delta: -1 | 1) => void; // 1=> increase, -1=> decrease
+}

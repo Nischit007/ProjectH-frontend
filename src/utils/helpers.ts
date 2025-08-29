@@ -26,3 +26,11 @@ export const TaskColors: Record<TaskStatus, Colors> = {
   [TaskStatus.UPCOMING]: Colors.AMBER,
   [TaskStatus.OVERDEW]: Colors.YELLOW,
 };
+
+export const getNextStepIndex = (
+  delta: -1 | 1,
+  totalIndex: number,
+  currentIndex: number
+) => {
+  return Math.min(Math.max(currentIndex + delta, 0), totalIndex - 1);
+};
