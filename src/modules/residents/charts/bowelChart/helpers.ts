@@ -4,8 +4,8 @@ import {
   BowelOdour,
   BowelQuantity,
   BowelUrgency,
-  Color,
-  Type,
+  BowelColor,
+  BowelType,
   type IBowel,
 } from '@/interfaces';
 
@@ -16,10 +16,10 @@ export const BowelRecordFormik = {
     bowel_opened_today: value?.bowel_opened_today || false,
     continence_status:
       value?.continence_status || BowelContinenceStatus.CONTINENT,
-    type: value?.type || Type.CONSTIPATION,
+    type: value?.type || BowelType.CONSTIPATION,
     classification: value?.classification,
     quantity: value?.quantity || BowelQuantity.LESS_THAN_QUARTER_CUP,
-    color: value?.color || Color.BROWN,
+    color: value?.color || BowelColor.BROWN,
     odour: value?.odour || BowelOdour.NORMAL,
     urgency: value?.urgency || BowelUrgency.NONE,
   }),
@@ -30,36 +30,34 @@ export const BowelRecordFormik = {
 };
 
 export const BowelType: Record<
-  Type,
+  BowelType,
   { label: string; description?: string; image?: string }[]
 > = {
-  [Type.CONSTIPATION]: [
+  [BowelType.CONSTIPATION]: [
     {
       label: 'Type 1',
-      description:
-        'Separate hard lumps, like nuts (hard to pass)',
+      description: 'Separate hard lumps, like nuts (hard to pass)',
       image: '/images/wound/skin_tear-category_1a.png',
     },
     {
       label: 'Type 2',
-      description:
-        'Sausage-shaped but lumpy',
+      description: 'Sausage-shaped but lumpy',
       image: '/images/wound/skin_tear-category_1b.png',
     },
   ],
-  [Type.NORMAL]: [
+  [BowelType.NORMAL]: [
     {
       label: 'Type 3',
-      description:'Like a sausage but with cracks on the surface',
+      description: 'Like a sausage but with cracks on the surface',
       image: '/images/wound/iad_category1.png',
     },
     {
       label: 'Type 4',
-      description:'Like a sausage or snake, smooth and soft (Ideal/Normal)',
+      description: 'Like a sausage or snake, smooth and soft (Ideal/Normal)',
       image: '/images/wound/iad_category2.png',
     },
   ],
-  [Type.DIARRHEA]: [
+  [BowelType.DIARRHEA]: [
     {
       label: 'Type 5',
       description: 'Soft blobs with clear-cut edges (passed easily',
@@ -70,12 +68,11 @@ export const BowelType: Record<
       description: 'Fluffy pieces with ragged edges, a mushy stool',
       image: '/images/wound/pressure_injury-stage_2.png',
     },
-    
+
     {
       label: 'Type 7',
       description: 'Watery, no solid pieces (entirely liquid)',
       image: '/images/wound/pressure_injury-unstageable.png',
     },
   ],
- 
 };

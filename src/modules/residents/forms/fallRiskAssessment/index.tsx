@@ -8,11 +8,13 @@ import {
   MyFormWrapper,
   MyInput,
   MyTable,
+  ResidentDetails,
 } from '@/components';
 
 import { AppIcon, type FallRisk, type ITableColumns } from '@/interfaces';
 
 import { FallRiskFormik, RiskFactorFields, fallRiskFields } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function FallRisk({
   view,
@@ -61,6 +63,7 @@ export default function FallRisk({
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <div>
             <MyInput
               isViewMode={isViewMode}
@@ -83,7 +86,14 @@ export default function FallRisk({
             fall_history={values?.fall_history}
           />
           <ActionPlanSection isViewMode={isViewMode} />
-          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
+          {!isViewMode && (
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
+          )}
         </Form>
       )}
     </Formik>

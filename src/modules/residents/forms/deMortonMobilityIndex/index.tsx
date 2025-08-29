@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import type { DeMortonMobility } from '@/interfaces';
 
@@ -14,6 +15,7 @@ import {
   convertDEMMIScore,
   mobilityAssessmentFields,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function DeMortonMobilityIndex({
   view,
@@ -53,6 +55,7 @@ export default function DeMortonMobilityIndex({
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <div>
             <MyInput
               isRequired
@@ -63,7 +66,14 @@ export default function DeMortonMobilityIndex({
             />
           </div>
           <AdlSections isViewMode={isViewMode} values={values} />
-          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
+          {!isViewMode && (
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
+          )}
         </Form>
       )}
     </Formik>

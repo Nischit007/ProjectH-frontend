@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import type { DeliriumScreening } from '@/interfaces';
 
@@ -14,6 +15,7 @@ import {
   CAMFields,
   DeliriumScreeningFormik,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function DeliriumScreening({
   view,
@@ -60,6 +62,7 @@ export default function DeliriumScreening({
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <div>
             <MyInput
               isViewMode={isViewMode}
@@ -76,7 +79,14 @@ export default function DeliriumScreening({
           ) : (
             <DRATSection isViewMode={isViewMode} />
           )}
-          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
+          {!isViewMode && (
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
+          )}
         </Form>
       )}
     </Formik>

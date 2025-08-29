@@ -7,6 +7,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 
 import {
@@ -27,6 +28,7 @@ import {
   MobilityAidsEquipmentOptions,
   PlannedInteventions,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function MobilityTransferAssessment() {
   const onSubmit = () => {};
@@ -39,13 +41,19 @@ export default function MobilityTransferAssessment() {
       {({ values }) => {
         return (
           <Form className="flex flex-col gap-4">
+            <ResidentDetails resident={residents[0]} />
             <IntroSection present_pain={values?.present_pain} />
             <AssessmentManagementSection />
             <PlannedInterventionSection
               referral_required={values?.referral_required}
             />
             <GoalChoiceSection />
-            <FormSubmitButton discardButton={{ hide: true }} />
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
           </Form>
         );
       }}

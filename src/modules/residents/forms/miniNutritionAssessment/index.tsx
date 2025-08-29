@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import type { MiniNutritionalAssessment } from '@/interfaces';
 
@@ -14,6 +15,7 @@ import {
   MiniNutritionalAssessmentFormik,
   ScreeningFields,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function MiniNutritionAssessment() {
   const onSubmit = () => {};
@@ -25,6 +27,7 @@ export default function MiniNutritionAssessment() {
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <ScreeningSecton
             bmi_category={values?.bmi_category}
             food_intake_decline={values?.food_intake_decline}
@@ -34,7 +37,12 @@ export default function MiniNutritionAssessment() {
             weight_loss_last_3_months={values?.weight_loss_last_3_months}
           />
           <AssessmentSection values={values} />
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <FormSubmitButton
+            discardButton={{ label: 'Save in Progress' }}
+            submitButton={{
+              label: 'Completed',
+            }}
+          />
         </Form>
       )}
     </Formik>
