@@ -6,9 +6,11 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 
 import { OralHealthAssessmentFormik, adlQuestions } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function OralHealthAssessment() {
   const onSubmit = () => {};
@@ -19,6 +21,7 @@ export default function OralHealthAssessment() {
       validationSchema={OralHealthAssessmentFormik.validationSchema}
     >
       <Form className="flex flex-col gap-4">
+        <ResidentDetails resident={residents[0]} />
         <div>
           <MyInput
             isRequired
@@ -30,7 +33,12 @@ export default function OralHealthAssessment() {
         <AssessmentSection />
         <InverventionStrategySection />
         <PersonCentredGoalSection />
-        <FormSubmitButton discardButton={{ hide: true }} />
+        <FormSubmitButton
+          discardButton={{ label: 'Save in Progress' }}
+          submitButton={{
+            label: 'Completed',
+          }}
+        />
       </Form>
     </Formik>
   );

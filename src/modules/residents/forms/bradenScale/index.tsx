@@ -1,10 +1,16 @@
 import { memo, useMemo } from 'react';
 import { Formik, Form } from 'formik';
 
-import { FormSubmitButton, InputFieldWrapper, MyInput } from '@/components';
+import {
+  FormSubmitButton,
+  InputFieldWrapper,
+  MyInput,
+  ResidentDetails,
+} from '@/components';
 import type { BradenScale } from '@/interfaces';
 
 import { BradenScaleFormik, bradenScaleFields } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function BradenScale({
   view,
@@ -34,6 +40,7 @@ export default function BradenScale({
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <MyInput
             isViewMode={isViewMode}
             isRequired
@@ -42,7 +49,14 @@ export default function BradenScale({
             label="Date of activity"
           />
           <AdlSections isViewMode={isViewMode} values={values} />
-          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
+          {!isViewMode && (
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
+          )}
         </Form>
       )}
     </Formik>
@@ -108,6 +122,21 @@ const AdlSections = memo(
             follow facility protocols for prevention, monitoring, and ongoing
             management in accordance with the identified risk level.
           </p>
+
+          <div className="flex items-center gap-4 text-sm">
+            <span>
+              <span className="font-medium">Mild Risk:</span> 15-18
+            </span>
+            <span>
+              <span className="font-medium">Moderate Risk:</span> 13-14
+            </span>
+            <span>
+              <span className="font-medium">High Risk:</span> 10-12
+            </span>
+            <span>
+              <span className="font-medium">Severe Risk:</span> 0-9
+            </span>
+          </div>
         </div>
       </div>
     );

@@ -3,8 +3,8 @@ import {
   BowelOdour,
   BowelQuantity,
   BowelUrgency,
-  Color,
-  Type,
+  BowelColor,
+  BowelType,
   type IBowel,
 } from '@/interfaces';
 
@@ -14,10 +14,10 @@ export const bowelRecords: IBowel[] = [
     date: new Date('2025-08-05'),
     bowel_opened_today: true,
     continence_status: BowelContinenceStatus.CONTINENT,
-    type: Type.CONSTIPATION,
+    type: BowelType.CONSTIPATION,
     classification: 'Type 1',
     quantity: BowelQuantity.LESS_THAN_QUARTER_CUP,
-    color: Color.BROWN,
+    color: BowelColor.BROWN,
     odour: BowelOdour.NORMAL,
     urgency: BowelUrgency.NONE,
     notes:
@@ -33,10 +33,10 @@ export const bowelRecords: IBowel[] = [
     date: new Date('2024-08-05'),
     bowel_opened_today: true,
     continence_status: BowelContinenceStatus.BOWEL_OPENED_ON_BEDPAN,
-    type: Type.NORMAL,
+    type: BowelType.NORMAL,
     classification: 'Type 3',
     quantity: BowelQuantity.ONE_AND_HALF_CUPS,
-    color: Color.BROWN,
+    color: BowelColor.BROWN,
     odour: BowelOdour.UNUSUALLY_OFFENSIVE,
     urgency: BowelUrgency.ACCIDENTAL,
     notes:

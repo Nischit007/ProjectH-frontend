@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import type { DeMortonMobility } from '@/interfaces';
 
@@ -14,6 +15,7 @@ import {
   convertDEMMIScore,
   mobilityAssessmentFields,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function DeMortonMobilityIndex({
   view,
@@ -53,6 +55,7 @@ export default function DeMortonMobilityIndex({
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <div>
             <MyInput
               isRequired
@@ -63,7 +66,14 @@ export default function DeMortonMobilityIndex({
             />
           </div>
           <AdlSections isViewMode={isViewMode} values={values} />
-          {!isViewMode && <FormSubmitButton discardButton={{ hide: true }} />}
+          {!isViewMode && (
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
+          )}
         </Form>
       )}
     </Formik>
@@ -179,8 +189,22 @@ const AdlSections = memo(
             <span>Converted DEMMI Score (0-100): </span>
             <b>
               {' '}
-              {DEMMIScore} ({MobilityLabel})
+              {DEMMIScore} - {MobilityLabel}
             </b>
+          </div>
+          <div>
+            <span className="font-bold">Mobility Status Interpretation</span>
+            <div className="flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Low Mobility:</span> 0-36
+              </span>
+              <span>
+                <span className="font-medium">Moderate Mobility:</span> 37-68
+              </span>
+              <span>
+                <span className="font-medium">High Mobility:</span> 69-100
+              </span>
+            </div>
           </div>
         </div>
       </div>

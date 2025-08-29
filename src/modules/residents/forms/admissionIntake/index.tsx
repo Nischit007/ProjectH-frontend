@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import {
   AboriginalTorres,
@@ -14,6 +15,7 @@ import {
   PrefferredContactMethod,
   RelationShipResident,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function AdmissionIntake() {
   const onSubmit = () => {};
@@ -26,6 +28,7 @@ export default function AdmissionIntake() {
       {({ values }) => {
         return (
           <Form className="flex flex-col gap-4">
+            <ResidentDetails resident={residents[0]} />
             <ResidentInformation />
             <ContactInformation
               has_power_of_attorney={
@@ -38,7 +41,12 @@ export default function AdmissionIntake() {
                 values?.insurance_details.has_private_health_insurance
               }
             />
-            <FormSubmitButton discardButton={{ hide: true }} />
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
           </Form>
         );
       }}

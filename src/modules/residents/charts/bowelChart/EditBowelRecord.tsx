@@ -8,11 +8,11 @@ import {
   BowelOdour,
   BowelQuantity,
   BowelUrgency,
-  Color,
-  Type,
+  BowelColor,
+  BowelType,
   type IBowel,
 } from '@/interfaces';
-import { BowelRecordFormik, BowelType } from './helpers';
+import { BowelRecordFormik, BowelTypeOptions } from './helpers';
 
 export default function EditBowelRecord() {
   const [open, setOpen] = useState(false);
@@ -137,15 +137,15 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             options={[
               {
                 label: 'Constipation',
-                value: Type.CONSTIPATION,
+                value: BowelType.CONSTIPATION,
               },
               {
                 label: 'Normal',
-                value: Type.NORMAL,
+                value: BowelType.NORMAL,
               },
               {
                 label: 'Diarrhea',
-                value: Type.DIARRHEA,
+                value: BowelType.DIARRHEA,
               },
             ]}
             placeholder="Select Type Of Bowel Movement"
@@ -198,23 +198,23 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             options={[
               {
                 label: 'Brown',
-                value: Color.BROWN,
+                value: BowelColor.BROWN,
               },
               {
                 label: 'Black',
-                value: Color.BLACK,
+                value: BowelColor.BLACK,
               },
               {
                 label: 'Green',
-                value: Color.GREEN,
+                value: BowelColor.GREEN,
               },
               {
                 label: 'Red',
-                value: Color.RED,
+                value: BowelColor.RED,
               },
               {
                 label: 'Pale',
-                value: Color.PALE,
+                value: BowelColor.PALE,
               },
             ]}
             placeholder="Select Color"
@@ -289,7 +289,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
 
 const BowelTypeInput = () => {
   const { values, setFieldValue } = useFormikContext<IBowel>();
-  const bowelType = BowelType[values?.type];
+  const bowelType = BowelTypeOptions[values?.type];
   if (!bowelType?.length) return <></>;
   return (
     <div className="flex flex-col gap-2">

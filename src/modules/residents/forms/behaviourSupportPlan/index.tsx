@@ -7,6 +7,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 
 import {
@@ -32,6 +33,7 @@ import {
   restrictivePracticeTriggers,
   warningSignsTriggers,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function MobilityTransferAssessment() {
   const onSubmit = () => {};
@@ -44,6 +46,7 @@ export default function MobilityTransferAssessment() {
       {({ values }) => {
         return (
           <Form className="flex flex-col gap-4">
+            <ResidentDetails resident={residents[0]} />
             <PersonInformation />
             <BehaviourInformation />
             <CareStrategySection />
@@ -55,7 +58,12 @@ export default function MobilityTransferAssessment() {
               ongoing_need={values?.restrictive_practice?.ongoing_need}
             />
             <ConsultationSection />
-            <FormSubmitButton discardButton={{ hide: true }} />
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
           </Form>
         );
       }}

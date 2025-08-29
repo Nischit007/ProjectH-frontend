@@ -1,4 +1,4 @@
-import { AiFillAccountBook } from 'react-icons/ai';
+import { AiFillAccountBook, AiOutlineCloudUpload } from 'react-icons/ai';
 import {
   FaChromecast,
   FaChevronDown,
@@ -35,6 +35,8 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.UPLOAD_FILE:
+      return AiOutlineCloudUpload;
     case AppIcon.ABBEY_PAIN:
       return GiBackPain;
     case AppIcon.PRINT:
