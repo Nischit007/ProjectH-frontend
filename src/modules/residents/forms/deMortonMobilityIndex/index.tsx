@@ -189,8 +189,22 @@ const AdlSections = memo(
             <span>Converted DEMMI Score (0-100): </span>
             <b>
               {' '}
-              {DEMMIScore} ({MobilityLabel})
+              {DEMMIScore} - {MobilityLabel}
             </b>
+          </div>
+          <div>
+            <span className="font-bold">Mobility Status Interpretation</span>
+            <div className="flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Low Mobility:</span> 0-36
+              </span>
+              <span>
+                <span className="font-medium">Moderate Mobility:</span> 37-68
+              </span>
+              <span>
+                <span className="font-medium">High Mobility:</span> 69-100
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -120,11 +120,26 @@ const ScreeningSecton = memo(
               </InputFieldWrapper>
             );
           })}
-          <div className="flex items-center justify-between rounded-md bg-green-100 p-4">
-            <span>Total Score (0-14): </span>
-            <b>
-              {TotalScore} ({decodeLabel})
-            </b>
+          <div className="flex flex-col gap-2 rounded-md bg-green-100 p-4">
+            <div className="flex items-center justify-between">
+              <span>Total Score (0-14): </span>
+              <b>
+                {TotalScore} ({decodeLabel})
+              </b>
+            </div>
+            <div className="flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Normal nutritional status:</span>{' '}
+                12-14
+              </span>
+              <span>
+                <span className="font-medium">At risk of malnutrition:</span>{' '}
+                8-11
+              </span>
+              <span>
+                <span className="font-medium">Malnourished:</span> 0-17
+              </span>
+            </div>
           </div>
         </div>
       </MyFormWrapper>
@@ -290,6 +305,19 @@ const AssessmentSection = memo(
               <b>
                 {TotalScore} ({decodeLabel})
               </b>
+            </div>
+            <div className="mt-2 flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Normal nutritional status:</span>{' '}
+                24-30
+              </span>
+              <span>
+                <span className="font-medium">At risk of malnutrition:</span>{' '}
+                17-23.5
+              </span>
+              <span>
+                <span className="font-medium">Malnourished:</span> Less than 17
+              </span>
             </div>
           </div>
         </div>

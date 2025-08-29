@@ -165,6 +165,17 @@ const FallRiskSection = memo(
                 {TotalScore} ({RiskLabel})
               </b>
             </div>
+            <div className="flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Low Risk:</span> 5-11
+              </span>
+              <span>
+                <span className="font-medium">Medium Risk:</span> 12-15
+              </span>
+              <span>
+                <span className="font-medium">High Risk:</span> 16-20
+              </span>
+            </div>
           </div>
         </div>
       </MyFormWrapper>
