@@ -10,6 +10,7 @@ import MiniNutritionAssessment from './miniNutritionAssessment';
 import AdmissionIntake from './admissionIntake';
 import DeMortonMobilityIndex from './deMortonMobilityIndex';
 import DeliriumScreening from './deliriumScreening';
+import ModifiedResident from './modifiedResident';
 
 export {
   DeMortonMobilityIndex,
@@ -24,4 +25,5 @@ export {
   BarthelIndex,
   BradenScale,
   AdmissionIntake,
+  ModifiedResident,
 };

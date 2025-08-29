@@ -27,3 +27,4 @@ export * from './miniNutritionAssessment.interface';
 export * from './deMortonMobility.interface';
 export * from './deliriumScreening.interface';
 export * from './admissionIntake.interface';
+export * from './modifiedResident.interface';

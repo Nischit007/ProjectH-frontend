@@ -154,6 +154,7 @@ export const FormTypeLabel: Record<FormType, string> = {
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
   [FormType.ADMISSION_AND_INTAKE]: 'Admission Intake Form',
+  [FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN]: 'Modified Resident Verbal Brief Pain',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =

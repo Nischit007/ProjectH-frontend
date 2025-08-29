@@ -13,6 +13,7 @@ import {
   AdmissionIntake,
   DeMortonMobilityIndex,
   DeliriumScreening,
+  ModifiedResident,
 } from '../../forms';
 
 export const FormRender = (
@@ -42,6 +43,8 @@ export const FormRender = (
       return <MiniNutritionAssessment />;
     case FormType.ADMISSION_AND_INTAKE:
       return <AdmissionIntake />;
+    case FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN:
+      return <ModifiedResident />;
     case FormType.DELIRIUM_SCREEN:
       return <DeliriumScreening view={view} />;
     case FormType.DE_MORTON_MOBILITY_INDEX:

@@ -67,6 +67,11 @@ const Forms: {
     key: FormType.ADMISSION_AND_INTAKE,
     description: 'To collect and centralize all essential personal, medical, and administrative information about a resident.',
   },
+  {
+    name: FormTypeLabel[FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN],
+    key: FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN,
+    description: 'A multidimensional pain assessment tool, like the M-RVBPI, is ideal for the initial assessment of communicative individuals and formal reviews weekly or longer.',
+  },
 ];
 
 export default Forms;
