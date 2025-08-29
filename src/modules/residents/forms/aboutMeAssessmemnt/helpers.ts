@@ -4,6 +4,7 @@ import type { AboutMeAssessmentForm } from '@/interfaces';
 export const AboutMeAssessmentFormik = {
   initialValues: (values: Partial<AboutMeAssessmentForm>) => {
     return {
+      date: values?.date || new Date(),
       good_day_includes: values.good_day_includes || [],
       preferred_morning_routine: values.preferred_morning_routine || [],
       preferred_afternoon_routine: values.preferred_afternoon_routine || [],

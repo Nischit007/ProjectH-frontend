@@ -3,8 +3,9 @@ import Select, { type Props } from 'react-select';
 import Creatable from 'react-select/creatable';
 import { useField } from 'formik';
 
-import type { IInput } from '../interface';
 import type { ISelectOption } from '@/interfaces';
+
+import type { IInput } from '../interface';
 
 export default function SelectInput({
   options,
@@ -19,8 +20,9 @@ export default function SelectInput({
   const hasMultipleValues = Array.isArray(field?.value);
   const [cacheOptions, setOptions] = useState(options);
 
-  const getSelectedValue = (): ISelectOption | ISelectOption[] => {
+  const getSelectedValue = (): ISelectOption | ISelectOption[] | void => {
     let value: any;
+    if (!value) return undefined;
     if (hasMultipleValues) {
       value = field?.value?.map((e: any) => {
         const optionDetails = cacheOptions?.find((_e) => _e?.value == e);

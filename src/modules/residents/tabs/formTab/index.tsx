@@ -6,8 +6,15 @@ import {
   MoreOptionMenu,
   MyButton,
   MyTable,
+  MyTag,
 } from '@/components';
-import { AppIcon, type Form, type ITableColumns } from '@/interfaces';
+import {
+  AppIcon,
+  Colors,
+  FormStatus,
+  type Form,
+  type ITableColumns,
+} from '@/interfaces';
 import { FormTypeLabel, getNextStepIndex } from '@/utils';
 import { forms } from '@/utils/mock/formData';
 
@@ -38,6 +45,31 @@ export default function FormTab() {
       title: 'Number',
       render: (value, record) => {
         return <div> {record?.number}</div>;
+      },
+    },
+    {
+      title: 'Status',
+      render: (value, record) => {
+        return (
+          <div>
+            <MyTag
+              viewMode
+              value={record?.status}
+              options={[
+                {
+                  label: 'Completed',
+                  value: FormStatus.COMPLETED,
+                  color: Colors.GREEN,
+                },
+                {
+                  label: 'Inprogress',
+                  color: Colors.RED,
+                  value: FormStatus.INPROGRESS,
+                },
+              ]}
+            />
+          </div>
+        );
       },
     },
 

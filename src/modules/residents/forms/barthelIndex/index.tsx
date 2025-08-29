@@ -1,10 +1,16 @@
 import { memo, useMemo } from 'react';
 import { Formik, Form } from 'formik';
 
-import { FormSubmitButton, InputFieldWrapper, MyInput } from '@/components';
+import {
+  FormSubmitButton,
+  InputFieldWrapper,
+  MyInput,
+  ResidentDetails,
+} from '@/components';
 import type { BarthelIndex } from '@/interfaces';
 
 import { BarthelIndexFormik, adlQuestions } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function BarthelIndex() {
   const onSubmit = () => {};
@@ -16,6 +22,7 @@ export default function BarthelIndex() {
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <div>
             <MyInput
               isRequired
@@ -25,7 +32,12 @@ export default function BarthelIndex() {
             />
           </div>
           <AdlSections values={values} />
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <FormSubmitButton
+            discardButton={{ label: 'Save in Progress' }}
+            submitButton={{
+              label: 'Completed',
+            }}
+          />
         </Form>
       )}
     </Formik>
