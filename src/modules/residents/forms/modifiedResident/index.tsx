@@ -68,27 +68,29 @@ const PainAssessment = memo(
     have_any_pain: boolean;
   }) => {
     return (
-      <MyFormWrapper title="1. Pain Assessment – Past 24 Hours">
+      <MyFormWrapper title="Pain Assessment – Past 24 Hours">
         <div className="flex flex-col gap-4">
-          <span>1. Pain Check</span>
-          <InputFieldWrapper>
-            <MyInput
-              radioOptions={[
-                {
-                  label: 'Yes',
-                  value: true,
-                },
-                {
-                  label: 'No',
-                  value: false,
-                },
-              ]}
-              isCreatable
-              inputType="radio"
-              label="Have you experienced any pain in the past 24 hours?"
-              name="pain_assessment.pain_check"
-            />
-          </InputFieldWrapper>
+          <div className="flex flex-col gap-2">
+            <span className="font-bold">1. Pain Check</span>
+            <InputFieldWrapper>
+              <MyInput
+                radioOptions={[
+                  {
+                    label: 'Yes',
+                    value: true,
+                  },
+                  {
+                    label: 'No',
+                    value: false,
+                  },
+                ]}
+                isCreatable
+                inputType="radio"
+                label="Have you experienced any pain in the past 24 hours?"
+                name="pain_assessment.pain_check"
+              />
+            </InputFieldWrapper>
+          </div>
           {pain_check && (
             <InputFieldWrapper>
               <MyInput
@@ -103,19 +105,21 @@ const PainAssessment = memo(
               />
             </InputFieldWrapper>
           )}
-          <span>2. Pain on Movement Assessment</span>
-          <InputFieldWrapper>
-            <MyInput
-              isCreatable
-              label="Movements Observed"
-              inputType="select"
-              options={MovementsObserved.map((e) => ({
-                label: e,
-                value: e,
-              }))}
-              name="pain_assessment.movement_observation"
-            />
-          </InputFieldWrapper>
+          <div className="flex flex-col gap-2">
+            <span className="font-bold">2. Pain on Movement Assessment</span>
+            <InputFieldWrapper>
+              <MyInput
+                isCreatable
+                label="Movements Observed"
+                inputType="select"
+                options={MovementsObserved.map((e) => ({
+                  label: e,
+                  value: e,
+                }))}
+                name="pain_assessment.movement_observation"
+              />
+            </InputFieldWrapper>
+          </div>
 
           <InputFieldWrapper>
             <MyInput
@@ -131,7 +135,7 @@ const PainAssessment = memo(
               ]}
               isCreatable
               inputType="radio"
-              label="2a. Did you have any pain while moving just now?"
+              label="Did you have any pain while moving just now?"
               name="pain_assessment.have_any_pain"
             />
           </InputFieldWrapper>
@@ -139,7 +143,7 @@ const PainAssessment = memo(
             <InputFieldWrapper>
               <MyInput
                 inputType="text-area"
-                label="2b. Where was the pain located during movement?"
+                label="Where was the pain located during movement?"
                 name="pain_assessment.pain_location"
                 placeholder="Pain Location"
               />
@@ -169,7 +173,7 @@ const PainAssessment = memo(
                 },
               ]}
               placeholder="Select"
-              label=" 2c. Overall, how bad was your pain when you were moving just now?"
+              label="Overall, how bad was your pain when you were moving just now?"
               name="pain_assessment.how_bad_was_pain"
             />
           </InputFieldWrapper>
@@ -190,60 +194,62 @@ const PainAssessment = memo(
 
 const DetailedPainAssessment = memo(() => {
   return (
-    <MyFormWrapper title="2. Detailed Pain Assessment">
+    <MyFormWrapper title="Detailed Pain Assessment">
       <div className="flex flex-col gap-4">
-        <span>3. Pain Description</span>
-        <InputFieldWrapper>
-          <MyInput
-            isCreatable
-            label="3a. Tell me about all the pain you've had in the past 24 hours"
-            inputType="select"
-            options={PainDescription.map((e) => ({
-              label: e,
-              value: e,
-            }))}
-            name="detailed_pain_assessment.about_all_pain"
-          />
-        </InputFieldWrapper>
+        <div className="flex flex-col gap-2">
+          <span className="font-bold">3. Pain Description</span>
+          <InputFieldWrapper>
+            <MyInput
+              isCreatable
+              label="Tell me about all the pain you've had in the past 24 hours"
+              inputType="select"
+              options={PainDescription.map((e) => ({
+                label: e,
+                value: e,
+              }))}
+              name="detailed_pain_assessment.about_all_pain"
+            />
+          </InputFieldWrapper>
+        </div>
 
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
-            label="3b. Now, thinking about your pain overall — whether in one place or multiple places — describe how the pain has felt."
+            label="Now, thinking about your pain overall — whether in one place or multiple places — describe how the pain has felt."
             name="detailed_pain_assessment.pain_felt"
             placeholder="State a brief description of your overall pain experience."
           />
         </InputFieldWrapper>
-
-        <span> 4. Worst Pain Experienced</span>
-        <InputFieldWrapper>
-          <MyInput
-            inputType="select"
-            isRequired
-            options={[
-              {
-                label: 'No Pain',
-                value: ModifiedPain.NO_PAIN,
-              },
-              {
-                label: 'Mild',
-                value: ModifiedPain.MILD,
-              },
-              {
-                label: 'Moderate',
-                value: ModifiedPain.MODERATE,
-              },
-              {
-                label: 'Severe',
-                value: ModifiedPain.SEVERE,
-              },
-            ]}
-            placeholder="Select"
-            label="How bad has your pain been at its worst?"
-            name="detailed_pain_assessment.worst_pain_experience"
-          />
-        </InputFieldWrapper>
-
+        <div className="flex flex-col gap-2">
+          <span className="font-bold"> 4. Worst Pain Experienced</span>
+          <InputFieldWrapper>
+            <MyInput
+              inputType="select"
+              isRequired
+              options={[
+                {
+                  label: 'No Pain',
+                  value: ModifiedPain.NO_PAIN,
+                },
+                {
+                  label: 'Mild',
+                  value: ModifiedPain.MILD,
+                },
+                {
+                  label: 'Moderate',
+                  value: ModifiedPain.MODERATE,
+                },
+                {
+                  label: 'Severe',
+                  value: ModifiedPain.SEVERE,
+                },
+              ]}
+              placeholder="Select"
+              label="How bad has your pain been at its worst?"
+              name="detailed_pain_assessment.worst_pain_experience"
+            />
+          </InputFieldWrapper>
+        </div>
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
@@ -252,36 +258,36 @@ const DetailedPainAssessment = memo(() => {
             placeholder="E.g., Worse in the morning, sharp when moving"
           />
         </InputFieldWrapper>
-
-        <span> 5. Least Pain Experienced</span>
-        <InputFieldWrapper>
-          <MyInput
-            inputType="select"
-            isRequired
-            options={[
-              {
-                label: 'No Pain',
-                value: ModifiedPain.NO_PAIN,
-              },
-              {
-                label: 'Mild',
-                value: ModifiedPain.MILD,
-              },
-              {
-                label: 'Moderate',
-                value: ModifiedPain.MODERATE,
-              },
-              {
-                label: 'Severe',
-                value: ModifiedPain.SEVERE,
-              },
-            ]}
-            placeholder="Select"
-            label="How bad has your pain been at its least?"
-            name="detailed_pain_assessment.least_pain_experience"
-          />
-        </InputFieldWrapper>
-
+        <div className="flex flex-col gap-2">
+          <span className="font-bold"> 5. Least Pain Experienced</span>
+          <InputFieldWrapper>
+            <MyInput
+              inputType="select"
+              isRequired
+              options={[
+                {
+                  label: 'No Pain',
+                  value: ModifiedPain.NO_PAIN,
+                },
+                {
+                  label: 'Mild',
+                  value: ModifiedPain.MILD,
+                },
+                {
+                  label: 'Moderate',
+                  value: ModifiedPain.MODERATE,
+                },
+                {
+                  label: 'Severe',
+                  value: ModifiedPain.SEVERE,
+                },
+              ]}
+              placeholder="Select"
+              label="How bad has your pain been at its least?"
+              name="detailed_pain_assessment.least_pain_experience"
+            />
+          </InputFieldWrapper>
+        </div>
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
@@ -290,35 +296,36 @@ const DetailedPainAssessment = memo(() => {
             placeholder="E.g., Better when resting, mild at night"
           />
         </InputFieldWrapper>
-        <span>6. Pain Right Now</span>
-        <InputFieldWrapper>
-          <MyInput
-            inputType="select"
-            isRequired
-            options={[
-              {
-                label: 'No Pain',
-                value: ModifiedPain.NO_PAIN,
-              },
-              {
-                label: 'Mild',
-                value: ModifiedPain.MILD,
-              },
-              {
-                label: 'Moderate',
-                value: ModifiedPain.MODERATE,
-              },
-              {
-                label: 'Severe',
-                value: ModifiedPain.SEVERE,
-              },
-            ]}
-            placeholder="Select"
-            label="How bad is your pain right now?"
-            name="detailed_pain_assessment.pain_right_now"
-          />
-        </InputFieldWrapper>
-
+        <div className="flex flex-col gap-2">
+          <span className="font-bold">6. Pain Right Now</span>
+          <InputFieldWrapper>
+            <MyInput
+              inputType="select"
+              isRequired
+              options={[
+                {
+                  label: 'No Pain',
+                  value: ModifiedPain.NO_PAIN,
+                },
+                {
+                  label: 'Mild',
+                  value: ModifiedPain.MILD,
+                },
+                {
+                  label: 'Moderate',
+                  value: ModifiedPain.MODERATE,
+                },
+                {
+                  label: 'Severe',
+                  value: ModifiedPain.SEVERE,
+                },
+              ]}
+              placeholder="Select"
+              label="How bad is your pain right now?"
+              name="detailed_pain_assessment.pain_right_now"
+            />
+          </InputFieldWrapper>
+        </div>
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
