@@ -29,7 +29,7 @@ export const BowelRecordFormik = {
   }),
 };
 
-export const BowelType: Record<
+export const BowelTypeOptions: Record<
   BowelType,
   { label: string; description?: string; image?: string }[]
 > = {

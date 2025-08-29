@@ -12,7 +12,7 @@ import {
   BowelType,
   type IBowel,
 } from '@/interfaces';
-import { BowelRecordFormik, BowelType } from './helpers';
+import { BowelRecordFormik, BowelTypeOptions } from './helpers';
 
 export default function EditBowelRecord() {
   const [open, setOpen] = useState(false);
@@ -289,7 +289,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
 
 const BowelTypeInput = () => {
   const { values, setFieldValue } = useFormikContext<IBowel>();
-  const bowelType = BowelType[values?.type];
+  const bowelType = BowelTypeOptions[values?.type];
   if (!bowelType?.length) return <></>;
   return (
     <div className="flex flex-col gap-2">

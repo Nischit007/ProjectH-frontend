@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 
 export default function AboutSection() {
   const sampleAboutMeAssessmentForm: AboutMeAssessmentForm = {
+    date: new Date(),
     good_day_includes: [
       'Spending time with family',
       'Enjoying a cup of tea or coffee',
