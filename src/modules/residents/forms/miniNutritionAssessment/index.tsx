@@ -6,6 +6,7 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 import type { MiniNutritionalAssessment } from '@/interfaces';
 
@@ -14,6 +15,7 @@ import {
   MiniNutritionalAssessmentFormik,
   ScreeningFields,
 } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function MiniNutritionAssessment() {
   const onSubmit = () => {};
@@ -25,6 +27,7 @@ export default function MiniNutritionAssessment() {
     >
       {({ values }) => (
         <Form className="flex flex-col gap-4">
+          <ResidentDetails resident={residents[0]} />
           <ScreeningSecton
             bmi_category={values?.bmi_category}
             food_intake_decline={values?.food_intake_decline}
@@ -34,7 +37,12 @@ export default function MiniNutritionAssessment() {
             weight_loss_last_3_months={values?.weight_loss_last_3_months}
           />
           <AssessmentSection values={values} />
-          <FormSubmitButton discardButton={{ hide: true }} />
+          <FormSubmitButton
+            discardButton={{ label: 'Save in Progress' }}
+            submitButton={{
+              label: 'Completed',
+            }}
+          />
         </Form>
       )}
     </Formik>
@@ -112,11 +120,26 @@ const ScreeningSecton = memo(
               </InputFieldWrapper>
             );
           })}
-          <div className="flex items-center justify-between rounded-md bg-green-100 p-4">
-            <span>Total Score (0-14): </span>
-            <b>
-              {TotalScore} ({decodeLabel})
-            </b>
+          <div className="flex flex-col gap-2 rounded-md bg-green-100 p-4">
+            <div className="flex items-center justify-between">
+              <span>Total Score (0-14): </span>
+              <b>
+                {TotalScore} ({decodeLabel})
+              </b>
+            </div>
+            <div className="flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Normal nutritional status:</span>{' '}
+                12-14
+              </span>
+              <span>
+                <span className="font-medium">At risk of malnutrition:</span>{' '}
+                8-11
+              </span>
+              <span>
+                <span className="font-medium">Malnourished:</span> 0-17
+              </span>
+            </div>
           </div>
         </div>
       </MyFormWrapper>
@@ -282,6 +305,19 @@ const AssessmentSection = memo(
               <b>
                 {TotalScore} ({decodeLabel})
               </b>
+            </div>
+            <div className="mt-2 flex items-center gap-4 text-sm">
+              <span>
+                <span className="font-medium">Normal nutritional status:</span>{' '}
+                24-30
+              </span>
+              <span>
+                <span className="font-medium">At risk of malnutrition:</span>{' '}
+                17-23.5
+              </span>
+              <span>
+                <span className="font-medium">Malnourished:</span> Less than 17
+              </span>
             </div>
           </div>
         </div>

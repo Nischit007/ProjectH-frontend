@@ -1,4 +1,5 @@
 export interface AboutMeAssessmentForm {
+  date: Date;
   good_day_includes: string[];
   preferred_morning_routine: string[];
   preferred_afternoon_routine: string[];

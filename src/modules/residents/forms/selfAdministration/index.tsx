@@ -9,12 +9,14 @@ import {
   MyFormWrapper,
   MyInput,
   MyTable,
+  ResidentDetails,
 } from '@/components';
 import {
   AppIcon,
   type ITableColumns,
   type SelfAdministrationForm,
 } from '@/interfaces';
+import { residents } from '@/utils/mock/residentData';
 
 import { SelfAdministrationFormik, allOptions } from './helpers';
 
@@ -29,6 +31,7 @@ export default function SelfAdministration() {
       {({ values }) => {
         return (
           <Form className="flex flex-col gap-4">
+            <ResidentDetails resident={residents[0]} />
             <SelfMedicationSection
               prefers_to_self_administer={values?.prefers_to_self_administer}
               medications={values?.medications}
@@ -68,7 +71,12 @@ export default function SelfAdministration() {
               resident_consent_provided={values?.resident_consent?.provided}
             />
             <ClinicalReviewSection />
-            <FormSubmitButton discardButton={{ hide: true }} />
+            <FormSubmitButton
+              discardButton={{ label: 'Save in Progress' }}
+              submitButton={{
+                label: 'Completed',
+              }}
+            />
           </Form>
         );
       }}

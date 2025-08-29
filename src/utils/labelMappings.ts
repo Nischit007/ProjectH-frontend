@@ -6,9 +6,9 @@ import {
   BodyDiagram,
   DocumentCategory,
   BowelContinenceStatus,
-  Type,
+  BowelType,
   BowelQuantity,
-  Color,
+  BowelColor,
   BowelOdour,
   BowelUrgency,
   OxygenTherapy,
@@ -83,10 +83,10 @@ export const BowelContinenceStatusLabels: Record<
   [BowelContinenceStatus.OTHER]: 'Other',
 };
 
-export const BowelTypeLabels: Record<Type, string> = {
-  [Type.CONSTIPATION]: 'Constipation',
-  [Type.NORMAL]: 'Normal',
-  [Type.DIARRHEA]: 'Diarrhea',
+export const BowelTypeLabels: Record<BowelType, string> = {
+  [BowelType.CONSTIPATION]: 'Constipation',
+  [BowelType.NORMAL]: 'Normal',
+  [BowelType.DIARRHEA]: 'Diarrhea',
 };
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
@@ -99,12 +99,12 @@ export const BowelQuantityLabels: Record<BowelQuantity, string> = {
   [BowelQuantity.TWO_CUPS_OR_MORE]: '2 cups or more',
 };
 
-export const BowelColorLabels: Record<Color, string> = {
-  [Color.BROWN]: 'Brown',
-  [Color.BLACK]: 'Black',
-  [Color.GREEN]: 'Green',
-  [Color.PALE]: 'Pale',
-  [Color.RED]: 'Red',
+export const BowelColorLabels: Record<BowelColor, string> = {
+  [BowelColor.BROWN]: 'Brown',
+  [BowelColor.BLACK]: 'Black',
+  [BowelColor.GREEN]: 'Green',
+  [BowelColor.PALE]: 'Pale',
+  [BowelColor.RED]: 'Red',
 };
 
 export const BowelOdourLabels: Record<BowelOdour, string> = {

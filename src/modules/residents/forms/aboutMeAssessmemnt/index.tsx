@@ -7,12 +7,15 @@ import {
   InputFieldWrapper,
   MyFormWrapper,
   MyInput,
+  ResidentDetails,
 } from '@/components';
 
 import { AboutMeAssessmentFormik, allOptions } from './helpers';
+import { residents } from '@/utils/mock/residentData';
 
 export default function AboutMeAssessment() {
   const onSubmit = () => {};
+  const dummyResident = residents[0];
   return (
     <Formik
       onSubmit={onSubmit}
@@ -20,10 +23,19 @@ export default function AboutMeAssessment() {
       validationSchema={AboutMeAssessmentFormik.validationSchema}
     >
       <Form className="flex flex-col gap-4">
+        <ResidentDetails resident={dummyResident} />
+        <div>
+          <MyInput name="date" label="Date" inputType="date" />
+        </div>
         <DailyLifeSection />
         <PreferenceComfortSection />
         <HistoryValuesRelationshipSection />
-        <FormSubmitButton discardButton={{ hide: true }} />
+        <FormSubmitButton
+          discardButton={{ label: 'Save in Progress' }}
+          submitButton={{
+            label: 'Completed',
+          }}
+        />
       </Form>
     </Formik>
   );

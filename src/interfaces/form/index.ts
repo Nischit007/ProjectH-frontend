@@ -1,10 +1,15 @@
 import type { FormType } from '../types';
 import type { IUser } from '../user.interface';
 
+export enum FormStatus {
+  COMPLETED = 'completed',
+  INPROGRESS = 'inprogress',
+}
 export interface Form {
   id: string;
   type: FormType;
   number: string;
+  status: FormStatus;
   conducted_by: Partial<IUser>;
   conducted_on: Date;
   last_update: Date;
