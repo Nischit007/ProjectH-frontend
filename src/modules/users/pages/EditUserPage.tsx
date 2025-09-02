@@ -367,7 +367,7 @@ const CertificationSummary = memo(
   }) => {
     return (
       <div className="flex flex-col gap-4 rounded-md bg-white">
-        <FieldArray name="certification_summary">
+        <FieldArray name="certificationSummary">
           {({ insert, remove, push }) => {
             const TableCoumns: ITableColumns<any>[] = [
               {
