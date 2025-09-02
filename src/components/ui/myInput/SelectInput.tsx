@@ -22,7 +22,7 @@ export default function SelectInput({
 
   const getSelectedValue = (): ISelectOption | ISelectOption[] | void => {
     let value: any;
-    if (!value) return undefined;
+    if (!field?.value) return undefined;
     if (hasMultipleValues) {
       value = field?.value?.map((e: any) => {
         const optionDetails = cacheOptions?.find((_e) => _e?.value == e);

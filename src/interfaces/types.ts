@@ -86,3 +86,13 @@ export enum FormType {
   ADMISSION_AND_INTAKE = 'ADMISSION_AND_INTAKE',
   MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN = 'MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN',
 }
+
+export enum AppConstant {
+  ACCESS_TOKEN = 'access_token',
+}
+
+export enum AppAuthState {
+  AUTHROIZED = 'AUTHROIZED',
+  UNAUTHROIZED = 'UNAUTHROIZED',
+  LOADING = 'LOADING',
+}

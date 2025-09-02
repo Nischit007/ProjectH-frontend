@@ -1,4 +1,4 @@
-import type { IFluidIntake } from "@/interfaces";
+import { UserRole, type IFluidIntake } from '@/interfaces';
 
 export const fluidIntake: Partial<IFluidIntake>[] = [
   {
@@ -8,8 +8,8 @@ export const fluidIntake: Partial<IFluidIntake>[] = [
     target: 300,
     status: 'normal',
     user: {
-        full_name: 'Chis Hemsworth',
-        designation: 'Registered Nurse',
-      },  
+      fullName: 'Chis Hemsworth',
+      designations: [UserRole.CARE_STAFF],
+    },
   },
-]
+];

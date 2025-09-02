@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { users } from '@/utils/mock/userData';
 import { PageLayout } from '@/components/layouts';
 import {
   DateFormatter,
@@ -12,20 +11,37 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import { AppIcon, type ITableColumns, type IUser, Colors } from '@/interfaces';
+import {
+  AppIcon,
+  type ITableColumns,
+  type IUser,
+  Colors,
+  AsyncListState,
+  UserEmploymentType,
+  UserRole,
+} from '@/interfaces';
+import { useUserApi } from '@/apiHooks';
+import { useAppSelector } from '@/hooks';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
+  const { data, state } = useAppSelector((state) => state?.user);
+  const { getListHander } = useUserApi();
+
+  useEffect(() => {
+    getListHander();
+  }, []);
+
   const TableColum: ITableColumns<IUser>[] = [
     {
       title: 'Name',
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.user_name}
-            fullName={record?.full_name}
-            profile={record?.photo}
+            description={record?.username}
+            fullName={record?.fullName}
+            profile={record?.profilePhoto}
           />
         );
       },
@@ -33,54 +49,39 @@ export default function UserPage() {
     {
       title: 'Phone',
       render: (value, record) => {
-        return <div>{record?.phone}</div>;
+        return <div>{record?.phoneNumber}</div>;
       },
     },
     {
       title: 'Employee Type',
-      render: () => {
+      render: (value, record) => {
+        if (!record?.employmentType) {
+          return 'N/A';
+        }
         return (
           <MyTag
-            value={'fullTime'}
+            viewMode
+            value={record?.employmentType}
             options={[
               {
                 label: 'Full Time',
-                value: 'fullTime',
+                value: UserEmploymentType.FULL_TIME,
                 color: Colors.RED,
               },
               {
                 label: 'Part Time',
-                value: 'partTime',
+                value: UserEmploymentType.PART_TIME,
+                color: Colors.BLUE,
+              },
+              {
+                label: 'Contracted',
+                value: UserEmploymentType.CONTRACTED,
+                color: Colors.EMERALD,
+              },
+              {
+                label: 'Casual',
+                value: UserEmploymentType.CASUAL,
                 color: Colors.AMBER,
-              },
-            ]}
-          />
-        );
-      },
-    },
-    {
-      title: 'Group',
-      render: () => {
-        return (
-          <MyTag
-            multipleValue
-            viewMode
-            styles={{
-              width: '200px',
-            }}
-            value={['superAdmin', 'specialist', 'nurse']}
-            options={[
-              {
-                label: 'Super Admin',
-                value: 'superAdmin',
-              },
-              {
-                label: 'Specialist',
-                value: 'specialist',
-              },
-              {
-                label: 'Nurse',
-                value: 'nurse',
               },
             ]}
           />
@@ -90,13 +91,51 @@ export default function UserPage() {
     {
       title: 'Designation',
       render: (value, record) => {
-        return <div>{record?.designation}</div>;
+        if (!record?.designations?.length) {
+          return 'N/A';
+        }
+        return (
+          <MyTag
+            multipleValue
+            viewMode
+            styles={{
+              width: '200px',
+            }}
+            value={record?.designations}
+            options={[
+              {
+                label: 'Super Admin',
+                value: UserRole.SUPER_ADMIN,
+              },
+              {
+                label: 'Doctor',
+                value: UserRole.DOCTOR,
+              },
+              {
+                label: 'Clinical Manager',
+                value: UserRole.CLINICAL_MANAGER,
+              },
+              {
+                label: 'Registered Nurse',
+                value: UserRole.REGISTERED_NURSE,
+              },
+              {
+                label: 'Care Staff',
+                value: UserRole.CARE_STAFF,
+              },
+            ]}
+          />
+        );
       },
     },
     {
       title: 'Joined on',
       render: (value, record) => {
-        return <DateFormatter date={record?.joinedOn} showTime />;
+        return record?.joinedDate ? (
+          <DateFormatter date={record?.joinedDate} showTime />
+        ) : (
+          'N/A'
+        );
       },
     },
     {
@@ -153,7 +192,8 @@ export default function UserPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={users}
+          isLoading={state == AsyncListState.LOADING}
+          data={data}
           columns={TableColum}
         />
         <Outlet />

@@ -6,6 +6,7 @@ import {
   BowelColor,
   BowelType,
   type IBowel,
+  UserRole,
 } from '@/interfaces';
 
 export const bowelRecords: IBowel[] = [
@@ -23,8 +24,8 @@ export const bowelRecords: IBowel[] = [
     notes:
       'Child had passed any urine by marking W if they were wet, D if they were dry.',
     user: {
-      full_name: 'Chis Hemsworth',
-      designation: 'Registered Nurse',
+      fullName: 'Chis Hemsworth',
+      designations: [UserRole.CARE_STAFF],
     },
   },
 
@@ -42,8 +43,8 @@ export const bowelRecords: IBowel[] = [
     notes:
       'The Bristol stool scale is a diagnostic tool used by doctors to assess various digestive issues based on the type and shape of poop.',
     user: {
-      full_name: 'Will Smith',
-      designation: 'Manager',
+      fullName: 'Will Smith',
+      designations: [UserRole.DOCTOR],
     },
   },
 ];

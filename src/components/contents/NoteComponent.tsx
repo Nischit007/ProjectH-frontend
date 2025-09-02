@@ -113,8 +113,8 @@ export default function NoteComponent({ note, renderContext }: NoteProps) {
         </div>
         <div className="text-text-secondary text-sm">
           {note?.flagged ? 'Flagged by ' : ''}
-          {note?.flagged?.user?.full_name || note?.user?.full_name} -{' '}
-          {note?.flagged?.user?.designation || note?.user?.designation} on{' '}
+          {note?.flagged?.user?.fullName || note?.user?.fullName} -{' '}
+          {note?.flagged?.user?.designations || note?.user?.designations} on{' '}
           {dateFormatter(note?.flagged?.date || note?.date, { showTime: true })}
         </div>
       </div>
@@ -167,7 +167,7 @@ function CommentCard({ comment }: { comment: INoteComment }) {
     <div className="flex flex-col gap-1 rounded-md bg-gray-50 p-2">
       <div className="flex items-center justify-between gap-2 text-sm">
         <div className="text-text-primary font-medium">
-          {comment?.user?.full_name} - {comment?.user?.designation}
+          {comment?.user?.fullName} - {comment?.user?.designations}
         </div>
         <div className="text-text-secondary flex items-center gap-2">
           {dateFormatter(comment?.date, { showTime: true })}
