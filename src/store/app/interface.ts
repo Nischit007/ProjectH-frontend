@@ -1,9 +1,6 @@
-export enum AuthState {
-  AUTHROIZED = 'AUTHROIZED',
-  UNAUTHROIZED = 'UNAUTHROIZED',
-  LOADING = 'LOADING',
-}
+import type { AppAuthState, LoginProfile } from '@/interfaces';
 
 export interface AppState {
-  authenticationState: AuthState;
+  authenticationState: AppAuthState;
+  profile?: LoginProfile;
 }

@@ -13,16 +13,23 @@ import {
   ReportRoutes,
   KnowledgeBaseRoutes,
 } from '@/modules';
-import { AuthenticatePageLayout } from '@/components';
+import { AuthenticatePageLayout, MyLoader } from '@/components';
 import { useAppSelector } from '@/hooks';
-import { AuthState } from '@/store/app';
 import { PageLinks } from '@/constants';
+import { AppAuthState } from './interfaces';
 
 export default function AppRoutes() {
+  const authenticationState = useAppSelector(
+    (state) => state.app.authenticationState
+  );
+
+  if (authenticationState == AppAuthState.LOADING) {
+    return <MyLoader />;
+  }
   return (
     <Routes>
-      {AuthRoutes()}
-      <Route element={<PrivateRoutes />}>
+      <Route element={<PublicRoute />}>{AuthRoutes()}</Route>
+      <Route element={<PrivateRoute />}>
         {DashboardRoutes()}
         {UserRoutes()}
         {NoteRoutes()}
@@ -37,13 +44,13 @@ export default function AppRoutes() {
   );
 }
 
-function PrivateRoutes() {
+function PrivateRoute() {
   const authenticationState = useAppSelector(
     (state) => state.app.authenticationState
   );
   const navigate = useNavigate();
   useEffect(() => {
-    if (authenticationState !== AuthState.AUTHROIZED) {
+    if (authenticationState !== AppAuthState.AUTHROIZED) {
       navigate(PageLinks.AUTH.LOGIN);
       return;
     }
@@ -54,4 +61,19 @@ function PrivateRoutes() {
       <Outlet />
     </AuthenticatePageLayout>
   );
+}
+
+function PublicRoute() {
+  const authenticationState = useAppSelector(
+    (state) => state.app.authenticationState
+  );
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (authenticationState === AppAuthState.AUTHROIZED) {
+      navigate(PageLinks.SYSTEM.DASHBOARD);
+      return;
+    }
+  }, [authenticationState]);
+
+  return <Outlet />;
 }

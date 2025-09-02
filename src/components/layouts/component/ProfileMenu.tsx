@@ -3,28 +3,33 @@ import { Dropdown, type MenuProps } from 'antd';
 
 import { AppIcon } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
+import { useAuthorizationApi } from '@/apiHooks';
+import { useAppSelector } from '@/hooks';
+import { EntityImage } from '@/components/ui';
 
 export default function UserProfile() {
   const Setting = getIconsHandler(AppIcon.SETTING);
   const Logout = getIconsHandler(AppIcon.LOGOUT);
-  const Profile = getIconsHandler(AppIcon.PROFILE);
+  const ProfileIcon = getIconsHandler(AppIcon.PROFILE);
+  const { logoutHandler } = useAuthorizationApi();
+  const profile = useAppSelector((state) => state?.app?.profile);
 
   const profileDetails = {
-    full_name: 'Leonardo Decaprio',
+    full_name: profile?.fullName,
     designation: 'RN',
-    photo: 'https://randomuser.me/api/portraits/men/75.jpg',
-    email: 'leonardo.decaprio@gmail.com',
+    photo: profile?.profilePhoto,
+    email: profile?.username,
   };
 
   const profileMenuItems = [
     {
       label: (
         <span className="flex items-center gap-2 py-1 text-sm">
-          <Profile size={16} />
+          <ProfileIcon size={16} />
           Profile Details
         </span>
       ),
-      onClick: () => console.log('Logout clicked'),
+      onClick: () => {},
     },
 
     {
@@ -44,7 +49,7 @@ export default function UserProfile() {
           Logout
         </span>
       ),
-      onClick: () => console.log('Logout clicked'),
+      onClick: () => logoutHandler(),
       showDividerBefore: true,
     },
   ];
@@ -64,7 +69,7 @@ interface UserProfileMenuProps {
   name: string;
   email: string;
   designation: string;
-  profile: string;
+  profile?: string;
   menu: {
     label: React.ReactNode;
     hide?: boolean;
@@ -85,11 +90,7 @@ export function UserProfileMenu({
       label: (
         <div className="flex cursor-default flex-col gap-2">
           <div className="flex items-center gap-4">
-            <img
-              src={profile}
-              alt="User Profile"
-              className="h-10 w-10 rounded-full object-cover"
-            />
+            <EntityImage fullName={name} profile={profile} />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-text-primary text-sm font-medium">
@@ -130,11 +131,14 @@ export function UserProfileMenu({
       trigger={['hover']}
       menu={{ items }}
     >
-      <img
+      <button>
+        <EntityImage fullName={name} profile={profile} />
+      </button>
+      {/* <img
         src={profile}
         alt="User Avatar"
         className="h-10 w-10 cursor-pointer rounded-full object-cover"
-      />
+      /> */}
     </Dropdown>
   );
 }
