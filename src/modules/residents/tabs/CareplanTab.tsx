@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Segmented } from 'antd';
 
-import CareplanEvaluationPage from '../careplan/evaluate';
-import MobilityTransferPage from '../careplan/extendedCarePlan/pages/MobilityTransferPage';
-import SelfAdministrationPage from '../careplan/extendedCarePlan/pages/SelfAdministrationPage';
+import CareplanEvaluationPage from './carePlanTab/tabs/evaluate';
+import MobilityTransferPage from './carePlanTab/tabs/extendedCarePlan/MobilityTransferPage';
+import SelfAdministrationPage from './carePlanTab/tabs/extendedCarePlan/SelfAdministrationPage';
 
 type TabOption = 'extented_care_plan' | 'evaluate';
 
@@ -27,7 +27,7 @@ export default function CareplanTab() {
 
       <div className="flex-1 overflow-auto">
         {selectedTab === 'extented_care_plan' ? (
-          <div className="space-y-4">
+          <div className="flex flex-col gap-5">
             <MobilityTransferPage />
             <SelfAdministrationPage />
           </div>
