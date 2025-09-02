@@ -1,5 +1,6 @@
 import { type INote, NoteCategory } from '@/interfaces/note.interface';
 import { users } from './userData';
+import { UserRole } from '@/interfaces';
 
 export const notes: INote[] = [
   {
@@ -9,8 +10,8 @@ export const notes: INote[] = [
     description:
       'The patient was observed resting in bed and appeared comfortable. Vital signs were within normal limits, with blood pressure at 132/80 mmHg, heart rate at 76 bpm, and oxygen saturation at 97% on room air. The patient reported mild discomfort in the lower back, rated 3/10 on the pain scale. Paracetamol 500 mg was administered as per PRN order. No adverse reactions noted post-administration. The patient consumed 80% of lunch and tolerated oral intake well. Continence was maintained, and personal hygiene care was provided. Skin integrity remains intact. The patient was cooperative during care and communicated needs clearly. Will continue to monitor and reassess pain in 2 hours.',
     user: {
-      full_name: 'Rites Gaire',
-      designation: 'Registered Nurse',
+      fullName: 'Rites Gaire',
+      designations: [UserRole.CARE_STAFF],
     },
     date: new Date(),
     resident: {
@@ -24,8 +25,8 @@ export const notes: INote[] = [
         date: new Date(),
         id: 1,
         user: {
-          full_name: 'Bibek Shrestha',
-          designation: 'Registered Nurse',
+          fullName: 'Bibek Shrestha',
+          designations: [UserRole.CARE_STAFF],
         },
       },
     ],
@@ -38,8 +39,8 @@ export const notes: INote[] = [
     description:
       'The patient consumed 80% of lunch and tolerated oral intake well. Continence was maintained, and personal hygiene care was provided. Skin integrity remains intact. The patient was cooperative during care and communicated needs clearly. Will continue to monitor and reassess pain in 2 hours.',
     user: {
-      full_name: 'Rites Gaire',
-      designation: 'Registered Nurse',
+      fullName: 'Rites Gaire',
+      designations: [UserRole.CARE_STAFF],
     },
     date: new Date(),
 
@@ -62,8 +63,8 @@ export const notes: INote[] = [
         date: new Date(),
         id: 1,
         user: {
-          full_name: 'Hem Gaire',
-          designation: 'Registered Nurse',
+          fullName: 'Hem Gaire',
+          designations: [UserRole.CARE_STAFF],
         },
       },
       {
@@ -72,8 +73,8 @@ export const notes: INote[] = [
         date: new Date(),
         id: 2,
         user: {
-          full_name: 'Sanju Bhattarai',
-          designation: 'Registered Nurse',
+          fullName: 'Sanju Bhattarai',
+          designations: [UserRole.CARE_STAFF],
         },
       },
     ],
@@ -85,8 +86,8 @@ export const notes: INote[] = [
     description:
       'The patient consumed 80% of lunch and tolerated oral intake well. Continence was maintained, and personal hygiene care was provided. Skin integrity remains intact. The patient was cooperative during care and communicated needs clearly. Will continue to monitor and reassess pain in 2 hours.',
     user: {
-      full_name: 'Rites Gaire',
-      designation: 'Registered Nurse',
+      fullName: 'Rites Gaire',
+      designations: [UserRole.CARE_STAFF],
     },
     date: new Date(),
     resident: {

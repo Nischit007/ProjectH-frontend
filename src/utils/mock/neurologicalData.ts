@@ -6,6 +6,7 @@ import {
   EyeReaction,
   Speech,
   type NeurologicalChart,
+  UserRole,
 } from '@/interfaces';
 
 export const neurological: NeurologicalChart[] = [
@@ -28,8 +29,8 @@ export const neurological: NeurologicalChart[] = [
     delirium_indicators: DeliriumIndicators.NONE,
     notes: 'Neurological chart is done',
     user: {
-      full_name: 'Chis Hemsworth',
-      designation: 'Registered Nurse',
+      fullName: 'Chis Hemsworth',
+      designations: [UserRole.CLINICAL_MANAGER],
     },
   },
   {
@@ -51,8 +52,8 @@ export const neurological: NeurologicalChart[] = [
     delirium_indicators: DeliriumIndicators.FLUCTUATING_ATTENTION,
     notes: 'Neurological chart is done',
     user: {
-      full_name: 'Chis Hemsworth',
-      designation: 'Registered Nurse',
+      fullName: 'Chis Hemsworth',
+      designations: [UserRole.CARE_STAFF],
     },
   },
 ];

@@ -1,22 +1,56 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import '@ant-design/v5-patch-for-react-19';
 import { ConfigProvider } from 'antd';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+
 import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
 import { MyLoader } from './components';
+import { getAccessToken } from './utils';
+import { AppStoreActons } from './store/app';
+import { useAuthorizationApi } from './apiHooks';
+import { AppAuthState } from './interfaces';
+import { useAppSelector } from './hooks';
 
 function App() {
   return (
     <AntConfigProvider>
       <Suspense fallback={<MyLoader />}>
         <Provider store={store}>
+          <ToastContainer position="bottom-right" />
           <AppRoutes />
+          <AuthInitializer />
         </Provider>
       </Suspense>
     </AntConfigProvider>
   );
+}
+
+function AuthInitializer() {
+  const dispatch = useDispatch();
+  const { getCurrentProfile } = useAuthorizationApi();
+  const { isAppLoading, authenticationState } = useAppSelector(
+    (state) => state.app
+  );
+
+  useEffect(() => {
+    (async () => {
+      if (getAccessToken()) {
+        await getCurrentProfile();
+      } else {
+        dispatch(
+          AppStoreActons.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
+        );
+      }
+    })();
+  }, []);
+
+  if (isAppLoading || authenticationState == AppAuthState.LOADING) {
+    return <MyLoader />;
+  }
+  return <></>;
 }
 
 function AntConfigProvider({ children }: { children: React.ReactElement }) {
