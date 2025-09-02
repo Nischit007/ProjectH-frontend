@@ -1,4 +1,4 @@
-import { FoodFluidAmount, type IFoodFluid } from '@/interfaces';
+import { FoodFluidAmount, UserRole, type IFoodFluid } from '@/interfaces';
 
 export const foodFluidRecords: IFoodFluid[] = [
   {
@@ -51,6 +51,6 @@ export const foodFluidRecords: IFoodFluid[] = [
         comment: 'Protein shake',
       },
     ],
-    user: { full_name: 'Chris Hemsworth', designation: 'Registered Nurse' },
+    user: { fullName: 'Chris Hemsworth', designations: [UserRole.CARE_STAFF] },
   },
 ];

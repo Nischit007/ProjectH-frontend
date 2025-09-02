@@ -65,16 +65,16 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
   return (
     <div className="h-auto bg-white">
       <div className="relative min-h-48 bg-gray-50">
-        {user?.background_image && (
+        {user?.coverPhoto && (
           <img
-            src={user?.background_image}
+            src={user?.coverPhoto}
             className="max-h-48 w-full object-cover"
             alt="Background"
           />
         )}
 
         <div className="absolute top-3 right-3 bg-[#3454d1] p-2 text-sm text-white">
-          {user?.designation}
+          {user?.designations}
         </div>
       </div>
       <div className="flex flex-col gap-4 p-4 pt-2">
@@ -82,15 +82,15 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
           <div className="col-span-2 flex items-start gap-2">
             <div className="z-10 mt-[-80px] bg-white p-2">
               <EntityImage
-                fullName={user?.full_name}
-                profile={user?.photo}
+                fullName={user?.fullName}
+                profile={user?.profilePhoto}
                 size="extralarge"
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-semibold">{user?.full_name}</span>
+              <span className="text-xl font-semibold">{user?.fullName}</span>
               <span className="text-text-secondary text-sm font-medium uppercase">
-                #{user?.user_name}
+                #{user?.username}
               </span>
               <div className="flex items-center gap-2 text-sm">
                 <TimeIcon className="text-text-secondary text-xl" />
@@ -102,14 +102,17 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
           </div>
           <div className="col-span-2 grid grid-cols-2 gap-2">
             <NameValueComponent label="Email:" value={user?.email || 'N/A'} />
-            <NameValueComponent label="Phone:" value={user?.phone || 'N/A'} />
             <NameValueComponent
-              label="language:"
-              value={user?.language?.join(', ') || 'N/A'}
+              label="Phone:"
+              value={user?.phoneNumber || 'N/A'}
             />
             <NameValueComponent
               label="language:"
-              value={user?.address || 'N/A'}
+              value={user?.language || 'N/A'}
+            />
+            <NameValueComponent
+              label="language:"
+              value={user?.language || 'N/A'}
             />
           </div>
         </div>

@@ -3,6 +3,7 @@ import {
   type IDocument,
 } from '@/interfaces/document.interface';
 import { residents } from './residentData';
+import { UserRole } from '@/interfaces';
 
 export const documents: IDocument[] = [
   {
@@ -13,8 +14,8 @@ export const documents: IDocument[] = [
     resident: residents[0],
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {
-      full_name: 'Leonardo Decaprio',
-      designation: 'Registered Nurse',
+      fullName: 'Leonardo Decaprio',
+      designations: [UserRole.DOCTOR],
     },
   },
   {
@@ -25,8 +26,8 @@ export const documents: IDocument[] = [
     resident: residents[1],
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {
-      full_name: 'Will Smith',
-      designation: 'Registered Nurse',
+      fullName: 'Will Smith',
+      designations: [UserRole.REGISTERED_NURSE],
     },
   },
 ];

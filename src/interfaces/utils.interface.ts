@@ -41,3 +41,14 @@ export interface LoginProfile {
   siblingTenants: Tenant[];
   profilePhoto: string;
 }
+
+export enum AsyncListState {
+  LOADING = 'loading',
+  SUCCESS = 'success',
+  ERROR = 'error',
+}
+
+export interface AsyncList<t> {
+  state: AsyncListState;
+  data: t[];
+}
