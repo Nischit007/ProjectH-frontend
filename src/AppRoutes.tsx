@@ -16,13 +16,11 @@ import {
 import { AuthenticatePageLayout, MyLoader } from '@/components';
 import { useAppSelector } from '@/hooks';
 import { PageLinks } from '@/constants';
+
 import { AppAuthState } from './interfaces';
 
 export default function AppRoutes() {
-  const authenticationState = useAppSelector(
-    (state) => state.app.authenticationState
-  );
-
+  const { authenticationState } = useAppSelector((state) => state.app);
   if (authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;
   }

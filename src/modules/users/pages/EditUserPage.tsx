@@ -50,8 +50,7 @@ export default function EditUserPage() {
           validationSchema={UserFormik.validationSchema}
           initialValues={UserFormik.initialValues()}
         >
-          {({ values, errors }) => {
-            console.log(errors);
+          {({ values }) => {
             return (
               <Form className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">

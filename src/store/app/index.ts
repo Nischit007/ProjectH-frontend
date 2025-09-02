@@ -24,6 +24,10 @@ export const appSlice = createSlice({
       state.profile = undefined;
       return state;
     },
+    setAppLoading: (state, action: PayloadAction<boolean>) => {
+      state.isAppLoading = action.payload;
+      return state;
+    },
   },
 });
 

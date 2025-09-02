@@ -2,6 +2,7 @@ import React, { Suspense, useEffect } from 'react';
 import '@ant-design/v5-patch-for-react-19';
 import { ConfigProvider } from 'antd';
 import { Provider, useDispatch } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
 
 import { store } from '@/store';
 
@@ -11,12 +12,14 @@ import { getAccessToken } from './utils';
 import { AppStoreActons } from './store/app';
 import { useAuthorizationApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
+import { useAppSelector } from './hooks';
 
 function App() {
   return (
     <AntConfigProvider>
       <Suspense fallback={<MyLoader />}>
         <Provider store={store}>
+          <ToastContainer position="bottom-right" />
           <AppRoutes />
           <AuthInitializer />
         </Provider>
@@ -28,6 +31,9 @@ function App() {
 function AuthInitializer() {
   const dispatch = useDispatch();
   const { getCurrentProfile } = useAuthorizationApi();
+  const { isAppLoading, authenticationState } = useAppSelector(
+    (state) => state.app
+  );
 
   useEffect(() => {
     (async () => {
@@ -41,6 +47,9 @@ function AuthInitializer() {
     })();
   }, []);
 
+  if (isAppLoading || authenticationState == AppAuthState.LOADING) {
+    return <MyLoader />;
+  }
   return <></>;
 }
 
