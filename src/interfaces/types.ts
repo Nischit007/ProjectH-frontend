@@ -39,6 +39,7 @@ export enum AppIcon {
   PROFILE = 'PROFILE',
   NEUROLOGICAL = 'NEUROLOGICAL',
   ABBEY_PAIN = 'ABBEY_PAIN',
+  FILECOVER='FILECOVER'
 }
 
 export enum Colors {
