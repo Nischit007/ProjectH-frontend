@@ -9,7 +9,7 @@ import { store } from '@/store';
 import AppRoutes from './AppRoutes';
 import { MyLoader } from './components';
 import { getAccessToken } from './utils';
-import { AppStoreActons } from './store/app';
+import { AppActions } from './store/slices/app';
 import { useAuthorizationApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
 import { useAppSelector } from './hooks';
@@ -41,7 +41,7 @@ function AuthInitializer() {
         await getCurrentProfile();
       } else {
         dispatch(
-          AppStoreActons.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
+          AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
         );
       }
     })();

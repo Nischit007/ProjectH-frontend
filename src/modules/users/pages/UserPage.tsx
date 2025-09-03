@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { PageLayout } from '@/components/layouts';
 import {
+  PageLayout,
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
@@ -16,7 +16,7 @@ import {
   type ITableColumns,
   type IUser,
   Colors,
-  AsyncListState,
+  AsyncState,
   UserEmploymentType,
   UserRole,
 } from '@/interfaces';
@@ -26,7 +26,7 @@ import { useAppSelector } from '@/hooks';
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
-  const { data, state } = useAppSelector((state) => state?.user);
+  const { list: data, listState } = useAppSelector((state) => state?.user);
   const { getListHander } = useUserApi();
 
   useEffect(() => {
@@ -192,7 +192,7 @@ export default function UserPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          isLoading={state == AsyncListState.LOADING}
+          isLoading={listState == AsyncState.LOADING}
           data={data}
           columns={TableColum}
         />

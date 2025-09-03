@@ -65,3 +65,90 @@ export const getTaskStatusOptions = () => {
     },
   ];
 };
+
+export const getUserTitle = () => {
+  return [
+    {
+      label: 'Mr.',
+      value: 'Mr.',
+    },
+    {
+      label: 'Mrs.',
+      value: 'Mrs.',
+    },
+    {
+      label: 'Ms.',
+      value: 'Ms.',
+    },
+    {
+      label: 'Miss',
+      value: 'Miss.',
+    },
+
+    {
+      label: 'Dr.',
+      value: 'Dr.',
+    },
+    {
+      label: 'Prof.',
+      value: 'Prof.',
+    },
+    {
+      label: 'Capt.',
+      value: 'Capt.',
+    },
+    {
+      label: 'Rev.',
+      value: 'Rev.',
+    },
+    {
+      label: 'Hon.',
+      value: 'Hon.',
+    },
+  ];
+};
+
+export const getLanguages = () => {
+  return [
+    {
+      label: 'Mandarin',
+      value: 'Mandarin',
+    },
+    {
+      label: 'Arabic',
+      value: 'Arabic',
+    },
+    {
+      label: 'Cantonese',
+      value: 'Cantonese',
+    },
+    {
+      label: 'Vietnamese',
+      value: 'Vietnamese',
+    },
+    {
+      label: 'Italian',
+      value: 'Italian',
+    },
+    {
+      label: 'Greek',
+      value: 'Greek',
+    },
+    {
+      label: 'Hindi',
+      value: 'Hindi',
+    },
+    {
+      label: 'Spanish',
+      value: 'Spanish',
+    },
+    {
+      label: 'Punjabi',
+      value: 'Punjabi',
+    },
+    {
+      label: 'Tagalog',
+      value: 'Tagalog',
+    },
+  ];
+};

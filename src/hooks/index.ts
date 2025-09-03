@@ -1,6 +1,6 @@
 import useRouting from './useRouting';
-import useAppHandlers from './useAppHandlers';
+import useAuthorization from './useAuthorization';
 
 export * from './useRedux';
 
-export { useRouting, useAppHandlers };
+export { useRouting, useAuthorization };

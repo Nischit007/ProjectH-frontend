@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
-import appReducer from './app';
-import userReducer from './user';
+import { Reducers } from './slices';
 
 export const store = configureStore({
   reducer: {
-    app: appReducer,
-    user: userReducer,
+    app: Reducers.AppReducer,
+    user: Reducers.UserReducer,
+    resident: Reducers.ResdientReducer,
   },
 });
 
@@ -14,3 +14,4 @@ export type RootState = ReturnType<typeof store.getState>;
 
 export type AppDispatch = typeof store.dispatch;
 export type AppStore = typeof store;
+export * from './slices';

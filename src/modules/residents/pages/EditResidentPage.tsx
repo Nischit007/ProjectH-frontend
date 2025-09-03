@@ -1,16 +1,28 @@
+import { useNavigate } from 'react-router';
 import { Formik, Form } from 'formik';
 
 import { FormSubmitButton, MyInput, PageLayout } from '@/components';
+import { ResidentLevel, ResidentStatusEnum } from '@/interfaces';
+import { useResidentApi } from '@/apiHooks';
+import { getLanguages, getUserTitle } from '@/utils';
+import { PageLinks } from '@/constants';
+
 import {
-  ResidentGender,
-  ResidentGroupEnum,
-  ResidentLevel,
-  ResidentStatusEnum,
-} from '@/interfaces';
-import { ResidentFormik } from '../helpers';
+  GenderOptions,
+  ResidentFormik,
+  ResidentGroupOptions,
+} from '../helpers';
 
 export default function EditResidentPage() {
-  const onSubmit = () => {};
+  const { createHandler } = useResidentApi();
+  const navigate = useNavigate();
+  const onSubmit = async (values: any) => {
+    await createHandler(values, {
+      onSuccess: async () => {
+        navigate(PageLinks.RESIDENT.LIST);
+      },
+    });
+  };
   return (
     <PageLayout
       title={{
@@ -26,26 +38,56 @@ export default function EditResidentPage() {
         >
           <Form className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold">Resident Info</h2>
-              <p className="text-text-secondary text-xs">General Information</p>
+              <h2 className="text-xl font-semibold">Resident Information</h2>
+              <p className="text-text-secondary text-sm">General Information</p>
             </div>
             <div className="text-text-secondary grid grid-cols-12 gap-4">
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Full Name:</span>
+                <span className="text-sm whitespace-nowrap">Title:</span>
               </div>
               <div className="col-span-5">
-                <MyInput isRequired placeholder="Name" name="full_name" />
+                <MyInput
+                  isRequired
+                  isCreatable
+                  inputType="select"
+                  options={getUserTitle()}
+                  name="title"
+                />
               </div>
               <div className="col-span-4"></div>
-
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Email:</span>
+                <span className="text-sm whitespace-nowrap">First Name:</span>
               </div>
               <div className="col-span-5">
-                <MyInput isRequired placeholder="abc@gmail.com" name="email" />
+                <MyInput
+                  isRequired
+                  placeholder="Enter first name"
+                  name="first_name"
+                />
               </div>
               <div className="col-span-4"></div>
-
+              <div className="col-span-3 flex items-center">
+                <span className="text-sm whitespace-nowrap">Middle Name:</span>
+              </div>
+              <div className="col-span-5">
+                <MyInput
+                  isRequired
+                  placeholder="Enter middle name"
+                  name="middle_name"
+                />
+              </div>
+              <div className="col-span-4"></div>
+              <div className="col-span-3 flex items-center">
+                <span className="text-sm whitespace-nowrap">Last Name:</span>
+              </div>
+              <div className="col-span-5">
+                <MyInput
+                  isRequired
+                  placeholder="Enter last name"
+                  name="last_name"
+                />
+              </div>
+              <div className="col-span-4"></div>
               <div className="col-span-3 flex items-center">
                 <span className="text-sm whitespace-nowrap">Phone No.:</span>
               </div>
@@ -55,7 +97,7 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Address:</span>
+                <span className="text-sm whitespace-nowrap">Full Address:</span>
               </div>
               <div className="col-span-5">
                 <MyInput isRequired placeholder="Address" name="address" />
@@ -70,49 +112,7 @@ export default function EditResidentPage() {
                 <MyInput
                   inputType="select"
                   isRequired
-                  options={[
-                    {
-                      label: 'Male',
-                      value: ResidentGender.MALE,
-                    },
-                    {
-                      label: 'Female',
-                      value: ResidentGender.FEMALE,
-                    },
-                    {
-                      label: 'Non-Binary',
-                      value: ResidentGender.NON_BINARY,
-                    },
-                    {
-                      label: 'Transgender Male',
-                      value: ResidentGender.TRANSGENDER_MALE,
-                    },
-                    {
-                      label: 'Transgender Female',
-                      value: ResidentGender.TRANSGENDER_FEMALE,
-                    },
-
-                    {
-                      label: 'Genderqueer',
-                      value: ResidentGender.GENDERQUEER,
-                    },
-                    {
-                      label: 'Agender',
-                      value: ResidentGender.AGENDER,
-                    },
-                    {
-                      label: 'Intersex',
-                      value: ResidentGender.AGENDER,
-                    },
-                    {
-                      label: 'Two Spirit',
-                      value: ResidentGender.AGENDER,
-                    },
-                    {
-                      label: 'Prefer Not To Say',
-                      value: ResidentGender.AGENDER,
-                    },
-                  ]}
+                  options={GenderOptions}
                   placeholder="Gender"
                   name="gender"
                 />
@@ -138,7 +138,14 @@ export default function EditResidentPage() {
                 <span className="text-sm whitespace-nowrap">Languages:</span>
               </div>
               <div className="col-span-5">
-                <MyInput isRequired placeholder="Languages" name="languages" />
+                <MyInput
+                  isRequired
+                  options={getLanguages()}
+                  inputType="select"
+                  isCreatable
+                  placeholder="Languages"
+                  name="languages"
+                />
               </div>
               <div className="col-span-4"></div>
 
@@ -182,36 +189,14 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Group:</span>
+                <span className="text-sm whitespace-nowrap">Groups:</span>
               </div>
               <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
-                  options={[
-                    {
-                      label: 'Permanent',
-                      value: ResidentGroupEnum.PERMANENT,
-                    },
-                    {
-                      label: 'Respite',
-                      value: ResidentGroupEnum.RESPITE,
-                    },
-                    {
-                      label: 'Palliative',
-                      value: ResidentGroupEnum.PALLIATIVE,
-                    },
-                    {
-                      label: 'Transitional',
-                      value: ResidentGroupEnum.TRANSITIONAL,
-                    },
-                    {
-                      label: 'Dementia Specific',
-                      value: ResidentGroupEnum.DEMENTIA_SPECIFIC,
-                    },
-                  ]}
-                  placeholder="Select Group"
-                  name="group"
+                  options={ResidentGroupOptions}
+                  name="groups"
                 />
               </div>
               <div className="col-span-4"></div>
@@ -254,7 +239,7 @@ export default function EditResidentPage() {
               <div className="col-span-3 flex items-center">
                 <span className="text-sm whitespace-nowrap">Photo:</span>
               </div>
-              <div className="col-span-9">
+              <div className="col-span-5">
                 <MyInput
                   name="photo"
                   inputType="upload"
@@ -264,6 +249,7 @@ export default function EditResidentPage() {
                   buttonText="Upload Files"
                 />
               </div>
+              <div className="col-span-4"></div>
             </div>
 
             <FormSubmitButton />

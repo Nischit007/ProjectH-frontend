@@ -6,21 +6,22 @@ import {
 
 export const residents: IResident[] = [
   {
-    id: 1,
+    id: '1',
     title: 'Mr.',
     marital_status: 'Single',
-    unique_id: 'RES-0001',
-    full_name: 'Margaret Collins',
+    first_name: 'Margaret',
+    last_name: 'Margaret',
+    middle_name: 'Margaret',
+
     email: 'margaret.collins@example.com',
     phone: '9800000001',
     address: '123 Elm Street, Sydney',
-
     photo:
       'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWFsZSUyMHByb2ZpbGV8ZW58MHx8MHx8fDA%3D',
     room: 'A101',
     admission_date: new Date('2023-03-15'),
     birth_date: new Date('2023-03-15'),
-    group: [
+    groups: [
       ResidentGroupEnum.PERMANENT,
       ResidentGroupEnum.DEMENTIA_SPECIFIC,
       ResidentGroupEnum.RESPITE,
@@ -28,10 +29,9 @@ export const residents: IResident[] = [
     status: ResidentStatusEnum.ACTIVE,
   },
   {
-    id: 2,
+    id: '2',
     title: 'Mr.',
     marital_status: 'Single',
-    unique_id: 'RES-0002',
     full_name: 'John Peterson',
     email: 'john.peterson@example.com',
     phone: '9800000002',
@@ -39,7 +39,7 @@ export const residents: IResident[] = [
     photo: '/images/residents/john.jpg',
     room: 'B204',
     admission_date: new Date('2024-01-08'),
-    group: [
+    groups: [
       ResidentGroupEnum.RESPITE,
       ResidentGroupEnum.PERMANENT,
       ResidentGroupEnum.TRANSITIONAL,
@@ -49,8 +49,7 @@ export const residents: IResident[] = [
     status: ResidentStatusEnum.HOSPITAL,
   },
   {
-    id: 3,
-    unique_id: 'RES-0003',
+    id: '3',
     title: 'Mr.',
     marital_status: 'Single',
     full_name: 'Asha Rai',
@@ -60,12 +59,11 @@ export const residents: IResident[] = [
     photo: '/images/residents/asha.jpg',
     room: 'C303',
     admission_date: new Date('2023-07-20'),
-    group: [ResidentGroupEnum.DEMENTIA_SPECIFIC],
+    groups: [ResidentGroupEnum.DEMENTIA_SPECIFIC],
     status: ResidentStatusEnum.SOCIAL_LEAVE,
   },
   {
-    id: 4,
-    unique_id: 'RES-0004',
+    id: '4',
     full_name: 'George Lee',
     title: 'Mr.',
     marital_status: 'Single',
@@ -75,22 +73,7 @@ export const residents: IResident[] = [
     photo: '/images/residents/george.jpg',
     room: 'D110',
     admission_date: new Date('2022-12-05'),
-    group: [ResidentGroupEnum.TRANSITIONAL],
+    groups: [ResidentGroupEnum.TRANSITIONAL],
     status: ResidentStatusEnum.DISCHARGED,
-  },
-  {
-    id: 5,
-    unique_id: 'RES-0005',
-    full_name: 'Meera Shrestha',
-    email: 'meera.shrestha@example.com',
-    phone: '9800000005',
-    title: 'Mr.',
-    marital_status: 'Single',
-    address: 'Green Heights, Pokhara',
-    photo: '/images/residents/meera.jpg',
-    room: 'E120',
-    admission_date: new Date('2021-09-11'),
-    group: [ResidentGroupEnum.PALLIATIVE],
-    status: ResidentStatusEnum.DECEASED,
   },
 ];

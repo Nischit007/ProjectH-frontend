@@ -1,9 +1,11 @@
+import { toast } from 'react-toastify';
+
 import { ApiEndPoints } from '@/constants';
 import { useAppDispatch } from '@/hooks';
-import { AppAuthState, type ApiCallbackFunction } from '@/interfaces';
 import { ApiClient } from '@/services';
-import { setAccessToken } from '@/utils';
-import { AppStoreActons } from '@/store/app';
+import { AppActions } from '@/store';
+import { handleUnknownError, setAccessToken } from '@/utils';
+import { AppAuthState, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useAuthorizationApi() {
   const { postApi, getApi } = ApiClient();
@@ -23,34 +25,30 @@ export default function useAuthorizationApi() {
       }
       const token = res?.data?.jwt;
       setAccessToken(token);
-      dispatch(
-        AppStoreActons.updateAuthenticationState(AppAuthState.AUTHROIZED)
-      );
+      dispatch(AppActions.updateAuthenticationState(AppAuthState.AUTHROIZED));
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
-      typeof cb?.onError == 'function' && (await cb?.onError(err));
+      const handledError = handleUnknownError(err);
+
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
     }
   };
 
   const getCurrentProfile = async () => {
     try {
       const res = await getApi(ApiEndPoints.auth.get_curret);
-      dispatch(AppStoreActons.setProfile(res?.data));
-      dispatch(
-        AppStoreActons.updateAuthenticationState(AppAuthState.AUTHROIZED)
-      );
+      dispatch(AppActions.setProfile(res?.data));
+      dispatch(AppActions.updateAuthenticationState(AppAuthState.AUTHROIZED));
     } catch (err) {
-      dispatch(
-        AppStoreActons.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
-      );
-      console.log(err);
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
     }
   };
 
   const logoutHandler = () => {
-    dispatch(
-      AppStoreActons.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
-    );
+    dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
   };
 
   return {
