@@ -1,10 +1,11 @@
-import { useNavigate } from 'react-router';
+import { useEffect } from 'react';
+import { useNavigate, useParams, type Params } from 'react-router';
 import { Formik, Form } from 'formik';
 
-import { FormSubmitButton, MyInput, PageLayout } from '@/components';
-import { ResidentLevel, ResidentStatusEnum } from '@/interfaces';
+import { FormSubmitButton, MyInput, MyLoader, PageLayout } from '@/components';
+import { AsyncState, ResidentLevel } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
-import { getLanguages, getUserTitle } from '@/utils';
+import { getLanguages, getResidentStatusOptions, getUserTitle } from '@/utils';
 import { PageLinks } from '@/constants';
 
 import {
@@ -14,27 +15,51 @@ import {
 } from '../helpers';
 
 export default function EditResidentPage() {
-  const { createHandler } = useResidentApi();
+  const { id } = useParams<Params>();
+  const isEdit = !!id;
+  const {
+    createHandler,
+    getDetailsHander,
+    details,
+    editHandler,
+    detailsState,
+  } = useResidentApi();
   const navigate = useNavigate();
   const onSubmit = async (values: any) => {
-    await createHandler(values, {
-      onSuccess: async () => {
-        navigate(PageLinks.RESIDENT.LIST);
-      },
-    });
+    if (isEdit) {
+      await editHandler(id, values, {
+        onSuccess: async () => {
+          navigate(PageLinks.RESIDENT.LIST);
+        },
+      });
+    } else {
+      await createHandler(values, {
+        onSuccess: async () => {
+          navigate(PageLinks.RESIDENT.LIST);
+        },
+      });
+    }
   };
+
+  useEffect(() => {
+    if (!isEdit) return;
+    getDetailsHander(id);
+  }, [isEdit, id]);
+
   return (
     <PageLayout
       title={{
         moduleName: 'Residents',
-        pageName: 'Create',
+        pageName: isEdit ? 'Edit' : 'Create',
       }}
     >
       <div className="h-auto rounded-lg bg-white p-5">
+        {isEdit && detailsState === AsyncState.LOADING && <MyLoader />}
         <Formik
+          enableReinitialize
           onSubmit={onSubmit}
           validationSchema={ResidentFormik.validationSchema}
-          initialValues={ResidentFormik.initialValues()}
+          initialValues={ResidentFormik.initialValues(isEdit ? details : {})}
         >
           <Form className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
@@ -97,14 +122,6 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Full Address:</span>
-              </div>
-              <div className="col-span-5">
-                <MyInput isRequired placeholder="Address" name="address" />
-              </div>
-              <div className="col-span-4"></div>
-
-              <div className="col-span-3 flex items-center">
                 <span className="text-sm whitespace-nowrap">Gender:</span>
               </div>
 
@@ -150,14 +167,6 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Room No.:</span>
-              </div>
-              <div className="col-span-5">
-                <MyInput isRequired placeholder="Room Number" name="room" />
-              </div>
-              <div className="col-span-4"></div>
-
-              <div className="col-span-3 flex items-center">
                 <span className="text-sm whitespace-nowrap">Level:</span>
               </div>
               <div className="col-span-5">
@@ -187,6 +196,13 @@ export default function EditResidentPage() {
                 />
               </div>
               <div className="col-span-4"></div>
+              <div className="col-span-3 flex items-center">
+                <span className="text-sm whitespace-nowrap">Room No.:</span>
+              </div>
+              <div className="col-span-5">
+                <MyInput isRequired placeholder="Room Number" name="room" />
+              </div>
+              <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
                 <span className="text-sm whitespace-nowrap">Groups:</span>
@@ -208,28 +224,7 @@ export default function EditResidentPage() {
                 <MyInput
                   inputType="select"
                   isRequired
-                  options={[
-                    {
-                      label: 'Active',
-                      value: ResidentStatusEnum.ACTIVE,
-                    },
-                    {
-                      label: 'Hospital',
-                      value: ResidentStatusEnum.HOSPITAL,
-                    },
-                    {
-                      label: 'Social Leave',
-                      value: ResidentStatusEnum.SOCIAL_LEAVE,
-                    },
-                    {
-                      label: 'Discharge',
-                      value: ResidentStatusEnum.DISCHARGED,
-                    },
-                    {
-                      label: 'Deceased',
-                      value: ResidentStatusEnum.DECEASED,
-                    },
-                  ]}
+                  options={getResidentStatusOptions()}
                   placeholder="Select Status"
                   name="status"
                 />
@@ -252,7 +247,11 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
             </div>
 
-            <FormSubmitButton />
+            <FormSubmitButton
+              discardButton={{
+                onClick: () => navigate(PageLinks.RESIDENT.LIST),
+              }}
+            />
           </Form>
         </Formik>
       </div>

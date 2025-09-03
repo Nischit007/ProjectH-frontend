@@ -5,6 +5,7 @@ import {
   type IResident,
   type ISelectOption,
 } from '@/interfaces';
+
 import { TaskColors } from './helpers';
 
 export const decodeResidentOptions = (
@@ -46,7 +47,7 @@ export const getResidentStatusOptions = (): ISelectOption[] => {
   ];
 };
 
-export const getTaskStatusOptions = () => {
+export const getTaskStatusOptions = (): ISelectOption[] => {
   return [
     {
       label: 'InProgress',
@@ -66,7 +67,7 @@ export const getTaskStatusOptions = () => {
   ];
 };
 
-export const getUserTitle = () => {
+export const getUserTitle = (): ISelectOption[] => {
   return [
     {
       label: 'Mr.',
@@ -108,7 +109,7 @@ export const getUserTitle = () => {
   ];
 };
 
-export const getLanguages = () => {
+export const getLanguages = (): ISelectOption[] => {
   return [
     {
       label: 'Mandarin',

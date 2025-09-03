@@ -123,7 +123,9 @@ export default function ResidentPage() {
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.RESIDENT.EDIT(record.id));
+                  },
                 },
                 {
                   label: 'Archive',
