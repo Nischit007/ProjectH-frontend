@@ -1,11 +1,14 @@
 import { Input } from 'antd';
 
 import { MyButton, MyTag } from '@/components';
-import { knowledgedata } from '@/utils/mock/knowledgebaseData';
-import DocumentCategory from './DocumentCategory';
-import TradingTopics from './TradingTopics';
-import QuestionSection from './QuestionSection';
+import { knowledgeBaseData } from '@/utils/mock/knowledgeBaseData';
 import { AppIcon } from '@/interfaces';
+
+import {
+  DocumentCategory,
+  QuestionSection,
+  TradingTopics,
+} from '../components';
 
 export default function KnowledgeBasePage() {
   return (
@@ -21,7 +24,7 @@ export default function KnowledgeBasePage() {
               <MyTag
                 options={[{ label: 'Getting Started', value: 'active' }]}
                 styles={{
-                  minWidth: 200,
+                  minWidth: 100,
                   minHeight: 40,
                   borderTopRightRadius: '0',
                   borderBottomRightRadius: '0',
@@ -29,9 +32,9 @@ export default function KnowledgeBasePage() {
                 placeholder="Getting Started"
                 value="active"
               />
-              <div className="max-w-[200px]">
+              <div className="w-[250px]">
                 <Input
-                  placeholder="Enter the Keyword.."
+                  placeholder="Enter the keyword"
                   style={{
                     minWidth: 50,
                     minHeight: 40,
@@ -57,7 +60,7 @@ export default function KnowledgeBasePage() {
 
       <div className="relative -mt-28 px-4 pb-16">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6">
-          {knowledgedata.map((item, key) => (
+          {knowledgeBaseData.knowledgeData.map((item, key) => (
             <div
               key={key}
               className="flex flex-col gap-4 rounded-md bg-white p-6"

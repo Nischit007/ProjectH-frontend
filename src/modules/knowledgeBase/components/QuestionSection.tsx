@@ -1,4 +1,4 @@
-import { questionsection } from '@/utils/mock/knowledgebaseData';
+import { knowledgeBaseData } from '@/utils/mock/knowledgeBaseData';
 
 export default function QuestionSection() {
   return (
@@ -14,7 +14,7 @@ export default function QuestionSection() {
         </p>
       </div>
       <div className="grid max-w-6xl grid-cols-3 gap-5 text-center">
-        {questionsection.map((item, key) => (
+        {knowledgeBaseData.questionSection.map((item, key) => (
           <div key={key} className="rounded-md bg-white p-5">
             <div className="flex flex-col gap-5 rounded-lg border border-[#E5E7EB] px-20 py-5">
               <div className="flex justify-center">
