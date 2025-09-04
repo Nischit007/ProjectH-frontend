@@ -15,7 +15,7 @@ export const documents: IDocument[] = [
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {
       fullName: 'Leonardo Decaprio',
-      designations: [UserRole.DOCTOR],
+      designations: UserRole.CARE_STAFF,
     },
   },
   {
@@ -27,7 +27,7 @@ export const documents: IDocument[] = [
     uploaded_on: new Date('2025-08-06T18:00:00'),
     user: {
       fullName: 'Will Smith',
-      designations: [UserRole.REGISTERED_NURSE],
+      designations: UserRole.REGISTERED_NURSE,
     },
   },
 ];

@@ -47,7 +47,7 @@ export interface IUser {
   source: UserSource;
   visibility: UserVisibility;
   assignedManagerId: string;
-  designations: UserRole[];
+  designations: UserRole;
   description: string;
   joinedDate: Date;
   coverPhoto?: string;

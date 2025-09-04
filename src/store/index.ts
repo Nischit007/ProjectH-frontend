@@ -6,6 +6,7 @@ export const store = configureStore({
     app: Reducers.AppReducer,
     user: Reducers.UserReducer,
     resident: Reducers.ResdientReducer,
+    note: Reducers.NoteReducer,
   },
 });
 

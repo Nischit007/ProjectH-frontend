@@ -149,7 +149,8 @@ export default function ResidentPage() {
           <MyButton
             onClick={() => navigate(PageLinks.RESIDENT.CREATE)}
             iconType={AppIcon.ADD}
-            name="Create"
+            name="Resident"
+            size="middle"
             color="primary"
           />
         </div>

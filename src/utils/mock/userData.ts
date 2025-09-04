@@ -23,7 +23,7 @@ export const users: Partial<IUser>[] = [
     source: UserSource.SAME_ORGANISATION,
     visibility: UserVisibility.PUBLIC,
     assignedManagerId: 'michael_scott',
-    designations: [UserRole.CARE_STAFF],
+    designations: UserRole.CARE_STAFF,
     description:
       'I am a dedicated and compassionate Registered Nurse with a strong commitment to delivering high-quality, patient-centered care. With a focus on empathy, professionalism, and clinical expertise, I strive to support individuals and their families through every stage of their health journey. I value teamwork, clear communication, and continuous learning to ensure the best possible outcomes for those under my care. My goal is to make a meaningful difference in the lives of patients by combining clinical skills with genuine compassion and respect.',
     joinedDate: new Date(),

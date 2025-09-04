@@ -30,7 +30,7 @@ export const neurological: NeurologicalChart[] = [
     notes: 'Neurological chart is done',
     user: {
       fullName: 'Chis Hemsworth',
-      designations: [UserRole.CLINICAL_MANAGER],
+      designations: UserRole.CLINICAL_MANAGER,
     },
   },
   {
@@ -53,7 +53,7 @@ export const neurological: NeurologicalChart[] = [
     notes: 'Neurological chart is done',
     user: {
       fullName: 'Chis Hemsworth',
-      designations: [UserRole.CARE_STAFF],
+      designations: UserRole.CARE_STAFF,
     },
   },
 ];

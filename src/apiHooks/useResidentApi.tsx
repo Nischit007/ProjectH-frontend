@@ -20,7 +20,7 @@ export default function useResidentApi() {
     try {
       setAppLoading(true);
       const res: any = await postApi(
-        ApiEndPoints.resident.post_create(tenantId),
+        ApiEndPoints.resident.post_create + `?tenant_id=${tenantId}`,
         payload
       );
       const isSuccess = res?.status;
@@ -80,7 +80,9 @@ export default function useResidentApi() {
   const getDetailsHander = async (id: string) => {
     try {
       dispatch(ResidentActions.setDetailsState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.resident.get_details(tenantId, id));
+      const res = await getApi(
+        ApiEndPoints.resident.get_details(id) + `?tenant_id=${tenantId}`
+      );
       dispatch(ResidentActions.setDetails(res?.data));
       dispatch(ResidentActions.setDetailsState(AsyncState.IDLE));
     } catch (err) {

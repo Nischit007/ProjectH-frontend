@@ -17,7 +17,7 @@ export function calculateAge(date?: Date) {
   return dayjs().diff(date, 'year');
 }
 
-export function getResidentNameWithTitle(resident: Partial<IResident>) {
+export function getResidentNameWithTitle(resident?: Partial<IResident>) {
   return `${resident?.title || ''} ${resident?.first_name || ''} ${resident?.middle_name || ''} ${resident?.last_name || ''}`?.trim();
 }
 

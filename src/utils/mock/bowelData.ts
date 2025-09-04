@@ -25,7 +25,7 @@ export const bowelRecords: IBowel[] = [
       'Child had passed any urine by marking W if they were wet, D if they were dry.',
     user: {
       fullName: 'Chis Hemsworth',
-      designations: [UserRole.CARE_STAFF],
+      designations: UserRole.CARE_STAFF,
     },
   },
 
@@ -44,7 +44,7 @@ export const bowelRecords: IBowel[] = [
       'The Bristol stool scale is a diagnostic tool used by doctors to assess various digestive issues based on the type and shape of poop.',
     user: {
       fullName: 'Will Smith',
-      designations: [UserRole.DOCTOR],
+      designations: UserRole.CARE_STAFF,
     },
   },
 ];

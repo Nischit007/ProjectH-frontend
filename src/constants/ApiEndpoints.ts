@@ -8,10 +8,18 @@ export const ApiEndPoints = {
     get_list: '/users',
   },
   resident: {
-    get_list: (tenant: string) => `/resident/v1/tenant/${tenant}`,
-    get_details: (tenant: string, id: string) =>
-      `/resident/v1/resident/${id}/tenant/${tenant}`,
-    post_create: (tenant: string) => `/resident/v1/tenant/${tenant}`,
+    get_list: (tenant_id: string) => `/resident/v1/tenant/${tenant_id}`,
+    get_details: (id: string) => `/resident/v1/resident/${id}`,
+    post_create: `/resident/v1`,
     put_details: (id: string) => `/resident/v1/resident/${id}`,
+  },
+  note: {
+    get_list: (tenant_id: string) => `/note/v1/tenant/${tenant_id}`,
+    get_details: (id: string) => `/note/v1/note/${id}`,
+    post_create: `/note/v1`,
+    put_details: (id: string, tenant_id: string) =>
+      `/note/v1/note/${id}/tenant/${tenant_id}`,
+    post_comment: (note_id: string) => `/note/v1/note-comments/note/${note_id}`,
+    put_comment: (id: string) => `/note/v1/note-comments/${id}`,
   },
 };

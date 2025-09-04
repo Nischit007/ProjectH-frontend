@@ -18,7 +18,7 @@ export const incidents: Partial<Incident>[] = [
     reported_at: new Date('2025-10-12'),
     reported_by: {
       fullName: 'Leonardo Decaprio',
-      designations: [UserRole.CARE_STAFF],
+      designations: UserRole.CARE_STAFF,
     },
   },
 ];
