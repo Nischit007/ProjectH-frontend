@@ -6,13 +6,16 @@ import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
 import { MyLoader } from './components';
+import ErrorBoundary from './components/errorhandle/ErrorBoundary';
 
 function App() {
   return (
     <AntConfigProvider>
       <Suspense fallback={<MyLoader />}>
         <Provider store={store}>
-          <AppRoutes />
+          <ErrorBoundary>
+            <AppRoutes />
+          </ErrorBoundary>
         </Provider>
       </Suspense>
     </AntConfigProvider>
