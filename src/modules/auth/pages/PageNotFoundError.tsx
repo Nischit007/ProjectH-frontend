@@ -6,6 +6,7 @@ export default function PageNotFoundError() {
   const navigate = useNavigate();
 
   function onClick() {
+    // TODO: if authorized-> dashboard: login page
     navigate(PageLinks.AUTH.LOGIN);
   }
 
