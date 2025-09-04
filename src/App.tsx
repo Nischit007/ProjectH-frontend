@@ -5,8 +5,7 @@ import { Provider } from 'react-redux';
 import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
-import { MyLoader } from './components';
-import ErrorBoundary from './components/errorhandle/ErrorBoundary';
+import { MyLoader, ErrorBoundary } from './components';
 
 function App() {
   return (
