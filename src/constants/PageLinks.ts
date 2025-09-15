@@ -4,6 +4,7 @@ export const PageLinks = {
   },
   SYSTEM: {
     DASHBOARD: '/dashboard',
+    CONFIGURATION: '/configurations',
   },
   USER: {
     LIST: '/users',
@@ -29,6 +30,18 @@ export const PageLinks = {
     CREATE: '/residents/create',
     DETAILS: (id: string | number) => `/residents/details/${id}`,
     EDIT: (id: string | number) => `/residents/edit/${id}`,
+  },
+  TENANT: {
+    LIST: '/tenants',
+    CREATE: '/tenants/create',
+    DETAILS: (id: string | number) => `/tenants/details/${id}`,
+    EDIT: (id: string | number) => `/tenants/edit/${id}`,
+  },
+  HOME: {
+    LIST: '/homes',
+    CREATE: '/homes/create',
+    MANAGE_FLOOR: '/homes/floor',
+    EDIT: (id: string | number) => `/homes/edit/${id}`,
   },
   INCIDENT: {
     LIST: '/incidents',

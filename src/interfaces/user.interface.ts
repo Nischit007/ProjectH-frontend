@@ -33,6 +33,12 @@ export enum UserRole {
   CARE_STAFF = 'CARE_STAFF',
 }
 
+export enum UserType {
+  USER = 'USER',
+  ADMIN = 'ADMIN',
+  SUPER_ADMIN = 'SUPER_ADMIN',
+}
+
 export interface IUser {
   id: number;
   fullName: string;

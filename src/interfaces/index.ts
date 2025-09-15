@@ -8,3 +8,5 @@ export * from './incident.interface';
 export * from './document.interface';
 export * from './form';
 export * from './chart';
+export * from './home.interface';
+export * from './tenant.interface';

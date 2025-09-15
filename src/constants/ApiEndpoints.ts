@@ -1,11 +1,20 @@
 export const ApiEndPoints = {
   auth: {
-    post_login: '/users/auth/login',
-    get_curret: '/users/getLoginUserDetails',
+    post_login: '/v1/auth/login',
+    post_superAdminLogin: '/v1/auth/super-admin/login',
+    get_curret: '/v1/api/users/current',
   },
   user: {
     post_create: '/users/auth/register',
     get_list: '/users',
+  },
+  tenant: {
+    post_create: '/v1/api/tenants',
+    get_list: '/v1/api/tenants',
+  },
+  home: {
+    post_create: '/v1/api/homes',
+    get_list: '/v1/api/homes',
   },
   resident: {
     get_list: (tenant_id: string) => `/resident/v1/tenant/${tenant_id}`,

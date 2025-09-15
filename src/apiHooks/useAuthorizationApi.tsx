@@ -5,7 +5,7 @@ import { useAppDispatch } from '@/hooks';
 import { ApiClient } from '@/services';
 import { AppActions } from '@/store';
 import { handleUnknownError, setAccessToken } from '@/utils';
-import { AppAuthState, type ApiCallbackFunction } from '@/interfaces';
+import { AppAuthState, UserType, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useAuthorizationApi() {
   const { postApi, getApi } = ApiClient();
@@ -14,11 +14,18 @@ export default function useAuthorizationApi() {
     payload: {
       username: string;
       password: string;
+      type: UserType;
     },
     cb?: ApiCallbackFunction
   ) => {
     try {
-      const res: any = await postApi(ApiEndPoints.auth.post_login, payload);
+      // API endpoint, based on user login
+      const url =
+        payload?.type === UserType.SUPER_ADMIN
+          ? ApiEndPoints?.auth?.post_superAdminLogin
+          : ApiEndPoints.auth.post_login;
+
+      const res: any = await postApi(url, payload);
       const isSuccess = res?.status;
       if (!isSuccess) {
         throw res?.message;
@@ -44,6 +51,7 @@ export default function useAuthorizationApi() {
       const handledError = handleUnknownError(err);
       toast.error(handledError?.message);
       dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
+      setAccessToken('');
     }
   };
 

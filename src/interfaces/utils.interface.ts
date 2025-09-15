@@ -1,5 +1,7 @@
 import type { TableColumnProps } from 'antd';
 import type { Colors } from './types';
+import type { UserType } from './user.interface';
+import type { Home } from './home.interface';
 
 export interface ITableColumns<Type> extends TableColumnProps<Type> {}
 
@@ -35,11 +37,11 @@ export interface Tenant {
 export interface LoginProfile {
   id: number;
   username: string;
-  fullName: string;
-  currentTenant: Tenant;
-  originTenant: Tenant;
-  siblingTenants: Tenant[];
-  profilePhoto: string;
+  current_home: Home;
+  full_name: string;
+  homes: Home[];
+  profile_photo: string;
+  type: UserType;
 }
 
 export enum AsyncState {

@@ -12,6 +12,8 @@ import {
   DocumentRoutes,
   ReportRoutes,
   KnowledgeBaseRoutes,
+  TenantRoutes,
+  ConfigurationsRoutes,
 } from '@/modules';
 import { AuthenticatePageLayout, MyLoader } from '@/components';
 import { useAppSelector } from '@/hooks';
@@ -37,6 +39,8 @@ export default function AppRoutes() {
         {DocumentRoutes()}
         {ReportRoutes()}
         {KnowledgeBaseRoutes()}
+        {TenantRoutes()}
+        {ConfigurationsRoutes()}
       </Route>
     </Routes>
   );

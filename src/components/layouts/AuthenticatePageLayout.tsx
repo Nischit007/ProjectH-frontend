@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavLink } from 'react-router';
 
 import { NavLinks } from '@/constants';
 import { getIconsHandler } from '@/utils';
+import { useAuthorization } from '@/hooks';
+
 import { ProfileMenu, ResidentSearch } from './component';
 
 interface PageLayoutProps {
@@ -10,6 +12,10 @@ interface PageLayoutProps {
 }
 
 export default function PageLayout({ children }: PageLayoutProps) {
+  const { haveAccess, profile } = useAuthorization();
+  const authorizedNavLinks = useMemo(() => {
+    return NavLinks.filter((e) => haveAccess(e?.accessBy));
+  }, [profile?.type]);
   return (
     <main
       className={`hide-scrollbar grid h-screen w-screen grid-cols-[100px_auto] overflow-scroll`}
@@ -32,7 +38,7 @@ export default function PageLayout({ children }: PageLayoutProps) {
           className={`border-layout-border z-10 flex h-[calc(100%-70px)] w-[100px] flex-col gap-3 border-r bg-white px-4 py-5`}
         >
           <nav className="flex flex-col gap-2">
-            {NavLinks.map(({ path, name, icon }, key) => {
+            {authorizedNavLinks.map(({ path, name, icon }, key) => {
               const Icon = getIconsHandler(icon);
               return (
                 <NavLink

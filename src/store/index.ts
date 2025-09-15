@@ -7,6 +7,8 @@ export const store = configureStore({
     user: Reducers.UserReducer,
     resident: Reducers.ResdientReducer,
     note: Reducers.NoteReducer,
+    tenant: Reducers.TenantReducer,
+    home: Reducers.HomeReducer,
   },
 });
 
