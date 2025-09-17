@@ -29,8 +29,8 @@ export const neurological: NeurologicalChart[] = [
     delirium_indicators: DeliriumIndicators.NONE,
     notes: 'Neurological chart is done',
     user: {
-      fullName: 'Chis Hemsworth',
-      designations: UserRole.CLINICAL_MANAGER,
+      full_name: 'Chis Hemsworth',
+      designation: UserRole.CLINICAL_MANAGER,
     },
   },
   {
@@ -52,8 +52,8 @@ export const neurological: NeurologicalChart[] = [
     delirium_indicators: DeliriumIndicators.FLUCTUATING_ATTENTION,
     notes: 'Neurological chart is done',
     user: {
-      fullName: 'Chis Hemsworth',
-      designations: UserRole.CARE_STAFF,
+      full_name: 'Chis Hemsworth',
+      designation: UserRole.CARE_STAFF,
     },
   },
 ];

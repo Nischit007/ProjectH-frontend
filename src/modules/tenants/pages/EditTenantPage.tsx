@@ -44,23 +44,23 @@ export default function EditTenantPage() {
             <div className="grid grid-cols-3 gap-4">
               <MyInput
                 isRequired
-                placeholder="Enter tenant name"
+                placeholder="Enter name"
                 label="Name"
                 name="tenant_name"
               />
               <MyInput
                 isRequired
-                placeholder="Enter tenant email"
+                placeholder="Enter email"
                 label="Email"
                 name="tenant_email"
               />
               <MyInput
-                placeholder="Enter tenant website"
+                placeholder="Enter website"
                 label="Website"
                 name="tenant_website"
               />
               <MyInput
-                placeholder="Enter tenant website"
+                placeholder="Enter contact"
                 label="Contact"
                 name="tenant_contact"
               />

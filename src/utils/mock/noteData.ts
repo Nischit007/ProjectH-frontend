@@ -8,8 +8,8 @@ export const notes: INote[] = [
     title: 'Continence and Skin Integrity Note',
     note: 'The patient was observed resting in bed and appeared comfortable. Vital signs were within normal limits, with blood pressure at 132/80 mmHg, heart rate at 76 bpm, and oxygen saturation at 97% on room air. The patient reported mild discomfort in the lower back, rated 3/10 on the pain scale. Paracetamol 500 mg was administered as per PRN order. No adverse reactions noted post-administration. The patient consumed 80% of lunch and tolerated oral intake well. Continence was maintained, and personal hygiene care was provided. Skin integrity remains intact. The patient was cooperative during care and communicated needs clearly. Will continue to monitor and reassess pain in 2 hours.',
     user: {
-      fullName: 'Rites Gaire',
-      designations: UserRole.CARE_STAFF,
+      full_name: 'Rites Gaire',
+      designation: UserRole.CARE_STAFF,
     },
     date: new Date(),
     resident: {
@@ -23,8 +23,8 @@ export const notes: INote[] = [
         created_at: new Date(),
         id: '1',
         user: {
-          fullName: 'Bibek Shrestha',
-          designations: UserRole.CARE_STAFF,
+          full_name: 'Bibek Shrestha',
+          designation: UserRole.CARE_STAFF,
         },
       },
     ],

@@ -187,8 +187,8 @@ export default function NoteComponent({
         <div className="text-text-secondary text-xs">
           {note?.flagged ? 'Flagged by ' : ''}
           {note?.flagged?.user?.username || note?.user?.username} -{' '}
-          {UserRoleLabels[note?.flagged?.user?.designations as UserRole] ||
-            UserRoleLabels[note?.user?.designations as UserRole]}{' '}
+          {UserRoleLabels[note?.flagged?.user?.designation as UserRole] ||
+            UserRoleLabels[note?.user?.designation as UserRole]}{' '}
           on{' '}
           {dateFormatter(note?.flagged?.date || note?.date, { showTime: true })}
         </div>
@@ -256,7 +256,7 @@ function CommentCard({
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="text-text-primary font-medium">
           {comment?.user?.username} -{' '}
-          {UserRoleLabels[comment?.user?.designations as UserRole]}
+          {UserRoleLabels[comment?.user?.designation as UserRole]}
         </div>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
           {dateFormatter(comment?.created_at, { showTime: true })}

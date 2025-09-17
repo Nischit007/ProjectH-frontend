@@ -23,6 +23,7 @@ import {
   TypeOfPain,
   FoodFluidAmount,
   UserRole,
+  UserType,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -222,4 +223,10 @@ export const UserRoleLabels: Record<UserRole, string> = {
   [UserRole.DOCTOR]: 'Doctor',
   [UserRole.REGISTERED_NURSE]: 'Registered Nurse',
   [UserRole.SUPER_ADMIN]: 'Super Admin',
+};
+
+export const UserTypeLabels: Record<UserType, string> = {
+  [UserType.ADMIN]: 'Admin',
+  [UserType.SUPER_ADMIN]: 'Super Admin',
+  [UserType.USER]: 'User',
 };

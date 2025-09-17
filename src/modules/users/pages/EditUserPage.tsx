@@ -12,10 +12,6 @@ import {
 import {
   AppIcon,
   CertificateStatus,
-  UserEmploymentType,
-  UserRole,
-  UserSource,
-  UserVisibility,
   type ITableColumns,
   type IUser,
 } from '@/interfaces';
@@ -23,7 +19,7 @@ import { PageLinks } from '@/constants';
 
 import { useUserApi } from '@/apiHooks';
 
-import { UserFormik } from '../helpers';
+import { Options, UserFormik } from '../helpers';
 
 export default function EditUserPage() {
   const navigate = useNavigate();
@@ -64,62 +60,15 @@ export default function EditUserPage() {
                   <MyInput
                     inputType="select"
                     isRequired
-                    options={[
-                      {
-                        label: 'Causal',
-                        value: UserEmploymentType.CASUAL,
-                      },
-                      {
-                        label: 'Full Time',
-                        value: UserEmploymentType.FULL_TIME,
-                      },
-                      {
-                        label: 'Part Time',
-                        value: UserEmploymentType.PART_TIME,
-                      },
-                      {
-                        label: 'Contracted',
-                        value: UserEmploymentType.CONTRACTED,
-                      },
-                    ]}
+                    options={Options.employmentType}
                     placeholder="Select Employement Type"
                     label="Employement Type"
-                    name="employmentType"
+                    name="employment_type"
                   />
                   <MyInput
                     inputType="select"
                     isRequired
-                    options={[
-                      {
-                        label: 'Community Program',
-                        value: UserSource.COMMUNITY_PROGRAM,
-                      },
-                      {
-                        label: 'External Organisation',
-                        value: UserSource.EXTERNAL_ORGANISATION,
-                      },
-                      {
-                        label: 'Government Program',
-                        value: UserSource.GOVERNMENT_PROGRAM,
-                      },
-                      {
-                        label: 'Internal Transfer',
-                        value: UserSource.INTERNAL_TRANSFER,
-                      },
-                      {
-                        label: 'Same Organisation',
-                        value: UserSource.SAME_ORGANISATION,
-                      },
-
-                      {
-                        label: 'Temporary Staff',
-                        value: UserSource.TEMPORARY_STAFF,
-                      },
-                      {
-                        label: 'University Placement',
-                        value: UserSource.UNIVERSITY_PLACEMANT,
-                      },
-                    ]}
+                    options={Options.source}
                     placeholder="Select Source"
                     label="Source"
                     name="source"
@@ -128,27 +77,17 @@ export default function EditUserPage() {
                   <MyInput
                     inputType="select"
                     isRequired
-                    options={[
-                      {
-                        label: 'Private',
-                        value: UserVisibility.PRIVATE,
-                      },
-                      {
-                        label: 'Public',
-                        value: UserVisibility.PUBLIC,
-                      },
-                    ]}
+                    options={Options.visibility}
                     placeholder="Select Visibility"
                     label="Visibility"
                     name="visibility"
                   />
                   <MyInput
-                    isRequired
                     placeholder="Assigned Manager"
                     label="Assigned Manager"
-                    name="assignedManagerId"
+                    name="assigned_manager_id"
                   />
-                  <MyInput
+                  {/* <MyInput
                     isRequired
                     placeholder="Designation"
                     label="Designation"
@@ -175,8 +114,8 @@ export default function EditUserPage() {
                         value: UserRole.SUPER_ADMIN,
                       },
                     ]}
-                    name="designations"
-                  />
+                    name="designation"
+                  /> */}
                 </div>
 
                 <div className="flex-col gap-1">
@@ -192,7 +131,7 @@ export default function EditUserPage() {
                     </span>
                   </div>
                   <div className="col-span-5">
-                    <MyInput isRequired placeholder="Name" name="fullName" />
+                    <MyInput isRequired placeholder="Name" name="full_name" />
                   </div>
                   <div className="col-span-4"></div>
                   <div className="col-span-3 flex items-start">
@@ -224,27 +163,13 @@ export default function EditUserPage() {
                   <div className="col-span-4"></div>
 
                   <div className="col-span-3 flex items-start">
-                    <span className="text-sm whitespace-nowrap">Password:</span>
-                  </div>
-                  <div className="col-span-5">
-                    <MyInput
-                      isRequired
-                      placeholder="Password"
-                      inputType="password"
-                      name="password"
-                    />
-                  </div>
-                  <div className="col-span-4"></div>
-                  <div className="col-span-3 flex items-start">
-                    <span className="text-sm whitespace-nowrap">
-                      Phone Number:
-                    </span>
+                    <span className="text-sm whitespace-nowrap">Contact:</span>
                   </div>
                   <div className="col-span-5">
                     <MyInput
                       isRequired
                       placeholder="Phone Number"
-                      name="phoneNumber"
+                      name="contact"
                     />
                   </div>
                   <div className="col-span-4"></div>
@@ -272,7 +197,7 @@ export default function EditUserPage() {
                     <MyInput
                       isRequired
                       placeholder="Full Address"
-                      name="fullAddress"
+                      name="full_address"
                     />
                   </div>
                   <div className="col-span-4"></div>
@@ -298,6 +223,12 @@ export default function EditUserPage() {
                   <div className="col-span-5">
                     <MyInput
                       isRequired
+                      isCreatable
+                      inputType="select"
+                      options={Options.language.map((e) => ({
+                        label: e?.label,
+                        value: e?.value,
+                      }))}
                       placeholder="Language"
                       name="language"
                     />
@@ -309,7 +240,7 @@ export default function EditUserPage() {
                   </div>
                   <div className="col-span-5">
                     <MyInput
-                      name="profilePhoto"
+                      name="profile_photo"
                       inputType="upload"
                       multiple
                       accept=".png,.jpg,.pdf,.doc"
@@ -326,7 +257,7 @@ export default function EditUserPage() {
                   </div>
                   <div className="col-span-5">
                     <MyInput
-                      name="coverPhoto"
+                      name="cover_photo"
                       inputType="upload"
                       multiple
                       accept=".png,.jpg,.pdf,.doc"
@@ -346,7 +277,7 @@ export default function EditUserPage() {
                     </p>
                   </div>
                   <CertificationSummary
-                    certification_summary={values?.certificationSummary}
+                    certification_summary={values?.certification_summary}
                   />
                 </div>
                 <FormSubmitButton />
@@ -363,11 +294,11 @@ const CertificationSummary = memo(
   ({
     certification_summary,
   }: {
-    certification_summary: IUser['certificationSummary'];
+    certification_summary: IUser['certification_summary'];
   }) => {
     return (
       <div className="flex flex-col gap-4 rounded-md bg-white">
-        <FieldArray name="certificationSummary">
+        <FieldArray name="certification_summary">
           {({ insert, remove, push }) => {
             const TableCoumns: ITableColumns<any>[] = [
               {
@@ -377,7 +308,7 @@ const CertificationSummary = memo(
                     <MyInput
                       inputType="text"
                       placeholder="Enter certification name"
-                      name={`certificationSummary.${key}.certification`}
+                      name={`certification_summary.${key}.certification`}
                     />
                   );
                 },
@@ -398,7 +329,7 @@ const CertificationSummary = memo(
                           value: CertificateStatus.EXPIRED,
                         },
                       ]}
-                      name={`certificationSummary.${key}.status`}
+                      name={`certification_summary.${key}.status`}
                     />
                   );
                 },
@@ -410,7 +341,7 @@ const CertificationSummary = memo(
                   return (
                     <MyInput
                       inputType="date"
-                      name={`certificationSummary.${key}.issueDate`}
+                      name={`certification_summary.${key}.issue_date`}
                     />
                   );
                 },
@@ -421,7 +352,7 @@ const CertificationSummary = memo(
                   return (
                     <MyInput
                       inputType="date"
-                      name={`certificationSummary.${key}.expiryDate`}
+                      name={`certification_summary.${key}.expiry_date`}
                     />
                   );
                 },
@@ -433,7 +364,7 @@ const CertificationSummary = memo(
                   return (
                     <MyInput
                       placeholder="Enter issued by name"
-                      name={`certificationSummary.${key}.issuedBy`}
+                      name={`certification_summary.${key}.issued_by`}
                     />
                   );
                 },

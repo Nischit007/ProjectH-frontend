@@ -9,6 +9,7 @@ export const store = configureStore({
     note: Reducers.NoteReducer,
     tenant: Reducers.TenantReducer,
     home: Reducers.HomeReducer,
+    option: Reducers.OptionReducer,
   },
 });
 

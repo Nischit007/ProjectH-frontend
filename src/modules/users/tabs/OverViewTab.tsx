@@ -9,7 +9,7 @@ import { users } from '@/utils/mock/userData';
 
 export default function OverViewTab() {
   const TableColum: ITableColumns<
-    NonNullable<IUser['certificationSummary']>[number]
+    NonNullable<IUser['certification_summary']>[number]
   >[] = [
     {
       title: 'Certification',
@@ -42,19 +42,19 @@ export default function OverViewTab() {
     {
       title: 'Issue Date',
       render: (value, record) => {
-        return <DateFormatter date={record.issueDate} />;
+        return <DateFormatter date={record.issue_date} />;
       },
     },
     {
       title: 'Expiry Date',
       render: (value, record) => {
-        return <DateFormatter date={record.expiryDate} />;
+        return <DateFormatter date={record.expiry_date} />;
       },
     },
     {
       title: 'Issued By',
       render: (value, record) => {
-        return <div>{record?.issuedBy}</div>;
+        return <div>{record?.issued_by}</div>;
       },
     },
   ];
@@ -62,7 +62,7 @@ export default function OverViewTab() {
     <div className="flex h-full flex-col gap-2 rounded-lg bg-white p-4">
       <h3 className="font-semibold">Certification Summary</h3>
       <MyTable
-        data={users[0]?.certificationSummary || []}
+        data={users[0]?.certification_summary || []}
         columns={TableColum}
       />
     </div>

@@ -1,12 +1,13 @@
 import { AppActions } from '@/store';
 import { useAppDispatch, useAppSelector } from './useRedux';
-import type { UserType } from '@/interfaces';
+import { UserType } from '@/interfaces';
 
 export default function UseAuthorization() {
   const dispath = useAppDispatch();
   const { profile } = useAppSelector((state) => state.app);
   const tenantId = profile?.current_home?.id as string;
 
+  const isSuperAdmin = profile?.type === UserType.SUPER_ADMIN;
   const setAppLoading = (state: boolean) => {
     dispath(AppActions.setAppLoading(state));
   };
@@ -19,5 +20,5 @@ export default function UseAuthorization() {
     }
   };
 
-  return { profile, setAppLoading, tenantId, haveAccess };
+  return { profile, setAppLoading, tenantId, haveAccess, isSuperAdmin };
 }

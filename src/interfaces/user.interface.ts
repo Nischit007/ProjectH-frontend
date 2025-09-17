@@ -1,3 +1,5 @@
+import type { Home } from './home.interface';
+
 export enum UserEmploymentType {
   CASUAL = 'CASUAL',
   FULL_TIME = 'FULL_TIME',
@@ -41,27 +43,29 @@ export enum UserType {
 
 export interface IUser {
   id: number;
-  fullName: string;
+  full_name: string;
   email: string;
   username: string;
-  phoneNumber: string;
+  contact: string;
   organization: string;
-  fullAddress: string;
+  full_address: string;
   language: string;
-  profilePhoto: string;
-  employmentType: UserEmploymentType;
+  profile_photo: string;
+  employment_type: UserEmploymentType;
   source: UserSource;
   visibility: UserVisibility;
-  assignedManagerId: string;
-  designations: UserRole;
+  assigned_manager_id: string;
+  designation: UserRole;
   description: string;
-  joinedDate: Date;
-  coverPhoto?: string;
-  certificationSummary: {
+  created_at: Date;
+  cover_photo?: string;
+  homes: Home[];
+  type: UserType;
+  certification_summary: {
     certification: string;
     status: CertificateStatus;
-    issueDate: Date;
-    expiryDate: Date;
-    issuedBy: string;
+    issue_date: Date;
+    expiry_date: Date;
+    issued_by: string;
   }[];
 }

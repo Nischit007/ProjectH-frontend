@@ -15,23 +15,32 @@ import {
   AppIcon,
   type ITableColumns,
   type IUser,
-  Colors,
   AsyncState,
-  UserEmploymentType,
-  UserRole,
+  UserType,
 } from '@/interfaces';
 import { useUserApi } from '@/apiHooks';
 import { useAppSelector } from '@/hooks';
+import { Options } from '../helpers';
+import { UserTypeLabels } from '@/utils';
+import useOptionApi from '@/apiHooks/useOptionApi';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
   const { list: data, listState } = useAppSelector((state) => state?.user);
-  const { getListHander } = useUserApi();
-
+  const { getListHander, manageUserHomeHandler } = useUserApi();
+  const { home } = useOptionApi();
   useEffect(() => {
     getListHander();
   }, []);
+
+  const onAssignHome = async (payload: any) => {
+    await manageUserHomeHandler(payload, {
+      onSuccess: async () => {
+        await getListHander();
+      },
+    });
+  };
 
   const TableColum: ITableColumns<IUser>[] = [
     {
@@ -40,8 +49,8 @@ export default function UserPage() {
         return (
           <EntityCard
             description={record?.username}
-            fullName={record?.fullName}
-            profile={record?.profilePhoto}
+            fullName={record?.full_name}
+            profile={record?.profile_photo}
           />
         );
       },
@@ -49,81 +58,74 @@ export default function UserPage() {
     {
       title: 'Phone',
       render: (value, record) => {
-        return <div>{record?.phoneNumber}</div>;
+        return <div>{record?.contact || 'N/A'}</div>;
+      },
+    },
+    {
+      title: 'Type',
+      render: (value, record) => {
+        return <div>{UserTypeLabels[record?.type] || 'N/A'}</div>;
       },
     },
     {
       title: 'Employee Type',
       render: (value, record) => {
-        if (!record?.employmentType) {
+        if (!record?.employment_type) {
           return 'N/A';
         }
         return (
           <MyTag
             viewMode
-            value={record?.employmentType}
-            options={[
-              {
-                label: 'Full Time',
-                value: UserEmploymentType.FULL_TIME,
-                color: Colors.RED,
-              },
-              {
-                label: 'Part Time',
-                value: UserEmploymentType.PART_TIME,
-                color: Colors.BLUE,
-              },
-              {
-                label: 'Contracted',
-                value: UserEmploymentType.CONTRACTED,
-                color: Colors.EMERALD,
-              },
-              {
-                label: 'Casual',
-                value: UserEmploymentType.CASUAL,
-                color: Colors.AMBER,
-              },
-            ]}
+            value={record?.employment_type}
+            options={Options.employmentType}
           />
         );
       },
     },
     {
-      title: 'Designation',
+      title: 'Assigned Home',
       render: (value, record) => {
-        if (!record?.designations?.length) {
-          return 'N/A';
+        if (record?.type === UserType.ADMIN) {
+          return <></>;
         }
         return (
           <MyTag
-            multipleValue
-            viewMode
-            styles={{
-              width: '200px',
+            onChange={(newState: string[]) => {
+              const payload: {
+                assign: { user: number; home: string }[];
+                unassign: { user: number; home: string }[];
+              } = {
+                assign: [],
+                unassign: [],
+              };
+              newState?.map((e: string) => {
+                const isContainsInPrevState = record?.homes?.some(
+                  (_e) => _e?.id == e
+                );
+                if (!isContainsInPrevState) {
+                  payload?.assign.push({ user: record?.id, home: e });
+                }
+              });
+
+              record?.homes?.map((e) => {
+                const isContainsInNewState = newState?.some(
+                  (_e: string) => _e == e?.id
+                );
+                if (!isContainsInNewState) {
+                  payload?.unassign.push({ user: record?.id, home: e?.id });
+                }
+              });
+              onAssignHome(payload);
             }}
-            value={record?.designations}
-            options={[
-              {
-                label: 'Super Admin',
-                value: UserRole.SUPER_ADMIN,
-              },
-              {
-                label: 'Doctor',
-                value: UserRole.DOCTOR,
-              },
-              {
-                label: 'Clinical Manager',
-                value: UserRole.CLINICAL_MANAGER,
-              },
-              {
-                label: 'Registered Nurse',
-                value: UserRole.REGISTERED_NURSE,
-              },
-              {
-                label: 'Care Staff',
-                value: UserRole.CARE_STAFF,
-              },
-            ]}
+            multipleValue
+            styles={{ minWidth: 200 }}
+            value={record?.homes?.map((e) => e?.id)}
+            options={home?.list?.map((e) => {
+              return {
+                label: e?.name,
+                value: e?.id,
+              };
+            })}
           />
         );
       },
@@ -131,8 +133,8 @@ export default function UserPage() {
     {
       title: 'Joined on',
       render: (value, record) => {
-        return record?.joinedDate ? (
-          <DateFormatter date={record?.joinedDate} showTime />
+        return record?.created_at ? (
+          <DateFormatter date={record?.created_at} showTime />
         ) : (
           'N/A'
         );
@@ -184,7 +186,7 @@ export default function UserPage() {
         </div>
       }
     >
-      <div className="h-full rounded-lg bg-white p-4">
+      <div className="h-full overflow-x-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {

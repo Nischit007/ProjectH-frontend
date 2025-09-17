@@ -5,14 +5,14 @@ import { NavLinks } from '@/constants';
 import { getIconsHandler } from '@/utils';
 import { useAuthorization } from '@/hooks';
 
-import { ProfileMenu, ResidentSearch } from './component';
+import { ProfileMenu, ResidentSearch, SwtichHome } from './component';
 
 interface PageLayoutProps {
   children: React.ReactElement;
 }
 
 export default function PageLayout({ children }: PageLayoutProps) {
-  const { haveAccess, profile } = useAuthorization();
+  const { haveAccess, profile, isSuperAdmin } = useAuthorization();
   const authorizedNavLinks = useMemo(() => {
     return NavLinks.filter((e) => haveAccess(e?.accessBy));
   }, [profile?.type]);
@@ -80,7 +80,14 @@ export default function PageLayout({ children }: PageLayoutProps) {
         <header
           className={`border-layout-border flex h-[70px] items-center justify-between border-b bg-white px-4`}
         >
-          <ResidentSearch />
+          <div className="flex items-center gap-2">
+            {!isSuperAdmin && (
+              <>
+                <SwtichHome />
+                <ResidentSearch />
+              </>
+            )}
+          </div>
           <ProfileMenu />
         </header>
         <div

@@ -44,8 +44,33 @@ export default function useUserApi() {
     }
   };
 
+  const manageUserHomeHandler = async (
+    payload: any,
+    cb?: ApiCallbackFunction
+  ) => {
+    try {
+      setAppLoading(true);
+      const res: any = await postApi(
+        ApiEndPoints.user.post_assignHome,
+        payload
+      );
+      const isSuccess = res?.status;
+      if (!isSuccess) {
+        throw res?.message;
+      }
+      typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
+    } finally {
+      setAppLoading(false);
+    }
+  };
   return {
     getListHander,
     createHandler,
+    manageUserHomeHandler,
   };
 }

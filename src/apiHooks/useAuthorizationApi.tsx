@@ -1,7 +1,7 @@
 import { toast } from 'react-toastify';
 
 import { ApiEndPoints } from '@/constants';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useAuthorization } from '@/hooks';
 import { ApiClient } from '@/services';
 import { AppActions } from '@/store';
 import { handleUnknownError, setAccessToken } from '@/utils';
@@ -10,6 +10,7 @@ import { AppAuthState, UserType, type ApiCallbackFunction } from '@/interfaces';
 export default function useAuthorizationApi() {
   const { postApi, getApi } = ApiClient();
   const dispatch = useAppDispatch();
+  const { setAppLoading } = useAuthorization();
   const loginHandler = async (
     payload: {
       username: string;
@@ -54,6 +55,21 @@ export default function useAuthorizationApi() {
       setAccessToken('');
     }
   };
+  const switchHomeHandler = async (home: string, cb: ApiCallbackFunction) => {
+    try {
+      setAppLoading(true);
+      const res: any = await postApi(ApiEndPoints.auth.post_switchHome(home));
+      toast.success(res?.message || 'Home switched successfully');
+      typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
+    } finally {
+      setAppLoading(false);
+    }
+  };
 
   const logoutHandler = () => {
     dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
@@ -63,5 +79,6 @@ export default function useAuthorizationApi() {
     getCurrentProfile,
     loginHandler,
     logoutHandler,
+    switchHomeHandler,
   };
 }

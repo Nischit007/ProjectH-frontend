@@ -19,10 +19,12 @@ import { memo } from 'react';
 export default function EditHomePage() {
   const navigate = useNavigate();
   const { createHandler } = useHomeApi();
+  const { getListHander: getHomeHandler } = useHomeApi();
   const onSubmit = async (values: any) => {
     await createHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.HOME.LIST);
+        await getHomeHandler();
       },
       onError: async () => {},
     });
@@ -52,7 +54,11 @@ export default function EditHomePage() {
                     name="name"
                   />
                 </div>
-                <FloorForm floors={values?.floors} />
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm font-medium">Floors</span>
+
+                  <FloorForm floors={values?.floors} />
+                </div>
                 <FormSubmitButton />
               </Form>
             );

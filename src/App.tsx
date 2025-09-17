@@ -13,6 +13,7 @@ import { AppActions } from './store/slices/app';
 import { useAuthorizationApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
 import { useAppSelector } from './hooks';
+import useOptionApi from './apiHooks/useOptionApi';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function AuthInitializer() {
   const { isAppLoading, authenticationState } = useAppSelector(
     (state) => state.app
   );
+  const { getHomeOptions } = useOptionApi();
 
   useEffect(() => {
     (async () => {
@@ -46,6 +48,14 @@ function AuthInitializer() {
       }
     })();
   }, []);
+
+  // fetch options on authenticate
+  useEffect(() => {
+    if (authenticationState !== AppAuthState.AUTHROIZED) return;
+    (async () => {
+      await Promise.all([getHomeOptions()]);
+    })();
+  }, [authenticationState]);
 
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;

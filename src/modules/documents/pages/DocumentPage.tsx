@@ -63,8 +63,8 @@ export default function DocumentPage() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designations}
-            fullName={record?.user.fullName}
+            description={record?.user.designation}
+            fullName={record?.user.full_name}
           />
         );
       },

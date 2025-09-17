@@ -51,6 +51,6 @@ export const foodFluidRecords: IFoodFluid[] = [
         comment: 'Protein shake',
       },
     ],
-    user: { fullName: 'Chris Hemsworth', designations: UserRole.CARE_STAFF },
+    user: { full_name: 'Chris Hemsworth', designation: UserRole.CARE_STAFF },
   },
 ];
