@@ -91,8 +91,8 @@ export default function BowelChart() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designations?.join(', ')}
-            fullName={record?.user.fullName}
+            description={record?.user.designation}
+            fullName={record?.user.full_name}
           />
         );
       },

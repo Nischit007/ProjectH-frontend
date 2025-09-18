@@ -8,8 +8,8 @@ export const fluidIntake: Partial<IFluidIntake>[] = [
     target: 300,
     status: 'normal',
     user: {
-      fullName: 'Chis Hemsworth',
-      designations: [UserRole.CARE_STAFF],
+      full_name: 'Chis Hemsworth',
+      designation: UserRole.CARE_STAFF,
     },
   },
 ];

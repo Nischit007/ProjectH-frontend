@@ -5,7 +5,6 @@ export enum OralHealthAssessmentStatus {
 }
 export interface OralHealthAssessment {
   date: Date;
-
   lips: OralHealthAssessmentStatus;
   tongue: OralHealthAssessmentStatus;
   gums_and_tissue: OralHealthAssessmentStatus;

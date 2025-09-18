@@ -6,10 +6,12 @@ import * as yup from 'yup';
 import { MyButton, MyInput } from '@/components';
 import { useAuthorizationApi } from '@/apiHooks';
 import { PageLinks } from '@/constants';
+import { UserType } from '@/interfaces';
 
 interface Payload {
   username: string;
   password: string;
+  type: UserType;
 }
 
 export default function LoginPage() {
@@ -21,6 +23,7 @@ export default function LoginPage() {
     initialValues: {
       password: '',
       username: '',
+      type: UserType.ADMIN,
     } as Payload,
     validationSchema: yup.object().shape({
       username: yup.string().required('required'),
@@ -78,6 +81,20 @@ export default function LoginPage() {
                         *{isError}
                       </span>
                     )}
+                    <MyInput
+                      name="type"
+                      inputType="radio"
+                      radioOptions={[
+                        {
+                          label: 'Super Admin',
+                          value: UserType.SUPER_ADMIN,
+                        },
+                        {
+                          label: 'Tenant',
+                          value: UserType.ADMIN,
+                        },
+                      ]}
+                    />
                     <MyInput
                       name="username"
                       label="Username"

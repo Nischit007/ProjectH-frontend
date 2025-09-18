@@ -22,6 +22,8 @@ import {
   DeliriumIndicators,
   TypeOfPain,
   FoodFluidAmount,
+  UserRole,
+  UserType,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -154,7 +156,8 @@ export const FormTypeLabel: Record<FormType, string> = {
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
   [FormType.ADMISSION_AND_INTAKE]: 'Admission Intake Form',
-  [FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN]: 'Modified Resident Verbal Brief Pain',
+  [FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN]:
+    'Modified Resident Verbal Brief Pain',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
@@ -212,4 +215,18 @@ export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
   [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
   [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
   [FoodFluidAmount.ZERO]: 'None',
+};
+
+export const UserRoleLabels: Record<UserRole, string> = {
+  [UserRole.CARE_STAFF]: 'Care Staff',
+  [UserRole.CLINICAL_MANAGER]: 'Clinical Manager',
+  [UserRole.DOCTOR]: 'Doctor',
+  [UserRole.REGISTERED_NURSE]: 'Registered Nurse',
+  [UserRole.SUPER_ADMIN]: 'Super Admin',
+};
+
+export const UserTypeLabels: Record<UserType, string> = {
+  [UserType.ADMIN]: 'Admin',
+  [UserType.SUPER_ADMIN]: 'Super Admin',
+  [UserType.USER]: 'User',
 };

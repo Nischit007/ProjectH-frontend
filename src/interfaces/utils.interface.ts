@@ -1,5 +1,7 @@
 import type { TableColumnProps } from 'antd';
 import type { Colors } from './types';
+import type { UserType } from './user.interface';
+import type { Home } from './home.interface';
 
 export interface ITableColumns<Type> extends TableColumnProps<Type> {}
 
@@ -22,11 +24,11 @@ export interface StepController {
 
 export interface ApiCallbackFunction {
   onSuccess?: (res: any) => Promise<void>;
-  onError?: (error: any) => Promise<void>;
+  onError?: (error: string) => Promise<void>;
 }
 
 export interface Tenant {
-  tenantId: number;
+  tenantId: string;
   tenantKey: string;
   tenantName: string;
   parentTenant: Tenant;
@@ -35,20 +37,23 @@ export interface Tenant {
 export interface LoginProfile {
   id: number;
   username: string;
-  fullName: string;
-  currentTenant: Tenant;
-  originTenant: Tenant;
-  siblingTenants: Tenant[];
-  profilePhoto: string;
+  current_home: Home;
+  full_name: string;
+  homes: Home[];
+  profile_photo: string;
+  type: UserType;
 }
 
-export enum AsyncListState {
+export enum AsyncState {
+  IDLE = 'IDLE',
   LOADING = 'loading',
-  SUCCESS = 'success',
   ERROR = 'error',
 }
 
-export interface AsyncList<t> {
-  state: AsyncListState;
-  data: t[];
+export interface AsyncResource<t> {
+  listState: AsyncState;
+  list: t[];
+
+  details?: t;
+  detailsState?: AsyncState;
 }

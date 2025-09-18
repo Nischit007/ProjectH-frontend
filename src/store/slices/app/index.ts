@@ -7,7 +7,7 @@ const initialState = {
   authenticationState: AppAuthState.LOADING,
 } as AppState;
 
-export const appSlice = createSlice({
+const appSlice = createSlice({
   name: 'app',
   initialState: initialState,
   reducers: {
@@ -31,6 +31,6 @@ export const appSlice = createSlice({
   },
 });
 
-export const AppStoreActons = appSlice.actions;
+export const AppActions = appSlice.actions;
 
 export default appSlice.reducer;

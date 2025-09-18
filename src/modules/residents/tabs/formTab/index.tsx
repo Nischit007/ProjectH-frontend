@@ -79,8 +79,8 @@ export default function FormTab() {
         return (
           <EntityCard
             config={{ hideProfile: true }}
-            description={record?.conducted_by?.designations?.join(', ')}
-            fullName={record?.conducted_by?.fullName}
+            description={record?.conducted_by?.designation}
+            fullName={record?.conducted_by?.full_name}
           />
         );
       },

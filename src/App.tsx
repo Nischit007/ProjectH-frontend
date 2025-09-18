@@ -9,10 +9,11 @@ import { store } from '@/store';
 import AppRoutes from './AppRoutes';
 import { MyLoader } from './components';
 import { getAccessToken } from './utils';
-import { AppStoreActons } from './store/app';
+import { AppActions } from './store/slices/app';
 import { useAuthorizationApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
-import { useAppSelector } from './hooks';
+import { useAppSelector, useAuthorization } from './hooks';
+import useOptionApi from './apiHooks/useOptionApi';
 
 function App() {
   return (
@@ -31,9 +32,16 @@ function App() {
 function AuthInitializer() {
   const dispatch = useDispatch();
   const { getCurrentProfile } = useAuthorizationApi();
+  const { currentHome } = useAuthorization();
   const { isAppLoading, authenticationState } = useAppSelector(
     (state) => state.app
   );
+  const {
+    getHomeOptions,
+    getFloorOptions,
+    getResidentOptions,
+    getUserOptions,
+  } = useOptionApi();
 
   useEffect(() => {
     (async () => {
@@ -41,11 +49,24 @@ function AuthInitializer() {
         await getCurrentProfile();
       } else {
         dispatch(
-          AppStoreActons.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
+          AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
         );
       }
     })();
   }, []);
+
+  // fetch options on authenticate
+  useEffect(() => {
+    if (authenticationState !== AppAuthState.AUTHROIZED) return;
+    (async () => {
+      await Promise.all([
+        getHomeOptions(),
+        getUserOptions(),
+        getFloorOptions(),
+        getResidentOptions(),
+      ]);
+    })();
+  }, [authenticationState, currentHome]);
 
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;

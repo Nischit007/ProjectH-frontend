@@ -15,9 +15,9 @@ export default function UserProfile() {
   const profile = useAppSelector((state) => state?.app?.profile);
 
   const profileDetails = {
-    full_name: profile?.fullName,
-    designation: 'RN',
-    photo: profile?.profilePhoto,
+    full_name: profile?.full_name,
+    designation: profile?.type || '',
+    photo: profile?.profile_photo,
     email: profile?.username,
   };
 
