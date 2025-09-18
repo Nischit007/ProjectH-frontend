@@ -12,7 +12,7 @@ export const residents: IResident[] = [
     last_name: 'Shrestha',
     room: '10',
     photo: '',
-    phone: '9866123983',
+    contact: '9866123983',
     admission_date: new Date(),
   },
 ];

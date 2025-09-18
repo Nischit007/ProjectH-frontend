@@ -1,3 +1,5 @@
+import type { Floor } from './home.interface';
+
 export enum ResidentGroupEnum {
   PERMANENT = 'PERMANENT',
   RESPITE = 'RESPITE',
@@ -27,13 +29,6 @@ export enum ResidentGender {
   PREFER_NOT_TO_SAY = 'PREFER_NOT_TO_SAY',
 }
 
-export enum ResidentLevel {
-  FLOOR_1 = 'FLOOR1',
-  FLOOR_2 = 'FLOOR2',
-  FLOOR_3 = 'FLOOR3',
-  FLOOR_4 = 'FLOOR4',
-}
-
 export interface IResident {
   id: string;
   title?: string; // MR.,  MRs.,  Dr, Other
@@ -44,10 +39,10 @@ export interface IResident {
   middle_name?: string;
 
   email: string;
-  phone: string;
+  contact: string;
   address: string;
   photo: string;
-  level?: string;
+  floor?: Floor;
   room: string;
   gender?: ResidentGender;
   languages?: string[];

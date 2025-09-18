@@ -14,13 +14,13 @@ export default function useResidentApi() {
     (state) => state?.resident
   );
 
-  const { tenantId, setAppLoading } = useAuthorization();
+  const { setAppLoading } = useAuthorization();
 
   const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
       setAppLoading(true);
       const res: any = await postApi(
-        ApiEndPoints.resident.post_create + `?tenant_id=${tenantId}`,
+        ApiEndPoints.resident.post_create,
         payload
       );
       const isSuccess = res?.status;
@@ -67,7 +67,7 @@ export default function useResidentApi() {
   const getListHander = async () => {
     try {
       dispatch(ResidentActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.resident.get_list(tenantId));
+      const res = await getApi(ApiEndPoints.resident.get_list);
       dispatch(ResidentActions.setList(res?.data));
       dispatch(ResidentActions.setListState(AsyncState.IDLE));
     } catch (err) {
@@ -80,9 +80,7 @@ export default function useResidentApi() {
   const getDetailsHander = async (id: string) => {
     try {
       dispatch(ResidentActions.setDetailsState(AsyncState.LOADING));
-      const res = await getApi(
-        ApiEndPoints.resident.get_details(id) + `?tenant_id=${tenantId}`
-      );
+      const res = await getApi(ApiEndPoints.resident.get_details(id));
       dispatch(ResidentActions.setDetails(res?.data));
       dispatch(ResidentActions.setDetailsState(AsyncState.IDLE));
     } catch (err) {

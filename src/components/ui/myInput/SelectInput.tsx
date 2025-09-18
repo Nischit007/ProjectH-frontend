@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select, { type Props } from 'react-select';
 import Creatable from 'react-select/creatable';
 import { useField } from 'formik';
@@ -19,6 +19,10 @@ export default function SelectInput({
   const isError = meta.touched && typeof meta?.error === 'string';
   const hasMultipleValues = Array.isArray(field?.value);
   const [cacheOptions, setOptions] = useState(options);
+
+  useEffect(() => {
+    setOptions(options);
+  }, [options]);
 
   const getSelectedValue = (): ISelectOption | ISelectOption[] | void => {
     let value: any;

@@ -3,9 +3,14 @@ import { useNavigate, useParams, type Params } from 'react-router';
 import { Formik, Form } from 'formik';
 
 import { FormSubmitButton, MyInput, MyLoader, PageLayout } from '@/components';
-import { AsyncState, ResidentLevel } from '@/interfaces';
+import { AsyncState } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
-import { getLanguages, getResidentStatusOptions, getUserTitle } from '@/utils';
+import {
+  decodeFloorOptions,
+  getLanguages,
+  getResidentStatusOptions,
+  getUserTitle,
+} from '@/utils';
 import { PageLinks } from '@/constants';
 
 import {
@@ -13,6 +18,7 @@ import {
   ResidentFormik,
   ResidentGroupOptions,
 } from '../helpers';
+import useOptionApi from '@/apiHooks/useOptionApi';
 
 export default function EditResidentPage() {
   const { id } = useParams<Params>();
@@ -24,6 +30,8 @@ export default function EditResidentPage() {
     editHandler,
     detailsState,
   } = useResidentApi();
+  const { floor } = useOptionApi();
+  console.log(floor);
   const navigate = useNavigate();
   const onSubmit = async (values: any) => {
     if (isEdit) {
@@ -117,7 +125,7 @@ export default function EditResidentPage() {
                 <span className="text-sm whitespace-nowrap">Phone No.:</span>
               </div>
               <div className="col-span-5">
-                <MyInput isRequired placeholder="+61 " name="phone" />
+                <MyInput isRequired placeholder="+61 " name="contact" />
               </div>
               <div className="col-span-4"></div>
 
@@ -167,32 +175,15 @@ export default function EditResidentPage() {
               <div className="col-span-4"></div>
 
               <div className="col-span-3 flex items-center">
-                <span className="text-sm whitespace-nowrap">Level:</span>
+                <span className="text-sm whitespace-nowrap">Floor:</span>
               </div>
               <div className="col-span-5">
                 <MyInput
                   inputType="select"
                   isRequired
-                  options={[
-                    {
-                      label: 'Floor 1',
-                      value: ResidentLevel.FLOOR_1,
-                    },
-                    {
-                      label: 'Floor 2',
-                      value: ResidentLevel.FLOOR_2,
-                    },
-                    {
-                      label: 'Floor 3',
-                      value: ResidentLevel.FLOOR_3,
-                    },
-                    {
-                      label: 'Floor 4',
-                      value: ResidentLevel.FLOOR_4,
-                    },
-                  ]}
-                  placeholder="Select Level"
-                  name="level"
+                  options={decodeFloorOptions(floor?.list)}
+                  placeholder="Select Floor"
+                  name="floor_id"
                 />
               </div>
               <div className="col-span-4"></div>

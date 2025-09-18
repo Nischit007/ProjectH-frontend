@@ -1,4 +1,4 @@
-import type { Home, IResident, IUser } from '@/interfaces';
+import type { Floor, Home, IResident, IUser } from '@/interfaces';
 
 export interface OptionState {
   home: {
@@ -12,5 +12,9 @@ export interface OptionState {
   user: {
     list: IUser[];
     record: Record<string, IUser>;
+  };
+  floor: {
+    list: Floor[];
+    record: Record<string, Floor>;
   };
 }

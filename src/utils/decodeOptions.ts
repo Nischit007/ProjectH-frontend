@@ -1,21 +1,15 @@
 import {
   Colors,
+  NoteCategory,
   ResidentStatusEnum,
   TaskStatus,
+  type Floor,
   type IResident,
   type ISelectOption,
 } from '@/interfaces';
 
-import { TaskColors } from './helpers';
-
-export const decodeResidentOptions = (
-  options: IResident[]
-): ISelectOption[] => {
-  return options?.map((e) => ({
-    label: e?.full_name,
-    value: e?.id,
-  }));
-};
+import { getResidentNameWithTitle, TaskColors } from './helpers';
+import { NoteCategoryLabels } from './labelMappings';
 
 export const getResidentStatusOptions = (): ISelectOption[] => {
   return [
@@ -152,4 +146,41 @@ export const getLanguages = (): ISelectOption[] => {
       value: 'Tagalog',
     },
   ];
+};
+
+export const getNoteCategoryOptions = (): ISelectOption[] => {
+  return [
+    {
+      label: NoteCategoryLabels[NoteCategory.CLINICAL],
+      value: NoteCategory.CLINICAL,
+      color: Colors.BLUE,
+    },
+    {
+      label: NoteCategoryLabels[NoteCategory.MEDICAL],
+      value: NoteCategory.MEDICAL,
+      color: Colors.AMBER,
+    },
+    {
+      label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
+      value: NoteCategory.PSYCHOLOGICAL,
+      color: Colors.CYAN,
+    },
+  ];
+};
+export const decodeFloorOptions = (option: Floor[]): ISelectOption[] => {
+  return option?.map((e) => {
+    return {
+      value: e?.id,
+      label: e?.name,
+    };
+  });
+};
+
+export const decodeResidentOptions = (option: IResident[]): ISelectOption[] => {
+  return option?.map((e) => {
+    return {
+      value: e?.id,
+      label: getResidentNameWithTitle(e),
+    };
+  });
 };

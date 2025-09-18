@@ -15,22 +15,24 @@ export const ApiEndPoints = {
     get_list: '/v1/api/tenants',
   },
   home: {
-    post_create: '/v2/api/homes',
-    get_list: '/v2/api/homes',
+    post_create: '/v1/api/homes',
+    get_list: '/v1/api/homes',
   },
   resident: {
-    get_list: (tenant_id: string) => `/resident/v1/tenant/${tenant_id}`,
-    get_details: (id: string) => `/resident/v1/resident/${id}`,
-    post_create: `/resident/v1`,
-    put_details: (id: string) => `/resident/v1/resident/${id}`,
+    get_list: `/v1/api/residents`,
+    get_details: (id: string) => `/v1/api/residents/${id}`,
+    post_create: `/v1/api/residents`,
+    put_details: (id: string) => `/v1/api/residents/${id}`,
+  },
+  floor: {
+    get_list: `/v1/api/floors`,
   },
   note: {
-    get_list: (tenant_id: string) => `/note/v1/tenant/${tenant_id}`,
-    get_details: (id: string) => `/note/v1/note/${id}`,
-    post_create: `/note/v1`,
-    put_details: (id: string, tenant_id: string) =>
-      `/note/v1/note/${id}/tenant/${tenant_id}`,
-    post_comment: (note_id: string) => `/note/v1/note-comments/note/${note_id}`,
-    put_comment: (id: string) => `/note/v1/note-comments/${id}`,
+    get_list: `/v1/api/notes`,
+    get_details: (id: string) => `/v1/api/notes/${id}`,
+    post_create: `/v1/api/notes`,
+    put_details: (id: string) => `/v1/api/notes/${id}`,
+    post_comment: (note_id: string) => `/v1/api/note-comments/notes/${note_id}`,
+    put_comment: (id: string) => `/v1/note-comments/${id}`,
   },
 };

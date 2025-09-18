@@ -13,7 +13,7 @@ export default function ResdientInformationSection() {
     'Personal Details': {
       Gender: residentDetails?.gender,
       'Martial Status': residentDetails?.marital_status,
-      Phone: residentDetails?.phone,
+      Phone: residentDetails?.contact,
       Email: residentDetails?.email,
       Address: residentDetails?.address,
     },

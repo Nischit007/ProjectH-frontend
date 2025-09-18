@@ -5,18 +5,20 @@ import { useNavigate, useParams, type Params } from 'react-router';
 
 import { FormSubmitButton, MyInput, MyLoader, MyModal } from '@/components';
 import { PageLinks } from '@/constants';
-import { decodeResidentOptions } from '@/utils';
-import { AsyncState, NoteCategory } from '@/interfaces';
-import { residents } from '@/utils/mock/residentData';
+import { decodeResidentOptions, getNoteCategoryOptions } from '@/utils';
+import { AsyncState } from '@/interfaces';
 import { useNoteApi } from '@/apiHooks';
 
-import { NoteFormik } from '../helpers';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { NoteActions } from '@/store';
+import useOptionApi from '@/apiHooks/useOptionApi';
+
+import { NoteFormik } from '../helpers';
 
 export default function EditNotePage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { resident } = useOptionApi();
   const { list } = useAppSelector((state) => state?.note);
   const onClose = () => {
     navigate(PageLinks.NOTE.LIST);
@@ -68,26 +70,13 @@ export default function EditNotePage() {
             placeholder="Select resident"
             label="Resident"
             name="resident_id"
-            options={decodeResidentOptions(residents)}
+            options={decodeResidentOptions(resident?.list)}
             inputType="select"
           />
           <MyInput
             inputType="select"
             isRequired
-            options={[
-              {
-                label: 'Clinical',
-                value: NoteCategory.CLINICAL,
-              },
-              {
-                label: 'Medical',
-                value: NoteCategory.MEDICAL,
-              },
-              {
-                label: 'Psychological',
-                value: NoteCategory.PSYCHOLOGICAL,
-              },
-            ]}
+            options={getNoteCategoryOptions()}
             placeholder="Select category"
             label="Category"
             name="category"

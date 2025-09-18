@@ -14,15 +14,12 @@ export default function useNoteApi() {
     (state) => state?.note
   );
 
-  const { tenantId, setAppLoading } = useAuthorization();
+  const { setAppLoading } = useAuthorization();
 
   const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
       setAppLoading(true);
-      const res: any = await postApi(
-        ApiEndPoints.note.post_create + `?tenant_id=${tenantId}`,
-        payload
-      );
+      const res: any = await postApi(ApiEndPoints.note.post_create, payload);
       const isSuccess = res?.status;
       if (!isSuccess) {
         throw res?.message;
@@ -44,10 +41,7 @@ export default function useNoteApi() {
     cb?: ApiCallbackFunction
   ) => {
     try {
-      const res: any = await putApi(
-        ApiEndPoints.note.put_details(id, tenantId),
-        payload
-      );
+      const res: any = await putApi(ApiEndPoints.note.put_details(id), payload);
       const isSuccess = res?.status;
       if (!isSuccess) {
         throw res?.message;
@@ -64,7 +58,7 @@ export default function useNoteApi() {
   const getListHander = async () => {
     try {
       dispatch(NoteActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.note.get_list(tenantId));
+      const res = await getApi(ApiEndPoints.note.get_list);
       dispatch(NoteActions.setList(res?.data));
       dispatch(NoteActions.setListState(AsyncState.IDLE));
     } catch (err) {
@@ -77,9 +71,7 @@ export default function useNoteApi() {
   const getDetailsHander = async (id: string) => {
     try {
       dispatch(NoteActions.setDetailsState(AsyncState.LOADING));
-      const res = await getApi(
-        ApiEndPoints.resident.get_details(id) + `?tenant_id=${tenantId}`
-      );
+      const res = await getApi(ApiEndPoints.resident.get_details(id));
       dispatch(NoteActions.setDetails(res?.data));
       dispatch(NoteActions.setDetailsState(AsyncState.IDLE));
     } catch (err) {
@@ -96,7 +88,7 @@ export default function useNoteApi() {
   ) => {
     try {
       const res: any = await postApi(
-        ApiEndPoints.note.post_comment(note) + `?tenant_id=${tenantId}`,
+        ApiEndPoints.note.post_comment(note),
         payload
       );
       const isSuccess = res?.status;
@@ -118,10 +110,7 @@ export default function useNoteApi() {
     cb?: ApiCallbackFunction
   ) => {
     try {
-      const res: any = await putApi(
-        ApiEndPoints.note.put_comment(id) + `?tenant_id=${tenantId}`,
-        payload
-      );
+      const res: any = await putApi(ApiEndPoints.note.put_comment(id), payload);
       const isSuccess = res?.status;
       if (!isSuccess) {
         throw res?.message;

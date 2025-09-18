@@ -1,5 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { type Home, type IResident, type IUser } from '@/interfaces';
+import {
+  type Floor,
+  type Home,
+  type IResident,
+  type IUser,
+} from '@/interfaces';
 import type { OptionState } from './interface';
 
 const initialState = {
@@ -12,6 +17,10 @@ const initialState = {
     record: {},
   },
   user: {
+    list: [],
+    record: {},
+  },
+  floor: {
     list: [],
     record: {},
   },
@@ -44,6 +53,17 @@ const optionSlice = createSlice({
     setResident: (state, action: PayloadAction<IResident[]>) => {
       state.resident.list = action.payload;
       state.resident.record = action?.payload?.reduce(
+        (prevValue: Record<string, any>, current) => {
+          prevValue[current.id] = current;
+          return prevValue;
+        },
+        {}
+      );
+      return state;
+    },
+    setFloor: (state, action: PayloadAction<Floor[]>) => {
+      state.floor.list = action.payload;
+      state.floor.record = action?.payload?.reduce(
         (prevValue: Record<string, any>, current) => {
           prevValue[current.id] = current;
           return prevValue;

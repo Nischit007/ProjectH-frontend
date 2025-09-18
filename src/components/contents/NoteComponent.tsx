@@ -5,19 +5,15 @@ import { Formik, Form, type FormikHelpers } from 'formik';
 
 import {
   AppIcon,
-  Colors,
-  NoteCategory,
-  UserRole,
   type ApiCallbackFunction,
   type INote,
   type INoteComment,
 } from '@/interfaces';
 import {
   getIconsHandler,
-  NoteCategoryLabels,
   dateFormatter,
-  UserRoleLabels,
   getResidentNameWithTitle,
+  getNoteCategoryOptions,
 } from '@/utils';
 import {
   EntityCard,
@@ -58,23 +54,7 @@ export default function NoteComponent({
       value={note?.category}
       viewMode
       size="small"
-      options={[
-        {
-          label: NoteCategoryLabels[NoteCategory.CLINICAL],
-          value: NoteCategory.CLINICAL,
-          color: Colors.BLUE,
-        },
-        {
-          label: NoteCategoryLabels[NoteCategory.MEDICAL],
-          value: NoteCategory.MEDICAL,
-          color: Colors.AMBER,
-        },
-        {
-          label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
-          value: NoteCategory.PSYCHOLOGICAL,
-          color: Colors.CYAN,
-        },
-      ]}
+      options={getNoteCategoryOptions()}
     />
   );
 
@@ -186,9 +166,7 @@ export default function NoteComponent({
         </div>
         <div className="text-text-secondary text-xs">
           {note?.flagged ? 'Flagged by ' : ''}
-          {note?.flagged?.user?.username || note?.user?.username} -{' '}
-          {UserRoleLabels[note?.flagged?.user?.designation as UserRole] ||
-            UserRoleLabels[note?.user?.designation as UserRole]}{' '}
+          {note?.flagged?.user?.username || note?.user?.username}
           on{' '}
           {dateFormatter(note?.flagged?.date || note?.date, { showTime: true })}
         </div>
@@ -255,8 +233,7 @@ function CommentCard({
     <div className="flex flex-col rounded-md bg-gray-50 p-1 px-3">
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="text-text-primary font-medium">
-          {comment?.user?.username} -{' '}
-          {UserRoleLabels[comment?.user?.designation as UserRole]}
+          {comment?.user?.username}
         </div>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
           {dateFormatter(comment?.created_at, { showTime: true })}

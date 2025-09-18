@@ -5,7 +5,7 @@ import { UserType } from '@/interfaces';
 export default function UseAuthorization() {
   const dispath = useAppDispatch();
   const { profile } = useAppSelector((state) => state.app);
-  const tenantId = profile?.current_home?.id as string;
+  const currentHome = profile?.current_home;
 
   const isSuperAdmin = profile?.type === UserType.SUPER_ADMIN;
   const setAppLoading = (state: boolean) => {
@@ -20,5 +20,5 @@ export default function UseAuthorization() {
     }
   };
 
-  return { profile, setAppLoading, tenantId, haveAccess, isSuperAdmin };
+  return { profile, setAppLoading, currentHome, haveAccess, isSuperAdmin };
 }

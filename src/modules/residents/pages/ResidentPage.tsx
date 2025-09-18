@@ -18,7 +18,7 @@ import {
   AsyncState,
 } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useAuthorization } from '@/hooks';
 import { ResidentActions } from '@/store';
 import { getResidentNameWithTitle, getResidentStatusOptions } from '@/utils';
 
@@ -28,11 +28,12 @@ export default function ResidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { currentHome } = useAuthorization();
   const { getListHander, list, listState, editHandler } = useResidentApi();
 
   useEffect(() => {
     getListHander();
-  }, []);
+  }, [currentHome?.id]);
 
   const onUpdateHandler = async (id: string, payload: any) => {
     await editHandler(id, payload, {
@@ -61,7 +62,7 @@ export default function ResidentPage() {
     {
       title: 'Contact',
       render: (value, record) => {
-        return <div>{record?.phone}</div>;
+        return <div>{record?.contact}</div>;
       },
     },
     {

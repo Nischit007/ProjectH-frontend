@@ -12,7 +12,7 @@ import { getAccessToken } from './utils';
 import { AppActions } from './store/slices/app';
 import { useAuthorizationApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
-import { useAppSelector } from './hooks';
+import { useAppSelector, useAuthorization } from './hooks';
 import useOptionApi from './apiHooks/useOptionApi';
 
 function App() {
@@ -32,10 +32,16 @@ function App() {
 function AuthInitializer() {
   const dispatch = useDispatch();
   const { getCurrentProfile } = useAuthorizationApi();
+  const { currentHome } = useAuthorization();
   const { isAppLoading, authenticationState } = useAppSelector(
     (state) => state.app
   );
-  const { getHomeOptions } = useOptionApi();
+  const {
+    getHomeOptions,
+    getFloorOptions,
+    getResidentOptions,
+    getUserOptions,
+  } = useOptionApi();
 
   useEffect(() => {
     (async () => {
@@ -53,9 +59,14 @@ function AuthInitializer() {
   useEffect(() => {
     if (authenticationState !== AppAuthState.AUTHROIZED) return;
     (async () => {
-      await Promise.all([getHomeOptions()]);
+      await Promise.all([
+        getHomeOptions(),
+        getUserOptions(),
+        getFloorOptions(),
+        getResidentOptions(),
+      ]);
     })();
-  }, [authenticationState]);
+  }, [authenticationState, currentHome]);
 
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;
