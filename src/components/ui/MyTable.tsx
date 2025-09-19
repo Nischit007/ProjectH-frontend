@@ -1,9 +1,10 @@
-import { Table } from 'antd';
+import { Table, type TableProps } from 'antd';
 
 import type { ITableColumns } from '@/interfaces';
 
 interface IProps {
   columns: ITableColumns<any>[];
+  size?: TableProps['size'];
   data: any[];
   virtual?: boolean;
   isLoading?: boolean;
@@ -23,12 +24,14 @@ function MyTable({
   onRowClickHandler,
   hideHeader,
   rowSelection,
+  size,
 }: IProps) {
   const onRowClick = (data: unknown, index: number): void => {
     typeof onRowClickHandler === 'function' && onRowClickHandler(data, index);
   };
   return (
     <Table
+      size={size || 'large'}
       rowSelection={
         rowSelection && {
           onChange: rowSelection?.onChange,

@@ -1,22 +1,78 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import '@ant-design/v5-patch-for-react-19';
 import { ConfigProvider } from 'antd';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+
 import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
-import { MyLoader } from './components';
+import { MyLoader, ErrorBoundary } from './components';
+import { getAccessToken } from './utils';
+import { AppActions } from './store/slices/app';
+import { useAuthorizationApi, useOptionApi } from './apiHooks';
+import { AppAuthState } from './interfaces';
+import { useAppSelector, useAuthorization } from './hooks';
 
 function App() {
   return (
     <AntConfigProvider>
       <Suspense fallback={<MyLoader />}>
-        <Provider store={store}>
-          <AppRoutes />
-        </Provider>
+        <ErrorBoundary>
+          <Provider store={store}>
+            <ToastContainer position="bottom-right" />
+            <AppRoutes />
+            <AuthInitializer />
+          </Provider>
+        </ErrorBoundary>
       </Suspense>
     </AntConfigProvider>
   );
+}
+
+function AuthInitializer() {
+  const dispatch = useDispatch();
+  const { getCurrentProfile } = useAuthorizationApi();
+  const { currentHome } = useAuthorization();
+  const { isAppLoading, authenticationState } = useAppSelector(
+    (state) => state.app
+  );
+  const {
+    getHomeOptions,
+    getFloorOptions,
+    getResidentOptions,
+    getUserOptions,
+  } = useOptionApi();
+
+  useEffect(() => {
+    (async () => {
+      if (getAccessToken()) {
+        await getCurrentProfile();
+      } else {
+        dispatch(
+          AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED)
+        );
+      }
+    })();
+  }, []);
+
+  // fetch options on authenticate
+  useEffect(() => {
+    if (authenticationState !== AppAuthState.AUTHROIZED) return;
+    (async () => {
+      await Promise.all([
+        getHomeOptions(),
+        getUserOptions(),
+        getFloorOptions(),
+        getResidentOptions(),
+      ]);
+    })();
+  }, [authenticationState, currentHome]);
+
+  if (isAppLoading || authenticationState == AppAuthState.LOADING) {
+    return <MyLoader />;
+  }
+  return <></>;
 }
 
 function AntConfigProvider({ children }: { children: React.ReactElement }) {
@@ -38,6 +94,10 @@ function AntConfigProvider({ children }: { children: React.ReactElement }) {
           Table: {
             headerBg: 'transparent',
             headerBorderRadius: 0,
+          },
+          Radio: {
+            dotColorDisabled: '#3454d1',
+            colorTextDisabled: '#0c1e2d',
           },
         },
       }}

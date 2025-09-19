@@ -6,15 +6,24 @@ import {
   BodyDiagram,
   DocumentCategory,
   BowelContinenceStatus,
-  Type,
+  BowelType,
   BowelQuantity,
-  Color,
+  BowelColor,
   BowelOdour,
   BowelUrgency,
   OxygenTherapy,
   ConsciousState,
   FormType,
   IncidentSeverityLevel,
+  EyeReaction,
+  Strength,
+  Speech,
+  Behavior,
+  DeliriumIndicators,
+  TypeOfPain,
+  FoodFluidAmount,
+  UserRole,
+  UserType,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -76,14 +85,10 @@ export const BowelContinenceStatusLabels: Record<
   [BowelContinenceStatus.OTHER]: 'Other',
 };
 
-export const BowelTypeLabels: Record<Type, string> = {
-  [Type.TYPE_1]: 'Type 1',
-  [Type.TYPE_2]: 'Type 2',
-  [Type.TYPE_3]: 'Type 3',
-  [Type.TYPE_4]: 'Type 4',
-  [Type.TYPE_5]: 'Type 5',
-  [Type.TYPE_6]: 'Type 6',
-  [Type.TYPE_7]: 'Type 7',
+export const BowelTypeLabels: Record<BowelType, string> = {
+  [BowelType.CONSTIPATION]: 'Constipation',
+  [BowelType.NORMAL]: 'Normal',
+  [BowelType.DIARRHEA]: 'Diarrhea',
 };
 
 export const BowelQuantityLabels: Record<BowelQuantity, string> = {
@@ -96,12 +101,12 @@ export const BowelQuantityLabels: Record<BowelQuantity, string> = {
   [BowelQuantity.TWO_CUPS_OR_MORE]: '2 cups or more',
 };
 
-export const BowelColorLabels: Record<Color, string> = {
-  [Color.BROWN]: 'Brown',
-  [Color.BLACK]: 'Black',
-  [Color.GREEN]: 'Green',
-  [Color.PALE]: 'Pale',
-  [Color.RED]: 'Red',
+export const BowelColorLabels: Record<BowelColor, string> = {
+  [BowelColor.BROWN]: 'Brown',
+  [BowelColor.BLACK]: 'Black',
+  [BowelColor.GREEN]: 'Green',
+  [BowelColor.PALE]: 'Pale',
+  [BowelColor.RED]: 'Red',
 };
 
 export const BowelOdourLabels: Record<BowelOdour, string> = {
@@ -139,7 +144,7 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.FALL_RISK_ASSESSMENT_TOOL]: 'Fall Risk Assessment Tool (FRAT)',
   [FormType.DE_MORTON_MOBILITY_INDEX]: 'de Morton Mobility Index (DEMMI)',
   [FormType.BRADEN_SCALE]: 'Braden Scale',
-  [FormType.DELIRIUM_SCREEN]: 'Delirium Screen',
+  [FormType.DELIRIUM_SCREEN]: 'Delirium Screening',
   [FormType.MINI_NUTRITIONAL_ASSESSMENT]:
     'MNA (Mini Nutritional Assessment - Long Form)',
   [FormType.THE_BARTHEL_INDEX]: 'The Barthel Index',
@@ -150,6 +155,9 @@ export const FormTypeLabel: Record<FormType, string> = {
   [FormType.SELF_ADMINISTRATION_OF_MEDICATION]:
     'Self-Administration of Medication (SAM)',
   [FormType.ABOUT_ME_ASSESSMENT]: 'About Me Assessment',
+  [FormType.ADMISSION_AND_INTAKE]: 'Admission Intake Form',
+  [FormType.MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN]:
+    'Modified Resident Verbal Brief Pain',
 };
 
 export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
@@ -159,3 +167,66 @@ export const IncidentSeverityLevelLabel: Record<IncidentSeverityLevel, string> =
     [IncidentSeverityLevel.NEAR_MISS]: 'Near Miss',
     [IncidentSeverityLevel.SEVERE]: 'Severe',
   };
+
+export const EyeReactionLabel: Record<EyeReaction, string> = {
+  [EyeReaction.NORMAL]: 'Normal',
+  [EyeReaction.SLOW]: 'Slow',
+  [EyeReaction.NO]: 'No',
+};
+
+export const StrengthLabel: Record<Strength, string> = {
+  [Strength.NORMAL]: 'Normal',
+  [Strength.BASELINE]: 'Baseline',
+  [Strength.WEAK]: 'Weak',
+  [Strength.NO]: 'No',
+};
+
+export const SpeechLabels: Record<Speech, string> = {
+  [Speech.CLEAR]: 'Clear',
+  [Speech.SLURRED]: 'Slurred',
+  [Speech.INCOHERENT]: 'Incoherent',
+  [Speech.NON_VERBAL]: 'Non-Verbal',
+};
+
+export const BehaviorLabels: Record<Behavior, string> = {
+  [Behavior.ALERT]: 'Alert',
+  [Behavior.DROWSY]: 'Drowsy',
+  [Behavior.AGITATED]: 'Agitated',
+  [Behavior.DISORIENTED]: 'Disoriented',
+  [Behavior.LETHARGIC]: 'Lethargic',
+  [Behavior.UNRESPONSIVE]: 'Unresponsive',
+};
+
+export const DeliriumIndicatorsLabels: Record<DeliriumIndicators, string> = {
+  [DeliriumIndicators.NONE]: 'None',
+  [DeliriumIndicators.FLUCTUATING_ATTENTION]: 'Fluctuating Attention',
+  [DeliriumIndicators.ALTERED_PERCEPTION]: 'Altered Perception',
+  [DeliriumIndicators.HALLUCINATIONS]: 'Hallucinations',
+};
+export const AbbeyTypeLabels: Record<TypeOfPain, string> = {
+  [TypeOfPain.CHRONIC]: 'Chronic',
+  [TypeOfPain.ACUTE]: 'Acute',
+  [TypeOfPain.ACUTE_ON_CHRONIC]: 'Acute on Chronic',
+};
+
+export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
+  [FoodFluidAmount.ONE]: 'All',
+  [FoodFluidAmount.POINT_FIVE]: '1/2',
+  [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
+  [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
+  [FoodFluidAmount.ZERO]: 'None',
+};
+
+export const UserRoleLabels: Record<UserRole, string> = {
+  [UserRole.CARE_STAFF]: 'Care Staff',
+  [UserRole.CLINICAL_MANAGER]: 'Clinical Manager',
+  [UserRole.DOCTOR]: 'Doctor',
+  [UserRole.REGISTERED_NURSE]: 'Registered Nurse',
+  [UserRole.SUPER_ADMIN]: 'Super Admin',
+};
+
+export const UserTypeLabels: Record<UserType, string> = {
+  [UserType.ADMIN]: 'Admin',
+  [UserType.SUPER_ADMIN]: 'Super Admin',
+  [UserType.USER]: 'User',
+};

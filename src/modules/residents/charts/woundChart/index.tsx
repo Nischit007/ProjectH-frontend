@@ -16,13 +16,7 @@ import {
   WoundRecordStatusLabels,
   WoundTypeLabels,
 } from '@/utils';
-import {
-  AppIcon,
-  Colors,
-  WoundStatus,
-  type ITableColumns,
-  type IWoundRecord,
-} from '@/interfaces';
+import { AppIcon, type ITableColumns, type IWoundRecord } from '@/interfaces';
 import { woundRecords, wounds } from '@/utils/mock/woundData';
 
 import { EditWoundChart, EditWoundRecord } from './modals';
@@ -32,87 +26,27 @@ import { PainLevelDecorder } from './helpers';
 export default function WoundChart() {
   const [selectedWound, setWound] = useState<string>('');
   return (
-    <div className="hide-scrollbar g grid h-full grid-cols-[300px_1fr] overflow-scroll rounded-md bg-white">
-      <WoundList selectedWound={selectedWound} setWound={setWound} />
-      {selectedWound && <WoundDetails />}
-    </div>
-  );
-}
-
-function WoundList({
-  selectedWound,
-  setWound,
-}: {
-  selectedWound: string;
-  setWound: (id: string) => void;
-}) {
-  return (
-    <div className="border-layout-border flex h-full flex-col gap-2 overflow-y-scroll border-r p-2">
-      <div>
-        <EditWoundChart />
-      </div>
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium">Wounds</span>
+    <div className="hide-scrollbar flex h-full flex-col gap-2 overflow-scroll rounded-md bg-white p-4">
+      <div className="flex w-full items-end justify-end gap-2">
         <MyTag
-          value={'all'}
-          options={[
-            {
-              label: 'All',
-              value: 'all',
-            },
-            {
-              label: 'Active',
-              value: 'active',
-            },
-            {
-              label: 'Completed',
-              value: 'completed',
-            },
-          ]}
+          options={wounds?.map((e) => ({
+            label: `${BodyDiagramLabels[e?.location?.diagram]} - ${e?.location?.label}`,
+            value: e?.id,
+          }))}
+          styles={{
+            minWidth: 250,
+          }}
+          placeholder="Select options"
+          onChange={(value) => {
+            setWound(value);
+          }}
+          value={selectedWound}
         />
+        <div>
+          <EditWoundChart />
+        </div>
       </div>
-      <div className="flex h-full flex-col gap-1 overflow-y-scroll">
-        {wounds.map((wound, key) => {
-          const isSelected = wound?.id == selectedWound;
-          return (
-            <div
-              className={`flex cursor-pointer flex-col gap-1 rounded-md p-2 hover:bg-gray-100 ${isSelected ? 'bg-gray-100' : ''}`}
-              onClick={() => setWound(wound?.id)}
-              key={key}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">
-                  {WoundTypeLabels[wound?.wound_type]} -{' '}
-                  {wound?.wound_classification || ''}
-                </span>
-                <MyTag
-                  size="small"
-                  value={wound?.status}
-                  options={[
-                    {
-                      label: 'Active',
-                      value: WoundStatus.ACTIVE,
-                      color: Colors.GREEN,
-                    },
-                    {
-                      label: 'Completed',
-                      value: WoundStatus.COMPLETED,
-                      color: Colors.GRAY,
-                    },
-                  ]}
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-text-secondary text-xs">Location</span>
-                <span className="text-text-primary text-xs">
-                  {BodyDiagramLabels[wound?.location?.diagram]} -{' '}
-                  {wound?.location?.label}
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      {selectedWound && <WoundDetails />}
     </div>
   );
 }
@@ -205,7 +139,7 @@ function WoundDetails() {
   ];
   const selectedWound = wounds[0];
   return (
-    <div className="hide-scrollbar flex flex-col gap-5 overflow-scroll p-4">
+    <div className="hide-scrollbar flex flex-col gap-5 overflow-scroll">
       <div className="flex flex-col gap-2">
         <div className="flex justify-end">
           <MoreOptionMenu
@@ -223,7 +157,7 @@ function WoundDetails() {
           />
         </div>
         {/* MARK: Wound details */}
-        <div className="border-layout-border grid grid-cols-4 gap-2 rounded-md bg-gray-50 p-4">
+        <div className="border-layout-border grid grid-cols-3 gap-2 rounded-md bg-gray-50 p-4">
           <NameValueComponent
             label="Date"
             value={dateFormatter(selectedWound?.date)}

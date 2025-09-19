@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Form, Formik } from 'formik';
+import { Form, Formik, useFormikContext } from 'formik';
 
 import { FormSubmitButton, MyButton, MyInput, MyModal } from '@/components';
 import {
@@ -8,10 +8,11 @@ import {
   BowelOdour,
   BowelQuantity,
   BowelUrgency,
-  Color,
-  Type,
+  BowelColor,
+  BowelType,
+  type IBowel,
 } from '@/interfaces';
-import { BowelRecordFormik } from './helpers';
+import { BowelRecordFormik, BowelTypeOptions } from './helpers';
 
 export default function EditBowelRecord() {
   const [open, setOpen] = useState(false);
@@ -68,6 +69,7 @@ export default function EditBowelRecord() {
 }
 
 const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
+  const { setFieldValue } = useFormikContext<IBowel>();
   return (
     <div className="flex flex-col gap-2">
       <MyInput
@@ -128,41 +130,29 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
 
           <MyInput
             inputType="select"
+            onChange={() => {
+              setFieldValue('classification', '');
+            }}
             isRequired
             options={[
               {
-                label: 'Type 1',
-                value: Type.TYPE_1,
+                label: 'Constipation',
+                value: BowelType.CONSTIPATION,
               },
               {
-                label: 'Type 2',
-                value: Type.TYPE_2,
+                label: 'Normal',
+                value: BowelType.NORMAL,
               },
               {
-                label: 'Type 3',
-                value: Type.TYPE_3,
-              },
-              {
-                label: 'Type 4',
-                value: Type.TYPE_4,
-              },
-              {
-                label: 'Type 5',
-                value: Type.TYPE_5,
-              },
-              {
-                label: 'Type 6',
-                value: Type.TYPE_6,
-              },
-              {
-                label: 'Type 7',
-                value: Type.TYPE_7,
+                label: 'Diarrhea',
+                value: BowelType.DIARRHEA,
               },
             ]}
             placeholder="Select Type Of Bowel Movement"
             label="Type Of Bowel Movement"
             name="type"
           />
+          <BowelTypeInput />
 
           <MyInput
             inputType="select"
@@ -208,23 +198,23 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             options={[
               {
                 label: 'Brown',
-                value: Color.BROWN,
+                value: BowelColor.BROWN,
               },
               {
                 label: 'Black',
-                value: Color.BLACK,
+                value: BowelColor.BLACK,
               },
               {
                 label: 'Green',
-                value: Color.GREEN,
+                value: BowelColor.GREEN,
               },
               {
                 label: 'Red',
-                value: Color.RED,
+                value: BowelColor.RED,
               },
               {
                 label: 'Pale',
-                value: Color.PALE,
+                value: BowelColor.PALE,
               },
             ]}
             placeholder="Select Color"
@@ -296,3 +286,43 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
     </div>
   );
 });
+
+const BowelTypeInput = () => {
+  const { values, setFieldValue } = useFormikContext<IBowel>();
+  const bowelType = BowelTypeOptions[values?.type];
+  if (!bowelType?.length) return <></>;
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-sm">
+        Bowel Type <span className="text-red-500">*</span>
+      </span>
+      <div className="flex flex-col gap-2">
+        {bowelType?.map((e, key) => {
+          const isSelected = values?.classification == e?.label;
+          return (
+            <button
+              type="button"
+              onClick={() => setFieldValue('classification', e?.label)}
+              key={key}
+              className={`${isSelected ? 'border-brand-blue bg-brand-blue/5' : 'border-layout-border'} cursor-pointer rounded-md border p-2`}
+            >
+              <div className="flex items-center gap-2">
+                <img
+                  className="h-[50px] w-[50px] rounded-md object-cover"
+                  alt="bowel"
+                  src={e?.image}
+                />
+                <div className="flex flex-col items-start">
+                  <span className="text-sm font-medium">{e?.label}</span>
+                  <p className="text-text-secondary text-left text-xs">
+                    {e?.description}
+                  </p>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};

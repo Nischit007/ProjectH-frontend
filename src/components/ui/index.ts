@@ -14,8 +14,10 @@ import NameValueComponent from './NameValueComponent';
 import MyFormWrapper from './MyFormWrapper';
 import MyLoader from './MyLoader';
 import InputFieldWrapper from './InputFieldWrapper';
+import FavToggle from './FavToggle';
 
 export {
+  FavToggle,
   InputFieldWrapper,
   MyLoader,
   NameValueComponent,
