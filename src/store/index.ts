@@ -10,6 +10,7 @@ export const store = configureStore({
     tenant: Reducers.TenantReducer,
     home: Reducers.HomeReducer,
     option: Reducers.OptionReducer,
+    form: Reducers.FormReducer,
   },
 });
 

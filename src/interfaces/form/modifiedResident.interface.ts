@@ -1,8 +1,8 @@
 export enum ModifiedPain {
-  NO_PAIN = 'no_pain',
-  MILD = 'mild',
-  MODERATE = 'moderate',
-  SEVERE = 'severe',
+  NO_PAIN = 'NO_ENUM',
+  MILD = 'MILD',
+  MODERATE = 'MODERATE',
+  SEVERE = 'SEVERE',
 }
 
 export interface ModifiedResidentForm {

@@ -54,6 +54,6 @@ export interface AsyncResource<t> {
   listState: AsyncState;
   list: t[];
 
-  details?: t;
-  detailsState?: AsyncState;
+  details: t;
+  detailsState: AsyncState;
 }

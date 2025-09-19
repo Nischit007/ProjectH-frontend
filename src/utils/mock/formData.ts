@@ -1,7 +1,7 @@
-import { FormStatus, FormType, type Form } from '@/interfaces';
+import { FormStatus, FormType } from '@/interfaces';
 import { users } from './userData';
 
-export const forms: Form[] = [
+export const forms = [
   {
     id: '1',
     type: FormType.FALL_RISK_ASSESSMENT_TOOL,

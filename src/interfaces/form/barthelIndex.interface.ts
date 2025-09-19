@@ -1,5 +1,4 @@
 export interface BarthelIndex {
-  date: Date;
   feeding: 0 | 5 | 10;
   bathing: 0 | 5;
   grooming: 0 | 5;

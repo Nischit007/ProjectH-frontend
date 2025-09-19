@@ -26,7 +26,7 @@ export default function SelectInput({
 
   const getSelectedValue = (): ISelectOption | ISelectOption[] | void => {
     let value: any;
-    if (!field?.value) return undefined;
+    if (field?.value == undefined || field?.value == null) return undefined;
     if (hasMultipleValues) {
       value = field?.value?.map((e: any) => {
         const optionDetails = cacheOptions?.find((_e) => _e?.value == e);
@@ -77,7 +77,7 @@ export default function SelectInput({
       if (Array.isArray(newValue)) {
         helpers.setValue(newValue?.map((e) => e?.value));
       } else {
-        helpers.setValue(newValue?.value || '');
+        helpers.setValue(newValue?.value);
       }
     },
     onFocus: () => {

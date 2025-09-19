@@ -1,3 +1,5 @@
+import type { FormType } from '@/interfaces';
+
 export const ApiEndPoints = {
   auth: {
     post_login: '/v1/auth/login',
@@ -13,6 +15,14 @@ export const ApiEndPoints = {
   tenant: {
     post_create: '/v1/api/tenants',
     get_list: '/v1/api/tenants',
+  },
+  form: {
+    get_list: (resident: string) => `/v1/api/forms/residents/${resident}`,
+    get_type: (type: FormType) => `/v1/api/forms/formType/${type}`,
+    get_details: (id: string) => `/v1/api/forms/${id}`,
+
+    post_create: '/v1/api/forms',
+    put_details: (id: string) => `/v1/api/forms/${id}`,
   },
   home: {
     post_create: '/v1/api/homes',

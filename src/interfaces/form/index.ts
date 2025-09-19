@@ -1,18 +1,22 @@
+import type { IResident } from '../resident.interface';
 import type { FormType } from '../types';
 import type { IUser } from '../user.interface';
 
 export enum FormStatus {
-  COMPLETED = 'completed',
-  INPROGRESS = 'inprogress',
+  COMPLETED = 'COMPLETE',
+  INPROGRESS = 'INPROGRESS',
 }
-export interface Form {
+export interface Form<T> {
   id: string;
-  type: FormType;
+  form_type: FormType;
   number: string;
   status: FormStatus;
   conducted_by: Partial<IUser>;
   conducted_on: Date;
   last_update: Date;
+  resident_id: IResident;
+  date: Date;
+  data: T;
 }
 
 export * from './aboutMeAssessmentForm.interface';

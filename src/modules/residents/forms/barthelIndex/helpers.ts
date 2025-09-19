@@ -1,20 +1,22 @@
 import * as yup from 'yup';
-import type { BarthelIndex } from '@/interfaces';
+import type { BarthelIndex, Form } from '@/interfaces';
 
 export const BarthelIndexFormik = {
-  initialValues: (values: Partial<BarthelIndex>) => {
+  initialValues: (values?: Form<BarthelIndex>) => {
     return {
       date: values?.date || new Date(),
-      feeding: values?.feeding,
-      bathing: values?.bathing,
-      grooming: values?.grooming,
-      dressing: values?.dressing,
-      bowels: values?.bowels,
-      bladder: values?.bladder,
-      toilet_use: values?.toilet_use,
-      transfers: values?.transfers,
-      mobility: values?.mobility,
-      stairs: values?.stairs,
+      data: {
+        feeding: values?.data?.feeding,
+        bathing: values?.data?.bathing,
+        grooming: values?.data?.grooming,
+        dressing: values?.data?.dressing,
+        bowels: values?.data?.bowels,
+        bladder: values?.data?.bladder,
+        toilet_use: values?.data?.toilet_use,
+        transfers: values?.data?.transfers,
+        mobility: values?.data?.mobility,
+        stairs: values?.data?.stairs,
+      },
     };
   },
   validationSchema: yup.object().shape({}),
@@ -23,7 +25,7 @@ export const BarthelIndexFormik = {
 export const adlQuestions = [
   {
     label: 'FEEDING',
-    name: 'feeding',
+    name: 'data.feeding',
     options: [
       { label: 'unable', value: 0 },
       { label: 'needs help cutting / modified diet', value: 5 },
@@ -32,7 +34,7 @@ export const adlQuestions = [
   },
   {
     label: 'BATHING',
-    name: 'bathing',
+    name: 'data.bathing',
     options: [
       { label: 'dependent', value: 0 },
       { label: 'independent (or in shower)', value: 5 },
@@ -40,7 +42,7 @@ export const adlQuestions = [
   },
   {
     label: 'GROOMING',
-    name: 'grooming',
+    name: 'data.grooming',
     options: [
       { label: 'needs help with personal care', value: 0 },
       { label: 'independent face/hair/teeth/shaving', value: 5 },
@@ -48,7 +50,7 @@ export const adlQuestions = [
   },
   {
     label: 'DRESSING',
-    name: 'dressing',
+    name: 'data.dressing',
     options: [
       { label: 'dependent', value: 0 },
       { label: 'needs help, can do about half unaided', value: 5 },
@@ -57,7 +59,7 @@ export const adlQuestions = [
   },
   {
     label: 'BOWELS',
-    name: 'bowels',
+    name: 'data.bowels',
     options: [
       { label: 'incontinent / needs enemas', value: 0 },
       { label: 'occasional accident', value: 5 },
@@ -66,7 +68,7 @@ export const adlQuestions = [
   },
   {
     label: 'BLADDER',
-    name: 'bladder',
+    name: 'data.bladder',
     options: [
       { label: 'incontinent or catheterized & unable to manage', value: 0 },
       { label: 'occasional accident', value: 5 },
@@ -75,7 +77,7 @@ export const adlQuestions = [
   },
   {
     label: 'TOILET USE',
-    name: 'toiletUse',
+    name: 'data.toilet_use',
     options: [
       { label: 'dependent', value: 0 },
       { label: 'needs some help', value: 5 },
@@ -84,7 +86,7 @@ export const adlQuestions = [
   },
   {
     label: 'TRANSFERS (BED TO CHAIR AND BACK)',
-    name: 'transfers',
+    name: 'data.transfers',
     options: [
       { label: 'unable, no sitting balance', value: 0 },
       { label: 'major help (one or two persons, physical)', value: 5 },
@@ -94,7 +96,7 @@ export const adlQuestions = [
   },
   {
     label: 'MOBILITY (ON LEVEL SURFACES)',
-    name: 'mobility',
+    name: 'data.mobility',
     options: [
       { label: 'immobile or < 50 yards', value: 0 },
       { label: 'wheelchair independent > 50 yards', value: 5 },
@@ -104,7 +106,7 @@ export const adlQuestions = [
   },
   {
     label: 'STAIRS',
-    name: 'stairs',
+    name: 'data.stairs',
     options: [
       { label: 'unable', value: 0 },
       { label: 'needs help', value: 5 },
