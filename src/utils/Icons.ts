@@ -7,7 +7,7 @@ import {
 } from 'react-icons/fa';
 import { FiMonitor, FiAlertTriangle, FiUser, FiEdit3 } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaRegNoteSticky, FaFilePdf, FaFile } from 'react-icons/fa6';
+import { FaRegNoteSticky, FaFilePdf, FaFile,FaRegFileLines } from 'react-icons/fa6';
 import { GrCircleAlert, GrTime } from 'react-icons/gr';
 import { TbHome2, TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
@@ -16,6 +16,7 @@ import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
 import { MdDeleteOutline, MdLogout } from 'react-icons/md';
 import { PiBrain } from 'react-icons/pi';
+
 
 import {
   IoClose,
@@ -115,6 +116,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FiUser;
     case AppIcon.NEUROLOGICAL:
       return PiBrain;
+    case AppIcon.FILECOVER:
+      return  FaRegFileLines; 
     default:
       return AiFillAccountBook;
   }
