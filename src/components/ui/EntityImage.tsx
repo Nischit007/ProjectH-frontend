@@ -38,14 +38,16 @@ export default function EntityImage({
         <div
           className={`flex ${ImageSize} cursor-pointer items-center justify-center bg-gray-100 font-medium text-gray-400 ${className} rounded-md`}
         >
-          <span>{firstLetter}</span>
+          <span>{firstLetter?.toUpperCase() || 'U'}</span>
         </div>
       ) : (
         <div
           className={`${ImageSize} cursor-pointer overflow-hidden rounded-md ${className}`}
         >
           <img
-            onError={() => setImageLoadError(true)}
+            onError={() => {
+              setImageLoadError(true);
+            }}
             alt={fullName}
             className="h-full w-full object-cover"
             src={profile}

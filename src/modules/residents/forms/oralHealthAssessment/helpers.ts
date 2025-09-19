@@ -1,31 +1,35 @@
 import * as yup from 'yup';
 import {
   OralHealthAssessmentStatus,
+  type Form,
   type OralHealthAssessment,
 } from '@/interfaces';
 
 export const OralHealthAssessmentFormik = {
-  initialValues: (values: Partial<OralHealthAssessment>) => {
+  initialValues: (values?: Form<OralHealthAssessment>) => {
     return {
       date: values?.date || new Date(),
+      data: {
+        lips: values?.data?.lips,
+        tongue: values?.data?.tongue,
+        gums_and_tissue: values?.data?.gums_and_tissue,
+        saliva: values?.data?.saliva,
+        natural_teeth: values?.data?.natural_teeth,
+        dentrues: values?.data?.dentrues,
+        oral_cleanliness: values?.data?.oral_cleanliness,
+        dental_pain: values?.data?.dental_pain,
 
-      lips: values?.lips,
-      tongue: values?.tongue,
-      gums_and_tissue: values?.gums_and_tissue,
-      saliva: values?.saliva,
-      natural_teeth: values?.natural_teeth,
-      dentrues: values?.dentrues,
-      oral_cleanliness: values?.oral_cleanliness,
-      dental_pain: values?.dental_pain,
+        // inverventions and strategies
+        immediate_nursing_actions:
+          values?.data?.immediate_nursing_actions || [],
+        customer_wishes_preferences:
+          values?.data?.customer_wishes_preferences || [],
+        interventions_strategies: values?.data?.interventions_strategies || [],
 
-      // inverventions and strategies
-      immediate_nursing_actions: values?.immediate_nursing_actions || [],
-      customer_wishes_preferences: values?.customer_wishes_preferences || [],
-      interventions_strategies: values?.interventions_strategies || [],
-
-      //  Person centred goals
-      short_term_goals: values?.short_term_goals || [],
-      long_term_goals: values?.long_term_goals || [],
+        //  Person centred goals
+        short_term_goals: values?.data?.short_term_goals || [],
+        long_term_goals: values?.data?.long_term_goals || [],
+      },
     };
   },
   validationSchema: yup.object().shape({}),
@@ -34,7 +38,7 @@ export const OralHealthAssessmentFormik = {
 export const adlQuestions = [
   {
     label: 'Lips',
-    name: 'lips',
+    name: 'data.lips',
     options: [
       {
         label: 'Healthy: Smooth, pink, moist',
@@ -53,7 +57,7 @@ export const adlQuestions = [
   },
   {
     label: 'Tongue',
-    name: 'tongue',
+    name: 'data.tongue',
     options: [
       {
         label: 'Healthy: Normal moist, pink, roughness,pink',
@@ -71,7 +75,7 @@ export const adlQuestions = [
   },
   {
     label: 'Gums & Oral Tissue',
-    name: 'gums_and_tissue',
+    name: 'data.gums_and_tissue',
     options: [
       {
         label: 'Healthy: Pink, moist, smooth, no bleeding',
@@ -91,7 +95,7 @@ export const adlQuestions = [
   },
   {
     label: 'Saliva',
-    name: 'saliva',
+    name: 'data.saliva',
     options: [
       {
         label: 'Healthy: Free-flowing, Moist tissues watery',
@@ -111,7 +115,7 @@ export const adlQuestions = [
   },
   {
     label: 'Natural Teeth',
-    name: 'natural_teeth',
+    name: 'data.natural_teeth',
     options: [
       {
         label: 'Healthy: No decayed/broken teeth',
@@ -131,7 +135,7 @@ export const adlQuestions = [
   },
   {
     label: 'Dentures',
-    name: 'dentrue',
+    name: 'data.dentrue',
     options: [
       {
         label: 'Healthy: No broken areas or teeth, worn regularly, and named',
@@ -151,7 +155,7 @@ export const adlQuestions = [
   },
   {
     label: 'Oral Cleanliness',
-    name: 'oral_cleanliness',
+    name: 'data.oral_cleanliness',
     options: [
       {
         label:
@@ -172,7 +176,7 @@ export const adlQuestions = [
   },
   {
     label: 'Dental Pain',
-    name: 'dental_pain',
+    name: 'data.dental_pain',
     options: [
       {
         label:

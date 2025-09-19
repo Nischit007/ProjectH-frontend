@@ -1,68 +1,76 @@
 import * as yup from 'yup';
 
-import type { AdmissionIntakeForm } from '@/interfaces';
+import type { AdmissionIntakeForm, Form } from '@/interfaces';
 
 export const AdmmissionIntakeFormik = {
-  initialValues: (values: Partial<AdmissionIntakeForm>) => {
+  initialValues: (values?: Form<AdmissionIntakeForm>) => {
     return {
-      resident_id: values?.resident_id,
-      medicare_number: values?.medicare_number,
-      medicare_irn: values?.medicare_irn,
-      medicare_expiry_date: values?.medicare_expiry_date,
-      dva_number: values?.dva_number,
-      passport_number: values?.passport_number,
-      ethnicity: values?.ethnicity,
-      aboriginal_torres_strait_islander:
-        values?.aboriginal_torres_strait_islander,
-      primary_contact_information: {
-        full_name: values?.primary_contact_information?.full_name,
-        relation_resident: values?.primary_contact_information?.relationship,
-        phone: values?.primary_contact_information?.phone,
-        email: values?.primary_contact_information?.email,
-        address: values?.primary_contact_information?.address,
-        prefferred_contact_method:
-          values?.primary_contact_information?.prefferred_contact_method,
-      },
-      secondary_contact_information: {
-        full_name: values?.secondary_contact_information?.full_name,
-        relation_resident: values?.secondary_contact_information?.relationship,
-        phone: values?.secondary_contact_information?.phone,
-        email: values?.secondary_contact_information?.email,
-        address: values?.secondary_contact_information?.address,
-        prefferred_contact_method:
-          values?.secondary_contact_information?.prefferred_contact_method,
-      },
-      power_of_attorney: {
-        has_power_of_attorney:
-          values?.power_of_attorney?.has_power_of_attorney || false,
-        type_of_power_of_attorney:
-          values?.power_of_attorney?.type_of_power_of_attorney,
-        full_name_of_holder: values?.power_of_attorney?.name,
-        relation_resident: values?.power_of_attorney?.relationship,
-        phone: values?.power_of_attorney?.phone,
-        email: values?.power_of_attorney?.email,
-        address: values?.power_of_attorney?.address,
-        notes: values?.power_of_attorney?.notes,
-      },
-      general_practitioner: {
-        gp_full_name: values?.general_practitioner?.full_name,
-        gp_clinic_name: values?.general_practitioner?.clinic_name,
-        gp_phone: values?.general_practitioner?.phone,
-        gp_fax_number: values?.general_practitioner?.fax_number,
-        gp_email: values?.general_practitioner?.email,
-        gp_address: values?.general_practitioner?.address,
-      },
-      insurance_details: {
-        has_private_health_insurance:
-          values?.insurance_details?.has_private_health_insurance || false,
-        health_fund_name: values?.insurance_details?.health_fund_name,
-        membership_number: values?.insurance_details?.membership_number,
-        other_insurance_type: values?.insurance_details?.other_insurance_type,
-        policy_start_date: values?.insurance_details?.policy_start_date,
-        policy_expiry_date: values?.insurance_details?.policy_expiry_date,
-        health_fund_contact_number:
-          values?.insurance_details?.health_fund_contact_number,
-        notes: values?.insurance_details?.notes,
+      date: values?.date || new Date(),
+      data: {
+        nationality: values?.data?.nationality,
+        medicare_number: values?.data?.medicare_number,
+        medicare_irn: values?.data?.medicare_irn,
+        medicare_expiry_date: values?.data?.medicare_expiry_date,
+        dva_number: values?.data?.dva_number,
+        passport_number: values?.data?.passport_number,
+        ethnicity: values?.data?.ethnicity,
+        aboriginal_torres_strait_islander:
+          values?.data?.aboriginal_torres_strait_islander,
+        primary_contact_information: {
+          full_name: values?.data?.primary_contact_information?.full_name,
+          relationship: values?.data?.primary_contact_information?.relationship,
+          phone: values?.data?.primary_contact_information?.phone,
+          email: values?.data?.primary_contact_information?.email,
+          address: values?.data?.primary_contact_information?.address,
+          preferred_contact_method:
+            values?.data?.primary_contact_information?.preferred_contact_method,
+        },
+        secondary_contact_information: {
+          full_name: values?.data?.secondary_contact_information?.full_name,
+          relationship:
+            values?.data?.secondary_contact_information?.relationship,
+          phone: values?.data?.secondary_contact_information?.phone,
+          email: values?.data?.secondary_contact_information?.email,
+          address: values?.data?.secondary_contact_information?.address,
+          preferred_contact_method:
+            values?.data?.secondary_contact_information
+              ?.preferred_contact_method,
+        },
+        power_of_attorney: {
+          has_power_of_attorney:
+            values?.data?.power_of_attorney?.has_power_of_attorney || false,
+          type_of_power_of_attorney:
+            values?.data?.power_of_attorney?.type_of_power_of_attorney,
+          full_name_of_holder: values?.data?.power_of_attorney?.name,
+          relationship: values?.data?.power_of_attorney?.relationship,
+          phone: values?.data?.power_of_attorney?.phone,
+          email: values?.data?.power_of_attorney?.email,
+          address: values?.data?.power_of_attorney?.address,
+          notes: values?.data?.power_of_attorney?.notes,
+        },
+        general_practitioner: {
+          full_name: values?.data?.general_practitioner?.full_name,
+          clinic_name: values?.data?.general_practitioner?.clinic_name,
+          phone: values?.data?.general_practitioner?.phone,
+          fax_number: values?.data?.general_practitioner?.fax_number,
+          email: values?.data?.general_practitioner?.email,
+          address: values?.data?.general_practitioner?.address,
+        },
+        insurance_details: {
+          has_private_health_insurance:
+            values?.data?.insurance_details?.has_private_health_insurance ||
+            false,
+          health_fund_name: values?.data?.insurance_details?.health_fund_name,
+          membership_number: values?.data?.insurance_details?.membership_number,
+          other_insurance_type:
+            values?.data?.insurance_details?.other_insurance_type,
+          policy_start_date: values?.data?.insurance_details?.policy_start_date,
+          policy_expiry_date:
+            values?.data?.insurance_details?.policy_expiry_date,
+          health_fund_contact_number:
+            values?.data?.insurance_details?.health_fund_contact_number,
+          notes: values?.data?.insurance_details?.notes,
+        },
       },
     };
   },

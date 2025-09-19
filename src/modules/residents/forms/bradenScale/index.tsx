@@ -1,65 +1,24 @@
 import { memo, useMemo } from 'react';
-import { Formik, Form } from 'formik';
 
-import {
-  FormSubmitButton,
-  InputFieldWrapper,
-  MyInput,
-  ResidentDetails,
-} from '@/components';
-import type { BradenScale } from '@/interfaces';
+import { InputFieldWrapper, MyInput } from '@/components';
+import type { BradenScale, Form } from '@/interfaces';
 
 import { BradenScaleFormik, bradenScaleFields } from './helpers';
-import { residents } from '@/utils/mock/residentData';
+import { useFormikContext } from 'formik';
 
-export default function BradenScale({
-  view,
-}: {
-  view?: {
-    id: string;
-  };
-}) {
-  const isViewMode = !!view?.id;
-  const dummyData: BradenScale = {
-    date: new Date('2025-08-28T10:00:00Z'),
-    sensor_perception: 3,
-    moisture: 2,
-    activity: 3,
-    mobility: 4,
-    nutrition: 2,
-    friction_and_shear: 3,
-  };
-  const onSubmit = () => {};
+export default function BradenScale({ isViewMode }: { isViewMode: boolean }) {
+  const { values } = useFormikContext<Form<BradenScale>>();
   return (
-    <Formik
-      onSubmit={onSubmit}
-      initialValues={BradenScaleFormik.initialValues(
-        isViewMode ? dummyData : {}
-      )}
-      validationSchema={BradenScaleFormik.validationSchema}
-    >
-      {({ values }) => (
-        <Form className="flex flex-col gap-4">
-          <ResidentDetails resident={residents[0]} />
-          <MyInput
-            isViewMode={isViewMode}
-            isRequired
-            name="date"
-            inputType="date"
-            label="Date of activity"
-          />
-          <AdlSections isViewMode={isViewMode} values={values} />
-          {!isViewMode && (
-            <FormSubmitButton
-              discardButton={{ label: 'Save in Progress' }}
-              submitButton={{
-                label: 'Completed',
-              }}
-            />
-          )}
-        </Form>
-      )}
-    </Formik>
+    <div className="flex flex-col gap-4">
+      <MyInput
+        isViewMode={isViewMode}
+        isRequired
+        name="date"
+        inputType="date"
+        label="Date of activity"
+      />
+      <AdlSections isViewMode={isViewMode} values={values?.data} />
+    </div>
   );
 }
 
@@ -142,3 +101,5 @@ const AdlSections = memo(
     );
   }
 );
+
+export { BradenScaleFormik };

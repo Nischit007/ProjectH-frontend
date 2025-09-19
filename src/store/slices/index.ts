@@ -5,6 +5,7 @@ import NoteReducer, { NoteActions } from './note';
 import TenantReducer, { TenantActions } from './tenant';
 import HomeReducer, { HomeActions } from './home';
 import OptionReducer, { OptionActions } from './options';
+import FormReducer, { FormActions } from './form';
 
 const Reducers = {
   AppReducer,
@@ -14,11 +15,13 @@ const Reducers = {
   TenantReducer,
   HomeReducer,
   OptionReducer,
+  FormReducer,
 };
 
 export {
   Reducers,
   HomeActions,
+  FormActions,
   TenantActions,
   AppActions,
   ResidentActions,

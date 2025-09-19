@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 
 import {
   DateFormatter,
@@ -10,34 +11,46 @@ import {
 } from '@/components';
 import {
   AppIcon,
+  AsyncState,
   Colors,
   FormStatus,
+  Params,
   type Form,
   type ITableColumns,
 } from '@/interfaces';
 import { FormTypeLabel, getNextStepIndex } from '@/utils';
-import { forms } from '@/utils/mock/formData';
+import { useFormApi, useResidentApi } from '@/apiHooks';
 
 import EditForm from './EditForm';
-import ViewForm from './ViewForm';
 
 export default function FormTab() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
 
   const [openDetails, setOpenDetails] = useState(false);
+  const [editFormId, setEditFormId] = useState('');
+  const { id } = useParams<Params>();
 
-  const TableColum: ITableColumns<Form>[] = [
+  const { list, listState, getListHander } = useFormApi();
+  const { details: resident } = useResidentApi();
+
+  useEffect(() => {
+    if (!id) return;
+
+    getListHander(id);
+  }, [id]);
+
+  const TableColum: ITableColumns<Form<any>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
-        return <DateFormatter date={record?.last_update} showTime />;
+        return <DateFormatter date={record?.date} showTime />;
       },
     },
 
     {
       title: 'Category',
       render: (value, record) => {
-        return <div>{FormTypeLabel[record?.type]}</div>;
+        return <div>{FormTypeLabel[record?.form_type]}</div>;
       },
     },
 
@@ -105,7 +118,9 @@ export default function FormTab() {
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEditFormId(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -120,45 +135,53 @@ export default function FormTab() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          <EditForm />
-        </div>
-        <div className="">
-          <MyTable
-            rowSelection={{
-              onChange: (keys) => {
-                setSelectedKey(keys);
-              },
-              selectedRowKeys: selectedKeys,
-            }}
-            data={forms}
-            columns={TableColum}
-          />
-        </div>
-        {openDetails && selectedKeys?.length > 0 && (
-          <ViewForm
-            id={forms[selectedKeys[0] as number]?.id}
-            type={forms[selectedKeys[0] as number]?.type}
-            onClose={() => {
-              setOpenDetails(false);
-            }}
-            stepController={{
-              total: forms?.length,
-              currentIndex: selectedKeys?.[0],
-              onChange: (delta) => {
-                const nextIndex = getNextStepIndex(
-                  delta,
-                  forms?.length,
-                  selectedKeys?.[0] as number
-                );
-                setSelectedKey([nextIndex]);
-              },
-            }}
-          />
-        )}
+    <div className="hide-scrollbar flex h-full flex-col gap-2 overflow-scroll rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditForm
+          onClose={() => {
+            setEditFormId('');
+          }}
+          form_id={editFormId}
+          resident={resident}
+        />
       </div>
+      <div className="hide-scrollbar h-full overflow-scroll">
+        <MyTable
+          rowSelection={{
+            onChange: (keys) => {
+              setSelectedKey(keys);
+            },
+            selectedRowKeys: selectedKeys,
+          }}
+          isLoading={listState === AsyncState.LOADING}
+          data={list || []}
+          columns={TableColum}
+        />
+      </div>
+      {/* Form view  */}
+      {openDetails && selectedKeys?.length > 0 && (
+        <EditForm
+          form_id={list[selectedKeys[0] as number]?.id}
+          type={list[selectedKeys[0] as number]?.form_type}
+          onClose={() => {
+            setOpenDetails(false);
+          }}
+          isViewMode
+          resident={resident}
+          stepController={{
+            total: list?.length,
+            currentIndex: selectedKeys?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                list?.length,
+                selectedKeys?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+        />
+      )}
     </div>
   );
 }

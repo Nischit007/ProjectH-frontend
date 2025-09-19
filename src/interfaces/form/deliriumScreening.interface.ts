@@ -1,5 +1,4 @@
 export interface DeliriumScreening {
-  date: Date;
   // assessment
   age: boolean;
   time: boolean;

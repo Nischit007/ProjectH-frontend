@@ -1,28 +1,34 @@
 import * as yup from 'yup';
-import type { AboutMeAssessmentForm } from '@/interfaces';
+import type { AboutMeAssessmentForm, Form } from '@/interfaces';
 
 export const AboutMeAssessmentFormik = {
-  initialValues: (values: Partial<AboutMeAssessmentForm>) => {
+  initialValues: (values?: Form<AboutMeAssessmentForm>) => {
     return {
       date: values?.date || new Date(),
-      good_day_includes: values.good_day_includes || [],
-      preferred_morning_routine: values.preferred_morning_routine || [],
-      preferred_afternoon_routine: values.preferred_afternoon_routine || [],
-      preferred_evening_routine: values.preferred_evening_routine || [],
-      preferred_night_routine: values.preferred_night_routine || [],
-      physical_comfort: values.physical_comfort || [],
-      dislikes: values.dislikes || [],
-      when_upset_or_uncomfortable: values.when_upset_or_uncomfortable || [],
-      how_to_comfort: values.how_to_comfort || [],
-      worries_and_fears: values.worries_and_fears || [],
-      high_points: values.high_points || [],
-      low_points: values.low_points || [],
-      best_known_for: values.best_known_for || [],
-      beliefs_and_practices: values.beliefs_and_practices || [],
-      how_time_is_spent: values.how_time_is_spent || [],
-      where_lived: values.where_lived || [],
-      who_spent_time_with: values.who_spent_time_with || [],
-      who_knows_me_best: values.who_knows_me_best || [],
+      data: {
+        good_day_includes: values?.data?.good_day_includes || [],
+        preferred_morning_routine:
+          values?.data?.preferred_morning_routine || [],
+        preferred_afternoon_routine:
+          values?.data?.preferred_afternoon_routine || [],
+        preferred_evening_routine:
+          values?.data?.preferred_evening_routine || [],
+        preferred_night_routine: values?.data?.preferred_night_routine || [],
+        physical_comfort: values?.data?.physical_comfort || [],
+        dislikes: values?.data?.dislikes || [],
+        when_upset_or_uncomfortable:
+          values?.data?.when_upset_or_uncomfortable || [],
+        how_to_comfort: values?.data?.how_to_comfort || [],
+        worries_and_fears: values?.data?.worries_and_fears || [],
+        high_points: values?.data?.high_points || [],
+        low_points: values?.data?.low_points || [],
+        best_known_for: values?.data?.best_known_for || [],
+        beliefs_and_practices: values?.data?.beliefs_and_practices || [],
+        how_time_is_spent: values?.data?.how_time_is_spent || [],
+        where_lived: values?.data?.where_lived || [],
+        who_spent_time_with: values?.data?.who_spent_time_with || [],
+        who_knows_me_best: values?.data?.who_knows_me_best || [],
+      },
     };
   },
   validationSchema: yup.object().shape({}),

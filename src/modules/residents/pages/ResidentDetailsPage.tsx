@@ -1,8 +1,8 @@
+import { useEffect } from 'react';
 import { Outlet, useParams } from 'react-router';
 
 import { useRouting } from '@/hooks';
 import type { IResident, Params } from '@/interfaces';
-import { residents } from '@/utils/mock/residentData';
 import { EntityImage, MyTab, MyTag, PageLayout } from '@/components';
 import {
   calculateAge,
@@ -10,12 +10,19 @@ import {
   getResidentNameWithTitle,
   getResidentStatusOptions,
 } from '@/utils';
+import { useResidentApi } from '@/apiHooks';
 
 export default function EditResidentPage() {
   const { id } = useParams<Params>();
+  const { getDetailsHander, details } = useResidentApi();
   const { getLastSegment } = useRouting();
   const activeTab = getLastSegment();
   const tabKey = activeTab == id ? '' : activeTab;
+
+  useEffect(() => {
+    if (!id) return;
+    getDetailsHander(id);
+  }, [id]);
 
   const PageTitle = (() => {
     switch (tabKey) {
@@ -41,7 +48,7 @@ export default function EditResidentPage() {
     >
       <div className="hide-scrollbar flex h-full flex-col gap-4 overflow-scroll">
         <div className="grid grid-cols-[400px_auto] items-end gap-4">
-          <ResidentProfle resident={residents[0]} />
+          <ResidentProfle resident={details} />
           <MyTab
             isFullWidth
             control="routing"
@@ -80,7 +87,7 @@ function ResidentProfle({ resident }: { resident: IResident }) {
   return (
     <div className="flex items-start gap-4 rounded-md bg-white p-3">
       <EntityImage
-        fullName={resident?.full_name}
+        fullName={resident?.first_name}
         profile={resident?.photo}
         size="large"
       />

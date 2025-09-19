@@ -4,7 +4,7 @@ interface ContactInformation {
   phone: string;
   email: string;
   address: string;
-  prefferred_contact_method: string;
+  preferred_contact_method: string;
 }
 
 export interface AdmissionIntakeForm {

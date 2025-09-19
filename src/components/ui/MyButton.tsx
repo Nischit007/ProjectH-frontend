@@ -26,6 +26,7 @@ function MyButton({
         ...(isRounded ? { borderRadius: '1000px' } : {}),
         ...props?.style,
       }}
+      htmlType={props?.htmlType}
       iconPosition={iconPosition || 'start'}
       size={props?.size || 'large'}
       variant={variant || 'solid'}
