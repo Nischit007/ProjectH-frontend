@@ -1,4 +1,4 @@
-import { knowledgeBaseData } from '@/utils/mock/knowledgeBaseData';
+import { knowledgeBaseData } from '@/utils/mock/knowledgeBase';
 
 export default function QuestionSection() {
   return (

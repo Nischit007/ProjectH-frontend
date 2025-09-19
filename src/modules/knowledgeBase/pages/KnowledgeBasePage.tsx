@@ -1,7 +1,7 @@
 import { Input } from 'antd';
 
 import { MyButton, MyTag } from '@/components';
-import { knowledgeBaseData } from '@/utils/mock/knowledgeBaseData';
+import { knowledgeBaseData } from '@/utils/mock/knowledgeBase';
 import { AppIcon } from '@/interfaces';
 
 import {

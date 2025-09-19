@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { AppIcon } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
-import { knowledgeBaseData } from '@/utils/mock/knowledgeBaseData';
+import { knowledgeBaseData } from '@/utils/mock/knowledgeBase';
 
 export default function TradingTopics() {
   const [openCard, setOpenCard] = useState<number | null>(null);
