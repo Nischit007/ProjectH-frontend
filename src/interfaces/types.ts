@@ -2,21 +2,30 @@ export enum AppIcon {
   DASHBOARD = 'DASHBOARD',
   REPORT = 'REPORT',
   LEAD = 'LEAD',
+  CLOSE = 'CLOSE',
   RESIDENT = 'RESIDENT',
   NOTE = 'NOTE',
   TASK = 'TASK',
+  EDIT = 'EDIT',
+  TIMELINE = 'TIMELINE',
+  HOME = 'HOME',
   DOCUMENT = 'DOCUMENT',
+  UPLOAD_FILE = 'UPLOAD_FILE',
   KNOWLEDGE_BASE = 'KNOWLEDGE_BASE',
   SETTING = 'SETTING',
   CHAT = 'CHAT',
   MENU = 'MENU',
+  TIME = 'TIME',
   SEARCH = 'SEARCH',
   RIGHT = 'RIGHT',
   DOWN = 'DOWN',
+  SUCCESS = 'SUCCESS',
   UP = 'UP',
+  DELETE = 'DELETE',
   VERTICAL_DOT = 'VERTICAL_DOT',
   HORIZONTAL_DOT = 'HORIZONTAL_DOT',
   ADD = 'ADD',
+  PRINT = 'PRINT',
   EYE = 'EYE',
   STAR_OUTLINE = 'STAR_OUTLINE',
   STAR_FILL = 'STAR_FILL',
@@ -29,6 +38,8 @@ export enum AppIcon {
   WORD = 'WORD',
   FILE = 'FILE',
   PROFILE = 'PROFILE',
+  NEUROLOGICAL = 'NEUROLOGICAL',
+  ABBEY_PAIN = 'ABBEY_PAIN',
 }
 
 export enum Colors {
@@ -54,6 +65,11 @@ export enum Chart {
   BOWEL = 'bowel',
   VITAL_SIGN = 'vital',
   WOUND = 'wound',
+  FLUID_INTAKE = 'fluid_intake',
+  FOOD_FLUIDS = 'food_fluids',
+  ABBEY = 'abbey',
+  NEUROLOGICAL = 'neurological',
+  FLUID_BALANCE = 'fluid_balance',
 }
 
 export enum FormType {
@@ -68,4 +84,16 @@ export enum FormType {
   BEHAVIOUR_SUPPORT_PLAN = 'BEHAVIOUR_SUPPORT_PLAN',
   SELF_ADMINISTRATION_OF_MEDICATION = 'SELF_ADMINISTRATION_OF_MEDICATION',
   ABOUT_ME_ASSESSMENT = 'ABOUT_ME_ASSESSMENT',
+  ADMISSION_AND_INTAKE = 'ADMISSION_AND_INTAKE',
+  MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN = 'MODIFIED_RESIDENT_VERBAL_BRIEF_PAIN',
+}
+
+export enum AppConstant {
+  ACCESS_TOKEN = 'access_token',
+}
+
+export enum AppAuthState {
+  AUTHROIZED = 'AUTHROIZED',
+  UNAUTHROIZED = 'UNAUTHROIZED',
+  LOADING = 'LOADING',
 }

@@ -40,7 +40,11 @@ export default function BowelChart() {
     {
       title: 'Type of Bowel Movement',
       render: (value, record) => {
-        return <div> {BowelTypeLabels[record.type]}</div>;
+        return (
+          <div>
+            {BowelTypeLabels[record.type]}-{''} {record?.classification}
+          </div>
+        );
       },
     },
 
@@ -124,13 +128,13 @@ export default function BowelChart() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
+    <div className="hide-scroll h-full overflow-scroll rounded-md bg-white p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-end">
           {/* <span className="text-base font-medium">Records</span> */}
           <EditBowelRecord />
         </div>
-        <div className="">
+        <div className="overflow-x-scroll">
           <MyTable data={bowelRecords} columns={TableColum} />
         </div>
       </div>

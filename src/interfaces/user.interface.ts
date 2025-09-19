@@ -1,41 +1,71 @@
-export enum EmploymentType {
-  CASUAL = 'casual',
-  FULL_TIME = 'full_time',
-  PART_TIME = 'part_time',
-  CONTRACTED ='contracted',
+import type { Home } from './home.interface';
+
+export enum UserEmploymentType {
+  CASUAL = 'CASUAL',
+  FULL_TIME = 'FULL_TIME',
+  PART_TIME = 'PART_TIME',
+  CONTRACTED = 'CONTRACTED',
 }
 
-
-export enum Source {
-  SAME_ORGANISATION = 'same_organisation',
-  EXTERNAL_ORGANISATION = 'external_organisation',
-  UNIVERSITY_PLACEMANT = 'university_placement',
-  GOVERNMENT_PROGRAM ='government_program',
-  COMMUNITY_PROGRAM='community_program',
-  INTERNAL_TRANSFER='internal_transfer',
-  TEMPORARY_STAFF='temporary_staff'
+export enum UserSource {
+  SAME_ORGANISATION = 'SAME_ORGANISATION',
+  EXTERNAL_ORGANISATION = 'EXTERNAL_ORGANISATION',
+  UNIVERSITY_PLACEMANT = 'UNIVERSITY_PLACEMENT',
+  GOVERNMENT_PROGRAM = 'GOVERNMENT_PROGRAM',
+  COMMUNITY_PROGRAM = 'COMMUNITY_PROGRAM',
+  INTERNAL_TRANSFER = 'INTERNAL_TRANSFER',
+  TEMPORARY_STAFF = 'TEMPORARY_STAFF',
 }
 
 export enum UserVisibility {
-  PUBLIC = 'public',
-  PRIVATE='private'
+  PUBLIC = 'PUBLIC',
+  PRIVATE = 'PRIVATE',
 }
+
+export enum CertificateStatus {
+  ACTIVE = 'ACTIVE',
+  EXPIRED = 'EXPIRED',
+}
+
+export enum UserRole {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+  DOCTOR = 'DOCTOR',
+  CLINICAL_MANAGER = 'CLINICAL_MANAGER',
+  REGISTERED_NURSE = 'REGISTERED_NURSE',
+  CARE_STAFF = 'CARE_STAFF',
+}
+
+export enum UserType {
+  USER = 'USER',
+  ADMIN = 'ADMIN',
+  SUPER_ADMIN = 'SUPER_ADMIN',
+}
+
 export interface IUser {
   id: number;
   full_name: string;
   email: string;
-  user_name: string;
-  phone: string;
+  username: string;
+  contact: string;
   organization: string;
-  address: string;
-  language: string[];
-  photo: string;
-  employment_type: EmploymentType;
-  source: Source;
+  full_address: string;
+  language: string;
+  profile_photo: string;
+  employment_type: UserEmploymentType;
+  source: UserSource;
   visibility: UserVisibility;
-  assigned_manager: string;
-  designation: string;
+  assigned_manager_id: string;
+  designation: UserRole;
   description: string;
-  joinedOn: Date;
-
+  created_at: Date;
+  cover_photo?: string;
+  homes: Home[];
+  type: UserType;
+  certification_summary: {
+    certification: string;
+    status: CertificateStatus;
+    issue_date: Date;
+    expiry_date: Date;
+    issued_by: string;
+  }[];
 }

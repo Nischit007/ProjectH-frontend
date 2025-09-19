@@ -91,6 +91,7 @@ body {
 
 .ant-modal-header {
   display: flex;
+  width: 100%;
   align-items: center;
   padding: 25px !important;
   margin: 0px !important;
@@ -98,7 +99,9 @@ body {
   border-bottom: 1px solid #e5e7eb !important;
 }
 
+
 .ant-modal-title {
+  width: 100%;
   font-size: 16px !important;
 }
 
@@ -126,6 +129,9 @@ body {
 }
 
 /* MARK: Tab */
+.ant-tabs-nav {
+  width: 100% !important;
+}
 
 .ant-tabs-nav-wrap {
   background-color: white;
@@ -144,6 +150,7 @@ body {
 }
 
 .auto-width-tabs .ant-tabs-tab {
+  margin: 0px !important;
   @apply px-8;
 }
 

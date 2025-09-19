@@ -4,6 +4,7 @@ import {
   type Incident,
 } from '@/interfaces/incident.interface';
 import { residents } from './residentData';
+import { UserRole } from '@/interfaces';
 
 export const incidents: Partial<Incident>[] = [
   {
@@ -17,7 +18,7 @@ export const incidents: Partial<Incident>[] = [
     reported_at: new Date('2025-10-12'),
     reported_by: {
       full_name: 'Leonardo Decaprio',
-      designation: 'RN',
+      designation: UserRole.CARE_STAFF,
     },
   },
 ];

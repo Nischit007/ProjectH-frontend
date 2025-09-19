@@ -1,63 +1,72 @@
 import * as yup from 'yup';
-import type { BehaviourSupportPlanForm } from '@/interfaces';
+import type { BehaviourSupportPlanForm, Form } from '@/interfaces';
 
 export const BehaviourSupportPlanFormik = {
-  initialValues: (values: Partial<BehaviourSupportPlanForm>) => {
+  initialValues: (values?: Form<BehaviourSupportPlanForm>) => {
     return {
-      person_description: values?.person_description,
-      behaviour_info: {
-        description: values?.behaviour_info?.description,
-        occurance: {
-          date: values?.behaviour_info?.occurance?.date,
-          duration: values?.behaviour_info?.occurance?.duration,
-          adverse_consequences:
-            values?.behaviour_info?.occurance?.adverse_consequences || [],
-          related_incidents:
-            values?.behaviour_info?.occurance?.related_incidents || [],
-          warning_signs_triggers:
-            values?.behaviour_info?.occurance?.warning_signs_triggers || [],
+      date: values?.date || new Date(),
+      data: {
+        person_description: values?.data?.person_description,
+        behaviour_info: {
+          description: values?.data?.behaviour_info?.description,
+          occurance: {
+            date: values?.data?.behaviour_info?.occurance?.date,
+            duration: values?.data?.behaviour_info?.occurance?.duration,
+            adverse_consequences:
+              values?.data?.behaviour_info?.occurance?.adverse_consequences ||
+              [],
+            related_incidents:
+              values?.data?.behaviour_info?.occurance?.related_incidents || [],
+            warning_signs_triggers:
+              values?.data?.behaviour_info?.occurance?.warning_signs_triggers ||
+              [],
+          },
         },
+        care_strategies: {
+          best_practice_strategies:
+            values?.data?.care_strategies?.best_practice_strategies || [],
+          effectiveness_of_strategies:
+            values?.data?.care_strategies?.effectiveness_of_strategies || [],
+          record_of_monitoring:
+            values?.data?.care_strategies?.record_of_monitoring || [],
+          other_strategies_used:
+            values?.data?.care_strategies?.other_strategies_used || [],
+          other_strategies_considered:
+            values?.data?.care_strategies?.other_strategies_considered || [],
+        },
+        restrictive_practice_info: {
+          how_used: values?.data?.restrictive_practice_info?.how_used,
+          start_date: values?.data?.restrictive_practice_info?.start_date,
+          start_date_description:
+            values?.data?.restrictive_practice_info?.start_date_description ||
+            [],
+          duration: values?.data?.restrictive_practice_info?.duration,
+          duration_per_occasion:
+            values?.data?.restrictive_practice_info?.duration_per_occasion,
+          intended_outcome:
+            values?.data?.restrictive_practice_info?.intended_outcome || [],
+          is_outcome_achieved:
+            values?.data?.restrictive_practice_info?.is_outcome_achieved || [],
+          new_care_needs:
+            values?.data?.restrictive_practice_info?.new_care_needs || [],
+          monitoring_method:
+            values?.data?.restrictive_practice_info?.monitoring_method || [],
+          escalation_method:
+            values?.data?.restrictive_practice_info?.escalation_method || [],
+          ongoing_need:
+            values?.data?.restrictive_practice_info?.ongoing_need || false,
+          on_going_need_description:
+            values?.data?.restrictive_practice_info
+              ?.on_going_need_description || [],
+          can_medication_be_reduced_or_stopped:
+            values?.data?.restrictive_practice_info
+              ?.can_medication_be_reduced_or_stopped || false,
+          can_medication_be_reduced_or_stopped_description:
+            values?.data?.restrictive_practice_info
+              ?.can_medication_be_reduced_or_stopped_description || [],
+        },
+        consultation: values?.data?.consultation,
       },
-      care_strategies: {
-        best_practice_strategies:
-          values?.care_strategies?.best_practice_strategies || [],
-        effectiveness_of_strategies:
-          values?.care_strategies?.effectiveness_of_strategies || [],
-        record_of_monitoring:
-          values?.care_strategies?.record_of_monitoring || [],
-        other_strategies_used:
-          values?.care_strategies?.other_strategies_used || [],
-        other_strategies_considered:
-          values?.care_strategies?.other_strategies_considered || [],
-      },
-      restrictive_practice: {
-        how_used: values?.restrictive_practice_info?.how_used,
-        start_date: values?.restrictive_practice_info?.start_date,
-        start_date_description:
-          values?.restrictive_practice_info?.start_date_description || [],
-        duration: values?.restrictive_practice_info?.duration,
-        duration_per_occasion:
-          values?.restrictive_practice_info?.duration_per_occasion,
-        intended_outcome:
-          values?.restrictive_practice_info?.intended_outcome || [],
-        is_outcome_achieved:
-          values?.restrictive_practice_info?.is_outcome_achieved || [],
-        new_care_needs: values?.restrictive_practice_info?.new_care_needs || [],
-        monitoring_method:
-          values?.restrictive_practice_info?.monitoring_method || [],
-        escalation_method:
-          values?.restrictive_practice_info?.escalation_method || [],
-        ongoing_need: values?.restrictive_practice_info?.ongoing_need || false,
-        on_going_need_description:
-          values?.restrictive_practice_info?.on_going_need_description || [],
-        can_medication_be_reduced_or_stopped:
-          values?.restrictive_practice_info
-            ?.can_medication_be_reduced_or_stopped || false,
-        can_medication_be_reduced_or_stopped_description:
-          values?.restrictive_practice_info
-            ?.can_medication_be_reduced_or_stopped_description || [],
-      },
-      consultation: values?.consultation,
     };
   },
   validationSchema: yup.object().shape({}),

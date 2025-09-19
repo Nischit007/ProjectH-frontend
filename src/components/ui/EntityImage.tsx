@@ -3,9 +3,15 @@ import { useMemo, useState } from 'react';
 interface IEntityImage {
   fullName?: string;
   profile?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'extralarge';
+  className?: string;
 }
-export default function EntityImage({ fullName, profile, size }: IEntityImage) {
+export default function EntityImage({
+  fullName,
+  profile,
+  size,
+  className,
+}: IEntityImage) {
   const [imageLoadError, setImageLoadError] = useState(false);
 
   const firstLetter = useMemo(() => {
@@ -15,6 +21,8 @@ export default function EntityImage({ fullName, profile, size }: IEntityImage) {
 
   const ImageSize = (() => {
     switch (size) {
+      case 'extralarge':
+        return 'h-32 w-32 text-lg';
       case 'large':
         return 'h-18 w-18 text-lg';
       case 'medium':
@@ -28,14 +36,18 @@ export default function EntityImage({ fullName, profile, size }: IEntityImage) {
     <>
       {showImagePlaceHolder ? (
         <div
-          className={`flex ${ImageSize} items-center justify-center rounded-md bg-gray-100 font-medium text-gray-400`}
+          className={`flex ${ImageSize} cursor-pointer items-center justify-center bg-gray-100 font-medium text-gray-400 ${className} rounded-md`}
         >
-          <span>{firstLetter}</span>
+          <span>{firstLetter?.toUpperCase() || 'U'}</span>
         </div>
       ) : (
-        <div className={`${ImageSize} overflow-hidden rounded-md`}>
+        <div
+          className={`${ImageSize} cursor-pointer overflow-hidden rounded-md ${className}`}
+        >
           <img
-            onError={() => setImageLoadError(true)}
+            onError={() => {
+              setImageLoadError(true);
+            }}
             alt={fullName}
             className="h-full w-full object-cover"
             src={profile}

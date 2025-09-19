@@ -1,24 +1,33 @@
-import { AiFillAccountBook, AiOutlinePlus } from 'react-icons/ai';
+import { AiFillAccountBook, AiOutlineCloudUpload } from 'react-icons/ai';
 import {
   FaChromecast,
   FaChevronDown,
   FaChevronUp,
   FaFileWord,
 } from 'react-icons/fa';
-import { FiMonitor, FiAlertTriangle, FiUser } from 'react-icons/fi';
+import { FiMonitor, FiAlertTriangle, FiUser, FiEdit3 } from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
-import { FaRegNoteSticky, FaFilePdf,FaFile } from 'react-icons/fa6';
-import { GrCircleAlert } from 'react-icons/gr';
-import { TbNotes, TbUserScreen } from 'react-icons/tb';
+import { FaRegNoteSticky, FaFilePdf, FaFile } from 'react-icons/fa6';
+import { GrCircleAlert, GrTime } from 'react-icons/gr';
+import { TbHome2, TbNotes, TbUserScreen } from 'react-icons/tb';
 import { RiMenuFold2Line } from 'react-icons/ri';
 import { HiOutlineDotsHorizontal, HiOutlineDotsVertical } from 'react-icons/hi';
 import { HiArrowSmallRight } from 'react-icons/hi2';
 import { TiStarOutline, TiStar } from 'react-icons/ti';
-import { MdLogout } from 'react-icons/md';
+import { MdDeleteOutline, MdLogout } from 'react-icons/md';
+import { PiBrain } from 'react-icons/pi';
 
-import { IoEyeOutline, IoSearchOutline } from 'react-icons/io5';
-import { GiBowels, GiHeartPlus } from 'react-icons/gi';
+import {
+  IoClose,
+  IoEyeOutline,
+  IoSearchOutline,
+  IoTimeOutline,
+  IoAddOutline,
+  IoPrintSharp,
+} from 'react-icons/io5';
+import { GiBackPain, GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
+import { FaCheck } from 'react-icons/fa';
 
 import { AppIcon } from '@/interfaces';
 
@@ -26,10 +35,30 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.HOME:
+      return TbHome2;
+    case AppIcon.UPLOAD_FILE:
+      return AiOutlineCloudUpload;
+    case AppIcon.ABBEY_PAIN:
+      return GiBackPain;
+    case AppIcon.PRINT:
+      return IoPrintSharp;
+    case AppIcon.CLOSE:
+      return IoClose;
+    case AppIcon.EDIT:
+      return FiEdit3;
+    case AppIcon.SUCCESS:
+      return FaCheck;
+    case AppIcon.TIMELINE:
+      return GrTime;
+    case AppIcon.TIME:
+      return IoTimeOutline;
     case AppIcon.SEARCH:
       return IoSearchOutline;
     case AppIcon.DOWN:
       return FaChevronDown;
+    case AppIcon.DELETE:
+      return MdDeleteOutline;
     case AppIcon.UP:
       return FaChevronUp;
     case AppIcon.FILE:
@@ -41,7 +70,7 @@ export function getIconsHandler(icon?: AppIcon) {
     case AppIcon.EYE:
       return IoEyeOutline;
     case AppIcon.ADD:
-      return AiOutlinePlus;
+      return IoAddOutline;
     case AppIcon.RIGHT:
       return HiArrowSmallRight;
     case AppIcon.HORIZONTAL_DOT:
@@ -84,6 +113,8 @@ export function getIconsHandler(icon?: AppIcon) {
       return FaFileWord;
     case AppIcon.PROFILE:
       return FiUser;
+    case AppIcon.NEUROLOGICAL:
+      return PiBrain;
     default:
       return AiFillAccountBook;
   }

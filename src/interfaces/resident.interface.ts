@@ -1,30 +1,55 @@
+import type { Floor } from './home.interface';
+
 export enum ResidentGroupEnum {
-  PERMANENT = 'permanent',
-  RESPITE = 'respite',
-  PALLIATIVE = 'palliative',
-  TRANSITIONAL = 'transitional',
-  DEMENTIA_SPECIFIC = 'dementia-specific',
+  PERMANENT = 'PERMANENT',
+  RESPITE = 'RESPITE',
+  PALLIATIVE = 'PALLIATIVE',
+  TRANSITIONAL = 'TRANSITIONAL',
+  DEMENTIA_SPECIFIC = 'DEMENTIA_SPECIFIC',
 }
 
 export enum ResidentStatusEnum {
-  ACTIVE = 'active',
-  HOSPITAL = 'hospital',
-  SOCIAL_LEAVE = 'social_leave',
-  DISCHARGED = 'discharged',
-  DECEASED = 'deceased',
+  ACTIVE = 'ACTIVE',
+  HOSPITAL = 'HOSPITAL',
+  SOCIAL_LEAVE = 'SOCIAL_LEAVE',
+  DISCHARGED = 'DISCHARGED',
+  DECEASED = 'DECEASED',
+}
+
+export enum ResidentGender {
+  MALE = 'MALE',
+  FEMALE = 'FEMALE',
+  NON_BINARY = 'NON_BINARY',
+  TRANSGENDER_MALE = 'TRANSGENDER_MALE',
+  TRANSGENDER_FEMALE = 'TRANSGENDER_FEMALE',
+  GENDERQUEER = 'GENDERQUEER',
+  AGENDER = 'AGENDER',
+  INTERSEX = 'INTERSEX',
+  TWO_SPIRIT = 'TWO_SPIRIT',
+  PREFER_NOT_TO_SAY = 'PREFER_NOT_TO_SAY',
 }
 
 export interface IResident {
-  id: number;
-  unique_id: string;
-  full_name: string;
+  id: string;
+  title?: string; // MR.,  MRs.,  Dr, Other
+
+  full_name?: string;
+  first_name?: string;
+  last_name?: string;
+  middle_name?: string;
+
   email: string;
-  phone: string;
+  contact: string;
   address: string;
   photo: string;
+  floor?: Floor;
   room: string;
-  admission_date: Date;
+  gender?: ResidentGender;
+  languages?: string[];
+  marital_status?: string;
   birth_date?: Date;
-  group: ResidentGroupEnum[];
-  status: ResidentStatusEnum;
+  admission_date: Date;
+  updated_at?: Date;
+  groups?: ResidentGroupEnum[];
+  status?: ResidentStatusEnum;
 }

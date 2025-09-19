@@ -5,8 +5,10 @@ export * from './resident.interface';
 export * from './note.interface';
 export * from './task.interaface';
 export * from './incident.interface';
-export * from './woundChart.interface';
 export * from './document.interface';
-export * from './bowelChart.interface';
-export * from './vitalSignChart.interface';
-export * from './form.interface';
+export * from './form';
+export * from './chart';
+export * from './home.interface';
+export * from './tenant.interface';
+
+export * from './careplanEvaluate.interface';
