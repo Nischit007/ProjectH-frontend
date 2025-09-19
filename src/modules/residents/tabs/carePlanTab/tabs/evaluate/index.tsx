@@ -39,14 +39,14 @@ export default function CareplanEvaluationPage() {
 
     {
       title: 'Staff',
-      render: (value, record) => {
+      render: () => {
         return (
           <EntityCard
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={''}
+            fullName={''}
           />
         );
       },

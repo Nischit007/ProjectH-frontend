@@ -19,7 +19,7 @@ export const vitalSigns: IVitalSign[] = [
     conscious_state: ConsciousState.ALERT,
     notes: 'Patient is stable and comfortable.',
     user: {
-      fullName: 'Chis Hemsworth',
+      full_name: 'Chis Hemsworth',
     },
   },
   {
@@ -40,7 +40,7 @@ export const vitalSigns: IVitalSign[] = [
     conscious_state: ConsciousState.VERBAL,
     notes: 'Slightly short of breath, oxygen therapy in use.',
     user: {
-      fullName: 'Chis Hemsworth',
+      full_name: 'Chis Hemsworth',
     },
   },
   {
@@ -61,7 +61,7 @@ export const vitalSigns: IVitalSign[] = [
     conscious_state: ConsciousState.PAIN,
     notes: 'Fever present, reports chest discomfort.',
     user: {
-      fullName: 'Chis Hemsworth',
+      full_name: 'Chis Hemsworth',
     },
   },
 ];

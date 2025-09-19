@@ -15,6 +15,10 @@ function Index() {
         element={(<EditResidentPage />) as React.ReactNode}
       />
       <Route
+        path={`edit/:${Params.ID}`}
+        element={(<EditResidentPage />) as React.ReactNode}
+      />
+      <Route
         path={`details/:${Params.ID}`}
         element={(<ResidentDetailsPage />) as React.ReactNode}
       >

@@ -8,7 +8,7 @@ export default function ResidentProfle({ resident }: { resident: IResident }) {
   return (
     <div className="flex items-start gap-4 rounded-md bg-white p-3">
       <EntityImage
-        fullName={resident?.full_name}
+        fullName={resident?.full_name || resident?.first_name}
         profile={resident?.photo}
         size="large"
       />

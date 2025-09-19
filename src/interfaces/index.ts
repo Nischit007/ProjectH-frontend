@@ -8,5 +8,7 @@ export * from './incident.interface';
 export * from './document.interface';
 export * from './form';
 export * from './chart';
-export * from './careplanEvaluate.interface';
+export * from './home.interface';
+export * from './tenant.interface';
 
+export * from './careplanEvaluate.interface';

@@ -104,7 +104,7 @@ export default function RecentScreenSection() {
         }
         return (
           <div className="flex flex-col text-xs">
-            <span className="font-medium">{record?.user?.fullName}</span>
+            <span className="font-medium">{record?.user?.full_name}</span>
             <span className="text-text-secondary">
               {dateFormatter(record?.date, { showTime: true })}
             </span>

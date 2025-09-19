@@ -1,14 +1,16 @@
-import { ApiEndPoints } from '@/constants';
-import { useAppDispatch, useAppHandlers } from '@/hooks';
-import { ApiClient } from '@/services';
-import { UserStoreActons } from '@/store/user';
-import { AsyncListState, type ApiCallbackFunction } from '@/interfaces';
 import { toast } from 'react-toastify';
+
+import { ApiEndPoints } from '@/constants';
+import { ApiClient } from '@/services';
+import { UserActions } from '@/store';
+import { handleUnknownError } from '@/utils';
+import { useAppDispatch, useAuthorization } from '@/hooks';
+import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useUserApi() {
   const { postApi, getApi } = ApiClient();
   const dispatch = useAppDispatch();
-  const { setAppLoading } = useAppHandlers();
+  const { setAppLoading } = useAuthorization();
 
   const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
@@ -20,8 +22,10 @@ export default function useUserApi() {
       }
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
-      toast.error('Something went wrong');
-      typeof cb?.onError == 'function' && (await cb?.onError(err));
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
     } finally {
       setAppLoading(false);
     }
@@ -29,18 +33,44 @@ export default function useUserApi() {
 
   const getListHander = async () => {
     try {
-      dispatch(UserStoreActons.setState(AsyncListState.LOADING));
+      dispatch(UserActions.setListState(AsyncState.LOADING));
       const res = await getApi(ApiEndPoints.user.get_list);
-      dispatch(UserStoreActons.setList(res?.data));
-      dispatch(UserStoreActons.setState(AsyncListState.SUCCESS));
+      dispatch(UserActions.setList(res?.data));
+      dispatch(UserActions.setListState(AsyncState.IDLE));
     } catch (err) {
-      console.log(err);
-      dispatch(UserStoreActons.setState(AsyncListState.ERROR));
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      dispatch(UserActions.setListState(AsyncState.ERROR));
     }
   };
 
+  const manageUserHomeHandler = async (
+    payload: any,
+    cb?: ApiCallbackFunction
+  ) => {
+    try {
+      setAppLoading(true);
+      const res: any = await postApi(
+        ApiEndPoints.user.post_assignHome,
+        payload
+      );
+      const isSuccess = res?.status;
+      if (!isSuccess) {
+        throw res?.message;
+      }
+      typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
+    } finally {
+      setAppLoading(false);
+    }
+  };
   return {
     getListHander,
     createHandler,
+    manageUserHomeHandler,
   };
 }

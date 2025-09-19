@@ -1,86 +1,85 @@
 import { memo } from 'react';
 
-import { Formik, Form, FieldArray } from 'formik';
+import { FieldArray, useFormikContext } from 'formik';
 
 import {
-  FormSubmitButton,
   InputFieldWrapper,
   MyButton,
   MyFormWrapper,
   MyInput,
   MyTable,
-  ResidentDetails,
 } from '@/components';
 import {
   AppIcon,
+  type Form,
   type ITableColumns,
   type SelfAdministrationForm,
 } from '@/interfaces';
-import { residents } from '@/utils/mock/residentData';
 
 import { SelfAdministrationFormik, allOptions } from './helpers';
 
-export default function SelfAdministration() {
-  const onSubmit = () => {};
+export default function SelfAdministration({
+  isViewMode,
+}: {
+  isViewMode: boolean;
+}) {
+  const {
+    values: { data: values },
+  } = useFormikContext<Form<SelfAdministrationForm>>();
   return (
-    <Formik
-      onSubmit={onSubmit}
-      initialValues={SelfAdministrationFormik.initialValues({})}
-      validationSchema={SelfAdministrationFormik.validationSchema}
-    >
-      {({ values }) => {
-        return (
-          <Form className="flex flex-col gap-4">
-            <ResidentDetails resident={residents[0]} />
-            <SelfMedicationSection
-              prefers_to_self_administer={values?.prefers_to_self_administer}
-              medications={values?.medications}
-            />
+    <div className="flex flex-col gap-4">
+      <div>
+        <MyInput
+          isRequired
+          name="date"
+          inputType="date"
+          isViewMode={isViewMode}
+          label="Date of activity"
+        />
+      </div>
+      <SelfMedicationSection
+        isViewMode={isViewMode}
+        prefers_to_self_administer={values?.prefers_to_self_administer}
+        medications={values?.medications}
+      />
 
-            <ResidentCapabilityAssessmentSection
-              can_identify_expiration_or_missed_dose={
-                values?.can_identify_expiration_or_missed_dose
-              }
-              can_open_and_pour={values?.can_open_and_pour}
-              can_read_labels={values?.can_read_labels}
-              can_recall_dose={values?.can_recall_dose}
-              can_swallow_medication_correctly={
-                values?.can_swallow_medication_correctly
-              }
-              demonstrates_safe_storage={values?.demonstrates_safe_storage}
-              knows_when_to_report_side_effects={
-                values?.knows_when_to_report_side_effects
-              }
-              understands_purpose={values?.understands_purpose}
-            />
-            <CognitiveAssessmentSection
-              relevant_diagnoses_present={values?.relevant_diagnoses_present}
-              requires_support={values?.requires_support}
-            />
+      <ResidentCapabilityAssessmentSection
+        isViewMode={isViewMode}
+        can_identify_expiration_or_missed_dose={
+          values?.can_identify_expiration_or_missed_dose
+        }
+        can_open_and_pour={values?.can_open_and_pour}
+        can_read_labels={values?.can_read_labels}
+        can_recall_dose={values?.can_recall_dose}
+        can_swallow_medication_correctly={
+          values?.can_swallow_medication_correctly
+        }
+        demonstrates_safe_storage={values?.demonstrates_safe_storage}
+        knows_when_to_report_side_effects={
+          values?.knows_when_to_report_side_effects
+        }
+        understands_purpose={values?.understands_purpose}
+      />
+      <CognitiveAssessmentSection
+        isViewMode={isViewMode}
+        relevant_diagnoses_present={values?.relevant_diagnoses_present}
+        requires_support={values?.requires_support}
+      />
 
-            <EnvironmentalSafetySection
-              has_environment_checked={values?.has_environment_checked}
-            />
-            <ConsentAgreementSection
-              understand_risks_and_responsibilities={
-                values?.understand_risks_and_responsibilities
-              }
-              family_guardian_details={
-                values?.family_guardian_details?.informed
-              }
-              resident_consent_provided={values?.resident_consent?.provided}
-            />
-            <ClinicalReviewSection />
-            <FormSubmitButton
-              discardButton={{ label: 'Save in Progress' }}
-              submitButton={{
-                label: 'Completed',
-              }}
-            />
-          </Form>
-        );
-      }}
-    </Formik>
+      <EnvironmentalSafetySection
+        isViewMode={isViewMode}
+        has_environment_checked={values?.has_environment_checked}
+      />
+      <ConsentAgreementSection
+        isViewMode={isViewMode}
+        understand_risks_and_responsibilities={
+          values?.understand_risks_and_responsibilities
+        }
+        family_guardian_details={!!values?.family_guardian_details?.informed}
+        resident_consent_provided={values?.resident_consent?.provided}
+      />
+      <ClinicalReviewSection isViewMode={isViewMode} />
+    </div>
   );
 }
 
@@ -89,8 +88,11 @@ const SelfMedicationSection = memo(
   ({
     prefers_to_self_administer,
     medications,
+    isViewMode,
   }: {
     prefers_to_self_administer: boolean;
+    isViewMode: boolean;
+
     medications?: SelfAdministrationForm['medications'];
   }) => {
     return (
@@ -98,7 +100,8 @@ const SelfMedicationSection = memo(
         <div className="flex flex-col gap-4">
           <InputFieldWrapper>
             <MyInput
-              name="prefers_to_self_administer"
+              isViewMode={isViewMode}
+              name="data.prefers_to_self_administer"
               inputType="radio"
               radioOptions={[
                 {
@@ -118,7 +121,7 @@ const SelfMedicationSection = memo(
               <span className="text-brand-blue font-medium">Medications</span>
               <InputFieldWrapper>
                 <div className="flex flex-col gap-4">
-                  <FieldArray name="medications">
+                  <FieldArray name="data.medications">
                     {({ insert, remove, push }) => {
                       const TableCoumns: ITableColumns<any>[] = [
                         {
@@ -126,8 +129,9 @@ const SelfMedicationSection = memo(
                           render: (value, record, key) => {
                             return (
                               <MyInput
+                                isViewMode={isViewMode}
                                 placeholder="Eg: 500mg, twice daily, oral"
-                                name={`medications.${key}.dose_frequency_route`}
+                                name={`data.medications.${key}.dose_frequency_route`}
                               />
                             );
                           },
@@ -138,6 +142,7 @@ const SelfMedicationSection = memo(
                             return (
                               <div className="w-[300px]">
                                 <MyInput
+                                  isViewMode={isViewMode}
                                   isCreatable
                                   options={allOptions.storageLocations?.map(
                                     (e) => ({
@@ -146,7 +151,7 @@ const SelfMedicationSection = memo(
                                     })
                                   )}
                                   inputType="select"
-                                  name={`medications.${key}.storage_location`}
+                                  name={`data.medications.${key}.storage_location`}
                                 />
                               </div>
                             );
@@ -193,7 +198,7 @@ const SelfMedicationSection = memo(
                               onClick={() =>
                                 push(SelfAdministrationFormik.medicationValue())
                               }
-                              name="Medications"
+                              name="data.Medications"
                               iconType={AppIcon.ADD}
                               variant="outlined"
                             />
@@ -223,6 +228,7 @@ const ResidentCapabilityAssessmentSection = memo(
     can_identify_expiration_or_missed_dose,
     knows_when_to_report_side_effects,
     can_swallow_medication_correctly,
+    isViewMode,
   }: {
     understands_purpose: boolean;
     can_open_and_pour: boolean;
@@ -232,6 +238,7 @@ const ResidentCapabilityAssessmentSection = memo(
     can_identify_expiration_or_missed_dose: boolean;
     knows_when_to_report_side_effects: boolean;
     can_swallow_medication_correctly: boolean;
+    isViewMode: boolean;
   }) => {
     const totalScore = [
       understands_purpose,
@@ -247,42 +254,42 @@ const ResidentCapabilityAssessmentSection = memo(
       {
         label:
           'Understands the purpose and potential side effects of their medications',
-        name: 'understands_purpose',
+        name: 'data.understands_purpose',
       },
       {
         label:
           'Can open medication containers and pours the correct dosage independently',
-        name: 'can_open_and_pour',
+        name: 'data.can_open_and_pour',
       },
       {
         label:
           'Can read medication labels and identifies their name on the bottle or drawer',
-        name: 'can_read_labels',
+        name: 'data.can_read_labels',
       },
       {
         label:
           'Can recall the correct dose and timing, and knows the exact dosage of each medication',
-        name: 'can_recall_dose',
+        name: 'data.can_recall_dose',
       },
       {
         label:
           'Demonstrates safe storage practices (e.g., secure, appropriate, and accessible)',
-        name: 'demonstrates_safe_storage',
+        name: 'data.demonstrates_safe_storage',
       },
       {
         label:
           'Can identify when a medication is expired or a dose has been missed',
-        name: 'can_identify_expiration_or_missed_dose',
+        name: 'data.can_identify_expiration_or_missed_dose',
       },
       {
         label:
           'Knows when to report medication-related side effects or adverse reactions',
-        name: 'knows_when_to_report_side_effects',
+        name: 'data.knows_when_to_report_side_effects',
       },
       {
         label:
           'Puts medication in mouth correctly and obtains adequate fluid to swallow the medication',
-        name: 'can_swallow_medication_correctly',
+        name: 'data.can_swallow_medication_correctly',
       },
     ];
 
@@ -294,6 +301,7 @@ const ResidentCapabilityAssessmentSection = memo(
               {options?.map((e, key) => {
                 return (
                   <MyInput
+                    isViewMode={isViewMode}
                     key={key}
                     name={e?.name}
                     inputType="checkbox"
@@ -324,16 +332,19 @@ const CognitiveAssessmentSection = memo(
   ({
     relevant_diagnoses_present,
     requires_support,
+    isViewMode,
   }: {
     relevant_diagnoses_present: boolean;
     requires_support: boolean;
+    isViewMode: boolean;
   }) => {
     return (
       <MyFormWrapper title="Cognitive/Physical Assessment and Support">
         <div className="flex flex-col gap-4">
           <InputFieldWrapper>
             <MyInput
-              name="is_cognitively_able"
+              isViewMode={isViewMode}
+              name="data.is_cognitively_able"
               inputType="radio"
               radioOptions={[
                 {
@@ -350,7 +361,8 @@ const CognitiveAssessmentSection = memo(
           </InputFieldWrapper>
           <InputFieldWrapper>
             <MyInput
-              name="has_manual_dexterity_and_vision"
+              isViewMode={isViewMode}
+              name="data.has_manual_dexterity_and_vision"
               inputType="radio"
               radioOptions={[
                 {
@@ -367,7 +379,8 @@ const CognitiveAssessmentSection = memo(
           </InputFieldWrapper>
           <InputFieldWrapper>
             <MyInput
-              name="has_mobility_issues"
+              isViewMode={isViewMode}
+              name="data.has_mobility_issues"
               inputType="radio"
               radioOptions={[
                 {
@@ -389,7 +402,8 @@ const CognitiveAssessmentSection = memo(
             <InputFieldWrapper>
               <div className="flex flex-col gap-2">
                 <MyInput
-                  name="relevant_diagnoses_present"
+                  isViewMode={isViewMode}
+                  name="data.relevant_diagnoses_present"
                   inputType="radio"
                   radioOptions={[
                     {
@@ -405,8 +419,9 @@ const CognitiveAssessmentSection = memo(
                 />
                 {relevant_diagnoses_present && (
                   <MyInput
+                    isViewMode={isViewMode}
                     placeholder="E.g., dementia, Parkinson’s disease, arthritis, stroke"
-                    name="relevant_diagnoses"
+                    name="data.relevant_diagnoses"
                     label="Please specifiy"
                   />
                 )}
@@ -420,7 +435,8 @@ const CognitiveAssessmentSection = memo(
             <InputFieldWrapper>
               <div className="flex flex-col gap-2">
                 <MyInput
-                  name="requires_support"
+                  isViewMode={isViewMode}
+                  name="data.requires_support"
                   inputType="radio"
                   radioOptions={[
                     {
@@ -436,7 +452,8 @@ const CognitiveAssessmentSection = memo(
                 />
                 {requires_support && (
                   <MyInput
-                    name="support_required"
+                    isViewMode={isViewMode}
+                    name="data.support_required"
                     inputType="select"
                     isCreatable
                     options={allOptions.supportRequired?.map((e) => ({
@@ -457,13 +474,20 @@ const CognitiveAssessmentSection = memo(
 
 // Environmental and Safety check section
 const EnvironmentalSafetySection = memo(
-  ({ has_environment_checked }: { has_environment_checked: boolean }) => {
+  ({
+    has_environment_checked,
+    isViewMode,
+  }: {
+    has_environment_checked: boolean;
+    isViewMode: boolean;
+  }) => {
     return (
       <MyFormWrapper title="Environmental and Safety Checks">
         <InputFieldWrapper>
           <div className="flex flex-col gap-4">
             <MyInput
-              name="has_environment_checked"
+              isViewMode={isViewMode}
+              name="data.has_environment_checked"
               inputType="radio"
               radioOptions={[
                 {
@@ -484,17 +508,20 @@ const EnvironmentalSafetySection = memo(
                 </span>
                 <div>
                   <MyInput
-                    name="meds_stored_safely"
+                    isViewMode={isViewMode}
+                    name="data.meds_stored_safely"
                     inputType="checkbox"
                     label="Medications are stored safely and securely"
                   />
                   <MyInput
-                    name="no_risk_to_others"
+                    isViewMode={isViewMode}
+                    name="data.no_risk_to_others"
                     inputType="checkbox"
                     label="There is no risk to other residents"
                   />
                   <MyInput
-                    name="is_compliant_with_policy"
+                    isViewMode={isViewMode}
+                    name="data.is_compliant_with_policy"
                     inputType="checkbox"
                     label="Medication storage is compliant with facility policy"
                   />
@@ -502,7 +529,8 @@ const EnvironmentalSafetySection = memo(
               </div>
             )}
             <MyInput
-              name="comments"
+              isViewMode={isViewMode}
+              name="data.comments"
               inputType="text-area"
               placeholder="Note any environmental concerns, safety risks, or required corrective actions."
               label="Comments"
@@ -520,9 +548,12 @@ const ConsentAgreementSection = memo(
     resident_consent_provided,
     family_guardian_details,
     understand_risks_and_responsibilities,
+    isViewMode,
   }: {
     resident_consent_provided: boolean;
     family_guardian_details: boolean;
+    isViewMode: boolean;
+
     understand_risks_and_responsibilities: boolean;
   }) => {
     return (
@@ -531,7 +562,8 @@ const ConsentAgreementSection = memo(
           <InputFieldWrapper>
             <div className="flex flex-col gap-4">
               <MyInput
-                name="resident_consent.provided"
+                isViewMode={isViewMode}
+                name="data.resident_consent.provided"
                 inputType="radio"
                 radioOptions={[
                   {
@@ -548,13 +580,15 @@ const ConsentAgreementSection = memo(
               {resident_consent_provided ? (
                 <>
                   <MyInput
-                    name="resident_consent.date_and_time"
+                    isViewMode={isViewMode}
+                    name="data.resident_consent.date_and_time"
                     inputType="date"
                     showTime
                     label="Date and Time consent was provided"
                   />
                   <MyInput
-                    name="resident_consent.how_obtained"
+                    isViewMode={isViewMode}
+                    name="data.resident_consent.how_obtained"
                     inputType="text-area"
                     placeholder="E.g., verbal discussion with RN, written form, witnessed conversation"
                     label="How was consent obtained?"
@@ -573,7 +607,8 @@ const ConsentAgreementSection = memo(
           <InputFieldWrapper>
             <div className="flex flex-col gap-4">
               <MyInput
-                name="family_guardian_details.informed"
+                isViewMode={isViewMode}
+                name="data.family_guardian_details.informed"
                 inputType="radio"
                 radioOptions={[
                   {
@@ -593,26 +628,30 @@ const ConsentAgreementSection = memo(
                     Guardain Details
                   </span>
                   <MyInput
-                    name="family_guardian_details.name"
+                    isViewMode={isViewMode}
+                    name="data.family_guardian_details.name"
                     inputType="text"
                     label="Name"
                     placeholder="Enter guardain name"
                   />
                   <MyInput
-                    name="family_guardian_details.relationship"
+                    isViewMode={isViewMode}
+                    name="data.family_guardian_details.relationship"
                     inputType="text"
                     placeholder="Enter relationship to resident"
                     label="Relationship to resident"
                   />
                   <MyInput
-                    name="family_guardian_details.date_and_time"
+                    isViewMode={isViewMode}
+                    name="data.family_guardian_details.date_and_time"
                     inputType="date"
                     showTime
                     label="Date and Time consent was provided"
                   />
                   <MyInput
+                    isViewMode={isViewMode}
                     placeholder=" E.g., phone call with RN, signed care planning document, case conference"
-                    name="family_guardian_details.how_obtained"
+                    name="data.family_guardian_details.how_obtained"
                     inputType="text-area"
                     label="How was consent obtained?"
                   />
@@ -626,7 +665,8 @@ const ConsentAgreementSection = memo(
           <InputFieldWrapper>
             <div className="flex flex-col gap-2">
               <MyInput
-                name="understand_risks_and_responsibilities"
+                isViewMode={isViewMode}
+                name="data.understand_risks_and_responsibilities"
                 inputType="radio"
                 radioOptions={[
                   {
@@ -642,7 +682,8 @@ const ConsentAgreementSection = memo(
               />
               {understand_risks_and_responsibilities && (
                 <MyInput
-                  name="further_education_required"
+                  isViewMode={isViewMode}
+                  name="data.further_education_required"
                   inputType="text-area"
                   placeholder="E.g., Resident requires support to understand side effects, missed doses, or safe storage. Family education session recommended."
                   label="Further Education and Awareness Required"
@@ -657,80 +698,90 @@ const ConsentAgreementSection = memo(
 );
 
 // Clinical Review section
-const ClinicalReviewSection = memo(() => {
-  return (
-    <MyFormWrapper title="Clinical Review & Final Decision">
-      <div className="flex flex-col gap-4">
-        <div>
-          To be completed by the General Practitioner (GP) or Managers upon
-          review of the entire assessment.
-        </div>
-        <InputFieldWrapper>
-          <MyInput
-            name="assessment_reviewed_in_full"
-            inputType="radio"
-            radioOptions={[
-              {
-                label: 'Yes',
-                value: true,
-              },
-              {
-                label: 'No',
-                value: false,
-              },
-            ]}
-            label="Has the assessment been reviewed in full?"
-          />
-        </InputFieldWrapper>
-        <InputFieldWrapper>
-          <MyInput
-            name="final_decision"
-            inputType="select"
-            options={allOptions?.finalDecisions?.map((e) => ({
-              label: e,
-              value: e,
-            }))}
-            label="Final decision on resident’s ability to self-administer medication:"
-          />
-        </InputFieldWrapper>
-        <InputFieldWrapper>
-          <MyInput
-            name="justification"
-            placeholder="E.g. resident demonstrates capacity and physical ability, or supervision required due to mild cognitive impairment"
-            inputType="text-area"
-            label={'Justification / Clinical Comments:'}
-          />
-        </InputFieldWrapper>
-        <InputFieldWrapper>
-          <MyInput
-            name="follow_up_date"
-            inputType="date"
-            label={'Follow-up or Review Date (if applicable)'}
-          />
-        </InputFieldWrapper>
-        <InputFieldWrapper>
-          <div className="flex flex-col gap-2">
-            <span className="text-brand-blue font-medium">
-              Name and Role of Reviewer
-            </span>
+const ClinicalReviewSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    return (
+      <MyFormWrapper title="Clinical Review & Final Decision">
+        <div className="flex flex-col gap-4">
+          <div>
+            To be completed by the General Practitioner (GP) or Managers upon
+            review of the entire assessment.
+          </div>
+          <InputFieldWrapper>
             <MyInput
-              placeholder="Enter name"
-              name="reviewer_name"
-              label={'Name'}
+              isViewMode={isViewMode}
+              name="data.assessment_reviewed_in_full"
+              inputType="radio"
+              radioOptions={[
+                {
+                  label: 'Yes',
+                  value: true,
+                },
+                {
+                  label: 'No',
+                  value: false,
+                },
+              ]}
+              label="Has the assessment been reviewed in full?"
             />
+          </InputFieldWrapper>
+          <InputFieldWrapper>
             <MyInput
-              isCreatable
-              name="reviewer_role"
-              label={'Role'}
+              isViewMode={isViewMode}
+              name="data.final_decision"
               inputType="select"
-              options={allOptions?.roles?.map((e) => ({
+              options={allOptions?.finalDecisions?.map((e) => ({
                 label: e,
                 value: e,
               }))}
+              label="Final decision on resident’s ability to self-administer medication:"
             />
-          </div>
-        </InputFieldWrapper>
-      </div>
-    </MyFormWrapper>
-  );
-});
+          </InputFieldWrapper>
+          <InputFieldWrapper>
+            <MyInput
+              isViewMode={isViewMode}
+              name="data.justification"
+              placeholder="E.g. resident demonstrates capacity and physical ability, or supervision required due to mild cognitive impairment"
+              inputType="text-area"
+              label={'Justification / Clinical Comments:'}
+            />
+          </InputFieldWrapper>
+          <InputFieldWrapper>
+            <MyInput
+              isViewMode={isViewMode}
+              name="data.follow_up_date"
+              inputType="date"
+              label={'Follow-up or Review Date (if applicable)'}
+            />
+          </InputFieldWrapper>
+          <InputFieldWrapper>
+            <div className="flex flex-col gap-2">
+              <span className="text-brand-blue font-medium">
+                Name and Role of Reviewer
+              </span>
+              <MyInput
+                isViewMode={isViewMode}
+                placeholder="Enter name"
+                name="data.reviewer_name"
+                label={'Name'}
+              />
+              <MyInput
+                isCreatable
+                isViewMode={isViewMode}
+                name="data.reviewer_role"
+                label={'Role'}
+                inputType="select"
+                options={allOptions?.roles?.map((e) => ({
+                  label: e,
+                  value: e,
+                }))}
+              />
+            </div>
+          </InputFieldWrapper>
+        </div>
+      </MyFormWrapper>
+    );
+  }
+);
+
+export { SelfAdministrationFormik };

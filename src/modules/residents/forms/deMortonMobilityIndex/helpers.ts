@@ -1,35 +1,37 @@
 import * as yup from 'yup';
-import type { DeMortonMobility } from '@/interfaces';
+import type { DeMortonMobility, Form } from '@/interfaces';
 
 export const DeMortonMobilityFormik = {
-  initialValues: (values: Partial<DeMortonMobility>) => {
+  initialValues: (values?: Form<DeMortonMobility>) => {
     return {
-      date: values?.date,
-      // Bed Mobility
-      bridge: values?.bridge,
-      roll_onto_side: values?.roll_onto_side,
-      lying_to_sitting: values?.lying_to_sitting,
+      date: values?.date || new Date(),
+      data: {
+        // Bed Mobility
+        bridge: values?.data?.bridge,
+        roll_onto_side: values?.data?.roll_onto_side,
+        lying_to_sitting: values?.data?.lying_to_sitting,
 
-      // Chair Mobility
-      sit_unsupported_in_chair: values?.sit_unsupported_in_chair,
-      sit_to_stand_from_chair: values?.sit_to_stand_from_chair,
-      sit_to_stand_without_arms: values?.sit_to_stand_without_arms,
+        // Chair Mobility
+        sit_unsupported_in_chair: values?.data?.sit_unsupported_in_chair,
+        sit_to_stand_from_chair: values?.data?.sit_to_stand_from_chair,
+        sit_to_stand_without_arms: values?.data?.sit_to_stand_without_arms,
 
-      // Static Balance
-      stand_unsupported: values?.stand_unsupported,
-      stand_feet_together: values?.stand_feet_together,
-      stand_on_toes: values?.stand_on_toes,
-      tandem_stand_eyes_closed: values?.tandem_stand_eyes_closed,
+        // Static Balance
+        stand_unsupported: values?.data?.stand_unsupported,
+        stand_feet_together: values?.data?.stand_feet_together,
+        stand_on_toes: values?.data?.stand_on_toes,
+        tandem_stand_eyes_closed: values?.data?.tandem_stand_eyes_closed,
 
-      // Walking Ability
-      gait_aid_used: values?.gait_aid_used,
-      walking_distance: values?.walking_distance,
-      walking_independence: values?.walking_independence,
+        // Walking Ability
+        gait_aid_used: values?.data?.gait_aid_used,
+        walking_distance: values?.data?.walking_distance,
+        walking_independence: values?.data?.walking_independence,
 
-      // Dynamic Balance
-      pick_up_pen: values?.pick_up_pen,
-      walks_backwards: values?.walks_backwards,
-      jump: values?.jump,
+        // Dynamic Balance
+        pick_up_pen: values?.data?.pick_up_pen,
+        walks_backwards: values?.data?.walks_backwards,
+        jump: values?.data?.jump,
+      },
     };
   },
   validationSchema: yup.object().shape({}),
@@ -41,7 +43,7 @@ export const mobilityAssessmentFields = {
       label: 'Bridge',
       description:
         'Resident is lying supine and is asked to bend their knees and lift their bottom clear of the bed. ',
-      name: 'bridge',
+      name: 'data.bridge',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Able', value: 1 },
@@ -51,7 +53,7 @@ export const mobilityAssessmentFields = {
       label: 'Roll onto side',
       description:
         'Resident is lying supine and is asked to roll onto one side without external assistance.',
-      name: 'roll_onto_side',
+      name: 'data.roll_onto_side',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Able', value: 1 },
@@ -61,7 +63,7 @@ export const mobilityAssessmentFields = {
       label: 'Lying to sitting',
       description:
         'Resident is lying supine and is asked to sit up over the edge of the bed.',
-      name: 'lying_to_sitting',
+      name: 'data.lying_to_sitting',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Minimal Assist / Supervision', value: 1 },
@@ -74,7 +76,7 @@ export const mobilityAssessmentFields = {
       label: 'Sit unsupported in chair',
       description:
         'Resident is asked to maintain sitting balance for 10 seconds while seated on a chair, without holding armrests, slumping, or swaying. Knees and feet are placed together; feet may rest on the floor. ',
-      name: 'sit_unsupported_in_chair',
+      name: 'data.sit_unsupported_in_chair',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Able (10 seconds)', value: 1 },
@@ -82,7 +84,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Sit to stand from chair',
-      name: 'sit_to_stand_from_chair',
+      name: 'data.sit_to_stand_from_chair',
       description:
         'Resident is asked to rise from sitting to standing using the armrests of the chair. ',
       options: [
@@ -93,7 +95,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Sit to stand without using arms',
-      name: 'sit_to_stand_without_arms',
+      name: 'data.sit_to_stand_without_arms',
       description:
         'Resident is asked to stand with their arms crossed over their chest. ',
       options: [
@@ -105,7 +107,7 @@ export const mobilityAssessmentFields = {
   'Static Balance (No Gait Aid)': [
     {
       label: 'Stand unsupported',
-      name: 'stand_unsupported',
+      name: 'data.stand_unsupported',
       description:
         'The resident is asked if they can stand for 10 seconds without external support. ',
       options: [
@@ -115,7 +117,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Stand feet together',
-      name: 'stand_feet_together',
+      name: 'data.stand_feet_together',
       description:
         'The resident is asked if, for 10 seconds, they can stand with their feet together. ',
       options: [
@@ -125,7 +127,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Stand on toes',
-      name: 'stand_on_toes',
+      name: 'data.stand_on_toes',
       description:
         'The resident is asked if they can stand on their toes for 10 seconds. ',
       options: [
@@ -135,7 +137,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Tandem stand with eyes closed',
-      name: 'tandem_stand_eyes_closed',
+      name: 'data.tandem_stand_eyes_closed',
       description:
         'The resident is asked to place the heel of one foot directly in front of the other with eyes closed for 10 seconds. ',
       options: [
@@ -149,7 +151,7 @@ export const mobilityAssessmentFields = {
       label: 'Walking Distance (+/– Gait Aid)',
       description:
         'Resident is asked to walk with their current gait aid to the point they can reach without resting. If two gait aids are suitable, the more independent one should be used. Testing stops if the resident rests or reaches 50m.',
-      name: 'walking_distance',
+      name: 'data.walking_distance',
       options: [
         { label: 'Unable / 5 metres', value: 0 },
         { label: '10 to 20 metres', value: 1 },
@@ -158,7 +160,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Walking Independence',
-      name: 'walking_independence',
+      name: 'data.walking_independence',
       description:
         'Independence is assessed over the resident’s maximum walking distance up to 50m (from Item 11).',
       options: [
@@ -173,7 +175,7 @@ export const mobilityAssessmentFields = {
       label: 'Pick up pen from floor',
       description:
         'A pen is placed 5 cm in front of the resident’s feet in standing. The resident is asked to pick it up off the floor. ',
-      name: 'pick_up_pen',
+      name: 'data.pick_up_pen',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Able', value: 1 },
@@ -183,7 +185,7 @@ export const mobilityAssessmentFields = {
       label: 'Walks 4 steps backwards',
       description:
         'Resident is asked to walk backward 4 steps and remain steady throughout. ',
-      name: 'walks_backwards',
+      name: 'data.walks_backwards',
       options: [
         { label: 'Unable', value: 0 },
         { label: 'Able', value: 1 },
@@ -191,7 +193,7 @@ export const mobilityAssessmentFields = {
     },
     {
       label: 'Jump',
-      name: 'jump',
+      name: 'data.jump',
       description:
         'Resident is asked to jump, with both feet clearing the ground and remaining steady throughout. ',
       options: [

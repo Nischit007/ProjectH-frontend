@@ -2,10 +2,10 @@ import type { IResident } from './resident.interface';
 import type { IUser } from './user.interface';
 
 export interface INoteComment {
-  id: number;
+  id: string;
   user: Partial<IUser>;
   comment: string;
-  date: Date;
+  created_at: Date;
 }
 
 export enum NoteCategory {
@@ -15,10 +15,10 @@ export enum NoteCategory {
 }
 
 export interface INote {
-  id: number;
+  id: string;
 
-  title: string;
-  description: string;
+  title?: string;
+  note: string;
   category: NoteCategory;
 
   is_favouriate?: boolean;
@@ -26,7 +26,7 @@ export interface INote {
   resident: Partial<IResident>;
   date?: Date;
   user: Partial<IUser>;
-  comments: INoteComment[];
+  note_comments: INoteComment[];
 
   flagged?: {
     user: Partial<IUser>;

@@ -1,55 +1,55 @@
+import type { Floor } from './home.interface';
+
 export enum ResidentGroupEnum {
-  PERMANENT = 'permanent',
-  RESPITE = 'respite',
-  PALLIATIVE = 'palliative',
-  TRANSITIONAL = 'transitional',
-  DEMENTIA_SPECIFIC = 'dementia_specific',
+  PERMANENT = 'PERMANENT',
+  RESPITE = 'RESPITE',
+  PALLIATIVE = 'PALLIATIVE',
+  TRANSITIONAL = 'TRANSITIONAL',
+  DEMENTIA_SPECIFIC = 'DEMENTIA_SPECIFIC',
 }
 
 export enum ResidentStatusEnum {
-  ACTIVE = 'active',
-  HOSPITAL = 'hospital',
-  SOCIAL_LEAVE = 'social_leave',
-  DISCHARGED = 'discharged',
-  DECEASED = 'deceased',
+  ACTIVE = 'ACTIVE',
+  HOSPITAL = 'HOSPITAL',
+  SOCIAL_LEAVE = 'SOCIAL_LEAVE',
+  DISCHARGED = 'DISCHARGED',
+  DECEASED = 'DECEASED',
 }
 
 export enum ResidentGender {
-  MALE = 'male',
-  FEMALE = 'female',
-  NON_BINARY = 'non_binary',
-  TRANSGENDER_MALE = 'transgender_male',
-  TRANSGENDER_FEMALE = 'transgender_female',
-  GENDERQUEER = 'genderqueer',
-  AGENDER = 'agender',
-  INTERSEX = 'intersex',
-  TWO_SPIRIT = 'two_spirit',
-  PREFER_NOT_TO_SAY = 'prefer_not_to_say',
-}
-
-export enum ResidentLevel {
-  FLOOR_1 = 'floor_1',
-  FLOOR_2 = 'floor_2',
-  FLOOR_3 = 'floor_3',
-  FLOOR_4 = 'floor_4',
+  MALE = 'MALE',
+  FEMALE = 'FEMALE',
+  NON_BINARY = 'NON_BINARY',
+  TRANSGENDER_MALE = 'TRANSGENDER_MALE',
+  TRANSGENDER_FEMALE = 'TRANSGENDER_FEMALE',
+  GENDERQUEER = 'GENDERQUEER',
+  AGENDER = 'AGENDER',
+  INTERSEX = 'INTERSEX',
+  TWO_SPIRIT = 'TWO_SPIRIT',
+  PREFER_NOT_TO_SAY = 'PREFER_NOT_TO_SAY',
 }
 
 export interface IResident {
-  id: number;
+  id: string;
   title?: string; // MR.,  MRs.,  Dr, Other
-  unique_id?: string;
-  full_name: string;
+
+  full_name?: string;
+  first_name?: string;
+  last_name?: string;
+  middle_name?: string;
+
   email: string;
-  phone: string;
+  contact: string;
   address: string;
   photo: string;
-  level?: string;
+  floor?: Floor;
   room: string;
   gender?: ResidentGender;
-  admission_date: Date;
   languages?: string[];
   marital_status?: string;
   birth_date?: Date;
-  group?: ResidentGroupEnum[];
+  admission_date: Date;
+  updated_at?: Date;
+  groups?: ResidentGroupEnum[];
   status?: ResidentStatusEnum;
 }

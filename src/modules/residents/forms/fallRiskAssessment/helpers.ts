@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import type { FallRisk } from '@/interfaces';
+import type { FallRisk, Form } from '@/interfaces';
 
 export const FallRiskFormik = {
   fallHistoryValues: (
@@ -12,30 +12,32 @@ export const FallRiskFormik = {
       where: values?.where,
     };
   },
-  initialValues: (values: Partial<FallRisk>) => {
+  initialValues: (values?: Form<FallRisk>) => {
     return {
-      date: values?.date || new Date(),
-      recent_falls: values?.recent_falls,
-      medications: values?.medications,
-      psychological: values?.psychological,
-      cognitive_status: values?.cognitive_status,
+      date: values?.data?.date || new Date(),
+      data: {
+        recent_falls: values?.data?.recent_falls,
+        medications: values?.data?.medications,
+        psychological: values?.data?.psychological,
+        cognitive_status: values?.data?.cognitive_status,
 
-      //   risk factor
-      vision: values?.vision,
-      transfers: values?.transfers,
-      mobility: values?.mobility,
-      behaviours: values?.behaviours,
-      activities_of_daily_living: values?.activities_of_daily_living,
-      environment: values?.environment,
-      nutrition: values?.nutrition,
-      continence: values?.continence,
-      other: values?.other,
+        //   risk factor
+        vision: values?.data?.vision,
+        transfers: values?.data?.transfers,
+        mobility: values?.data?.mobility,
+        behaviours: values?.data?.behaviours,
+        activities_of_daily_living: values?.data?.activities_of_daily_living,
+        environment: values?.data?.environment,
+        nutrition: values?.data?.nutrition,
+        continence: values?.data?.continence,
+        other: values?.data?.other,
 
-      // fall history
-      fall_history: values?.fall_history || [],
+        // fall history
+        fall_history: values?.data?.fall_history || [],
 
-      // action plan
-      strategies: values?.strategies || [],
+        // action plan
+        strategies: values?.data?.strategies || [],
+      },
     };
   },
   validationSchema: yup.object().shape({}),
@@ -43,7 +45,7 @@ export const FallRiskFormik = {
 
 export const fallRiskFields = [
   {
-    key: 'recent_falls',
+    key: 'data.recent_falls',
     label: 'Recent Falls',
     options: [
       {
@@ -66,7 +68,7 @@ export const fallRiskFields = [
     ],
   },
   {
-    key: 'medications',
+    key: 'data.medications',
     label:
       'MEDICATIONS (Sedatives, Anti-Depressants Anti-Parkinson’s, Diuretics Anti-hypertensives, hypnotics)',
     options: [
@@ -89,7 +91,7 @@ export const fallRiskFields = [
     ],
   },
   {
-    key: 'psychological',
+    key: 'data.psychological',
     label:
       'Psychological (Anxiety, Depression Cooperation, Insight or Judgement esp. re mobility )',
     options: [
@@ -106,7 +108,7 @@ export const fallRiskFields = [
     ],
   },
   {
-    key: 'cognitive_status',
+    key: 'data.cognitive_status',
     label: 'Cognitive status (AMTS: Hodkinson Abbreviated Mental Test Score)',
     options: [
       {
@@ -133,39 +135,39 @@ export const RiskFactorFields = [
   {
     label:
       'Vision: Reports / observed difficulty seeing - objects / signs / finding way around',
-    key: 'vision',
+    key: 'data.vision',
   },
   {
     label:
       'Mobility: Mobility status unknown or appears unsafe / impulsive / forgets gait aid',
-    key: 'mobility',
+    key: 'data.mobility',
   },
   {
     label:
       'Transfers: Transfer status unknown or appears unsafe ie. over-reaches, impulsive ',
-    key: 'transfers',
+    key: 'data.transfers',
   },
   {
     label:
       'Behaviours: Observed or reported agitation, confusion, disorientation/Difficulty following instructions or non-compliant (observed or known)',
-    key: 'behaviours',
+    key: 'data.behaviours',
   },
   {
     label:
       'Activities of Daily Living (A.D.L’s): Observed risk-taking behaviours, or reported from referrer / previous facility / Observed unsafe use of equipment/ Unsafe footwear / inappropriate clothing',
-    key: 'activities_of_daily_living',
+    key: 'data.activities_of_daily_living',
   },
   {
     label:
       'Environment: Difficulties with orientation to environment i.e. areas between bed / bathroom / dining room',
-    key: 'environment',
+    key: 'data.environment',
   },
   {
     label: 'Nutrition: Underweight / low appetite',
-    key: 'nutrition',
+    key: 'data.nutrition',
   },
   {
     label: 'Continence: Reported or known urgency / nocturia / accidents',
-    key: 'continence',
+    key: 'data.continence',
   },
 ];

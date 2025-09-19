@@ -1,82 +1,34 @@
 import { memo, useMemo } from 'react';
-import { Formik, Form } from 'formik';
+import { useFormikContext } from 'formik';
 
-import {
-  FormSubmitButton,
-  InputFieldWrapper,
-  MyFormWrapper,
-  MyInput,
-  ResidentDetails,
-} from '@/components';
-import type { DeMortonMobility } from '@/interfaces';
+import { InputFieldWrapper, MyFormWrapper, MyInput } from '@/components';
+import type { DeMortonMobility, Form } from '@/interfaces';
 
 import {
   DeMortonMobilityFormik,
   convertDEMMIScore,
   mobilityAssessmentFields,
 } from './helpers';
-import { residents } from '@/utils/mock/residentData';
 
 export default function DeMortonMobilityIndex({
-  view,
+  isViewMode,
 }: {
-  view?: {
-    id: string;
-  };
+  isViewMode: boolean;
 }) {
-  const isViewMode = !!view?.id;
-  const dummyData: DeMortonMobility = {
-    date: new Date(),
-    bridge: 1,
-    roll_onto_side: 1,
-    lying_to_sitting: 1,
-    sit_unsupported_in_chair: 0,
-    sit_to_stand_from_chair: 1,
-    sit_to_stand_without_arms: 0,
-    stand_unsupported: 0,
-    stand_feet_together: 1,
-    stand_on_toes: 0,
-    tandem_stand_eyes_closed: 0,
-    gait_aid_used: 'stick',
-    walking_distance: 1,
-    walking_independence: 0,
-    pick_up_pen: 1,
-    walks_backwards: 1,
-    jump: 0,
-  };
-  const onSubmit = () => {};
+  const { values } = useFormikContext<Form<DeMortonMobility>>();
   return (
-    <Formik
-      onSubmit={onSubmit}
-      initialValues={DeMortonMobilityFormik.initialValues(
-        isViewMode ? dummyData : {}
-      )}
-      validationSchema={DeMortonMobilityFormik.validationSchema}
-    >
-      {({ values }) => (
-        <Form className="flex flex-col gap-4">
-          <ResidentDetails resident={residents[0]} />
-          <div>
-            <MyInput
-              isRequired
-              isViewMode={isViewMode}
-              name="date"
-              inputType="date"
-              label="Date of activity"
-            />
-          </div>
-          <AdlSections isViewMode={isViewMode} values={values} />
-          {!isViewMode && (
-            <FormSubmitButton
-              discardButton={{ label: 'Save in Progress' }}
-              submitButton={{
-                label: 'Completed',
-              }}
-            />
-          )}
-        </Form>
-      )}
-    </Formik>
+    <div className="flex flex-col gap-4">
+      <div>
+        <MyInput
+          isRequired
+          isViewMode={isViewMode}
+          name="date"
+          inputType="date"
+          label="Date of activity"
+        />
+      </div>
+      <AdlSections isViewMode={isViewMode} values={values?.data} />
+    </div>
   );
 }
 
@@ -128,7 +80,7 @@ const AdlSections = memo(
                           </span>
                           <MyInput
                             isViewMode={isViewMode}
-                            name={'gait_aid_used'}
+                            name={'data.gait_aid_used'}
                             label={`Gait Aid Used:`}
                             inputType="select"
                             isCreatable
@@ -211,3 +163,5 @@ const AdlSections = memo(
     );
   }
 );
+
+export { DeMortonMobilityFormik };

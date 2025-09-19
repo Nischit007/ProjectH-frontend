@@ -1,20 +1,15 @@
 import {
   Colors,
+  NoteCategory,
   ResidentStatusEnum,
   TaskStatus,
+  type Floor,
   type IResident,
   type ISelectOption,
 } from '@/interfaces';
-import { TaskColors } from './helpers';
 
-export const decodeResidentOptions = (
-  options: IResident[]
-): ISelectOption[] => {
-  return options?.map((e) => ({
-    label: e?.full_name,
-    value: e?.id,
-  }));
-};
+import { getResidentNameWithTitle, TaskColors } from './helpers';
+import { NoteCategoryLabels } from './labelMappings';
 
 export const getResidentStatusOptions = (): ISelectOption[] => {
   return [
@@ -46,7 +41,7 @@ export const getResidentStatusOptions = (): ISelectOption[] => {
   ];
 };
 
-export const getTaskStatusOptions = () => {
+export const getTaskStatusOptions = (): ISelectOption[] => {
   return [
     {
       label: 'InProgress',
@@ -64,4 +59,128 @@ export const getTaskStatusOptions = () => {
       color: TaskColors[TaskStatus.OVERDEW],
     },
   ];
+};
+
+export const getUserTitle = (): ISelectOption[] => {
+  return [
+    {
+      label: 'Mr.',
+      value: 'Mr.',
+    },
+    {
+      label: 'Mrs.',
+      value: 'Mrs.',
+    },
+    {
+      label: 'Ms.',
+      value: 'Ms.',
+    },
+    {
+      label: 'Miss',
+      value: 'Miss.',
+    },
+
+    {
+      label: 'Dr.',
+      value: 'Dr.',
+    },
+    {
+      label: 'Prof.',
+      value: 'Prof.',
+    },
+    {
+      label: 'Capt.',
+      value: 'Capt.',
+    },
+    {
+      label: 'Rev.',
+      value: 'Rev.',
+    },
+    {
+      label: 'Hon.',
+      value: 'Hon.',
+    },
+  ];
+};
+
+export const getLanguages = (): ISelectOption[] => {
+  return [
+    {
+      label: 'Mandarin',
+      value: 'Mandarin',
+    },
+    {
+      label: 'Arabic',
+      value: 'Arabic',
+    },
+    {
+      label: 'Cantonese',
+      value: 'Cantonese',
+    },
+    {
+      label: 'Vietnamese',
+      value: 'Vietnamese',
+    },
+    {
+      label: 'Italian',
+      value: 'Italian',
+    },
+    {
+      label: 'Greek',
+      value: 'Greek',
+    },
+    {
+      label: 'Hindi',
+      value: 'Hindi',
+    },
+    {
+      label: 'Spanish',
+      value: 'Spanish',
+    },
+    {
+      label: 'Punjabi',
+      value: 'Punjabi',
+    },
+    {
+      label: 'Tagalog',
+      value: 'Tagalog',
+    },
+  ];
+};
+
+export const getNoteCategoryOptions = (): ISelectOption[] => {
+  return [
+    {
+      label: NoteCategoryLabels[NoteCategory.CLINICAL],
+      value: NoteCategory.CLINICAL,
+      color: Colors.BLUE,
+    },
+    {
+      label: NoteCategoryLabels[NoteCategory.MEDICAL],
+      value: NoteCategory.MEDICAL,
+      color: Colors.AMBER,
+    },
+    {
+      label: NoteCategoryLabels[NoteCategory.PSYCHOLOGICAL],
+      value: NoteCategory.PSYCHOLOGICAL,
+      color: Colors.CYAN,
+    },
+  ];
+};
+export const decodeFloorOptions = (option: Floor[]): ISelectOption[] => {
+  return option?.map((e) => {
+    return {
+      value: e?.id,
+      label: e?.name,
+    };
+  });
+};
+
+export const decodeResidentOptions = (option: IResident[]): ISelectOption[] => {
+  return option?.map((e) => {
+    return {
+      value: e?.id,
+      label: getResidentNameWithTitle(e),
+    };
+  });
 };

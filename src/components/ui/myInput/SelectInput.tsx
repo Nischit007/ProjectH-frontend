@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Select, { type Props } from 'react-select';
 import Creatable from 'react-select/creatable';
 import { useField } from 'formik';
@@ -20,9 +20,13 @@ export default function SelectInput({
   const hasMultipleValues = Array.isArray(field?.value);
   const [cacheOptions, setOptions] = useState(options);
 
+  useEffect(() => {
+    setOptions(options);
+  }, [options]);
+
   const getSelectedValue = (): ISelectOption | ISelectOption[] | void => {
     let value: any;
-    if (!field?.value) return undefined;
+    if (field?.value == undefined || field?.value == null) return undefined;
     if (hasMultipleValues) {
       value = field?.value?.map((e: any) => {
         const optionDetails = cacheOptions?.find((_e) => _e?.value == e);
@@ -73,7 +77,7 @@ export default function SelectInput({
       if (Array.isArray(newValue)) {
         helpers.setValue(newValue?.map((e) => e?.value));
       } else {
-        helpers.setValue(newValue?.value || '');
+        helpers.setValue(newValue?.value);
       }
     },
     onFocus: () => {

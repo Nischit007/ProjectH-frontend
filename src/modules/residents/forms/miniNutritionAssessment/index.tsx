@@ -1,51 +1,45 @@
 import { memo, useMemo } from 'react';
-import { Formik, Form } from 'formik';
+import { useFormikContext } from 'formik';
 
-import {
-  FormSubmitButton,
-  InputFieldWrapper,
-  MyFormWrapper,
-  MyInput,
-  ResidentDetails,
-} from '@/components';
-import type { MiniNutritionalAssessment } from '@/interfaces';
+import { InputFieldWrapper, MyFormWrapper, MyInput } from '@/components';
+import { type Form, type MiniNutritionalAssessment } from '@/interfaces';
 
 import {
   AssessmentFields,
   MiniNutritionalAssessmentFormik,
   ScreeningFields,
 } from './helpers';
-import { residents } from '@/utils/mock/residentData';
 
-export default function MiniNutritionAssessment() {
-  const onSubmit = () => {};
+export default function MiniNutritionAssessment({
+  isViewMode,
+}: {
+  isViewMode: boolean;
+}) {
+  const {
+    values: { data: values },
+  } = useFormikContext<Form<MiniNutritionalAssessment>>();
   return (
-    <Formik
-      onSubmit={onSubmit}
-      initialValues={MiniNutritionalAssessmentFormik.initialValues({})}
-      validationSchema={MiniNutritionalAssessmentFormik.validationSchema}
-    >
-      {({ values }) => (
-        <Form className="flex flex-col gap-4">
-          <ResidentDetails resident={residents[0]} />
-          <ScreeningSecton
-            bmi_category={values?.bmi_category}
-            food_intake_decline={values?.food_intake_decline}
-            mobility={values?.mobility}
-            neuropsychological_problems={values?.neuropsychological_problems}
-            psychological_stress={values?.psychological_stress}
-            weight_loss_last_3_months={values?.weight_loss_last_3_months}
-          />
-          <AssessmentSection values={values} />
-          <FormSubmitButton
-            discardButton={{ label: 'Save in Progress' }}
-            submitButton={{
-              label: 'Completed',
-            }}
-          />
-        </Form>
-      )}
-    </Formik>
+    <div className="flex flex-col gap-4">
+      <div>
+        <MyInput
+          isViewMode={isViewMode}
+          isRequired
+          name="date"
+          inputType="date"
+          label="Date of activity"
+        />
+      </div>
+      <ScreeningSecton
+        isViewMode={isViewMode}
+        bmi_category={values?.bmi_category}
+        food_intake_decline={values?.food_intake_decline}
+        mobility={values?.mobility}
+        neuropsychological_problems={values?.neuropsychological_problems}
+        psychological_stress={values?.psychological_stress}
+        weight_loss_last_3_months={values?.weight_loss_last_3_months}
+      />
+      <AssessmentSection isViewMode={isViewMode} values={values} />
+    </div>
   );
 }
 
@@ -58,6 +52,7 @@ const ScreeningSecton = memo(
     neuropsychological_problems,
     psychological_stress,
     weight_loss_last_3_months,
+    isViewMode,
   }: {
     food_intake_decline?: MiniNutritionalAssessment['food_intake_decline'];
     weight_loss_last_3_months?: MiniNutritionalAssessment['weight_loss_last_3_months'];
@@ -65,6 +60,7 @@ const ScreeningSecton = memo(
     psychological_stress?: MiniNutritionalAssessment['psychological_stress'];
     neuropsychological_problems?: MiniNutritionalAssessment['neuropsychological_problems'];
     bmi_category?: MiniNutritionalAssessment['bmi_category'];
+    isViewMode: boolean;
   }) => {
     const TotalScore = useMemo(() => {
       return [
@@ -108,6 +104,7 @@ const ScreeningSecton = memo(
             return (
               <InputFieldWrapper key={key}>
                 <MyInput
+                  isViewMode={isViewMode}
                   isRequired
                   inputType="select"
                   name={values?.name}
@@ -149,7 +146,13 @@ const ScreeningSecton = memo(
 
 // Assessment section
 const AssessmentSection = memo(
-  ({ values }: { values: Partial<MiniNutritionalAssessment> }) => {
+  ({
+    values,
+    isViewMode,
+  }: {
+    values: Partial<MiniNutritionalAssessment>;
+    isViewMode: boolean;
+  }) => {
     const exisitingFormCount = ScreeningFields?.length;
     const currentFormCount = exisitingFormCount + AssessmentFields?.length;
     const AssessmentScore = useMemo(() => {
@@ -219,6 +222,7 @@ const AssessmentSection = memo(
             return (
               <InputFieldWrapper key={key}>
                 <MyInput
+                  isViewMode={isViewMode}
                   isRequired
                   inputType="select"
                   name={values?.name}
@@ -251,7 +255,7 @@ const AssessmentSection = memo(
                       value: false,
                     },
                   ]}
-                  name={'protein_intake.dairy'}
+                  name={'data.protein_intake.dairy'}
                   label={
                     'At least one serving of dairy products(milk, cheese, yoghurt) per day'
                   }
@@ -269,7 +273,7 @@ const AssessmentSection = memo(
                       value: false,
                     },
                   ]}
-                  name={'protein_intake.legumes'}
+                  name={'data.protein_intake.legumes'}
                   label={'Two or more servings of legumes or eggs per week'}
                 />
                 <MyInput
@@ -285,7 +289,7 @@ const AssessmentSection = memo(
                       value: false,
                     },
                   ]}
-                  name={'protein_intake.meat_daily'}
+                  name={'data.protein_intake.meat_daily'}
                   label={'Meat, fish or poultry every day'}
                 />
               </div>
@@ -325,3 +329,5 @@ const AssessmentSection = memo(
     );
   }
 );
+
+export { MiniNutritionalAssessmentFormik };

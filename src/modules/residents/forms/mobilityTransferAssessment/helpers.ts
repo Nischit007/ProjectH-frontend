@@ -1,41 +1,93 @@
 import * as yup from 'yup';
-import type { MobilityTransferAssessmentForm } from '@/interfaces';
+import type { Form, MobilityTransferAssessmentForm } from '@/interfaces';
 
 export const MobilityTransferFormik = {
-  initialValues: (values: Partial<MobilityTransferAssessmentForm>) => {
+  initialValues: (values?: Form<MobilityTransferAssessmentForm>) => {
     return {
-      reason_for_assessment: values?.reason_for_assessment,
-      medical_history: values?.medical_history,
-      past_history: values?.past_history,
-      cognitive_function: values?.cognitive_function,
-      history_of_falls: values?.history_of_falls,
-      number_of_falls_3_months: values?.number_of_falls_3_months,
-      medications: values?.medications,
-      present_pain: values?.present_pain || false,
-      pain_description: values?.pain_description,
-      referral_required: values?.referral_required || false,
-      referral_professionals: values?.referral_professionals,
+      date: values?.data?.date || new Date(),
+      data: {
+        reason_for_assessment: values?.data?.reason_for_assessment,
+        medical_history: values?.data?.medical_history,
+        past_history: values?.data?.past_history,
+        cognitive_function: values?.data?.cognitive_function,
+        history_of_falls: values?.data?.history_of_falls,
+        number_of_falls_3_months: values?.data?.number_of_falls_3_months,
+        medications: values?.data?.medications,
+        present_pain: values?.data?.present_pain || false,
+        pain_description: values?.data?.pain_description,
+        referral_required: values?.data?.referral_required || false,
+        referral_professionals: values?.data?.referral_professionals,
 
-      assessment_management: {
-        right_upper_limb: values?.assessment_management?.right_upper_limb,
-        left_upper_limb: values?.assessment_management?.left_upper_limb,
-        right_lower_limb: values?.assessment_management?.right_lower_limb,
-        left_lower_limb: values?.assessment_management?.left_lower_limb,
-        hands: values?.assessment_management?.hands,
-        head_neck_trunk: values?.assessment_management?.head_neck_trunk,
-      },
-      interventions_and_goals: {
-        planned_interventions:
-          values?.interventions_and_goals?.planned_interventions || [],
-        referrals_required: values?.interventions_and_goals?.referrals_required,
-        resident_preferences:
-          values?.interventions_and_goals?.resident_preferences,
-        associated_risks: values?.interventions_and_goals?.associated_risks,
-        risk_mitigation_strategies:
-          values?.interventions_and_goals?.risk_mitigation_strategies,
-        short_term_goals:
-          values?.interventions_and_goals?.short_term_goals || [],
-        long_term_goals: values?.interventions_and_goals?.long_term_goals || [],
+        assessment_management: {
+          right_upper_limb:
+            values?.data?.assessment_management?.right_upper_limb,
+          left_upper_limb: values?.data?.assessment_management?.left_upper_limb,
+          right_lower_limb:
+            values?.data?.assessment_management?.right_lower_limb,
+          left_lower_limb: values?.data?.assessment_management?.left_lower_limb,
+          hands: values?.data?.assessment_management?.hands,
+          head_neck_trunk: values?.data?.assessment_management?.head_neck_trunk,
+        },
+        mobility: {
+          bed_mobility: {
+            status: values?.data?.mobility?.bed_mobility?.status,
+            equipment_required:
+              values?.data?.mobility?.bed_mobility?.equipment_required,
+          },
+          lie_to_sit: {
+            status: values?.data?.mobility?.lie_to_sit?.status,
+            equipment_required: values?.data?.mobility?.lie_to_sit?.status,
+          },
+          sit_to_stand: {
+            status: values?.data?.mobility?.sit_to_stand?.status,
+            equipment_required: values?.data?.mobility?.sit_to_stand?.status,
+          },
+          chair_to_chair: {
+            status: values?.data?.mobility?.chair_to_chair?.status,
+            equipment_required: values?.data?.mobility?.chair_to_chair?.status,
+          },
+
+          ambulation: values?.data?.mobility?.ambulation,
+          gait_pattern: values?.data?.mobility?.gait_pattern,
+          locomotion: {
+            status: values?.data?.mobility?.locomotion?.status,
+            mobility_aids_required:
+              values?.data?.mobility?.locomotion?.mobility_aids_required,
+          },
+        },
+
+        balance_and_posture: {
+          sitting_balance: {
+            status: values?.data?.balance_and_posture?.sitting_balance?.status,
+            equipment_required:
+              values?.data?.balance_and_posture?.sitting_balance
+                ?.equipment_required,
+          },
+          standing_balance: {
+            status: values?.data?.balance_and_posture?.standing_balance?.status,
+            equipment_required:
+              values?.data?.balance_and_posture?.standing_balance
+                ?.equipment_required,
+          },
+          posture: values?.data?.balance_and_posture?.posture,
+        },
+
+        interventions_and_goals: {
+          planned_interventions:
+            values?.data?.interventions_and_goals?.planned_interventions || [],
+          referrals_required:
+            values?.data?.interventions_and_goals?.referrals_required,
+          resident_preferences:
+            values?.data?.interventions_and_goals?.resident_preferences,
+          associated_risks:
+            values?.data?.interventions_and_goals?.associated_risks,
+          risk_mitigation_strategies:
+            values?.data?.interventions_and_goals?.risk_mitigation_strategies,
+          short_term_goals:
+            values?.data?.interventions_and_goals?.short_term_goals || [],
+          long_term_goals:
+            values?.data?.interventions_and_goals?.long_term_goals || [],
+        },
       },
     };
   },

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { residents } from '@/utils/mock/residentData';
 import {
   DateFormatter,
   EntityCard,
@@ -15,15 +14,38 @@ import {
 import {
   AppIcon,
   type ITableColumns,
-  Colors,
   type IResident,
-  ResidentGroupEnum,
+  AsyncState,
 } from '@/interfaces';
-import { getResidentStatusOptions } from '@/utils';
+import { useResidentApi } from '@/apiHooks';
+import { useAppDispatch, useAuthorization } from '@/hooks';
+import { ResidentActions } from '@/store';
+import { getResidentNameWithTitle, getResidentStatusOptions } from '@/utils';
+
+import { ResidentGroupOptions } from '../helpers';
 
 export default function ResidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const { currentHome } = useAuthorization();
+  const { getListHander, list, listState, editHandler } = useResidentApi();
+
+  useEffect(() => {
+    getListHander();
+  }, [currentHome?.id]);
+
+  const onUpdateHandler = async (id: string, payload: any) => {
+    await editHandler(id, payload, {
+      onSuccess: async (res) => {
+        const tempList = [...list];
+        const index = tempList?.findIndex((e) => e?.id == id);
+        tempList[index] = res?.data;
+        dispatch(ResidentActions.setList(tempList));
+      },
+    });
+  };
+
   const TableColum: ITableColumns<IResident>[] = [
     {
       title: 'Full Name',
@@ -31,7 +53,7 @@ export default function ResidentPage() {
         return (
           <EntityCard
             description={record?.room}
-            fullName={record?.full_name}
+            fullName={getResidentNameWithTitle(record)}
             profile={record?.photo}
           />
         );
@@ -40,7 +62,7 @@ export default function ResidentPage() {
     {
       title: 'Contact',
       render: (value, record) => {
-        return <div>{record?.phone}</div>;
+        return <div>{record?.contact}</div>;
       },
     },
     {
@@ -54,39 +76,18 @@ export default function ResidentPage() {
       render: (value, record) => {
         return (
           <MyTag
+            onChange={async (value) => {
+              await onUpdateHandler(`${record?.id}`, {
+                groups: value,
+              });
+            }}
             multipleValue
             maxTagCount={3}
             styles={{
               width: '250px',
             }}
-            value={record?.group}
-            options={[
-              {
-                label: 'Respite',
-                value: ResidentGroupEnum.RESPITE,
-                color: Colors.PURPLE,
-              },
-              {
-                label: 'Permanent',
-                value: ResidentGroupEnum.PERMANENT,
-                color: Colors.ORANGE,
-              },
-              {
-                label: 'Transitional',
-                value: ResidentGroupEnum.TRANSITIONAL,
-                color: Colors.GREEN,
-              },
-              {
-                label: 'Palliative',
-                value: ResidentGroupEnum.PALLIATIVE,
-                color: Colors.PINK,
-              },
-              {
-                label: 'Dementia Specific',
-                value: ResidentGroupEnum.DEMENTIA_SPECIFIC,
-                color: Colors.YELLOW,
-              },
-            ]}
+            value={record?.groups}
+            options={ResidentGroupOptions}
           />
         );
       },
@@ -95,7 +96,15 @@ export default function ResidentPage() {
       title: 'Status',
       render: (value, record) => {
         return (
-          <MyTag value={record?.status} options={getResidentStatusOptions()} />
+          <MyTag
+            value={record?.status}
+            onChange={async (value) => {
+              await onUpdateHandler(`${record?.id}`, {
+                status: value,
+              });
+            }}
+            options={getResidentStatusOptions()}
+          />
         );
       },
     },
@@ -115,7 +124,9 @@ export default function ResidentPage() {
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.RESIDENT.EDIT(record.id));
+                  },
                 },
                 {
                   label: 'Archive',
@@ -139,7 +150,8 @@ export default function ResidentPage() {
           <MyButton
             onClick={() => navigate(PageLinks.RESIDENT.CREATE)}
             iconType={AppIcon.ADD}
-            name="Create"
+            name="Resident"
+            size="middle"
             color="primary"
           />
         </div>
@@ -153,7 +165,8 @@ export default function ResidentPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={residents}
+          isLoading={listState === AsyncState.LOADING}
+          data={list}
           columns={TableColum}
         />
       </div>

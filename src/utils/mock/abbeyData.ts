@@ -14,7 +14,7 @@ export const abbeyPainRecords: IAbbey[] = [
     type_of_pain: TypeOfPain.CHRONIC,
     action_taken: ['GP notified', 'Family informed'],
     notes: 'Patient reported moderate pain relief after intervention.',
-    user: { fullName: 'Chris Hemsworth', designations: [UserRole.CARE_STAFF] },
+    user: { full_name: 'Chris Hemsworth', designation: UserRole.CARE_STAFF },
   },
   {
     id: 2,
@@ -29,6 +29,6 @@ export const abbeyPainRecords: IAbbey[] = [
     type_of_pain: TypeOfPain.ACUTE,
     action_taken: ['Analgesia administered', 'Heat pack applied'],
     notes: 'Acute pain episode observed.',
-    user: { fullName: 'Chris Hemsworth', designations: [UserRole.CARE_STAFF] },
+    user: { full_name: 'Chris Hemsworth', designation: UserRole.CARE_STAFF },
   },
 ];

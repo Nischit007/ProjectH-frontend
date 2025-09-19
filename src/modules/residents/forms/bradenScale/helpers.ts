@@ -1,16 +1,18 @@
 import * as yup from 'yup';
-import type { BradenScale } from '@/interfaces';
+import type { BradenScale, Form } from '@/interfaces';
 
 export const BradenScaleFormik = {
-  initialValues: (values: Partial<BradenScale>) => {
+  initialValues: (values?: Form<BradenScale>) => {
     return {
       date: values?.date || new Date(),
-      sensor_perception: values?.sensor_perception,
-      moisture: values?.moisture,
-      activity: values?.activity,
-      mobility: values?.mobility,
-      nutrition: values?.nutrition,
-      friction_and_shear: values?.friction_and_shear,
+      data: {
+        sensor_perception: values?.data?.sensor_perception,
+        moisture: values?.data?.moisture,
+        activity: values?.data?.activity,
+        mobility: values?.data?.mobility,
+        nutrition: values?.data?.nutrition,
+        friction_and_shear: values?.data?.friction_and_shear,
+      },
     };
   },
   validationSchema: yup.object().shape({}),
@@ -18,7 +20,7 @@ export const BradenScaleFormik = {
 
 export const bradenScaleFields = [
   {
-    key: 'sensor_perception',
+    key: 'data.sensor_perception',
     label:
       'Sensory Perception (Ability to respond meaningfully to pressure-related discomfort)',
     options: [
@@ -45,7 +47,7 @@ export const bradenScaleFields = [
     ],
   },
   {
-    key: 'moisture',
+    key: 'data.moisture',
     label: 'Moisture (Degree to which skin is exposed to moisture)',
     options: [
       {
@@ -70,7 +72,7 @@ export const bradenScaleFields = [
     ],
   },
   {
-    key: 'activity',
+    key: 'data.activity',
     label: 'Activity (Degree of physical activity)',
     options: [
       { value: 1, label: 'Bedfast – Confined to bed.' },
@@ -87,7 +89,7 @@ export const bradenScaleFields = [
     ],
   },
   {
-    key: 'mobility',
+    key: 'data.mobility',
     label: 'Mobility (Ability to change and control body position)',
     options: [
       {
@@ -112,7 +114,7 @@ export const bradenScaleFields = [
     ],
   },
   {
-    key: 'nutrition',
+    key: 'data.nutrition',
     label:
       'Nutrition (Usual food intake pattern 1 NPO: Nothing by mouth. IV: Intravenously. 3 TPN: Total parenteral nutrition.)',
     options: [
@@ -139,7 +141,7 @@ export const bradenScaleFields = [
     ],
   },
   {
-    key: 'friction_and_shear',
+    key: 'data.friction_and_shear',
     label: 'Friction and Shear',
     options: [
       {

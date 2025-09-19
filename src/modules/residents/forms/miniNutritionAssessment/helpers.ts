@@ -1,36 +1,40 @@
 import * as yup from 'yup';
-import type { MiniNutritionalAssessment } from '@/interfaces';
+import type { Form, MiniNutritionalAssessment } from '@/interfaces';
 
 export const MiniNutritionalAssessmentFormik = {
-  initialValues: (values: Partial<MiniNutritionalAssessment>) => {
+  initialValues: (values?: Form<MiniNutritionalAssessment>) => {
     return {
-      food_intake_decline: values?.food_intake_decline,
-      weight_loss_last_3_months: values?.weight_loss_last_3_months,
-      mobility: values?.mobility,
-      psychological_stress: values?.psychological_stress,
-      neuropsychological_problems: values?.neuropsychological_problems,
-      bmi_category: values?.bmi_category,
+      date: values?.date || new Date(),
+      data: {
+        food_intake_decline: values?.data?.food_intake_decline,
+        weight_loss_last_3_months: values?.data?.weight_loss_last_3_months,
+        mobility: values?.data?.mobility,
+        psychological_stress: values?.data?.psychological_stress,
+        neuropsychological_problems: values?.data?.neuropsychological_problems,
+        bmi_category: values?.data?.bmi_category,
 
-      lives_independently: values?.lives_independently,
-      takes_3_plus_prescriptions: values?.takes_3_plus_prescriptions,
-      pressure_sores_skin_ulcers: values?.pressure_sores_skin_ulcers,
+        lives_independently: values?.data?.lives_independently,
+        takes_3_plus_prescriptions: values?.data?.takes_3_plus_prescriptions,
+        pressure_sores_skin_ulcers: values?.data?.pressure_sores_skin_ulcers,
 
-      meals_per_day: values?.meals_per_day,
+        meals_per_day: values?.data?.meals_per_day,
 
-      protein_intake: {
-        dairy: values?.protein_intake?.dairy ?? false,
-        legumes: values?.protein_intake?.legumes ?? false,
-        meat_daily: values?.protein_intake?.meat_daily ?? false,
+        protein_intake: {
+          dairy: values?.data?.protein_intake?.dairy ?? false,
+          legumes: values?.data?.protein_intake?.legumes ?? false,
+          meat_daily: values?.data?.protein_intake?.meat_daily ?? false,
+        },
+
+        fruits_vegetables_daily: values?.data?.fruits_vegetables_daily,
+        fluid_intake_per_day: values?.data?.fluid_intake_per_day,
+        mode_of_feeding: values?.data?.mode_of_feeding,
+        self_view_of_nutritional_status:
+          values?.data?.self_view_of_nutritional_status,
+        health_status_comparison: values?.data?.health_status_comparison,
+
+        mid_arm_circumference: values?.data?.mid_arm_circumference,
+        calf_circumference: values?.data?.calf_circumference,
       },
-
-      fruits_vegetables_daily: values?.fruits_vegetables_daily,
-      fluid_intake_per_day: values?.fluid_intake_per_day,
-      mode_of_feeding: values?.mode_of_feeding,
-      self_view_of_nutritional_status: values?.self_view_of_nutritional_status,
-      health_status_comparison: values?.health_status_comparison,
-
-      mid_arm_circumference: values?.mid_arm_circumference,
-      calf_circumference: values?.calf_circumference,
     };
   },
   validationSchema: yup.object().shape({}),
@@ -40,7 +44,7 @@ export const ScreeningFields = [
   {
     label:
       'Has food intake declined over the past 3 months due to loss of appetite, digestive problems, chewing or swallowing difficulties?',
-    name: 'food_intake_decline',
+    name: 'data.food_intake_decline',
     options: [
       { label: 'Severe decrease in food intake', value: 0 },
       { label: 'Moderate decrease in food intake', value: 1 },
@@ -49,7 +53,7 @@ export const ScreeningFields = [
   },
   {
     label: 'Weight loss during last 3 months',
-    name: 'weight_loss_last_3_months',
+    name: 'data.weight_loss_last_3_months',
     options: [
       { label: 'Weight loss > 3kg (6.6 lbs)', value: 0 },
       { label: 'Does not know', value: 1 },
@@ -59,7 +63,7 @@ export const ScreeningFields = [
   },
   {
     label: 'Mobility',
-    name: 'mobility',
+    name: 'data.mobility',
     options: [
       { label: 'Bed or chair bound', value: 0 },
       { label: 'Able to get out of bed/chair but does not go out', value: 1 },
@@ -69,7 +73,7 @@ export const ScreeningFields = [
   {
     label:
       'Has suffered psychological stress or acute disease in the past 3 months?',
-    name: 'psychological_stress',
+    name: 'data.psychological_stress',
     options: [
       { label: 'Yes', value: 0 },
       { label: 'No', value: 2 },
@@ -77,7 +81,7 @@ export const ScreeningFields = [
   },
   {
     label: 'Neuropsychological problems',
-    name: 'neuropsychological_problems',
+    name: 'data.neuropsychological_problems',
     options: [
       { label: 'Severe dementia or depression', value: 0 },
       { label: 'Mild dementia', value: 1 },
@@ -86,7 +90,7 @@ export const ScreeningFields = [
   },
   {
     label: 'Body Mass Index (BMI) = weight in kg / (height in m)2',
-    name: 'bmi_category',
+    name: 'data.bmi_category',
     options: [
       { label: 'BMI < 19', value: 0 },
       { label: 'BMI 19 to <21', value: 1 },
@@ -99,7 +103,7 @@ export const ScreeningFields = [
 export const AssessmentFields = [
   {
     label: 'Lives independently (not nursing home/hospital)',
-    name: 'lives_independently',
+    name: 'data.lives_independently',
     options: [
       { label: 'Yes', value: 1 },
       { label: 'No', value: 0 },
@@ -107,7 +111,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Takes more than 3 prescription drugs per day',
-    name: 'takes_3_plus_prescriptions',
+    name: 'data.takes_3_plus_prescriptions',
     options: [
       { label: 'Yes', value: 0 },
       { label: 'No', value: 1 },
@@ -115,7 +119,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Pressure sores or skin ulcers',
-    name: 'pressure_sores_skin_ulcers',
+    name: 'data.pressure_sores_skin_ulcers',
     options: [
       { label: 'Yes', value: 0 },
       { label: 'No', value: 1 },
@@ -123,7 +127,7 @@ export const AssessmentFields = [
   },
   {
     label: 'How many full meals does the patient eat daily?',
-    name: 'meals_per_day',
+    name: 'data.meals_per_day',
     options: [
       { label: '1 meal', value: 0 },
       { label: '2 meals', value: 1 },
@@ -132,7 +136,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Consumes two or more servings of fruit/vegetables daily',
-    name: 'fruits_vegetables_daily',
+    name: 'data.fruits_vegetables_daily',
     options: [
       { label: 'No', value: 0 },
       { label: 'Yes', value: 1 },
@@ -141,7 +145,7 @@ export const AssessmentFields = [
   {
     label:
       'How much fluid (water, juice, coffee, tea, milk...) is consumed per day?',
-    name: 'fluid_intake_per_day',
+    name: 'data.fluid_intake_per_day',
     options: [
       { label: 'Less than 3 cups', value: 0 },
       { label: '3 to 5 cups', value: 0.5 },
@@ -150,7 +154,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Mode of feeding',
-    name: 'mode_of_feeding',
+    name: 'data.mode_of_feeding',
     options: [
       { label: 'Unable to eat without assistance', value: 0 },
       { label: 'Self-fed with some difficulty', value: 1 },
@@ -159,7 +163,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Self view of nutritional status',
-    name: 'self_view_of_nutritional_status',
+    name: 'data.self_view_of_nutritional_status',
     options: [
       { label: 'Views self as being malnourished', value: 0 },
       { label: 'Uncertain of nutritional state', value: 1 },
@@ -169,7 +173,7 @@ export const AssessmentFields = [
   {
     label:
       'In comparison with other people of the same age, how does the patient consider his / her health status?',
-    name: 'health_status_comparison',
+    name: 'data.health_status_comparison',
     options: [
       { label: 'Not as good', value: 0 },
       { label: 'Does not know', value: 0.5 },
@@ -179,7 +183,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Mid-arm circumference (MAC in cm)',
-    name: 'mid_arm_circumference',
+    name: 'data.mid_arm_circumference',
     options: [
       { label: 'MAC < 21 cm', value: 0 },
       { label: 'MAC 21 to 22 cm', value: 0.5 },
@@ -188,7 +192,7 @@ export const AssessmentFields = [
   },
   {
     label: 'Calf circumference (CC in cm)',
-    name: 'calf_circumference',
+    name: 'data.calf_circumference',
     options: [
       { label: 'CC < 31 cm', value: 0 },
       { label: 'CC ≥ 31 cm', value: 1 },

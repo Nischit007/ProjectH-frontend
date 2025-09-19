@@ -8,8 +8,12 @@ import IncidentRoutes from './incidents';
 import DocumentRoutes from './documents';
 import ReportRoutes from './reports';
 import KnowledgeBaseRoutes from './knowledgeBase';
+import TenantRoutes from './tenants';
+import ConfigurationsRoutes from './configurations';
 
 export {
+  ConfigurationsRoutes,
+  TenantRoutes,
   AuthRoutes,
   DashboardRoutes,
   UserRoutes,
