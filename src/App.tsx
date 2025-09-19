@@ -7,23 +7,24 @@ import { ToastContainer } from 'react-toastify';
 import { store } from '@/store';
 
 import AppRoutes from './AppRoutes';
-import { MyLoader } from './components';
+import { MyLoader, ErrorBoundary } from './components';
 import { getAccessToken } from './utils';
 import { AppActions } from './store/slices/app';
-import { useAuthorizationApi } from './apiHooks';
+import { useAuthorizationApi, useOptionApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
 import { useAppSelector, useAuthorization } from './hooks';
-import useOptionApi from './apiHooks/useOptionApi';
 
 function App() {
   return (
     <AntConfigProvider>
       <Suspense fallback={<MyLoader />}>
-        <Provider store={store}>
-          <ToastContainer position="bottom-right" />
-          <AppRoutes />
-          <AuthInitializer />
-        </Provider>
+        <ErrorBoundary>
+          <Provider store={store}>
+            <ToastContainer position="bottom-right" />
+            <AppRoutes />
+            <AuthInitializer />
+          </Provider>
+        </ErrorBoundary>
       </Suspense>
     </AntConfigProvider>
   );
