@@ -48,9 +48,9 @@ export enum EyeSize {
 
 export interface NeurologicalChart {
   date: Date;
-  eye_opening: 0 | 1 | 2 | 3 | 4;
-  verbal_response: 0 | 1 | 2 | 3 | 4 | 5;
-  motor_response: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  eye_opening: 1 | 2 | 3 | 4;
+  verbal_response: 1 | 2 | 3 | 4 | 5;
+  motor_response: 1 | 2 | 3 | 4 | 5 | 6;
   total: number;
   right_eye_size: EyeSize;
   left_eye_size: EyeSize;

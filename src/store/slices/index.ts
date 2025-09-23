@@ -6,6 +6,7 @@ import TenantReducer, { TenantActions } from './tenant';
 import HomeReducer, { HomeActions } from './home';
 import OptionReducer, { OptionActions } from './options';
 import FormReducer, { FormActions } from './form';
+import ChartReducer, { ChartActions } from './chart';
 
 const Reducers = {
   AppReducer,
@@ -16,10 +17,12 @@ const Reducers = {
   HomeReducer,
   OptionReducer,
   FormReducer,
+  ChartReducer,
 };
 
 export {
   Reducers,
+  ChartActions,
   HomeActions,
   FormActions,
   TenantActions,

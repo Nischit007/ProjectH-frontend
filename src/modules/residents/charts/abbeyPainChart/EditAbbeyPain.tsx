@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { Formik, Form } from 'formik';
 
 import {
@@ -8,53 +8,121 @@ import {
   MyInput,
   MyModal,
 } from '@/components';
-import { AppIcon, TypeOfPain, type IAbbey } from '@/interfaces';
+import {
+  AppIcon,
+  AsyncState,
+  Chart,
+  TypeOfPain,
+  type IAbbey,
+  type IResident,
+  type ChartGeneric,
+} from '@/interfaces';
+
+import { useChartApi } from '@/apiHooks';
 
 import { AbbeyPainFields, AbbeyPainFormik } from './helpers';
 
-export default function EditAbbeyPain() {
-  const [open, setOpen] = useState(false);
-  const onSubmit = () => {};
+export default function EditAbbeyPain({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id ? true : false);
+  const isEdit = !!edit_id;
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.ABBEY,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.ABBEY,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.ABBEY, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.ABBEY, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
+
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!edit_id && (
+        <MyButton
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New Record"
+        />
+      )}
       {open && (
         <MyModal
           className="bg-gray-50"
-          onCancel={() => setOpen(false)}
-          title="Add Abbey Pain Record"
+          onCancel={onCloseHandler}
+          title={`${isEdit ? 'Edit' : 'Add'} Abbey Pain Record`}
         >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={AbbeyPainFormik.initialValues({})}
+            initialValues={AbbeyPainFormik.initialValues(
+              isEdit && details ? (details as ChartGeneric<IAbbey>) : {}
+            )}
             validationSchema={AbbeyPainFormik.validationSchema}
           >
-            {({ values }) => (
-              <Form className="flex flex-col gap-4">
-                <div className="bg-gray-100 p-2">
-                  <p className="text-text-secondary text-xs">
-                    For measurement of pain in people with dementia or who
-                    cannot verbalise. How to use scale: While observing the
-                    resident, score questions 1 to 6
-                  </p>
-                </div>
+            {edit_id && detailsState === AsyncState.LOADING ? (
+              <span className="text-center text-sm text-gray-500">
+                Loading...
+              </span>
+            ) : (
+              ({ values }) => (
+                <Form className="flex flex-col gap-4">
+                  <div className="bg-gray-100 p-2">
+                    <p className="text-text-secondary text-xs">
+                      For measurement of pain in people with dementia or who
+                      cannot verbalise. How to use scale: While observing the
+                      resident, score questions 1 to 6
+                    </p>
+                  </div>
 
-                <AbbeyPain
-                  vocalisation={values?.vocalisation}
-                  facial_expression={values?.facial_expression}
-                  body_language_change={values?.body_language_change}
-                  behavioural_change={values?.behavioural_change}
-                  physiological_change={values?.physiological_change}
-                  physical_change={values?.physical_change}
-                />
-                <FormSubmitButton discardButton={{ hide: true }} />
-              </Form>
+                  <AbbeyPain
+                    vocalisation={values?.data?.vocalisation}
+                    facial_expression={values?.data?.facial_expression}
+                    body_language_change={values?.data?.body_language_change}
+                    behavioural_change={values?.data?.behavioural_change}
+                    physiological_change={values?.data?.physiological_change}
+                    physical_change={values?.data?.physical_change}
+                  />
+                  <FormSubmitButton
+                    submitButton={{
+                      label: 'Submit',
+                    }}
+                    discardButton={{ hide: true }}
+                  />
+                </Form>
+              )
             )}
           </Formik>
         </MyModal>
@@ -167,7 +235,7 @@ const AbbeyPain = memo(
             ]}
             placeholder="Select"
             label="Type of Pain"
-            name="type_of_pain"
+            name="data.type_of_pain"
           />
         </InputFieldWrapper>
 
@@ -189,14 +257,14 @@ const AbbeyPain = memo(
               value: e,
             }))}
             label="Action Taken"
-            name="action_taken"
+            name="data.action_taken"
           />
         </InputFieldWrapper>
 
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
-            name="notes"
+            name="data.notes"
             label="Additional Notes"
             placeholder="Additional Notes"
           />

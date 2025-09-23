@@ -1,4 +1,4 @@
-import type { FormType } from '@/interfaces';
+import type { Chart, FormType } from '@/interfaces';
 
 export const ApiEndPoints = {
   auth: {
@@ -23,6 +23,20 @@ export const ApiEndPoints = {
 
     post_create: '/v1/api/forms',
     put_details: (id: string) => `/v1/api/forms/${id}`,
+  },
+  chart: {
+    get_list: (resident: string, type: Chart) =>
+      `/v1/api/charts/chartType/${type}/residents/${resident}`,
+    get_details: (id: string) => `/v1/api/charts/${id}`,
+    put_details: (id: string) => `/v1/api/charts/${id}`,
+    post_create: '/v1/api/charts',
+
+    // wound
+    post_create_wound: '/v1/api/charts/wounds',
+    get_list_wound: (resident: string) =>
+      `/v1/api/charts/wounds/residents/${resident}`,
+    get_details_wound: (id: string) => `/v1/api/charts/wounds/${id}`,
+    put_details_wound: (id: string) => `/v1/api/charts/wounds/${id}`,
   },
   home: {
     post_create: '/v1/api/homes',

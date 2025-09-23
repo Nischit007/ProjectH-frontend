@@ -1,19 +1,34 @@
+import { useEffect, useState } from 'react';
+
 import {
   DateFormatter,
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
-  MyButton,
   MyTable,
 } from '@/components';
-import { AppIcon, type ITableColumns, type IVitalSign } from '@/interfaces';
-
-import { vitalSigns } from '@/utils/mock/vitalData';
-import EditVitalSigns from './EditVitalSigns';
+import {
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IResident,
+  type ITableColumns,
+  type IVitalSign,
+} from '@/interfaces';
+import { useChartApi } from '@/apiHooks';
 import { ConsciousStateLabel, OxygenTherapyLabels } from '@/utils';
 
-export default function VitalSign() {
-  const TableColum: ITableColumns<IVitalSign>[] = [
+import EditVitalSigns from './EditVitalSigns';
+
+export default function VitalSign({ resident }: { resident: IResident }) {
+  const [isEdit, setEdit] = useState('');
+
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.VITAL_SIGN, resident?.id);
+  }, []);
+  const TableColum: ITableColumns<ChartGeneric<IVitalSign>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -24,84 +39,84 @@ export default function VitalSign() {
     {
       title: 'Temperature',
       render: (value, record) => {
-        return <div>{record?.temperature} °C</div>;
+        return <div>{record?.data?.temperature} °C</div>;
       },
     },
 
     {
       title: 'Heart Rate',
       render: (value, record) => {
-        return <div> {record?.heart_rate} bpm</div>;
+        return <div> {record?.data?.heart_rate} bpm</div>;
       },
     },
 
     {
       title: 'Respiratory Rate',
       render: (value, record) => {
-        return <div> {record?.respiratory_rate} bpm</div>;
+        return <div> {record?.data?.respiratory_rate} bpm</div>;
       },
     },
 
     {
       title: 'Blood Pressure (Systolic)',
       render: (value, record) => {
-        return <div> {record?.blood_pressure?.systolic} mmHg</div>;
+        return <div> {record?.data?.blood_pressure?.systolic} mmHg</div>;
       },
     },
 
     {
       title: 'Blood Pressure (Diastolic)',
       render: (value, record) => {
-        return <div> {record?.blood_pressure?.diastolic} mmHg</div>;
+        return <div> {record?.data?.blood_pressure?.diastolic} mmHg</div>;
       },
     },
 
     {
       title: 'O₂ Saturation',
       render: (value, record) => {
-        return <div> {record?.o2_saturation}%</div>;
+        return <div> {record?.data?.o2_saturation}%</div>;
       },
     },
 
     {
       title: 'Oxygen Therapy',
       render: (value, record) => {
-        return <div> {OxygenTherapyLabels[record?.oxygen_therapy]}</div>;
+        return <div> {OxygenTherapyLabels[record?.data?.oxygen_therapy]}</div>;
       },
     },
 
     {
       title: 'O₂ flow Rate',
       render: (value, record) => {
-        return <div> {record?.o2_flow_rate}L/min</div>;
+        return <div> {record?.data?.o2_flow_rate}L/min</div>;
       },
     },
 
     {
       title: 'Weight',
       render: (value, record) => {
-        return <div> {record?.weight}kg</div>;
+        return <div> {record?.data?.weight}kg</div>;
       },
     },
 
     {
       title: 'BGL',
       render: (value, record) => {
-        return <div> {record?.bgl}mmol/l</div>;
+        return <div> {record?.data?.bgl}mmol/l</div>;
       },
     },
 
     {
       title: 'Conscious State',
       render: (value, record) => {
-        return <div> {ConsciousStateLabel[record?.conscious_state]}</div>;
+        return <div> {ConsciousStateLabel[record?.data?.conscious_state]}</div>;
       },
     },
 
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.notes} />;
+        return <ExpandableText text={record?.data?.notes} />;
       },
     },
 
@@ -113,8 +128,8 @@ export default function VitalSign() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
@@ -122,20 +137,16 @@ export default function VitalSign() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -150,15 +161,24 @@ export default function VitalSign() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          <EditVitalSigns />
-        </div>
-        <div className="overflow-x-scroll">
-          <MyTable data={vitalSigns} columns={TableColum} />
-        </div>
+    <div className="flex h-full flex-col gap-2 rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditVitalSigns resident={resident} />
       </div>
+      <div className="overflow-x-scroll">
+        <MyTable
+          isLoading={listState == AsyncState.LOADING}
+          data={list[Chart.VITAL_SIGN] || []}
+          columns={TableColum}
+        />
+      </div>
+      {isEdit && (
+        <EditVitalSigns
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

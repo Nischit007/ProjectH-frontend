@@ -14,26 +14,28 @@ import {
   NeurologicalChart,
   FoodFluidChart,
 } from '../charts';
+import { useAppSelector } from '@/hooks';
 
 export default function ChartTab() {
   const [activeChart, setChart] = useState(Chart.WOUND);
+  const { details } = useAppSelector((state) => state.resident);
 
   const ActiveChart = (() => {
     switch (activeChart) {
       case Chart.BOWEL:
-        return <BowelChart />;
+        return <BowelChart resident={details} />;
       case Chart.VITAL_SIGN:
-        return <VitalSign />;
+        return <VitalSign resident={details} />;
       case Chart.WOUND:
         return <WoundChart />;
       case Chart.FOOD_FLUIDS:
-        return <FoodFluidChart />;
+        return <FoodFluidChart resident={details} />;
       case Chart.ABBEY:
-        return <AbbeyPain />;
+        return <AbbeyPain resident={details} />;
       case Chart.FLUID_INTAKE:
-        return <FluidIntakeChart />;
+        return <FluidIntakeChart resident={details} />;
       case Chart.NEUROLOGICAL:
-        return <NeurologicalChart />;
+        return <NeurologicalChart resident={details} />;
       case Chart.FLUID_BALANCE:
         return <FluidBalanceChart />;
       default:

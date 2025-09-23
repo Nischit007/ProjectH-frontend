@@ -6,8 +6,10 @@ import useTenantApi from './useTenantApi';
 import useHomeApi from './useHomeApi';
 import useFormApi from './useFormApi';
 import useOptionApi from './useOptionApi';
+import useChartApi from './useChartApi';
 
 export {
+  useChartApi,
   useOptionApi,
   useFormApi,
   useHomeApi,

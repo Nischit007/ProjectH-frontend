@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Form, Formik, useFormikContext } from 'formik';
 
 import { FormSubmitButton, MyButton, MyInput, MyModal } from '@/components';
@@ -11,31 +11,88 @@ import {
   BowelColor,
   BowelType,
   type IBowel,
+  type IResident,
+  Chart,
+  AsyncState,
+  type ChartGeneric,
 } from '@/interfaces';
 import { BowelRecordFormik, BowelTypeOptions } from './helpers';
+import { useChartApi } from '@/apiHooks';
 
-export default function EditBowelRecord() {
-  const [open, setOpen] = useState(false);
+export default function EditBowelRecord({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id || false);
 
-  const onSubmit = () => {};
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.BOWEL,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.BOWEL,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.BOWEL, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.BOWEL, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!edit_id && (
+        <MyButton
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New Record"
+        />
+      )}
       {open && (
-        <MyModal onCancel={() => setOpen(false)} title="Add Bowel Record">
+        <MyModal
+          onCancel={() => setOpen(false)}
+          title={`${edit_id ? 'Edit' : 'Add'} Bowel Record`}
+        >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={BowelRecordFormik.initialValues()}
+            initialValues={BowelRecordFormik.initialValues(
+              edit_id && details ? (details as ChartGeneric<IBowel>) : {}
+            )}
             validationSchema={BowelRecordFormik.validationSchema}
           >
-            {({ values }) => {
-              return (
+            {edit_id && detailsState === AsyncState.LOADING ? (
+              <span className="text-center text-sm text-gray-500">
+                Loading...
+              </span>
+            ) : (
+              ({ values }) => (
                 <Form className="flex flex-col gap-4">
                   <MyInput
                     inputSize="middle"
@@ -44,23 +101,26 @@ export default function EditBowelRecord() {
                     label="Date"
                     inputType="date"
                   />
-                  <Bowel isBowelOpened={values?.bowel_opened_today} />
+                  <Bowel isBowelOpened={values?.data?.bowel_opened_today} />
                   <MyInput
                     inputSize="middle"
                     isRequired
-                    name="notes"
+                    name="data.notes"
                     placeholder="E.g., any discomfort, straining, unusual appearance, assistance required."
                     label="Additional notes"
                     inputType="text-area"
                   />
                   <FormSubmitButton
                     discardButton={{
-                      onClick: () => setOpen(false),
+                      hide: true,
+                    }}
+                    submitButton={{
+                      label: 'Submit',
                     }}
                   />
                 </Form>
-              );
-            }}
+              )
+            )}
           </Formik>
         </MyModal>
       )}
@@ -71,7 +131,7 @@ export default function EditBowelRecord() {
 const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
   const { setFieldValue } = useFormikContext<IBowel>();
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <MyInput
         inputType="radio"
         radioOptions={[
@@ -85,7 +145,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
           },
         ]}
         label="Bowel Opened Today?"
-        name="bowel_opened_today"
+        name="data.bowel_opened_today"
       />
       {isBowelOpened && (
         <>
@@ -125,7 +185,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Continence Status"
             label="Continence Status"
-            name="continence_status"
+            name="data.continence_status"
           />
 
           <MyInput
@@ -150,7 +210,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Type Of Bowel Movement"
             label="Type Of Bowel Movement"
-            name="type"
+            name="data.type"
           />
           <BowelTypeInput />
 
@@ -189,7 +249,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Quantity"
             label="Quantity"
-            name="quantity"
+            name="data.quantity"
           />
 
           <MyInput
@@ -219,7 +279,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Color"
             label="Color"
-            name="color"
+            name="data.color"
           />
 
           <MyInput
@@ -249,7 +309,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Odour"
             label="Odour"
-            name="odour"
+            name="data.odour"
           />
 
           <MyInput
@@ -279,7 +339,7 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
             ]}
             placeholder="Select Urgency"
             label="Urgency"
-            name="urgency"
+            name="data.urgency"
           />
         </>
       )}
@@ -288,8 +348,8 @@ const Bowel = memo(({ isBowelOpened }: { isBowelOpened: boolean }) => {
 });
 
 const BowelTypeInput = () => {
-  const { values, setFieldValue } = useFormikContext<IBowel>();
-  const bowelType = BowelTypeOptions[values?.type];
+  const { values, setFieldValue } = useFormikContext<ChartGeneric<IBowel>>();
+  const bowelType = BowelTypeOptions[values?.data?.type];
   if (!bowelType?.length) return <></>;
   return (
     <div className="flex flex-col gap-2">
@@ -298,11 +358,11 @@ const BowelTypeInput = () => {
       </span>
       <div className="flex flex-col gap-2">
         {bowelType?.map((e, key) => {
-          const isSelected = values?.classification == e?.label;
+          const isSelected = values?.data?.classification == e?.label;
           return (
             <button
               type="button"
-              onClick={() => setFieldValue('classification', e?.label)}
+              onClick={() => setFieldValue('data.classification', e?.label)}
               key={key}
               className={`${isSelected ? 'border-brand-blue bg-brand-blue/5' : 'border-layout-border'} cursor-pointer rounded-md border p-2`}
             >
