@@ -71,7 +71,7 @@ export default function useNoteApi() {
   const getDetailsHander = async (id: string) => {
     try {
       dispatch(NoteActions.setDetailsState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.resident.get_details(id));
+      const res = await getApi(ApiEndPoints.note.get_details(id));
       dispatch(NoteActions.setDetails(res?.data));
       dispatch(NoteActions.setDetailsState(AsyncState.IDLE));
     } catch (err) {

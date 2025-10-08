@@ -1,7 +1,6 @@
 import { ExpandableText, MyTable, MyTag } from '@/components';
 import { type ITableColumns, type ITask } from '@/interfaces';
 import { dateFormatter, getTaskStatusOptions, TaskColors } from '@/utils';
-import { tasks } from '@/utils/mock/taskData';
 
 export default function TaskSection() {
   const Columns: ITableColumns<ITask>[] = [
@@ -53,7 +52,7 @@ export default function TaskSection() {
         <span className="text-sm font-medium">Tasks</span>
       </div>
       <div className="border-layout-border m-3 max-h-[40vh] overflow-y-scroll">
-        <MyTable size="small" hideHeader columns={Columns} data={tasks} />
+        <MyTable size="small" hideHeader columns={Columns} data={[]} />
       </div>
     </div>
   );

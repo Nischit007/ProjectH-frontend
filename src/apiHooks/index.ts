@@ -7,8 +7,10 @@ import useHomeApi from './useHomeApi';
 import useFormApi from './useFormApi';
 import useOptionApi from './useOptionApi';
 import useChartApi from './useChartApi';
+import useTaskApi from './useTaskApi';
 
 export {
+  useTaskApi,
   useChartApi,
   useOptionApi,
   useFormApi,

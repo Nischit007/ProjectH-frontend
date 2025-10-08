@@ -67,4 +67,10 @@ export const ApiEndPoints = {
     post_comment: (note_id: string) => `/v1/api/note-comments/notes/${note_id}`,
     put_comment: (id: string) => `/v1/note-comments/${id}`,
   },
+  task: {
+    get_list: `/v1/api/tasks`,
+    get_details: (id: string) => `/v1/api/tasks/${id}`,
+    post_create: `/v1/api/tasks`,
+    put_details: (id: string) => `/v1/api/tasks/${id}`,
+  },
 };

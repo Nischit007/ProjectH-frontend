@@ -7,6 +7,7 @@ import HomeReducer, { HomeActions } from './home';
 import OptionReducer, { OptionActions } from './options';
 import FormReducer, { FormActions } from './form';
 import ChartReducer, { ChartActions } from './chart';
+import TaskReducer, { TaskActions } from './task';
 
 const Reducers = {
   AppReducer,
@@ -18,6 +19,7 @@ const Reducers = {
   OptionReducer,
   FormReducer,
   ChartReducer,
+  TaskReducer,
 };
 
 export {
@@ -31,4 +33,5 @@ export {
   UserActions,
   NoteActions,
   OptionActions,
+  TaskActions,
 };
