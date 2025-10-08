@@ -1,6 +1,6 @@
 import * as yup from 'yup';
 
-import { type IFoodFluid } from '@/interfaces';
+import { type ChartGeneric, type IFoodFluid } from '@/interfaces';
 
 export const FoodFluidFormik = {
   fieldValues: (values?: NonNullable<IFoodFluid['breakfast']>[number]) => {
@@ -10,15 +10,17 @@ export const FoodFluidFormik = {
       comment: values?.comment,
     };
   },
-  initialValues: (values?: Partial<IFoodFluid>) => ({
+  initialValues: (values?: Partial<ChartGeneric<IFoodFluid>>) => ({
     ...(values?.id ? { id: values?.id } : {}),
-    date: values?.date,
-    breakfast: values?.breakfast || [],
-    morning_tea: values?.morning_tea || [],
-    lunch: values?.lunch || [],
-    afternoon_tea: values?.afternoon_tea || [],
-    dinner: values?.dinner || [],
-    supper: values?.supper || [],
+    date: values?.date || new Date(),
+    data: {
+      breakfast: values?.data?.breakfast || [],
+      morning_tea: values?.data?.morning_tea || [],
+      lunch: values?.data?.lunch || [],
+      afternoon_tea: values?.data?.afternoon_tea || [],
+      dinner: values?.data?.dinner || [],
+      supper: values?.data?.supper || [],
+    },
   }),
   validationSchema: yup.object().shape({}),
 };

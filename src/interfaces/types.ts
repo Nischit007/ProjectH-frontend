@@ -40,7 +40,7 @@ export enum AppIcon {
   PROFILE = 'PROFILE',
   NEUROLOGICAL = 'NEUROLOGICAL',
   ABBEY_PAIN = 'ABBEY_PAIN',
-  FILECOVER='FILECOVER'
+  FILECOVER = 'FILECOVER',
 }
 
 export enum Colors {
@@ -63,14 +63,17 @@ export enum Colors {
 }
 
 export enum Chart {
-  BOWEL = 'bowel',
-  VITAL_SIGN = 'vital',
-  WOUND = 'wound',
-  FLUID_INTAKE = 'fluid_intake',
-  FOOD_FLUIDS = 'food_fluids',
-  ABBEY = 'abbey',
-  NEUROLOGICAL = 'neurological',
-  FLUID_BALANCE = 'fluid_balance',
+  BOWEL = 'BOWEL_CHART',
+  VITAL_SIGN = 'VITAL_SIGN_CHART',
+  WOUND = 'WOUND',
+  FLUID_INTAKE = 'FLUID_INTAKE_CHART',
+  FOOD_FLUIDS = 'FOOD_FLUID',
+  ABBEY = 'ABBEY_PAIN_CHART',
+  NEUROLOGICAL = 'NEUROLOGICAL_CHART',
+  FLUID_BALANCE = 'FLUID_BALANCE',
+
+  // WOUND LIST
+  WOUND_RECORD = 'WOUND_RECORD',
 }
 
 export enum FormType {

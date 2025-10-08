@@ -50,11 +50,7 @@ export default class ErrorBoundary extends React.Component<
               <div className="absolute left-[-25px] h-[50px] w-[50px] rounded-full bg-white p-2 shadow-2xl">
                 <img alt="logo" src="images/logo/Logo-sm.svg" />
               </div>
-              <img
-                // className="h-[300px]"
-                alt="login-image"
-                src="images/misc/login.png"
-              />
+              <img alt="login-image" src="images/logo/Logo-sm.svg" />
             </div>
           </div>
         </div>

@@ -1,17 +1,33 @@
+import { useEffect, useState } from 'react';
+
+import { useChartApi } from '@/apiHooks';
+import { FoodFluidAmountLabels } from '@/utils';
 import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
-  MyButton,
   MyTable,
 } from '@/components';
-import { AppIcon, type IFoodFluid, type ITableColumns } from '@/interfaces';
-import { foodFluidRecords } from '@/utils/mock/foodFluidData';
+import {
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IFoodFluid,
+  type IResident,
+  type ITableColumns,
+} from '@/interfaces';
 
 import EditFoodFluid from './EditFoodFluid';
-import { FoodFluidAmountLabels } from '@/utils';
 
-export default function FoodFluidChart() {
+export default function FoodFluidChart({ resident }: { resident: IResident }) {
+  const [isEdit, setEdit] = useState('');
+
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.FOOD_FLUIDS, resident?.id);
+  }, []);
+
   const LabelFormatter = ({ items }: { items: IFoodFluid['breakfast'] }) => {
     return (
       <div className="flex max-w-[250px] flex-wrap gap-1">
@@ -28,7 +44,7 @@ export default function FoodFluidChart() {
       </div>
     );
   };
-  const TableColum: ITableColumns<IFoodFluid>[] = [
+  const TableColum: ITableColumns<ChartGeneric<IFoodFluid>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -39,42 +55,42 @@ export default function FoodFluidChart() {
     {
       title: 'Breakfast',
       render: (value, record) => {
-        return <LabelFormatter items={record?.breakfast} />;
+        return <LabelFormatter items={record?.data?.breakfast} />;
       },
     },
 
     {
       title: 'Morning Tea',
       render: (value, record) => {
-        return <LabelFormatter items={record?.morning_tea} />;
+        return <LabelFormatter items={record?.data?.morning_tea} />;
       },
     },
 
     {
       title: 'Lunch',
       render: (value, record) => {
-        return <LabelFormatter items={record?.lunch} />;
+        return <LabelFormatter items={record?.data?.lunch} />;
       },
     },
 
     {
       title: 'Afternoon Tea',
       render: (value, record) => {
-        return <LabelFormatter items={record?.afternoon_tea} />;
+        return <LabelFormatter items={record?.data?.afternoon_tea} />;
       },
     },
 
     {
       title: 'Dinner',
       render: (value, record) => {
-        return <LabelFormatter items={record?.dinner} />;
+        return <LabelFormatter items={record?.data?.dinner} />;
       },
     },
 
     {
       title: 'Supper',
       render: (value, record) => {
-        return <LabelFormatter items={record?.supper} />;
+        return <LabelFormatter items={record?.data?.supper} />;
       },
     },
 
@@ -86,8 +102,8 @@ export default function FoodFluidChart() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
@@ -95,20 +111,16 @@ export default function FoodFluidChart() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -123,16 +135,24 @@ export default function FoodFluidChart() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          {/* <span className="text-base font-medium">Records</span>  */}
-          <EditFoodFluid />
-        </div>
-        <div className="overflow-x-scroll">
-          <MyTable data={foodFluidRecords} columns={TableColum} />
-        </div>
+    <div className="flex h-full flex-col gap-2 rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditFoodFluid resident={resident} />
       </div>
+      <div className="overflow-x-scroll">
+        <MyTable
+          isLoading={listState == AsyncState.LOADING}
+          data={list[Chart.FOOD_FLUIDS] || []}
+          columns={TableColum}
+        />
+      </div>
+      {isEdit && (
+        <EditFoodFluid
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

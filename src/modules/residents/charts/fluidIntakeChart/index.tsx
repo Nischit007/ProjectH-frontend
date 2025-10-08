@@ -1,29 +1,36 @@
+import { useEffect, useState } from 'react';
+import { useChartApi } from '@/apiHooks';
 import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
-  MyButton,
   MyTable,
 } from '@/components';
-import { AppIcon, type IFluidIntake, type ITableColumns } from '@/interfaces';
-import { fluidIntake } from '@/utils/mock/fluidIntakeData';
+import {
+  AsyncState,
+  Chart,
+  Colors,
+  type ChartGeneric,
+  type IFluidIntake,
+  type IResident,
+  type ITableColumns,
+} from '@/interfaces';
 import EditFluidIntakeChart from './EditFluidIntakeChart';
 
-export default function FluidIntakeChart() {
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case 'normal':
-        return 'bg-green-400';
-      case 'overhydration':
-        return 'bg-red-500';
-      case 'underhydration':
-        return 'bg-blue-400';
-      default:
-        return 'bg-gray-100';
-    }
-  };
+export default function FluidIntakeChart({
+  resident,
+}: {
+  resident: IResident;
+}) {
+  const [isEdit, setEdit] = useState('');
 
-  const TableColum: ITableColumns<IFluidIntake>[] = [
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.FLUID_INTAKE, resident?.id);
+  }, []);
+
+  const TableColum: ITableColumns<ChartGeneric<IFluidIntake>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -31,25 +38,58 @@ export default function FluidIntakeChart() {
       },
     },
     {
-      title: 'Fluid Restriction',
+      title: 'Type',
       render: (value, record) => {
-        return <div>{record?.fluid_restriction}</div>;
+        return (
+          <div>{record?.data?.type == 'target' ? 'Target' : 'Restriction'}</div>
+        );
       },
     },
     {
-      title: 'Target',
+      title: 'Amount',
       render: (value, record) => {
-        return <div>{record?.target}</div>;
+        return <div>{record?.data?.amount}ml</div>;
       },
     },
     {
       title: 'Status',
       render: (value, record) => {
+        const targetAmount = record?.data?.amount;
+        const totalIntake = (() => {
+          return record?.data?.fluid_intake_record?.reduce((pre, curr) => {
+            return pre + curr?.amount;
+          }, 0);
+        })();
+
+        const status = (() => {
+          const intakePercentage = (totalIntake / targetAmount) * 100;
+          if (intakePercentage >= 110) {
+            return {
+              label: 'Overhydration',
+              color: Colors.RED,
+            };
+          } else if (intakePercentage >= 90) {
+            return {
+              label: 'Normal',
+              color: Colors.GREEN,
+            };
+          } else {
+            return {
+              label: 'Underhydration',
+              color: Colors.BLUE,
+            };
+          }
+        })();
         return (
-          <div
-            className={`w-3/4 rounded-lg p-1 text-xs font-medium text-white ${getStatusClass(record.status)}`}
-          >
-            <div className="text-center">{record?.status}</div>
+          <div className="flex items-start">
+            <div
+              style={{
+                backgroundColor: status?.color,
+              }}
+              className={`rounded-sm p-1 px-2 text-center text-xs font-medium whitespace-nowrap text-white capitalize`}
+            >
+              {status?.label || 'N/A'}
+            </div>
           </div>
         );
       },
@@ -63,28 +103,24 @@ export default function FluidIntakeChart() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -99,16 +135,24 @@ export default function FluidIntakeChart() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          {/* <span className="text-base font-medium">Records</span>  */}
-          <EditFluidIntakeChart />
-        </div>
-        <div className="overflow-x-scroll">
-          <MyTable data={fluidIntake} columns={TableColum} />
-        </div>
+    <div className="flex h-full flex-col gap-2 rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditFluidIntakeChart resident={resident} />
       </div>
+      <div className="overflow-x-scroll">
+        <MyTable
+          data={list[Chart.FLUID_INTAKE] || []}
+          isLoading={listState == AsyncState.LOADING}
+          columns={TableColum}
+        />
+      </div>
+      {isEdit && (
+        <EditFluidIntakeChart
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

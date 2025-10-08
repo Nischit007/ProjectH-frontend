@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Tooltip } from 'antd';
 
 import {
@@ -13,23 +13,44 @@ import {
 import {
   BodyDiagramLabels,
   dateFormatter,
+  getNextStepIndex,
   WoundRecordStatusLabels,
   WoundTypeLabels,
 } from '@/utils';
-import { AppIcon, type ITableColumns, type IWoundRecord } from '@/interfaces';
-import { woundRecords, wounds } from '@/utils/mock/woundData';
+import {
+  AppIcon,
+  AsyncState,
+  Chart,
+  type IResident,
+  type ITableColumns,
+  type IWound,
+  type IWoundRecord,
+} from '@/interfaces';
+import { useChartApi } from '@/apiHooks';
 
 import { EditWoundChart, EditWoundRecord } from './modals';
 import { ImageMarker } from './components';
 import { PainLevelDecorder } from './helpers';
 
-export default function WoundChart() {
+export default function WoundChart({ resident }: { resident: IResident }) {
+  const [isEdit, setEdit] = useState('');
   const [selectedWound, setWound] = useState<string>('');
+  const { getListHander, list } = useChartApi();
+
+  const selectedWoundDetails = useMemo(() => {
+    return list?.WOUND?.find((e) => e?.id == selectedWound);
+  }, [selectedWound, list, resident]);
+
+  useEffect(() => {
+    if (!resident) return;
+    getListHander(Chart.WOUND, resident?.id);
+  }, [resident]);
+
   return (
     <div className="hide-scrollbar flex h-full flex-col gap-2 overflow-scroll rounded-md bg-white p-4">
       <div className="flex w-full items-end justify-end gap-2">
         <MyTag
-          options={wounds?.map((e) => ({
+          options={(list?.WOUND || [])?.map((e) => ({
             label: `${BodyDiagramLabels[e?.location?.diagram]} - ${e?.location?.label}`,
             value: e?.id,
           }))}
@@ -40,18 +61,55 @@ export default function WoundChart() {
           onChange={(value) => {
             setWound(value);
           }}
-          value={selectedWound}
+          value={selectedWoundDetails?.id}
         />
         <div>
-          <EditWoundChart />
+          <EditWoundChart resident={resident} />
         </div>
       </div>
-      {selectedWound && <WoundDetails />}
+      {!!selectedWound && selectedWoundDetails && (
+        <WoundDetails
+          onEditWound={(id) => {
+            setEdit(id);
+          }}
+          resident={resident}
+          details={selectedWoundDetails}
+        />
+      )}
+      {isEdit && (
+        <EditWoundChart
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }
 
-function WoundDetails() {
+function WoundDetails({
+  details,
+  resident,
+  onEditWound,
+}: {
+  details: IWound;
+  resident: IResident;
+  onEditWound: (id: string) => void;
+}) {
+  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [isEditWoundRecord, setEditWoundRecord] = useState('');
+  const [openViewMode, setOpenViewMode] = useState(false);
+
+  const { getListHander, list, listState } = useChartApi();
+
+  const woundRecordLists = list?.WOUND_RECORD || [];
+
+  useEffect(() => {
+    if (!resident) return;
+    // fetch wound records
+    getListHander(Chart.WOUND_RECORD, details?.id);
+  }, [resident, details, resident]);
+
   const TableColum: ITableColumns<IWoundRecord>[] = [
     {
       title: 'Date',
@@ -87,7 +145,7 @@ function WoundDetails() {
       },
     },
     {
-      title: 'Wound Status',
+      title: 'Status',
       render: (value, record) => {
         return <div>{WoundRecordStatusLabels[record?.status]}</div>;
       },
@@ -97,7 +155,7 @@ function WoundDetails() {
       render: () => {
         return (
           <EntityCard
-            fullName="Ritesh Gaire - RN"
+            fullName={''} // TODO: udpate its value
             description={dateFormatter(new Date())}
           />
         );
@@ -111,12 +169,16 @@ function WoundDetails() {
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
               iconType={AppIcon.EYE}
               isRounded
+              onClick={() => {
+                setOpenViewMode(true);
+                setSelectedKey([index]);
+              }}
               variant="outlined"
               size="middle"
             />
@@ -124,7 +186,9 @@ function WoundDetails() {
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEditWoundRecord(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -137,42 +201,43 @@ function WoundDetails() {
       },
     },
   ];
-  const selectedWound = wounds[0];
   return (
     <div className="hide-scrollbar flex flex-col gap-5 overflow-scroll">
       <div className="flex flex-col gap-2">
-        <div className="flex justify-end">
-          <MoreOptionMenu
-            size="small"
-            menu={[
-              {
-                label: 'Edit',
-                onClick: () => {},
-              },
-              {
-                label: 'Archive',
-                onClick: () => {},
-              },
-            ]}
-          />
-        </div>
         {/* MARK: Wound details */}
         <div className="border-layout-border grid grid-cols-3 gap-2 rounded-md bg-gray-50 p-4">
           <NameValueComponent
             label="Date"
-            value={dateFormatter(selectedWound?.date)}
+            value={dateFormatter(details?.date)}
           />
           <NameValueComponent
             label="Classification"
-            value={WoundTypeLabels[selectedWound?.wound_type]}
+            value={WoundTypeLabels[details?.wound_type]}
           />
-          <NameValueComponent
-            label="Wound Classification"
-            value={selectedWound?.wound_classification || 'N/A'}
-          />
+          <div className="flex items-start justify-between">
+            <NameValueComponent
+              label="Wound Classification"
+              value={details?.wound_classification || 'N/A'}
+            />
+            <MoreOptionMenu
+              size="small"
+              menu={[
+                {
+                  label: 'Edit',
+                  onClick: () => {
+                    onEditWound(details?.id);
+                  },
+                },
+                {
+                  label: 'Archive',
+                  onClick: () => {},
+                },
+              ]}
+            />
+          </div>
           <NameValueComponent
             label="Location"
-            value={`${BodyDiagramLabels[selectedWound?.location?.diagram] || ''} - ${selectedWound?.location?.label}`}
+            value={`${BodyDiagramLabels[details?.location?.diagram] || ''} - ${details?.location?.label}`}
           >
             <Tooltip
               color="white"
@@ -180,11 +245,11 @@ function WoundDetails() {
                 <div>
                   <ImageMarker
                     disabled
-                    type={selectedWound?.location?.diagram}
+                    type={details?.location?.diagram}
                     selectedPosition={{
-                      type: selectedWound?.location?.diagram,
-                      x: selectedWound?.location?.x,
-                      y: selectedWound?.location?.y,
+                      type: details?.location?.diagram,
+                      x: details?.location?.x,
+                      y: details?.location?.y,
                     }}
                   />
                 </div>
@@ -198,7 +263,7 @@ function WoundDetails() {
           <div className="col-span-2">
             <NameValueComponent
               label="Additional Information"
-              value={selectedWound?.additional_information}
+              value={details?.additional_information}
             />
           </div>
         </div>
@@ -208,12 +273,52 @@ function WoundDetails() {
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <span className="text-base font-medium">Records</span>
-          <EditWoundRecord />
+          <EditWoundRecord resident={resident} wound={details} />
         </div>
         <div className="overflow-x-scroll">
-          <MyTable data={woundRecords} columns={TableColum} />
+          <MyTable
+            data={woundRecordLists}
+            isLoading={listState === AsyncState.LOADING}
+            columns={TableColum}
+            rowSelection={{
+              onChange: (keys) => setSelectedKey(keys),
+              selectedRowKeys: selectedKeys,
+            }}
+          />
         </div>
       </div>
+      {isEditWoundRecord && (
+        <EditWoundRecord
+          wound={details}
+          onClose={() => setEditWoundRecord('')}
+          edit_id={isEditWoundRecord}
+          resident={resident}
+        />
+      )}
+      {openViewMode && selectedKeys?.length == 1 && (
+        <EditWoundRecord
+          wound={details}
+          onClose={() => {
+            setEditWoundRecord('');
+            setOpenViewMode(false);
+          }}
+          edit_id={woundRecordLists[selectedKeys[0] as number]?.id}
+          isViewMode
+          resident={resident}
+          stepController={{
+            total: woundRecordLists?.length,
+            currentIndex: selectedKeys?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                woundRecordLists?.length,
+                selectedKeys?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+        />
+      )}
     </div>
   );
 }

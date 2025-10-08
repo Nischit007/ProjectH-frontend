@@ -1,13 +1,19 @@
+import { useEffect, useState } from 'react';
 import {
   DateFormatter,
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
-  MyButton,
   MyTable,
 } from '@/components';
-import { AppIcon, type IBowel, type ITableColumns } from '@/interfaces';
-import { bowelRecords } from '@/utils/mock/bowelData';
+import {
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IBowel,
+  type IResident,
+  type ITableColumns,
+} from '@/interfaces';
 import {
   BowelColorLabels,
   BowelContinenceStatusLabels,
@@ -16,11 +22,19 @@ import {
   BowelTypeLabels,
   BowelUrgencyLabels,
 } from '@/utils';
+import { useChartApi } from '@/apiHooks';
 
 import EditBowelRecord from './EditBowelRecord';
 
-export default function BowelChart() {
-  const TableColum: ITableColumns<IBowel>[] = [
+export default function BowelChart({ resident }: { resident: IResident }) {
+  const [isEdit, setEdit] = useState('');
+
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.BOWEL, resident?.id);
+  }, []);
+  const TableColum: ITableColumns<ChartGeneric<IBowel>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -32,7 +46,9 @@ export default function BowelChart() {
       title: 'Continence Status',
       render: (value, record) => {
         return (
-          <div>{BowelContinenceStatusLabels[record.continence_status]}</div>
+          <div>
+            {BowelContinenceStatusLabels[record?.data?.continence_status]}
+          </div>
         );
       },
     },
@@ -42,7 +58,8 @@ export default function BowelChart() {
       render: (value, record) => {
         return (
           <div>
-            {BowelTypeLabels[record.type]}-{''} {record?.classification}
+            {BowelTypeLabels[record?.data?.type]}-{''}{' '}
+            {record?.data?.classification}
           </div>
         );
       },
@@ -51,35 +68,35 @@ export default function BowelChart() {
     {
       title: 'Quantity',
       render: (value, record) => {
-        return <div> {BowelQuantityLabels[record.quantity]}</div>;
+        return <div> {BowelQuantityLabels[record?.data?.quantity]}</div>;
       },
     },
 
     {
       title: 'Colour',
       render: (value, record) => {
-        return <div> {BowelColorLabels[record.color]}</div>;
+        return <div> {BowelColorLabels[record?.data?.color]}</div>;
       },
     },
 
     {
       title: 'Odour',
       render: (value, record) => {
-        return <div> {BowelOdourLabels[record.odour]}</div>;
+        return <div> {BowelOdourLabels[record?.data?.odour]}</div>;
       },
     },
 
     {
       title: 'Urgency',
       render: (value, record) => {
-        return <div> {BowelUrgencyLabels[record.urgency]}</div>;
+        return <div> {BowelUrgencyLabels[record?.data?.urgency]}</div>;
       },
     },
 
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.notes} />;
+        return <ExpandableText text={record?.data?.notes} />;
       },
     },
 
@@ -91,8 +108,8 @@ export default function BowelChart() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
@@ -100,20 +117,16 @@ export default function BowelChart() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -128,16 +141,24 @@ export default function BowelChart() {
   ];
 
   return (
-    <div className="hide-scroll h-full overflow-scroll rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          {/* <span className="text-base font-medium">Records</span> */}
-          <EditBowelRecord />
-        </div>
-        <div className="overflow-x-scroll">
-          <MyTable data={bowelRecords} columns={TableColum} />
-        </div>
+    <div className="hide-scroll flex h-full flex-col gap-2 overflow-scroll rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditBowelRecord resident={resident} />
       </div>
+      <div className="overflow-x-scroll">
+        <MyTable
+          data={list[Chart.BOWEL] || []}
+          isLoading={listState == AsyncState.LOADING}
+          columns={TableColum}
+        />
+      </div>
+      {isEdit && (
+        <EditBowelRecord
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

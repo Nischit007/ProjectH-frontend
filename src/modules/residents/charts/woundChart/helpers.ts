@@ -12,11 +12,11 @@ export const PainLevelDecorder = (value: number) => {
   return value <= 2 ? 'No Pain' : value >= 7 ? 'Worst Pain' : 'Moderate Pain';
 };
 export const WoundFormik = {
-  initialValues: (value?: IWound) => ({
+  initialValues: (value?: Partial<IWound>) => ({
     id: value?.id,
     date: value?.date || new Date(),
     wound_type: value?.wound_type || WoundType.SKIN_TEAR,
-    wound_classifiction: value?.wound_classification,
+    wound_classification: value?.wound_classification,
     location: {
       diagram: value?.location?.diagram || BodyDiagram.FRONT,
       x: value?.location?.x,
@@ -28,7 +28,7 @@ export const WoundFormik = {
   validationSchema: yup.object().shape({
     date: yup.string().required(' '),
     wound_type: yup.string().required(' '),
-    wound_classifiction: yup.string().required(' '),
+    wound_classification: yup.string().required(' '),
     location: yup.object().shape({
       diagram: yup.string().required(' '),
       label: yup.string().required(' '),
@@ -36,7 +36,7 @@ export const WoundFormik = {
   }),
 };
 export const WoundRecordFormik = {
-  initialValues: (value?: IWoundRecord) => ({
+  initialValues: (value?: Partial<IWoundRecord>) => ({
     id: value?.id,
     date: value?.date || new Date(),
     size: {
@@ -60,7 +60,7 @@ export const WoundRecordFormik = {
         type: value?.wound_bed_assessment?.exudate?.type || [],
       },
       infection: {
-        local: value?.wound_bed_assessment.infection?.local || [],
+        local: value?.wound_bed_assessment?.infection?.local || [],
         spreading: value?.wound_bed_assessment?.infection?.spreading || [],
       },
       swab_taken: value?.wound_bed_assessment?.swab_taken || false,

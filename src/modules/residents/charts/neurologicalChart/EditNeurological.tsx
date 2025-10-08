@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { Formik, Form } from 'formik';
 
 import {
@@ -18,41 +18,107 @@ import {
   EyeSize,
   Speech,
   type NeurologicalChart,
+  type IResident,
+  Chart,
+  type ChartGeneric,
+  AsyncState,
 } from '@/interfaces';
+import { useChartApi } from '@/apiHooks';
 import { NeurologicalFields, NeurologicalFormik } from './helpers';
 
-export default function EditNeurological() {
-  const [open, setOpen] = useState(false);
-  const onSubmit = () => {};
+export default function EditNeurological({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id || false);
+
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.NEUROLOGICAL,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.NEUROLOGICAL,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.NEUROLOGICAL, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.NEUROLOGICAL, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!edit_id && (
+        <MyButton
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New Record"
+        />
+      )}
       {open && (
         <MyModal
           className="bg-gray-50"
           onCancel={() => setOpen(false)}
-          title="Add Neurological Observation Record"
+          title={`${edit_id ? 'Edit' : 'Add'} Neurological Observation Record`}
         >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={NeurologicalFormik.initialValues({})}
+            initialValues={NeurologicalFormik.initialValues(
+              edit_id && details
+                ? (details as ChartGeneric<NeurologicalChart>)
+                : {}
+            )}
             validationSchema={NeurologicalFormik.validationSchema}
           >
-            {({ values }) => (
-              <Form className="flex flex-col gap-4">
-                <Neurological
-                  eye_opening={values?.eye_opening}
-                  verbal_response={values?.verbal_response}
-                  motor_response={values?.motor_response}
-                />
-                <FormSubmitButton discardButton={{ hide: true }} />
-              </Form>
+            {edit_id && detailsState === AsyncState.LOADING ? (
+              <span className="text-center text-sm text-gray-500">
+                Loading...
+              </span>
+            ) : (
+              ({ values }) => (
+                <Form className="flex flex-col gap-4">
+                  <Neurological
+                    eye_opening={values?.data?.eye_opening}
+                    verbal_response={values?.data?.verbal_response}
+                    motor_response={values?.data?.motor_response}
+                  />
+                  <FormSubmitButton
+                    discardButton={{
+                      hide: true,
+                    }}
+                    submitButton={{
+                      label: 'Submit',
+                    }}
+                  />
+                </Form>
+              )
             )}
           </Formik>
         </MyModal>
@@ -156,7 +222,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Right Eye Size"
-                  name="right_eye_size"
+                  name="data.right_eye_size"
                 />
                 <MyInput
                   inputType="select"
@@ -191,9 +257,8 @@ const Neurological = memo(
                       value: EyeSize.SEVEN,
                     },
                   ]}
-                  placeholder="Select"
                   label="Left Eye Size"
-                  name="left_eye_size"
+                  name="data.left_eye_size"
                 />
               </div>
             </InputFieldWrapper>
@@ -219,7 +284,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Right Eye Reaction to light"
-                  name="right_eye_reaction"
+                  name="data.right_eye_reaction"
                 />
                 <MyInput
                   inputType="select"
@@ -240,7 +305,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Left Eye Reaction to light"
-                  name="left_eye_reaction"
+                  name="data.left_eye_reaction"
                 />
               </div>
             </InputFieldWrapper>
@@ -277,7 +342,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Right Arm"
-                  name="right_arm"
+                  name="data.right_arm"
                 />
 
                 <MyInput
@@ -303,7 +368,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Left Arm"
-                  name="left_arm"
+                  name="data.left_arm"
                 />
 
                 <MyInput
@@ -329,7 +394,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Right Leg"
-                  name="right_leg"
+                  name="data.right_leg"
                 />
 
                 <MyInput
@@ -355,7 +420,7 @@ const Neurological = memo(
                   ]}
                   placeholder="Select"
                   label="Left Leg"
-                  name="left_leg"
+                  name="data.left_leg"
                 />
               </div>
             </InputFieldWrapper>
@@ -390,7 +455,7 @@ const Neurological = memo(
                 ]}
                 placeholder="Select"
                 label="Speech"
-                name="speech"
+                name="data.speech"
               />
             </InputFieldWrapper>
 
@@ -427,7 +492,7 @@ const Neurological = memo(
                 ]}
                 placeholder="Select"
                 label="Behavior"
-                name="behavior"
+                name="data.behavior"
               />
             </InputFieldWrapper>
 
@@ -455,7 +520,7 @@ const Neurological = memo(
                 ]}
                 placeholder="Select"
                 label="Delirium Indicators"
-                name="delirium_indicators"
+                name="data.delirium_indicators"
               />
             </InputFieldWrapper>
           </div>
@@ -463,7 +528,7 @@ const Neurological = memo(
         <InputFieldWrapper>
           <MyInput
             inputType="text-area"
-            name="notes"
+            name="data.notes"
             label="Additional Notes"
             placeholder="Additional Notes"
           />

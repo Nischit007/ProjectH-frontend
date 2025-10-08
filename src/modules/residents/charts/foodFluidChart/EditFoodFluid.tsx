@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Formik, Form, FieldArray } from 'formik';
 
 import {
@@ -11,8 +11,12 @@ import {
 } from '@/components';
 import {
   AppIcon,
+  AsyncState,
+  Chart,
   FoodFluidAmount,
+  type ChartGeneric,
   type IFoodFluid,
+  type IResident,
   type ITableColumns,
 } from '@/interfaces';
 import { FoodFluidAmountLabels } from '@/utils';
@@ -23,96 +27,154 @@ import {
   LunchDinnerItems,
   TeaItems,
 } from './helpers';
+import { useChartApi } from '@/apiHooks';
 
-export default function EditFoodFluid() {
-  const onSubmit = () => {};
-  const [open, setOpen] = useState(false);
+export default function EditFoodFluid({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id || false);
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.FOOD_FLUIDS,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.FOOD_FLUIDS,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.FOOD_FLUIDS, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.FOOD_FLUIDS, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
+
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!edit_id && (
+        <MyButton
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New Record"
+        />
+      )}
       {open && (
         <MyModal
           width={800}
           className="bg-gray-50"
           onCancel={() => setOpen(false)}
-          title="Add Food and Fluid Record"
+          title={`${edit_id ? 'Edit' : 'Add'} Food and Fluid Record`}
         >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={FoodFluidFormik.initialValues({})}
+            initialValues={FoodFluidFormik.initialValues(
+              edit_id && details ? (details as ChartGeneric<IFoodFluid>) : {}
+            )}
             validationSchema={FoodFluidFormik.validationSchema}
           >
-            {({ values }) => {
-              const Forms = [
-                {
-                  title: 'Breakfast',
-                  name: 'breakfast',
-                  options: BreakfastItems,
-                  data: values?.breakfast,
-                },
-                {
-                  title: 'Morning Tea',
-                  name: 'morning_tea',
-                  options: TeaItems,
-                  data: values?.morning_tea,
-                },
-                {
-                  title: 'Lunch',
-                  name: 'lunch',
-                  options: LunchDinnerItems,
-                  data: values?.lunch,
-                },
-                {
-                  title: 'Afternoon tea',
-                  name: 'afternoon_tea',
-                  options: TeaItems,
-                  data: values?.afternoon_tea,
-                },
-                {
-                  title: 'Dinner',
-                  name: 'dinner',
-                  options: LunchDinnerItems,
-                  data: values?.dinner,
-                },
-                {
-                  title: 'Supper',
-                  name: 'supper',
-                  options: TeaItems,
-                  data: values?.supper,
-                },
-              ];
-              return (
-                <Form className="flex flex-col gap-4">
-                  <div>
-                    <MyInput
-                      isRequired
-                      name="date"
-                      inputType="date"
-                      label="Date"
-                    />
-                  </div>
-                  {Forms?.map((e, key) => {
-                    return (
-                      <FoodItemSection
-                        key={key}
-                        data={e?.data}
-                        name={e?.name}
-                        options={e?.options}
-                        title={e?.title}
+            {edit_id && detailsState === AsyncState.LOADING ? (
+              <span className="text-center text-sm text-gray-500">
+                Loading...
+              </span>
+            ) : (
+              ({ values }) => {
+                const Forms = [
+                  {
+                    title: 'Breakfast',
+                    name: 'data.breakfast',
+                    options: BreakfastItems,
+                    data: values?.data?.breakfast,
+                  },
+                  {
+                    title: 'Morning Tea',
+                    name: 'data.morning_tea',
+                    options: TeaItems,
+                    data: values?.data?.morning_tea,
+                  },
+                  {
+                    title: 'Lunch',
+                    name: 'data.lunch',
+                    options: LunchDinnerItems,
+                    data: values?.data?.lunch,
+                  },
+                  {
+                    title: 'Afternoon tea',
+                    name: 'data.afternoon_tea',
+                    options: TeaItems,
+                    data: values?.data?.afternoon_tea,
+                  },
+                  {
+                    title: 'Dinner',
+                    name: 'data.dinner',
+                    options: LunchDinnerItems,
+                    data: values?.data?.dinner,
+                  },
+                  {
+                    title: 'Supper',
+                    name: 'data.supper',
+                    options: TeaItems,
+                    data: values?.data?.supper,
+                  },
+                ];
+                return (
+                  <Form className="flex flex-col gap-4">
+                    <div>
+                      <MyInput
+                        isRequired
+                        name="date"
+                        inputType="date"
+                        label="Date"
                       />
-                    );
-                  })}
+                    </div>
+                    {Forms?.map((e, key) => {
+                      return (
+                        <FoodItemSection
+                          key={key}
+                          data={e?.data}
+                          name={e?.name}
+                          options={e?.options}
+                          title={e?.title}
+                        />
+                      );
+                    })}
 
-                  <FormSubmitButton discardButton={{ hide: true }} />
-                </Form>
-              );
-            }}
+                    <FormSubmitButton
+                      discardButton={{ hide: true }}
+                      submitButton={{
+                        label: 'Submit',
+                      }}
+                    />
+                  </Form>
+                );
+              }
+            )}
           </Formik>
         </MyModal>
       )}

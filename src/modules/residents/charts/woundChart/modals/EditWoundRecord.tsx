@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Form, Formik } from 'formik';
 
 import {
@@ -10,54 +10,132 @@ import {
 } from '@/components';
 import {
   AppIcon,
+  AsyncState,
+  Chart,
   Wound_ExudateLevel,
   Wound_ExudateType,
   Wound_InfectionLocalType,
   Wound_InfectionSpreadingType,
   Wound_PainType,
   WoundRecordStatus,
+  type IResident,
+  type IWound,
+  type IWoundRecord,
+  type StepController,
 } from '@/interfaces';
+import { useChartApi } from '@/apiHooks';
 
 import { WoundRecordFormik } from '../helpers';
 
-export default function EditWoundRecord() {
-  const [open, setOpen] = useState(false);
+export default function EditWoundRecord({
+  resident,
+  edit_id,
+  onClose,
+  wound,
+  isViewMode,
+  stepController,
+}: {
+  resident: IResident;
+  wound: IWound;
+  edit_id?: string;
+  isViewMode?: boolean;
+  onClose?: () => void;
+  stepController?: StepController;
+}) {
+  const [open, setOpen] = useState(edit_id || isViewMode || false);
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.WOUND_RECORD,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.WOUND_RECORD,
+        wound: wound?.id,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.WOUND_RECORD, wound?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.WOUND_RECORD, edit_id);
+  }, [edit_id, isViewMode]);
 
-  const onSubmit = () => {};
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!(edit_id || isViewMode) && (
+        <div>
+          <MyButton
+            block
+            iconType={AppIcon.ADD}
+            size="middle"
+            color="primary"
+            onClick={() => setOpen(true)}
+            name="New Record"
+          />
+        </div>
+      )}
       {open && (
-        <MyModal onCancel={() => setOpen(false)} title="Add Wound Record">
+        <MyModal
+          stepConroller={isViewMode ? stepController : undefined}
+          onCancel={onCloseHandler}
+          title={`${isViewMode ? 'View' : edit_id ? 'Edit' : 'View'} Wound Record`}
+        >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={WoundRecordFormik.initialValues()}
+            initialValues={WoundRecordFormik.initialValues(
+              edit_id && details ? (details as IWoundRecord) : {}
+            )}
             validationSchema={WoundRecordFormik.validationSchema}
           >
             {({ values }) => {
+              if (edit_id && detailsState === AsyncState.LOADING) {
+                return (
+                  <span className="text-center text-sm text-gray-500">
+                    Loading...
+                  </span>
+                );
+              }
               return (
                 <Form className="flex flex-col gap-4">
-                  <IntroSection />
+                  <IntroSection isViewMode={!!isViewMode} />
                   <WoundBedAssessmentSection
+                    isViewMode={!!isViewMode}
                     isSwabTaken={values?.wound_bed_assessment?.swab_taken}
                   />
-                  <WoundEdgeAssessmentSection />
-                  <PreiwoundSkinAssessmentSection />
-                  <ManagementGoalSection />
+                  <WoundEdgeAssessmentSection isViewMode={!!isViewMode} />
+                  <PreiwoundSkinAssessmentSection isViewMode={!!isViewMode} />
+                  <ManagementGoalSection isViewMode={!!isViewMode} />
                   <FollowUpPlanSection
+                    isViewMode={!!isViewMode}
                     isReferralRequired={values?.follow_up?.referral?.required}
                   />
-                  <FormSubmitButton
-                    discardButton={{
-                      onClick: () => setOpen(false),
-                    }}
-                  />
+                  {!isViewMode && (
+                    <FormSubmitButton
+                      discardButton={{
+                        hide: true,
+                      }}
+                      submitButton={{
+                        label: 'Submit',
+                      }}
+                    />
+                  )}
                 </Form>
               );
             }}
@@ -69,10 +147,11 @@ export default function EditWoundRecord() {
 }
 
 // Intro Section
-const IntroSection = memo(() => {
+const IntroSection = memo(({ isViewMode }: { isViewMode: boolean }) => {
   return (
     <>
       <MyInput
+        isViewMode={isViewMode}
         inputSize="middle"
         isRequired
         name="date"
@@ -80,6 +159,7 @@ const IntroSection = memo(() => {
         inputType="date"
       />
       <MyInput
+        isViewMode={isViewMode}
         name="status"
         inputType="radio"
         isRequired
@@ -113,6 +193,7 @@ const IntroSection = memo(() => {
           <div className="flex items-center gap-1 text-sm">
             <span>Length:</span>
             <MyInput
+              isViewMode={isViewMode}
               inputSize="middle"
               inputType="number"
               placeholder="00"
@@ -123,6 +204,7 @@ const IntroSection = memo(() => {
           <div className="flex items-center gap-1">
             <span>Width:</span>
             <MyInput
+              isViewMode={isViewMode}
               inputSize="middle"
               inputType="number"
               placeholder="00"
@@ -133,6 +215,7 @@ const IntroSection = memo(() => {
           <div className="flex items-center gap-1">
             <span>Depth:</span>
             <MyInput
+              isViewMode={isViewMode}
               inputSize="middle"
               inputType="number"
               placeholder="00"
@@ -170,6 +253,7 @@ const IntroSection = memo(() => {
                   className={`flex items-center justify-center ${bgColor[key]} h-12 w-full`}
                 >
                   <MyInput
+                    isViewMode={isViewMode}
                     inputType="radio"
                     radioOptions={[
                       {
@@ -199,6 +283,7 @@ const IntroSection = memo(() => {
         isRequired
         inputSize="middle"
         label="Pain type"
+        isViewMode={isViewMode}
         radioOptions={[
           {
             label: 'No pain',
@@ -220,7 +305,13 @@ const IntroSection = memo(() => {
 
 // Wound Bed Assessment section
 const WoundBedAssessmentSection = memo(
-  ({ isSwabTaken }: { isSwabTaken: boolean }) => {
+  ({
+    isSwabTaken,
+    isViewMode,
+  }: {
+    isSwabTaken: boolean;
+    isViewMode: boolean;
+  }) => {
     const TissueType = [
       {
         label: 'Nectotic',
@@ -372,6 +463,7 @@ const WoundBedAssessmentSection = memo(
                     <span className="w-[100px]">{label}</span>
                     <div className="w-[100px]">
                       <MyInput
+                        isViewMode={isViewMode}
                         inputSize="middle"
                         inputType="number"
                         placeholder="00"
@@ -390,6 +482,7 @@ const WoundBedAssessmentSection = memo(
             <span className="text-brand-blue font-medium">Exudate</span>
             <MyInput
               label="Level"
+              isViewMode={isViewMode}
               inputType="radio"
               radioOptions={ExudateLevelOptions}
               name="wound_bed_assessment.exudate.level"
@@ -397,6 +490,7 @@ const WoundBedAssessmentSection = memo(
             <MyInput
               label="Type"
               inputType="checkbox-group"
+              isViewMode={isViewMode}
               radioOptions={ExudateTypeOptions}
               name="wound_bed_assessment.exudate.type"
             />
@@ -406,6 +500,7 @@ const WoundBedAssessmentSection = memo(
             <span className="text-brand-blue font-medium">Infection</span>
             <MyInput
               label="Local"
+              isViewMode={isViewMode}
               inputType="select"
               placeholder="Select infections"
               inputSize="middle"
@@ -413,6 +508,7 @@ const WoundBedAssessmentSection = memo(
               name="wound_bed_assessment.infection.local"
             />
             <MyInput
+              isViewMode={isViewMode}
               label="Spreading/systemic"
               inputType="select"
               inputSize="middle"
@@ -424,6 +520,7 @@ const WoundBedAssessmentSection = memo(
 
           {/* Swap */}
           <MyInput
+            isViewMode={isViewMode}
             inputType="radio"
             label="Swap Taken"
             radioOptions={[
@@ -441,6 +538,7 @@ const WoundBedAssessmentSection = memo(
           {isSwabTaken && (
             <MyInput
               inputType="text"
+              isViewMode={isViewMode}
               inputSize="middle"
               label="Swap Result"
               placeholder="Enter swap result"
@@ -454,179 +552,197 @@ const WoundBedAssessmentSection = memo(
 );
 
 // Wound Edge Assessment section
-const WoundEdgeAssessmentSection = memo(() => {
-  const WoundEdgeOption = [
-    {
-      label: 'Maceration',
-      key: 'maceration',
-    },
-    {
-      label: 'Undermining',
-      key: 'undermining',
-    },
-    {
-      label: 'Dehydration',
-      key: 'dehydration',
-    },
-    {
-      label: 'Rolled Edges',
-      key: 'rolled_edges',
-    },
-  ];
+const WoundEdgeAssessmentSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    const WoundEdgeOption = [
+      {
+        label: 'Maceration',
+        key: 'maceration',
+      },
+      {
+        label: 'Undermining',
+        key: 'undermining',
+      },
+      {
+        label: 'Dehydration',
+        key: 'dehydration',
+      },
+      {
+        label: 'Rolled Edges',
+        key: 'rolled_edges',
+      },
+    ];
 
-  return (
-    <MyFormWrapper title="Wound Edge Assessment">
-      <div className="flex flex-col gap-2">
-        <span className="text-brand-blue font-medium">
-          Wound edge Assessment
-        </span>
-        <div className="grid grid-cols-2 gap-2">
-          {WoundEdgeOption?.map(({ key, label }) => {
-            return (
-              <MyInput
-                key={key}
-                label={label}
-                inputSize="middle"
-                inputType="checkbox"
-                name={`wound_edge_assessment.${key}`}
-                addonAfter="%"
-              />
-            );
-          })}
+    return (
+      <MyFormWrapper title="Wound Edge Assessment">
+        <div className="flex flex-col gap-2">
+          <span className="text-brand-blue font-medium">
+            Wound edge Assessment
+          </span>
+          <div className="grid grid-cols-2 gap-2">
+            {WoundEdgeOption?.map(({ key, label }) => {
+              return (
+                <MyInput
+                  key={key}
+                  isViewMode={isViewMode}
+                  label={label}
+                  inputSize="middle"
+                  inputType="checkbox"
+                  name={`wound_edge_assessment.${key}`}
+                  addonAfter="%"
+                />
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </MyFormWrapper>
-  );
-});
+      </MyFormWrapper>
+    );
+  }
+);
 
 // Preiwound skin Assessment section
-const PreiwoundSkinAssessmentSection = memo(() => {
-  const WoundEdgeOption = [
-    {
-      label: 'Maceration',
-      key: 'maceration',
-    },
-    {
-      label: 'Excoriation',
-      key: 'excoriation',
-    },
-    {
-      label: 'Dry Skin',
-      key: 'dry_skin',
-    },
-    {
-      label: 'Hyperkeratosis',
-      key: 'hyperkeratosis',
-    },
-    {
-      label: 'Callus',
-      key: 'callus',
-    },
-    {
-      label: 'Eczema',
-      key: 'eczema',
-    },
-  ];
+const PreiwoundSkinAssessmentSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    const WoundEdgeOption = [
+      {
+        label: 'Maceration',
+        key: 'maceration',
+      },
+      {
+        label: 'Excoriation',
+        key: 'excoriation',
+      },
+      {
+        label: 'Dry Skin',
+        key: 'dry_skin',
+      },
+      {
+        label: 'Hyperkeratosis',
+        key: 'hyperkeratosis',
+      },
+      {
+        label: 'Callus',
+        key: 'callus',
+      },
+      {
+        label: 'Eczema',
+        key: 'eczema',
+      },
+    ];
 
-  return (
-    <MyFormWrapper title="Preiwound skin Assessment">
-      <div className="flex flex-col gap-2">
-        <span className="text-brand-blue font-medium">
-          Preiwound skin Assessment
-        </span>
-        <div className="grid grid-cols-2 gap-2">
-          {WoundEdgeOption?.map(({ key, label }) => {
-            return (
-              <div key={key} className="flex items-center text-sm">
-                <span className="w-[110px]">{label}</span>
-                <div className="w-[100px]">
-                  <MyInput
-                    inputSize="middle"
-                    inputType="number"
-                    placeholder="00"
-                    name={`periwound_skin_assessment.${key}`}
-                    addonAfter="cm"
-                  />
+    return (
+      <MyFormWrapper title="Preiwound skin Assessment">
+        <div className="flex flex-col gap-2">
+          <span className="text-brand-blue font-medium">
+            Preiwound skin Assessment
+          </span>
+          <div className="grid grid-cols-2 gap-2">
+            {WoundEdgeOption?.map(({ key, label }) => {
+              return (
+                <div key={key} className="flex items-center text-sm">
+                  <span className="w-[110px]">{label}</span>
+                  <div className="w-[100px]">
+                    <MyInput
+                      isViewMode={isViewMode}
+                      inputSize="middle"
+                      inputType="number"
+                      placeholder="00"
+                      name={`periwound_skin_assessment.${key}`}
+                      addonAfter="cm"
+                    />
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </MyFormWrapper>
-  );
-});
+      </MyFormWrapper>
+    );
+  }
+);
 
 // Management Goals
-const ManagementGoalSection = memo(() => {
-  const WoundBedAssessmentGoals = [
-    'Remove non-viable tissue',
-    'Manage exudate',
-    'Manage bacterial burden',
-    'Rehydrate wound bed',
-    'Protect granulation/epithelial tissue',
-  ];
+const ManagementGoalSection = memo(
+  ({ isViewMode }: { isViewMode: boolean }) => {
+    const WoundBedAssessmentGoals = [
+      'Remove non-viable tissue',
+      'Manage exudate',
+      'Manage bacterial burden',
+      'Rehydrate wound bed',
+      'Protect granulation/epithelial tissue',
+    ];
 
-  const PeriwoundSkinAssessmentGoals = [
-    'Manage exudate',
-    'Protect skin',
-    'Rehydrate skin',
-    'Remove non-viable tissue',
-  ];
+    const PeriwoundSkinAssessmentGoals = [
+      'Manage exudate',
+      'Protect skin',
+      'Rehydrate skin',
+      'Remove non-viable tissue',
+    ];
 
-  const WoundEdgeAssessmentGoals = [
-    'Manage exudate',
-    'Rehydrate wound edge',
-    'Remove non-viable tissue',
-    'Protect granulation/epithelial tissue',
-  ];
+    const WoundEdgeAssessmentGoals = [
+      'Manage exudate',
+      'Rehydrate wound edge',
+      'Remove non-viable tissue',
+      'Protect granulation/epithelial tissue',
+    ];
 
-  return (
-    <MyFormWrapper title="Management Goals">
-      <div className="flex flex-col gap-2">
-        <MyInput
-          label="Wound edge Assessment"
-          inputSize="middle"
-          inputType="checkbox-group"
-          radioOptions={WoundEdgeAssessmentGoals?.map((e) => ({
-            label: e,
-            value: e,
-          }))}
-          name={`management_goals.wound_edge_assessment`}
-        />
-        <MyInput
-          label="Wound bed Assessment"
-          inputSize="middle"
-          inputType="checkbox-group"
-          radioOptions={WoundBedAssessmentGoals?.map((e) => ({
-            label: e,
-            value: e,
-          }))}
-          name={`management_goals.wound_bed_assessment`}
-        />{' '}
-        <MyInput
-          label="Periwound skin Assessment"
-          inputSize="middle"
-          inputType="checkbox-group"
-          radioOptions={PeriwoundSkinAssessmentGoals?.map((e) => ({
-            label: e,
-            value: e,
-          }))}
-          name={`management_goals.periwound_skin_assessment`}
-        />
-        <MyInput
-          inputType="text-area"
-          label="Other management goals"
-          name="management_goals.other_goal"
-        />
-      </div>
-    </MyFormWrapper>
-  );
-});
+    return (
+      <MyFormWrapper title="Management Goals">
+        <div className="flex flex-col gap-2">
+          <MyInput
+            label="Wound edge Assessment"
+            inputSize="middle"
+            inputType="checkbox-group"
+            radioOptions={WoundEdgeAssessmentGoals?.map((e) => ({
+              label: e,
+              value: e,
+            }))}
+            isViewMode={isViewMode}
+            name={`management_goals.wound_edge_assessment`}
+          />
+          <MyInput
+            label="Wound bed Assessment"
+            inputSize="middle"
+            inputType="checkbox-group"
+            radioOptions={WoundBedAssessmentGoals?.map((e) => ({
+              label: e,
+              value: e,
+            }))}
+            isViewMode={isViewMode}
+            name={`management_goals.wound_bed_assessment`}
+          />{' '}
+          <MyInput
+            label="Periwound skin Assessment"
+            inputSize="middle"
+            inputType="checkbox-group"
+            radioOptions={PeriwoundSkinAssessmentGoals?.map((e) => ({
+              label: e,
+              value: e,
+            }))}
+            isViewMode={isViewMode}
+            name={`management_goals.periwound_skin_assessment`}
+          />
+          <MyInput
+            inputType="text-area"
+            label="Other management goals"
+            name="management_goals.other_goal"
+            isViewMode={isViewMode}
+          />
+        </div>
+      </MyFormWrapper>
+    );
+  }
+);
 
 // Follow up section
 const FollowUpPlanSection = memo(
-  ({ isReferralRequired }: { isReferralRequired: boolean }) => {
+  ({
+    isReferralRequired,
+    isViewMode,
+  }: {
+    isReferralRequired: boolean;
+    isViewMode: boolean;
+  }) => {
     return (
       <MyFormWrapper title="Follow up plan">
         <div className="flex flex-col gap-2">
@@ -635,18 +751,21 @@ const FollowUpPlanSection = memo(
             inputSize="middle"
             label="Date of next visit"
             name="follow_up.next_visit"
+            isViewMode={isViewMode}
           />
           <MyInput
             inputType="text"
             inputSize="middle"
             label="Main objective of next visit"
             name="follow_up.next_visit_objective"
+            isViewMode={isViewMode}
           />
           <MyInput
             inputType="date"
             inputSize="middle"
             label="Date of reassessment"
             name="follow_up.reassessment"
+            isViewMode={isViewMode}
           />
           <MyInput
             inputType="radio"
@@ -660,6 +779,7 @@ const FollowUpPlanSection = memo(
                 value: false,
               },
             ]}
+            isViewMode={isViewMode}
             label="Refferal needed"
             name="follow_up.referral.required"
           />
@@ -669,11 +789,13 @@ const FollowUpPlanSection = memo(
                 inputSize="middle"
                 label="Referall Person"
                 name="follow_up.referral.user"
+                isViewMode={isViewMode}
               />
               <MyInput
                 inputSize="middle"
                 label="Referall Date"
                 inputType="date"
+                isViewMode={isViewMode}
                 name="follow_up.referral.date"
               />
             </>

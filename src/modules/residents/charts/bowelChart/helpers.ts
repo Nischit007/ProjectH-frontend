@@ -7,21 +7,25 @@ import {
   BowelColor,
   BowelType,
   type IBowel,
+  type ChartGeneric,
 } from '@/interfaces';
 
 export const BowelRecordFormik = {
-  initialValues: (value?: IBowel) => ({
-    id: value?.id,
+  initialValues: (value?: Partial<ChartGeneric<IBowel>>) => ({
+    ...(value?.id ? { id: value?.id } : {}),
     date: value?.date || new Date(),
-    bowel_opened_today: value?.bowel_opened_today || false,
-    continence_status:
-      value?.continence_status || BowelContinenceStatus.CONTINENT,
-    type: value?.type || BowelType.CONSTIPATION,
-    classification: value?.classification,
-    quantity: value?.quantity || BowelQuantity.LESS_THAN_QUARTER_CUP,
-    color: value?.color || BowelColor.BROWN,
-    odour: value?.odour || BowelOdour.NORMAL,
-    urgency: value?.urgency || BowelUrgency.NONE,
+    data: {
+      bowel_opened_today: value?.data?.bowel_opened_today || false,
+      continence_status:
+        value?.data?.continence_status || BowelContinenceStatus.CONTINENT,
+      type: value?.data?.type || BowelType.CONSTIPATION,
+      classification: value?.data?.classification,
+      notes: value?.data?.notes,
+      quantity: value?.data?.quantity || BowelQuantity.LESS_THAN_QUARTER_CUP,
+      color: value?.data?.color || BowelColor.BROWN,
+      odour: value?.data?.odour || BowelOdour.NORMAL,
+      urgency: value?.data?.urgency || BowelUrgency.NONE,
+    },
   }),
 
   validationSchema: yup.object().shape({

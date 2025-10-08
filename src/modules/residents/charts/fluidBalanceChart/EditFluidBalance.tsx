@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Formik, Form, FieldArray } from 'formik';
 
 import {
@@ -9,49 +9,97 @@ import {
   MyModal,
   MyTable,
 } from '@/components';
-import { AppIcon, type IFluidBalance, type ITableColumns } from '@/interfaces';
-import { FluidBalanceFormik } from './helpers';
+import {
+  AppIcon,
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IFluidBalance,
+  type IFluidBalanceRecord,
+  type IResident,
+  type ITableColumns,
+} from '@/interfaces';
+import { FluidBalanceFormik, getDayNightFluilds } from './helpers';
+import { useChartApi } from '@/apiHooks';
 
-export default function EditFluidBalance() {
-  const onSubmit = () => {};
-  const [open, setOpen] = useState(false);
+export default function EditFluidBalance({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id || false);
+
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.FLUID_BALANCE,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.FLUID_BALANCE,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.FLUID_BALANCE, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.FLUID_BALANCE, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
   return (
     <>
-      <MyButton
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New Record"
-      />
+      {!edit_id && (
+        <MyButton
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New Record"
+        />
+      )}
       {open && (
         <MyModal
           width={800}
           className="bg-gray-50"
           onCancel={() => setOpen(false)}
-          title="Add Fluid Balance Record"
+          title={`${edit_id ? 'Edit' : 'Add'} Fluid Balance Record`}
         >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={FluidBalanceFormik.initialValues({})}
+            initialValues={FluidBalanceFormik.initialValues(
+              edit_id && details ? (details as ChartGeneric<IFluidBalance>) : {}
+            )}
             validationSchema={FluidBalanceFormik.validationSchema}
           >
             {({ values }) => {
-              // Calculate totals
-              const totalIntake = (() =>
-                values.fluid_intake?.reduce(
-                  (sum, item) => sum + (Number(item.amount) || 0),
-                  0
-                ) || 0)();
-
-              const totalOutput = (() =>
-                values.fluid_output?.reduce(
-                  (sum, item) => sum + (Number(item.amount) || 0),
-                  0
-                ) || 0)();
-
-              const fluidBalance = totalIntake - totalOutput;
-
+              if (edit_id && detailsState === AsyncState.LOADING) {
+                return (
+                  <span className="text-center text-sm text-gray-500">
+                    Loading...
+                  </span>
+                );
+              }
               return (
                 <Form className="flex flex-col gap-4">
                   <div>
@@ -63,56 +111,26 @@ export default function EditFluidBalance() {
                     />
                   </div>
 
-                  <FluidIntakeSection fluid_intake={values?.fluid_intake} />
-                  <FluidOutputSection fluid_output={values?.fluid_output} />
-
-                  <div className="flex items-center justify-between rounded-md bg-green-100 p-4">
-                    <div className="gpa-2 flex flex-col">
-                      <span className="font-semibold">Day</span>
-                      <div>
-                        <span>Total Intake: </span>
-                        <b>{totalIntake} ml</b>
-                      </div>
-                      <div>
-                        <span>Total Output: </span>
-                        <b>{totalOutput} ml</b>
-                      </div>
-                      <div>
-                        <span>Fluid Balance: </span>
-                        <b
-                          className={
-                            fluidBalance < 0 ? 'text-red-500' : 'text-green-500'
-                          }
-                        >
-                          {fluidBalance} ml
-                        </b>
-                      </div>
-                    </div>
-
-                    <div className="gpa-2 flex flex-col">
-                      <span className="font-semibold">Night</span>
-                      <div>
-                        <span>Total Intake: </span>
-                        <b>{totalIntake} ml</b>
-                      </div>
-                      <div>
-                        <span>Total Output: </span>
-                        <b>{totalOutput} ml</b>
-                      </div>
-                      <div>
-                        <span>Fluid Balance: </span>
-                        <b
-                          className={
-                            fluidBalance < 0 ? 'text-red-500' : 'text-green-500'
-                          }
-                        >
-                          {fluidBalance} ml
-                        </b>
-                      </div>
-                    </div>
-                  </div>
-
-                  <FormSubmitButton discardButton={{ hide: true }} />
+                  <FluidRecordSection
+                    fieldName="data.fluid_intake"
+                    title="Fluid Intake"
+                    fluids={values?.data?.fluid_intake}
+                  />
+                  <FluidRecordSection
+                    fieldName="data.fluid_output"
+                    title="Fluid Output"
+                    fluids={values?.data?.fluid_output}
+                  />
+                  <SummerySection
+                    fluidOutput={values?.data?.fluid_output}
+                    fluidIntake={values?.data?.fluid_intake}
+                  />
+                  <FormSubmitButton
+                    submitButton={{
+                      label: 'Submit',
+                    }}
+                    discardButton={{ hide: true }}
+                  />
                 </Form>
               );
             }}
@@ -123,14 +141,21 @@ export default function EditFluidBalance() {
   );
 }
 
-// Fluid Intake section
-const FluidIntakeSection = memo(
-  ({ fluid_intake }: { fluid_intake: IFluidBalance['fluid_intake'] }) => {
+const FluidRecordSection = memo(
+  ({
+    fluids,
+    title,
+    fieldName,
+  }: {
+    fluids: IFluidBalanceRecord[];
+    title: string;
+    fieldName: string;
+  }) => {
     return (
-      <MyFormWrapper title="Fluid Intake">
-        <FieldArray name="fluid_intake">
+      <MyFormWrapper title={title}>
+        <FieldArray name={fieldName}>
           {({ insert, remove, push }) => {
-            const TableCoumns: ITableColumns<any>[] = [
+            const TableCoumns: ITableColumns<IFluidBalanceRecord>[] = [
               {
                 title: 'Time',
                 render: (value, record, key) => {
@@ -138,7 +163,7 @@ const FluidIntakeSection = memo(
                     <div className="w-[80px]">
                       <MyInput
                         inputType="time"
-                        name={`fluid_intake.${key}.time`}
+                        name={`${fieldName}.${key}.time`}
                       />
                     </div>
                   );
@@ -170,7 +195,7 @@ const FluidIntakeSection = memo(
                           label: e,
                           value: e,
                         }))}
-                        name={`fluid_intake.${key}.intake_type`}
+                        name={`${fieldName}.${key}.intake_type`}
                       />
                     </div>
                   );
@@ -184,7 +209,7 @@ const FluidIntakeSection = memo(
                       <MyInput
                         addonAfter="ml"
                         inputType="number"
-                        name={`fluid_intake.${key}.amount`}
+                        name={`${fieldName}.${key}.amount`}
                       />
                     </div>
                   );
@@ -196,7 +221,7 @@ const FluidIntakeSection = memo(
                   return (
                     <MyInput
                       inputType="text-area"
-                      name={`fluid_intake.${key}.comment`}
+                      name={`${fieldName}.${key}.comment`}
                     />
                   );
                 },
@@ -212,7 +237,7 @@ const FluidIntakeSection = memo(
                         size="middle"
                         color="primary"
                         onClick={() =>
-                          insert(key + 1, FluidBalanceFormik.intakeValues())
+                          insert(key + 1, FluidBalanceFormik.recordValues())
                         }
                         iconType={AppIcon.ADD}
                       />
@@ -230,12 +255,12 @@ const FluidIntakeSection = memo(
             ];
             return (
               <div>
-                <MyTable columns={TableCoumns} data={fluid_intake || []} />
-                {!fluid_intake?.length && (
+                <MyTable columns={TableCoumns} data={fluids || []} />
+                {!fluids?.length && (
                   <MyButton
                     size="middle"
-                    onClick={() => push(FluidBalanceFormik.intakeValues())}
-                    name="Add Fluid Intake"
+                    onClick={() => push(FluidBalanceFormik.recordValues())}
+                    name="Add"
                     iconType={AppIcon.ADD}
                     variant="outlined"
                   />
@@ -249,126 +274,71 @@ const FluidIntakeSection = memo(
   }
 );
 
-// Fluid Output section
-const FluidOutputSection = memo(
-  ({ fluid_output }: { fluid_output: IFluidBalance['fluid_output'] }) => {
-    return (
-      <MyFormWrapper title="Fluid Output">
-        <FieldArray name="fluid_output">
-          {({ insert, remove, push }) => {
-            const TableCoumns: ITableColumns<any>[] = [
-              {
-                title: 'Time',
-                render: (value, record, key) => {
-                  return (
-                    <div className="w-[80px]">
-                      <MyInput
-                        inputType="time"
-                        name={`fluid_output.${key}.time`}
-                      />
-                    </div>
-                  );
-                },
-              },
-              {
-                title: 'Output type',
-                render: (value, record, key) => {
-                  return (
-                    <div className="min-w-[150px]">
-                      <MyInput
-                        inputType="select"
-                        isCreatable
-                        options={[
-                          'Voided Urine',
-                          'Incontinence of Urine',
-                          'Emptied Catheter',
-                          'Vomit',
-                          'Diarrhoea',
-                          'Wound Drain (e.g., JP drain, VAC dressing)',
-                          'Stoma Output (e.g., Ileostomy, Colostomy)',
-                          'Nasogastric Aspiration (NG Tube)',
-                          'Haemodialysis Output',
-                          'Drainage Bottle (e.g., Chest Drain)',
-                          'Excessive Sweating (if quantifiable)',
-                        ]?.map((e) => ({
-                          label: e,
-                          value: e,
-                        }))}
-                        name={`fluid_output.${key}.output_type`}
-                      />
-                    </div>
-                  );
-                },
-              },
-              {
-                title: 'Amount(ml)',
-                render: (value, record, key) => {
-                  return (
-                    <div className="w-[100px]">
-                      <MyInput
-                        addonAfter="ml"
-                        inputType="number"
-                        name={`fluid_output.${key}.amount`}
-                      />
-                    </div>
-                  );
-                },
-              },
-              {
-                title: 'Comment',
-                render: (value, record, key) => {
-                  return (
-                    <MyInput
-                      inputType="text-area"
-                      name={`fluid_output.${key}.comment`}
-                    />
-                  );
-                },
-              },
+const SummerySection = memo(
+  ({
+    fluidIntake,
+    fluidOutput,
+  }: {
+    fluidIntake: IFluidBalanceRecord[];
+    fluidOutput: IFluidBalanceRecord[];
+  }) => {
+    const { dayFluid: dayIntake, nightFluid: nightIntake } =
+      getDayNightFluilds(fluidIntake);
 
-              {
-                title: 'Action',
-                render: (value, record, key) => {
-                  return (
-                    <div className="flex items-center gap-2">
-                      <MyButton
-                        variant="outlined"
-                        size="middle"
-                        color="primary"
-                        onClick={() =>
-                          insert(key + 1, FluidBalanceFormik.outputValues())
-                        }
-                        iconType={AppIcon.ADD}
-                      />
-                      <MyButton
-                        onClick={() => remove(key)}
-                        variant="outlined"
-                        size="middle"
-                        color="red"
-                        iconType={AppIcon.DELETE}
-                      />
-                    </div>
-                  );
-                },
-              },
-            ];
-            return (
-              <div>
-                <MyTable columns={TableCoumns} data={fluid_output || []} />
-                {!fluid_output?.length && (
-                  <MyButton
-                    size="middle"
-                    onClick={() => push(FluidBalanceFormik.outputValues())}
-                    name="Add Fluid Output"
-                    iconType={AppIcon.ADD}
-                    variant="outlined"
-                  />
-                )}
-              </div>
-            );
-          }}
-        </FieldArray>
-      </MyFormWrapper>
+    const { dayFluid: dayOutput, nightFluid: nightOutput } =
+      getDayNightFluilds(fluidOutput);
+
+    const dayFluidBalance = dayIntake - dayOutput;
+    const nightFluidBalance = nightIntake - nightOutput;
+
+    return (
+      <>
+        <div className="flex items-center justify-between rounded-md bg-green-100 p-4">
+          <div className="gpa-2 flex flex-col">
+            <span className="font-semibold">Day</span>
+            <div>
+              <span>Total Intake: </span>
+              <b>{dayIntake} ml</b>
+            </div>
+            <div>
+              <span>Total Output: </span>
+              <b>{dayOutput} ml</b>
+            </div>
+            <div>
+              <span>Fluid Balance: </span>
+              <b
+                className={
+                  dayFluidBalance < 0 ? 'text-red-500' : 'text-green-500'
+                }
+              >
+                {dayFluidBalance} ml
+              </b>
+            </div>
+          </div>
+
+          <div className="gpa-2 flex flex-col">
+            <span className="font-semibold">Night</span>
+            <div>
+              <span>Total Intake: </span>
+              <b>{nightIntake} ml</b>
+            </div>
+            <div>
+              <span>Total Output: </span>
+              <b>{nightOutput} ml</b>
+            </div>
+            <div>
+              <span>Fluid Balance: </span>
+              <b
+                className={
+                  nightFluidBalance < 0 ? 'text-red-500' : 'text-green-500'
+                }
+              >
+                {nightFluidBalance} ml
+              </b>
+            </div>
+          </div>
+        </div>
+      </>
     );
   }
 );

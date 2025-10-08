@@ -1,9 +1,6 @@
 import * as yup from 'yup';
 
-import type { IFluidIntake } from '@/interfaces';
-
-
-
+import type { ChartGeneric, IFluidIntake } from '@/interfaces';
 
 export const FluidIntakeFormik = {
   intakeValues: (
@@ -16,13 +13,14 @@ export const FluidIntakeFormik = {
     };
   },
 
-  initialValues: (values?: Partial<IFluidIntake>) => ({
+  initialValues: (values?: Partial<ChartGeneric<IFluidIntake>>) => ({
     ...(values?.id ? { id: values?.id } : {}),
-    date: values?.date,
-    fluid_restriction: values?.fluid_restriction,
-    target: values?.target,
-    status: values?.status,
-    fluid_intake_record: values?.fluid_intake_record || [],
+    date: values?.date || new Date(),
+    data: {
+      type: values?.data?.type || 'restriction',
+      amount: values?.data?.amount,
+      fluid_intake_record: values?.data?.fluid_intake_record || [],
+    },
   }),
   validationSchema: yup.object().shape({}),
 };

@@ -1,14 +1,30 @@
-import { DateFormatter, MoreOptionMenu, MyButton, MyTable } from '@/components';
+import { useEffect, useState } from 'react';
+import { DateFormatter, MoreOptionMenu, MyTable } from '@/components';
 import {
-  AppIcon,
-  type IFluidBalanceList,
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IFluidBalance,
+  type IResident,
   type ITableColumns,
 } from '@/interfaces';
-import { fluidBalanceList } from '@/utils/mock/fluidBalanceData';
+import { useChartApi } from '@/apiHooks';
 import EditFluidBalance from './EditFluidBalance';
+import { getDayNightFluilds } from './helpers';
 
-export default function FluidBalanceChart() {
-  const TableColum: ITableColumns<IFluidBalanceList>[] = [
+export default function FluidBalanceChart({
+  resident,
+}: {
+  resident: IResident;
+}) {
+  const [isEdit, setEdit] = useState('');
+
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.FLUID_BALANCE, resident?.id);
+  }, []);
+  const TableColum: ITableColumns<ChartGeneric<IFluidBalance>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -18,16 +34,23 @@ export default function FluidBalanceChart() {
     {
       title: 'Day',
       render: (value, record) => {
+        const { dayFluid: dayIntake } = getDayNightFluilds(
+          record?.data?.fluid_intake
+        );
+        const { dayFluid: dayOutput } = getDayNightFluilds(
+          record?.data?.fluid_output
+        );
+
         return (
           <div className="flex flex-col text-xs">
             <span className="text-text-secondary">
-              Total Intake: {record?.day?.total_intake} ml
+              Total Intake: {dayIntake || 0} ml
             </span>
             <span className="text-text-secondary">
-              Total Output: {record?.day?.total_output} ml
+              Total Output: {dayOutput || 0} ml
             </span>
             <span className="font-medium">
-              Balance: {record?.day?.balance} ml
+              Balance: {dayIntake - dayOutput} ml
             </span>
           </div>
         );
@@ -36,16 +59,22 @@ export default function FluidBalanceChart() {
     {
       title: 'Night',
       render: (value, record) => {
+        const { nightFluid: nightIntake } = getDayNightFluilds(
+          record?.data?.fluid_intake
+        );
+        const { nightFluid: nightOutput } = getDayNightFluilds(
+          record?.data?.fluid_output
+        );
         return (
           <div className="flex flex-col text-xs">
             <span className="text-text-secondary">
-              Total Intake: {record?.night?.total_intake} ml
+              Total Intake: {nightIntake} ml
             </span>
             <span className="text-text-secondary">
-              Total Output: {record?.night?.total_output} ml
+              Total Output: {nightOutput} ml
             </span>
             <span className="font-medium">
-              Balance: {record?.night?.balance} ml
+              Balance: {nightIntake - nightOutput} ml
             </span>
           </div>
         );
@@ -54,20 +83,16 @@ export default function FluidBalanceChart() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -85,13 +110,23 @@ export default function FluidBalanceChart() {
     <div className="h-full rounded-md bg-white p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-end">
-          {/* <span className="text-base font-medium">Records</span>  */}
-          <EditFluidBalance />
+          <EditFluidBalance resident={resident} />
         </div>
         <div className="overflow-x-scroll">
-          <MyTable data={fluidBalanceList} columns={TableColum} />
+          <MyTable
+            data={list[Chart.FLUID_BALANCE] || []}
+            isLoading={listState == AsyncState.LOADING}
+            columns={TableColum}
+          />
         </div>
       </div>
+      {isEdit && (
+        <EditFluidBalance
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

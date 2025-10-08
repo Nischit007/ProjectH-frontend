@@ -1,18 +1,20 @@
+import { useEffect, useState } from 'react';
+
 import {
   DateFormatter,
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
-  MyButton,
   MyTable,
 } from '@/components';
 import {
-  AppIcon,
+  AsyncState,
+  Chart,
+  type ChartGeneric,
+  type IResident,
   type ITableColumns,
   type NeurologicalChart,
 } from '@/interfaces';
-import { neurological } from '@/utils/mock/neurologicalData';
-import EditNeurological from './EditNeurological';
 import {
   BehaviorLabels,
   DeliriumIndicatorsLabels,
@@ -20,9 +22,20 @@ import {
   StrengthLabel,
   SpeechLabels,
 } from '@/utils';
+import { useChartApi } from '@/apiHooks';
+import EditNeurological from './EditNeurological';
+import { OptionLabel } from './helpers';
 
-export default function Neurological() {
-  const TableColum: ITableColumns<NeurologicalChart>[] = [
+export default function Neurological({ resident }: { resident: IResident }) {
+  const [isEdit, setEdit] = useState('');
+
+  const { getListHander, listState, list } = useChartApi();
+
+  useEffect(() => {
+    getListHander(Chart.NEUROLOGICAL, resident?.id);
+  }, []);
+
+  const TableColum: ITableColumns<ChartGeneric<NeurologicalChart>>[] = [
     {
       title: 'Date',
       render: (value, record) => {
@@ -33,97 +46,101 @@ export default function Neurological() {
     {
       title: 'Eye Opening',
       render: (value, record) => {
-        return <div>{record?.eye_opening}</div>;
+        return (
+          <div>{OptionLabel?.eyeOpen[record?.data?.eye_opening] || 'N/A'}</div>
+        );
       },
     },
 
     {
       title: 'Verbal Response',
       render: (value, record) => {
-        return <div>{record?.verbal_response}</div>;
+        return (
+          <div>
+            {OptionLabel?.verbalResponse[record?.data?.verbal_response] ||
+              'N/A'}
+          </div>
+        );
       },
     },
 
     {
       title: 'Motor Response',
       render: (value, record) => {
-        return <div> {record?.motor_response}</div>;
+        return (
+          <div>
+            {' '}
+            {OptionLabel?.motorResponse[record?.data?.motor_response] || 'N/A'}
+          </div>
+        );
       },
     },
-
-    {
-      title: 'Total',
-      render: (value, record) => {
-        return <div> {record?.total}</div>;
-      },
-    },
-
     {
       title: 'Right Eye Size',
       render: (value, record) => {
-        return <div> {record?.right_eye_size}mm</div>;
+        return <div> {record?.data?.right_eye_size}mm</div>;
       },
     },
     {
       title: 'Left Eye Size',
       render: (value, record) => {
-        return <div> {record?.left_eye_size}mm</div>;
+        return <div> {record?.data?.left_eye_size}mm</div>;
       },
     },
 
     {
       title: 'Right Eye',
       render: (value, record) => {
-        return <div> {EyeReactionLabel[record?.right_eye_reaction]}</div>;
+        return <div> {EyeReactionLabel[record?.data?.right_eye_reaction]}</div>;
       },
     },
 
     {
       title: 'Left Eye',
       render: (value, record) => {
-        return <div> {EyeReactionLabel[record?.left_eye_reaction]}</div>;
+        return <div> {EyeReactionLabel[record?.data?.left_eye_reaction]}</div>;
       },
     },
 
     {
       title: 'Right Arm',
       render: (value, record) => {
-        return <div> {StrengthLabel[record?.right_arm]}</div>;
+        return <div> {StrengthLabel[record?.data?.right_arm]}</div>;
       },
     },
 
     {
       title: 'Left Arm',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.left_arm]}</div>;
+        return <div>{StrengthLabel[record?.data?.left_arm]}</div>;
       },
     },
 
     {
       title: 'Right Leg',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.right_leg]}</div>;
+        return <div>{StrengthLabel[record?.data?.right_leg]}</div>;
       },
     },
 
     {
       title: 'Left Leg',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.left_leg]}</div>;
+        return <div>{StrengthLabel[record?.data?.left_leg]}</div>;
       },
     },
 
     {
       title: 'Speech',
       render: (value, record) => {
-        return <div>{SpeechLabels[record?.speech]}</div>;
+        return <div>{SpeechLabels[record?.data?.speech]}</div>;
       },
     },
 
     {
       title: 'Behavior',
       render: (value, record) => {
-        return <div>{BehaviorLabels[record?.behavior]}</div>;
+        return <div>{BehaviorLabels[record?.data?.behavior]}</div>;
       },
     },
 
@@ -131,7 +148,9 @@ export default function Neurological() {
       title: 'Delirium Indicators',
       render: (value, record) => {
         return (
-          <div>{DeliriumIndicatorsLabels[record?.delirium_indicators]}</div>
+          <div>
+            {DeliriumIndicatorsLabels[record?.data?.delirium_indicators]}
+          </div>
         );
       },
     },
@@ -139,7 +158,7 @@ export default function Neurological() {
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.notes} />;
+        return <ExpandableText text={record?.data?.notes} />;
       },
     },
 
@@ -151,8 +170,8 @@ export default function Neurological() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.data?.user?.designation}
+            fullName={record?.data?.user?.full_name}
           />
         );
       },
@@ -160,20 +179,16 @@ export default function Neurological() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -188,16 +203,24 @@ export default function Neurological() {
   ];
 
   return (
-    <div className="h-full rounded-md bg-white p-4">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          {/* <span className="text-base font-medium">Records</span>  */}
-          <EditNeurological />
-        </div>
-        <div className="overflow-x-scroll">
-          <MyTable data={neurological} columns={TableColum} />
-        </div>
+    <div className="flex h-full flex-col gap-2 rounded-md bg-white p-4">
+      <div className="flex items-center justify-end">
+        <EditNeurological resident={resident} />
       </div>
+      <div className="overflow-x-scroll">
+        <MyTable
+          data={list[Chart.NEUROLOGICAL] || []}
+          isLoading={listState == AsyncState.LOADING}
+          columns={TableColum}
+        />
+      </div>
+      {isEdit && (
+        <EditNeurological
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }
