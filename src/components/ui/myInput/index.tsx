@@ -74,7 +74,7 @@ function MyInput({
         }
         return (
           <TimePicker
-            format={'hh:mm'}
+            format={'HH:mm'}
             status={isError ? 'error' : undefined}
             size={inputSize}
             needConfirm={false}
@@ -82,7 +82,6 @@ function MyInput({
             className={className}
             value={field?.value ? dayjs(`2024-05-08 ${field?.value}`) : null} // Ensure correct value
             onChange={(date, dateString) => {
-              console.log({ date, dateString });
               handleChange(dateString);
             }}
           />

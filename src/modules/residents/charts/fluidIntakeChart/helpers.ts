@@ -17,9 +17,8 @@ export const FluidIntakeFormik = {
     ...(values?.id ? { id: values?.id } : {}),
     date: values?.date || new Date(),
     data: {
-      fluid_restriction: values?.data?.fluid_restriction,
-      target: values?.data?.target,
-      status: values?.data?.status,
+      type: values?.data?.type || 'restriction',
+      amount: values?.data?.amount,
       fluid_intake_record: values?.data?.fluid_intake_record || [],
     },
   }),

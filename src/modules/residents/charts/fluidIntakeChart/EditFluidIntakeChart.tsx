@@ -108,18 +108,28 @@ export default function EditFluidIntakeChart({
                     <div className="flex items-center gap-2">
                       <MyInput
                         isRequired
-                        name="data.fluid_restriction"
-                        inputType="number"
-                        label="Fluid Restriction"
+                        name="data.type"
+                        inputType="radio"
+                        radioOptions={[
+                          {
+                            label: 'Fluid Restriction',
+                            value: 'restriction',
+                          },
+                          {
+                            label: 'Target',
+                            value: 'target',
+                          },
+                        ]}
+                        label="Type"
                         addonAfter="ml"
                         inputSize="middle"
                       />
 
                       <MyInput
                         isRequired
-                        name="data.target"
+                        name="data.amount"
                         inputType="number"
-                        label="Target"
+                        label="Amount"
                         addonAfter="ml"
                         inputSize="middle"
                       />

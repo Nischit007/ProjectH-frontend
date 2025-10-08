@@ -37,7 +37,7 @@ export default function ChartTab() {
       case Chart.NEUROLOGICAL:
         return <NeurologicalChart resident={details} />;
       case Chart.FLUID_BALANCE:
-        return <FluidBalanceChart />;
+        return <FluidBalanceChart resident={details} />;
       default:
         return <></>;
     }

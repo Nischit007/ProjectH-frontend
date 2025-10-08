@@ -1,34 +1,15 @@
 import type { IUser } from '../user.interface';
 
+export interface IFluidBalanceRecord {
+  time: string;
+  type: string;
+  amount: number;
+  comment: string;
+}
 export interface IFluidBalance {
   id: number;
   date: Date;
-  fluid_intake: {
-    time: Date;
-    type: string[];
-    amount: number;
-    comment: string;
-  }[];
-  fluid_output: {
-    time: Date;
-    type: string[];
-    amount: number;
-    comment: string;
-  }[];
+  fluid_intake: IFluidBalanceRecord[];
+  fluid_output: IFluidBalanceRecord[];
   user: Partial<IUser>;
-}
-
-export interface IFluidBalanceList {
-  id: string;
-  date: Date;
-  day: {
-    total_intake: number;
-    total_output: number;
-    balance: number;
-  };
-  night: {
-    total_intake: number;
-    total_output: number;
-    balance: number;
-  };
 }

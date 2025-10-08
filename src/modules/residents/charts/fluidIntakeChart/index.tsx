@@ -9,6 +9,7 @@ import {
 import {
   AsyncState,
   Chart,
+  Colors,
   type ChartGeneric,
   type IFluidIntake,
   type IResident,
@@ -29,19 +30,6 @@ export default function FluidIntakeChart({
     getListHander(Chart.FLUID_INTAKE, resident?.id);
   }, []);
 
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case 'normal':
-        return 'bg-green-400';
-      case 'overhydration':
-        return 'bg-red-500';
-      case 'underhydration':
-        return 'bg-blue-400';
-      default:
-        return 'bg-gray-100';
-    }
-  };
-
   const TableColum: ITableColumns<ChartGeneric<IFluidIntake>>[] = [
     {
       title: 'Date',
@@ -50,26 +38,58 @@ export default function FluidIntakeChart({
       },
     },
     {
-      title: 'Fluid Restriction',
+      title: 'Type',
       render: (value, record) => {
-        return <div>{record?.data?.fluid_restriction}ml</div>;
+        return (
+          <div>{record?.data?.type == 'target' ? 'Target' : 'Restriction'}</div>
+        );
       },
     },
     {
-      title: 'Target',
+      title: 'Amount',
       render: (value, record) => {
-        return <div>{record?.data?.target}ml</div>;
+        return <div>{record?.data?.amount}ml</div>;
       },
     },
     {
       title: 'Status',
       render: (value, record) => {
-        const status = ''; // TODO: Ref design to decode status
+        const targetAmount = record?.data?.amount;
+        const totalIntake = (() => {
+          return record?.data?.fluid_intake_record?.reduce((pre, curr) => {
+            return pre + curr?.amount;
+          }, 0);
+        })();
+
+        const status = (() => {
+          const intakePercentage = (totalIntake / targetAmount) * 100;
+          if (intakePercentage >= 110) {
+            return {
+              label: 'Overhydration',
+              color: Colors.RED,
+            };
+          } else if (intakePercentage >= 90) {
+            return {
+              label: 'Normal',
+              color: Colors.GREEN,
+            };
+          } else {
+            return {
+              label: 'Underhydration',
+              color: Colors.BLUE,
+            };
+          }
+        })();
         return (
-          <div
-            className={`rounded-sm p-1 px-2 text-center text-xs font-medium whitespace-nowrap text-white capitalize ${getStatusClass(status)}`}
-          >
-            {record?.data?.status || 'N/A'}
+          <div className="flex items-start">
+            <div
+              style={{
+                backgroundColor: status?.color,
+              }}
+              className={`rounded-sm p-1 px-2 text-center text-xs font-medium whitespace-nowrap text-white capitalize`}
+            >
+              {status?.label || 'N/A'}
+            </div>
           </div>
         );
       },
