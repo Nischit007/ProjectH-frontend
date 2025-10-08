@@ -27,7 +27,7 @@ export default function ChartTab() {
       case Chart.VITAL_SIGN:
         return <VitalSign resident={details} />;
       case Chart.WOUND:
-        return <WoundChart />;
+        return <WoundChart resident={details} />;
       case Chart.FOOD_FLUIDS:
         return <FoodFluidChart resident={details} />;
       case Chart.ABBEY:

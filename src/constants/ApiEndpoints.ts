@@ -32,11 +32,19 @@ export const ApiEndPoints = {
     post_create: '/v1/api/charts',
 
     // wound
-    post_create_wound: '/v1/api/charts/wounds',
+    post_create_wound: '/v1/api/wounds',
     get_list_wound: (resident: string) =>
-      `/v1/api/charts/wounds/residents/${resident}`,
-    get_details_wound: (id: string) => `/v1/api/charts/wounds/${id}`,
-    put_details_wound: (id: string) => `/v1/api/charts/wounds/${id}`,
+      `/v1/api/wounds/residents/${resident}`,
+    get_details_wound: (id: string) => `/v1/api/wounds/${id}`,
+    put_details_wound: (id: string) => `/v1/api/wounds/${id}`,
+
+    // wound record
+    post_create_woundRecord: (wound: string) =>
+      `/v1/api/wound-records/wounds/${wound}`,
+    get_list_woundRecord: (wound: string) =>
+      `/v1/api/wound-records/wounds/${wound}`,
+    get_details_woundRecord: (id: string) => `/v1/api/wound-records/${id}`,
+    put_details_woundRecord: (id: string) => `/v1/api/wound-records/${id}`,
   },
   home: {
     post_create: '/v1/api/homes',

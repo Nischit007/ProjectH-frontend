@@ -21,7 +21,7 @@ export default function MyFormWrapper({ children, title }: MyFormWrapperProps) {
         <div className="text-sm">{isOpen ? <DownArrow /> : <UpArrow />} </div>
         <span className="font-sm text-sm">{title}</span>
       </div>
-      {isOpen && <div className="rounded-md bg-gray-50">{children}</div>}
+      {isOpen && <div className="rounded-md bg-transparent">{children}</div>}
     </div>
   );
 }

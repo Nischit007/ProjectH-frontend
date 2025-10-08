@@ -28,9 +28,13 @@ export default function useChartApi() {
       const endPoints = (() => {
         switch (type) {
           case Chart.WOUND:
-            return ApiEndPoints.chart.post_create_wound;
+            return isEdit
+              ? ApiEndPoints.chart.put_details_wound(payload?.id)
+              : ApiEndPoints.chart.post_create_wound;
           case Chart.WOUND_RECORD:
-            return ApiEndPoints.chart.post_create_wound;
+            return isEdit
+              ? ApiEndPoints.chart.put_details_woundRecord(payload?.id)
+              : ApiEndPoints.chart.post_create_woundRecord(payload?.wound);
           default:
             return isEdit
               ? ApiEndPoints.chart.put_details(isEdit)
@@ -60,9 +64,9 @@ export default function useChartApi() {
       const endPoints = (() => {
         switch (type) {
           case Chart.WOUND:
-            return ApiEndPoints.chart.post_create_wound;
+            return ApiEndPoints.chart.get_list_wound(resident);
           case Chart.WOUND_RECORD:
-            return ApiEndPoints.chart.post_create_wound;
+            return ApiEndPoints.chart.get_list_woundRecord(resident);
           default:
             return ApiEndPoints.chart.get_list(resident, type);
         }
@@ -88,9 +92,9 @@ export default function useChartApi() {
       const endPoints = (() => {
         switch (type) {
           case Chart.WOUND:
-            return ApiEndPoints.chart.post_create_wound;
+            return ApiEndPoints.chart.get_details_wound(id);
           case Chart.WOUND_RECORD:
-            return ApiEndPoints.chart.post_create_wound;
+            return ApiEndPoints.chart.get_details_woundRecord(id);
           default:
             return ApiEndPoints.chart.get_details(id);
         }

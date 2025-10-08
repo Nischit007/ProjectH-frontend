@@ -1,34 +1,97 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Form, Formik, useFormikContext } from 'formik';
 
 import { FormSubmitButton, MyButton, MyInput, MyModal } from '@/components';
-import { AppIcon, BodyDiagram, WoundType, type IWound } from '@/interfaces';
+import {
+  AppIcon,
+  AsyncState,
+  BodyDiagram,
+  Chart,
+  WoundType,
+  type IResident,
+  type IWound,
+} from '@/interfaces';
+import { useChartApi } from '@/apiHooks';
 
 import { WoundClassification, WoundFormik } from '../helpers';
 import { ImageMarker } from '../components';
 
-export default function EditWoundChart() {
-  const [open, setOpen] = useState(false);
+export default function EditWoundChart({
+  resident,
+  edit_id,
+  onClose,
+}: {
+  resident: IResident;
+  edit_id?: string;
+  onClose?: () => void;
+}) {
+  const [open, setOpen] = useState(edit_id || false);
 
-  const onSubmit = () => {};
+  const {
+    details,
+    detailsState,
+    editHandler,
+    getDetailsHander,
+    getListHander,
+  } = useChartApi();
+  const onSubmit = async (values: any) => {
+    await editHandler(
+      Chart.WOUND,
+      {
+        resident_id: resident?.id,
+        chart_type: Chart.WOUND,
+        ...values,
+      },
+      {
+        async onSuccess() {
+          await getListHander(Chart.WOUND, resident?.id);
+          onCloseHandler();
+        },
+      }
+    );
+  };
+  useEffect(() => {
+    if (!edit_id) return;
+    getDetailsHander(Chart.WOUND, edit_id);
+  }, [edit_id]);
+
+  const onCloseHandler = () => {
+    setOpen(false);
+    typeof onClose == 'function' && onClose();
+  };
   return (
     <>
-      <MyButton
-        block
-        iconType={AppIcon.ADD}
-        size="middle"
-        color="primary"
-        onClick={() => setOpen(true)}
-        name="New wound"
-      />
+      {!edit_id && (
+        <MyButton
+          block
+          iconType={AppIcon.ADD}
+          size="middle"
+          color="primary"
+          onClick={() => setOpen(true)}
+          name="New wound"
+        />
+      )}
       {open && (
-        <MyModal onCancel={() => setOpen(false)} title="Add Wound">
+        <MyModal
+          onCancel={() => setOpen(false)}
+          title={`${edit_id ? 'Edit' : 'Add'} Wound`}
+        >
           <Formik
+            enableReinitialize
             onSubmit={onSubmit}
-            initialValues={WoundFormik.initialValues()}
+            initialValues={WoundFormik.initialValues(
+              edit_id && details ? (details as IWound) : {}
+            )}
             validationSchema={WoundFormik.validationSchema}
           >
             {({ values, setFieldValue }) => {
+              if (edit_id && detailsState === AsyncState.LOADING) {
+                return (
+                  <span className="text-center text-sm text-gray-500">
+                    Loading...
+                  </span>
+                );
+              }
               return (
                 <Form className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
                   <MyInput
@@ -116,7 +179,10 @@ export default function EditWoundChart() {
                   />
                   <FormSubmitButton
                     discardButton={{
-                      onClick: () => setOpen(false),
+                      hide: true,
+                    }}
+                    submitButton={{
+                      label: 'Submit',
                     }}
                   />
                 </Form>

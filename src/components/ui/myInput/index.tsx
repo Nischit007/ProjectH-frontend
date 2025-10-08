@@ -177,6 +177,7 @@ function MyInput({
             onChange={(e) => {
               handleChange(e);
             }}
+            disabled={isViewMode || props?.disabled}
             className={className}
             options={props?.radioOptions}
           />
