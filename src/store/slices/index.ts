@@ -9,6 +9,7 @@ import FormReducer, { FormActions } from './form';
 import ChartReducer, { ChartActions } from './chart';
 import TaskReducer, { TaskActions } from './task';
 import IncidentReducer, { IncidentActions } from './incident';
+import DocumentReducer, { DocumentActions } from './document';
 
 const Reducers = {
   AppReducer,
@@ -22,10 +23,12 @@ const Reducers = {
   ChartReducer,
   TaskReducer,
   IncidentReducer,
+  DocumentReducer,
 };
 
 export {
   Reducers,
+  DocumentActions,
   ChartActions,
   HomeActions,
   FormActions,

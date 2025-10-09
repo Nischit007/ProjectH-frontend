@@ -1,16 +1,18 @@
-import { DocumentCategory, type IDocument } from '@/interfaces';
 import * as yup from 'yup';
+
+import { DocumentCategory, type IDocument } from '@/interfaces';
 
 export const DocumentFormik = {
   initialValues: (values?: Partial<IDocument>) => ({
     ...(values?.id ? { id: values?.id } : {}),
-    resident: values?.resident?.id,
-    title: values?.title,
+    resident_id: values?.resident?.id,
+    file_name: values?.file_name,
+    file: values?.file,
     category: values?.category || DocumentCategory.MEDICAL,
   }),
   validationSchema: yup.object().shape({
-    resident: yup.string().required(' '),
-    title: yup.string().required(' '),
+    resident_id: yup.string().required(' '),
+    file_name: yup.string().required(' '),
     category: yup.string().required(' '),
   }),
 };

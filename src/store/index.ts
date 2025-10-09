@@ -14,6 +14,7 @@ export const store = configureStore({
     chart: Reducers.ChartReducer,
     task: Reducers.TaskReducer,
     incident: Reducers.IncidentReducer,
+    document: Reducers.DocumentReducer,
   },
 });
 

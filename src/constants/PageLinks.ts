@@ -52,5 +52,6 @@ export const PageLinks = {
   DOCUMENT: {
     LIST: '/documents',
     CREATE: '/documents/create',
+    EDIT: (id: string) => `/documents/edit/${id}`,
   },
 };
