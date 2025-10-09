@@ -16,12 +16,13 @@ export default function EditTaskPage() {
   };
   const { resident } = useOptionApi();
 
-  const { editHandler } = useTaskApi();
+  const { editHandler, getListHander } = useTaskApi();
 
   const onSubmit = async (values: any) => {
     await editHandler(values, {
       onSuccess: async () => {
         onClose();
+        await getListHander();
       },
     });
   };
