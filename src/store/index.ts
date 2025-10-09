@@ -12,6 +12,7 @@ export const store = configureStore({
     option: Reducers.OptionReducer,
     form: Reducers.FormReducer,
     chart: Reducers.ChartReducer,
+    task: Reducers.TaskReducer,
   },
 });
 

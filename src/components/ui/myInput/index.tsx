@@ -34,7 +34,7 @@ function MyInput({
     helpers.setValue(value);
     typeof onChange == 'function' && onChange(value);
   };
-  const className = `${props?.className || ''} bg-transparent`;
+  const className = `${props?.className || ''}  bg-transparent`;
 
   const InputComponent = () => {
     switch (inputType) {

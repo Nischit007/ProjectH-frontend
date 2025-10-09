@@ -24,7 +24,7 @@ export function getResidentNameWithTitle(resident?: Partial<IResident>) {
 export const TaskColors: Record<TaskStatus, Colors> = {
   [TaskStatus.INPROGRESS]: Colors.PURPLE,
   [TaskStatus.UPCOMING]: Colors.AMBER,
-  [TaskStatus.OVERDEW]: Colors.YELLOW,
+  [TaskStatus.OVERDUE]: Colors.YELLOW,
 };
 
 export const getNextStepIndex = (

@@ -1,5 +1,6 @@
 import {
   Colors,
+  Day,
   NoteCategory,
   ResidentStatusEnum,
   TaskStatus,
@@ -54,9 +55,9 @@ export const getTaskStatusOptions = (): ISelectOption[] => {
       color: TaskColors[TaskStatus.UPCOMING],
     },
     {
-      label: 'Overdew',
-      value: TaskStatus.OVERDEW,
-      color: TaskColors[TaskStatus.OVERDEW],
+      label: 'Overdue',
+      value: TaskStatus.OVERDUE,
+      color: TaskColors[TaskStatus.OVERDUE],
     },
   ];
 };
@@ -145,6 +146,18 @@ export const getLanguages = (): ISelectOption[] => {
       label: 'Tagalog',
       value: 'Tagalog',
     },
+  ];
+};
+
+export const getDay = (): ISelectOption[] => {
+  return [
+    { label: 'Sunday', value: Day.SUNDAY },
+    { label: 'Monday', value: Day.MONDAY },
+    { label: 'Tuesday', value: Day.TUESDAY },
+    { label: 'Wednesday', value: Day.WEDNESDAY },
+    { label: 'Thursday', value: Day.THURSDAY },
+    { label: 'Friday', value: Day.FRIDAY },
+    { label: 'Saturday', value: Day.SATURDAY },
   ];
 };
 

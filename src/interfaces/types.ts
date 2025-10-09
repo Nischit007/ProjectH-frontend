@@ -43,6 +43,15 @@ export enum AppIcon {
   FILECOVER = 'FILECOVER',
 }
 
+export enum Day {
+  SUNDAY = 'SUNDAY',
+  MONDAY = 'MONDAY',
+  TUESDAY = 'TUESDAY',
+  WEDNESDAY = 'WEDNESDAY',
+  THURSDAY = 'THURSDAY',
+  FRIDAY = 'FRIDAY',
+  SATURDAY = 'SATURDAY',
+}
 export enum Colors {
   RED = '#EF4444',
   BLUE = '#3B82F6',

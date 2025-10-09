@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { tasks } from '@/utils/mock/taskData';
-import { PageLayout } from '@/components/layouts';
 import {
+  PageLayout,
   DateFormatter,
   EntityCard,
   ExpandableText,
@@ -12,29 +11,64 @@ import {
   MyButton,
   MyTable,
   MyTag,
+  FavToggle,
 } from '@/components';
-import { AppIcon, type ITableColumns, type ITask } from '@/interfaces';
-import { getIconsHandler, getTaskStatusOptions } from '@/utils';
+import {
+  AppIcon,
+  AsyncState,
+  type ITableColumns,
+  type ITask,
+} from '@/interfaces';
+import { getResidentNameWithTitle, getTaskStatusOptions } from '@/utils';
+import { useTaskApi } from '@/apiHooks';
+import { useAppDispatch } from '@/hooks';
+import { TaskActions } from '@/store';
 
 export default function TaskPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
-  const StarOutlineIcon = getIconsHandler(AppIcon.STAR_OUTLINE);
-  const StarIcon = getIconsHandler(AppIcon.STAR_FILL);
+  const dispatch = useAppDispatch();
+  const { list, listState, getListHander, editHandler } = useTaskApi();
 
+  useEffect(() => {
+    getListHander();
+  }, []);
+  const onUpdateFieldHandler = async (
+    index: number,
+    payload: Partial<ITask>
+  ) => {
+    const details = list[index];
+    await editHandler(
+      {
+        id: details?.id,
+        ...payload,
+      },
+      {
+        onSuccess: async (res) => {
+          const tempState = [...list];
+          tempState[index] = {
+            ...tempState[index],
+            ...res?.data,
+          };
+          dispatch(TaskActions.setList(tempState));
+        },
+      }
+    );
+  };
   const TableColum: ITableColumns<ITask>[] = [
     {
       title: 'Title',
-      render: (value, record) => {
+      render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
-            <div className="cursor-pointer text-xl">
-              {record?.is_favourite ? (
-                <StarIcon className="text-orange-300" />
-              ) : (
-                <StarOutlineIcon className="text-gray-300" />
-              )}
-            </div>
+            <FavToggle
+              isFav={record?.is_favourite}
+              onChange={(status) => {
+                onUpdateFieldHandler(index, {
+                  is_favourite: status,
+                });
+              }}
+            />
             <div>
               <span className="text-base font-medium">{record?.title}</span>
               <ExpandableText
@@ -51,8 +85,8 @@ export default function TaskPage() {
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.resident?.room}
-            fullName={record?.resident?.full_name}
+            description={`Room: ${record?.resident?.room}`}
+            fullName={getResidentNameWithTitle(record?.resident)}
             profile={record?.resident?.photo}
           />
         );
@@ -60,9 +94,17 @@ export default function TaskPage() {
     },
     {
       title: 'Status',
-      render: (value, record) => {
+      render: (value, record, index) => {
         return (
-          <MyTag value={record?.status} options={getTaskStatusOptions()} />
+          <MyTag
+            onChange={(value) => {
+              onUpdateFieldHandler(index, {
+                status: value,
+              });
+            }}
+            value={record?.status}
+            options={getTaskStatusOptions()}
+          />
         );
       },
     },
@@ -83,18 +125,8 @@ export default function TaskPage() {
       render: () => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
-                {
-                  label: 'Update',
-                  onClick: () => {},
-                },
                 {
                   label: 'Archive',
                   onClick: () => {},
@@ -106,6 +138,7 @@ export default function TaskPage() {
       },
     },
   ];
+
   return (
     <PageLayout
       title={{
@@ -123,7 +156,7 @@ export default function TaskPage() {
         </div>
       }
     >
-      <div className="h-full rounded-lg bg-white p-4">
+      <div className="h-full overflow-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
@@ -131,7 +164,8 @@ export default function TaskPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={tasks}
+          isLoading={listState == AsyncState.LOADING}
+          data={list}
           columns={TableColum}
         />
         <Outlet />
