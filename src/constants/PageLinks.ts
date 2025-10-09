@@ -45,6 +45,8 @@ export const PageLinks = {
   },
   INCIDENT: {
     LIST: '/incidents',
+    EDIT: (id: string) => `/incidents/edit/${id}`,
+    VIEW: (id: string) => `/incidents/view/${id}`,
     CREATE: '/incidents/create',
   },
   DOCUMENT: {

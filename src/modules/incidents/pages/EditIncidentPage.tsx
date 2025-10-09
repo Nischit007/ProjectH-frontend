@@ -1,7 +1,6 @@
-import { memo } from 'react';
-import { useNavigate } from 'react-router';
-import { Formik } from 'formik';
-import { Form } from 'antd';
+import { memo, useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { Formik, Form } from 'formik';
 
 import {
   FormSubmitButton,
@@ -12,8 +11,7 @@ import {
 import { PageLinks } from '@/constants';
 
 import { decodeResidentOptions } from '@/utils';
-import { residents } from '@/utils/mock/residentData';
-import { IncidentType, SIRSPriority } from '@/interfaces';
+import { AsyncState, IncidentType, Params, SIRSPriority } from '@/interfaces';
 
 import {
   ContributingFactorsOptions,
@@ -26,24 +24,49 @@ import {
   PreIncidentConditionChangeOptions,
   SIRSCategory,
 } from '../helpers';
+import { useIncidentApi, useOptionApi } from '@/apiHooks';
 
-export default function EditIncidentPage() {
+export default function EditIncidentPage({
+  isViewMode,
+}: {
+  isViewMode?: boolean;
+}) {
   const navigate = useNavigate();
-  const onSubmit = () => {};
+  const { editHandler, getDetailsHander, details, detailsState } =
+    useIncidentApi();
+  const { id } = useParams<Params>();
+  const onSubmit = async (values: any) => {
+    await editHandler(values, {
+      onSuccess: async () => {
+        navigate(PageLinks.INCIDENT.LIST);
+      },
+      onError: async () => {},
+    });
+  };
+
+  useEffect(() => {
+    if (!id) return;
+    getDetailsHander(id);
+  }, [id]);
   const onClose = () => {
     navigate(PageLinks.INCIDENT.LIST);
   };
   return (
-    <MyModal onCancel={onClose} title="New Incident">
+    <MyModal onCancel={onClose} title={`${id ? 'Edit' : 'New'}  Incident`}>
       <Formik
+        enableReinitialize
         onSubmit={onSubmit}
-        initialValues={IncidentFormik.initialValues()}
+        initialValues={IncidentFormik.initialValues(id ? details : {})}
         validationSchema={IncidentFormik?.validationSchema}
       >
         {({ values, setFieldValue }) => {
+          if (id && detailsState == AsyncState.LOADING) {
+            return <span className="text-center text-sm">Loading...</span>;
+          }
           return (
             <Form className="flex flex-col gap-4">
               <GeneralSection
+                isViewMode={!!isViewMode}
                 setFieldValue={setFieldValue}
                 severity_level={values?.severity_level}
                 incident_type={values?.incident_type}
@@ -55,26 +78,34 @@ export default function EditIncidentPage() {
                 witness={values?.witness}
               />
               <IncidentSummerySection
+                isViewMode={!!isViewMode}
                 had_pre_incident_condition_change={
                   values?.had_pre_incident_condition_change
                 }
               />
               <CorrectiveActionSection
+                isViewMode={!!isViewMode}
                 corrective_actions_required={
                   values?.corrective_actions_required
                 }
                 manager_informed={values?.manager_informed}
               />
               <ContributingFactors
+                isViewMode={!!isViewMode}
                 root_cause_eliminated={values?.root_cause_eliminated}
                 root_cause_identified={values?.root_cause_identified}
               />
-              <SignOffSection follow_up_required={values?.follow_up_required} />
-              <FormSubmitButton
-                discardButton={{
-                  onClick: onClose,
-                }}
+              <SignOffSection
+                isViewMode={!!isViewMode}
+                follow_up_required={values?.follow_up_required}
               />
+              {!isViewMode && (
+                <FormSubmitButton
+                  discardButton={{
+                    onClick: onClose,
+                  }}
+                />
+              )}
             </Form>
           );
         }}
@@ -92,6 +123,7 @@ const GeneralSection = memo(
     incident_type,
     sirs_priority_level,
     severity_level,
+    isViewMode,
   }: {
     witness: boolean;
     medical_attention_administered: boolean;
@@ -99,22 +131,26 @@ const GeneralSection = memo(
     incident_type: IncidentType;
     sirs_priority_level: SIRSPriority;
     severity_level: string;
+    isViewMode: boolean;
     setFieldValue: (fieldName: string, value: string) => void;
   }) => {
+    const { resident } = useOptionApi();
     return (
       <div className="flex flex-col gap-4">
         <MyInput
-          name="resident"
+          name="resident_id"
           inputType="select"
           isRequired
+          isViewMode={isViewMode}
           placeholder={'Select resident'}
           label="Resident"
-          options={decodeResidentOptions(residents)}
+          options={decodeResidentOptions(resident?.list)}
         />
         <MyInput
           isRequired
           inputType="date"
           showTime
+          isViewMode={isViewMode}
           name="reported_at"
           label="Date & Time of Incident"
         />
@@ -125,6 +161,7 @@ const GeneralSection = memo(
             label: e,
             value: e,
           }))}
+          isViewMode={isViewMode}
           placeholder="Select location"
           name="location_description"
           label="Location of Incident"
@@ -139,7 +176,9 @@ const GeneralSection = memo(
               return (
                 <button
                   type="button"
-                  onClick={() => setFieldValue('severity_level', e?.value)}
+                  onClick={() =>
+                    !isViewMode && setFieldValue('severity_level', e?.value)
+                  }
                   key={key}
                   className={`${isSelected ? 'border-brand-blue bg-brand-blue/5' : 'border-layout-border'} cursor-pointer rounded-md border p-2`}
                 >
@@ -156,6 +195,7 @@ const GeneralSection = memo(
         </div>
         <MyInput
           inputType="select"
+          isViewMode={isViewMode}
           options={[
             {
               label: 'Fall',
@@ -189,6 +229,7 @@ const GeneralSection = memo(
         />
         {incident_type && (
           <MyInput
+            isViewMode={isViewMode}
             inputType="select"
             options={IncidentTypeClassification?.[incident_type]?.map((e) => ({
               label: e,
@@ -201,6 +242,7 @@ const GeneralSection = memo(
           />
         )}
         <MyInput
+          isViewMode={isViewMode}
           placeholder="Enter supervisor name"
           name="supervisor_name"
           label="Name of on-duty supervisor at time of incident?"
@@ -217,6 +259,7 @@ const GeneralSection = memo(
               value: false,
             },
           ]}
+          isViewMode={isViewMode}
           name="witness"
           label="Was incident witnessed?"
         />
@@ -227,6 +270,7 @@ const GeneralSection = memo(
             placeholder="Enter witness name"
             name="witness_name"
             label="Witness name"
+            isViewMode={isViewMode}
           />
         )}
         <MyInput
@@ -241,6 +285,7 @@ const GeneralSection = memo(
               value: false,
             },
           ]}
+          isViewMode={isViewMode}
           name="medical_attention_administered"
           label="Was medical attention administered?"
         />
@@ -253,11 +298,13 @@ const GeneralSection = memo(
                 label: e,
                 value: e,
               }))}
+              isViewMode={isViewMode}
               placeholder="Select medical attention"
               name="medical_attention_types_provided"
               label="What kind of medical attention was administered?"
             />
             <MyInput
+              isViewMode={isViewMode}
               inputType="text-area"
               name="medical_attention_description"
               label="Please detail medical attention"
@@ -271,6 +318,7 @@ const GeneralSection = memo(
           </span>
           <div className="flex flex-col gap-2">
             <MyInput
+              isViewMode={isViewMode}
               inputType="radio"
               radioOptions={[
                 {
@@ -288,6 +336,7 @@ const GeneralSection = memo(
             {sirs_applicable && (
               <>
                 <MyInput
+                  isViewMode={isViewMode}
                   isRequired
                   inputType="select"
                   options={SIRSCategory?.map((e) => ({
@@ -300,6 +349,7 @@ const GeneralSection = memo(
                 />
                 <div className="flex flex-col gap-2">
                   <MyInput
+                    isViewMode={isViewMode}
                     inputType="radio"
                     radioOptions={[
                       {
@@ -335,25 +385,30 @@ const GeneralSection = memo(
 const IncidentSummerySection = memo(
   ({
     had_pre_incident_condition_change,
+    isViewMode,
   }: {
     had_pre_incident_condition_change: boolean;
+    isViewMode: boolean;
   }) => {
     return (
       <MyFormWrapper title="Incident Summary">
         <div className="flex flex-col gap-4">
           <MyInput
             inputType="text-area"
+            isViewMode={isViewMode}
             name="description"
             label="Describe what happened. Please be detailed but state only facts."
           />
           <MyInput
             inputType="text-area"
+            isViewMode={isViewMode}
             name="immediate_action"
             label="What immediate actions were taken following the incident?"
           />
           <MyInput
             options={IncidentEnvironmentOptions}
             inputType="select"
+            isViewMode={isViewMode}
             placeholder="Select environment conditions"
             name="environmental_conditions"
             label="What were the environment conditions at the time of the incident?"
@@ -370,6 +425,7 @@ const IncidentSummerySection = memo(
               },
             ]}
             inputType="radio"
+            isViewMode={isViewMode}
             name="had_pre_incident_condition_change"
             label="Was there any changes in resident's clinical or medical condition prior to the incident?"
           />
@@ -377,6 +433,7 @@ const IncidentSummerySection = memo(
             <MyInput
               isRequired
               inputType="select"
+              isViewMode={isViewMode}
               options={PreIncidentConditionChangeOptions.map((e) => ({
                 label: e,
                 value: e,
@@ -397,14 +454,17 @@ const CorrectiveActionSection = memo(
   ({
     corrective_actions_required,
     manager_informed,
+    isViewMode,
   }: {
     corrective_actions_required: boolean;
     manager_informed: boolean;
+    isViewMode: boolean;
   }) => {
     return (
       <MyFormWrapper title="Corrective Actions">
         <div className="flex flex-col gap-4">
           <MyInput
+            isViewMode={isViewMode}
             radioOptions={[
               {
                 label: 'Yes',
@@ -422,6 +482,7 @@ const CorrectiveActionSection = memo(
           {corrective_actions_required && (
             <>
               <MyInput
+                isViewMode={isViewMode}
                 radioOptions={[
                   {
                     label: 'Yes',
@@ -437,11 +498,13 @@ const CorrectiveActionSection = memo(
                 label="Have all required corrective actions been added to care plan as Actions to this inspection?"
               />
               <MyInput
+                isViewMode={isViewMode}
                 inputType="text-area"
                 name="corrective_actions_description"
                 label="What corrective actions have been added or impletemented to the resident's care plan?"
               />
               <MyInput
+                isViewMode={isViewMode}
                 radioOptions={[
                   {
                     label: 'Yes',
@@ -459,11 +522,13 @@ const CorrectiveActionSection = memo(
               {manager_informed && (
                 <>
                   <MyInput
+                    isViewMode={isViewMode}
                     inputType="date"
                     name="manager_informed_at"
                     label="Manager informed at"
                   />
                   <MyInput
+                    isViewMode={isViewMode}
                     inputType="text"
                     name="manager_name"
                     label="Manager name"
@@ -484,15 +549,17 @@ const ContributingFactors = memo(
   ({
     root_cause_identified,
     root_cause_eliminated,
+    isViewMode,
   }: {
     root_cause_identified: boolean;
-
+    isViewMode: boolean;
     root_cause_eliminated: boolean;
   }) => {
     return (
       <MyFormWrapper title="Root Cause Analysis / Contributing Factors">
         <div className="flex flex-col gap-4">
           <MyInput
+            isViewMode={isViewMode}
             inputType="select"
             options={ContributingFactorsOptions.map((e) => ({
               label: e,
@@ -503,6 +570,7 @@ const ContributingFactors = memo(
             label="What were the contributing factors to this incident occuring? (select all that apply?)"
           />
           <MyInput
+            isViewMode={isViewMode}
             radioOptions={[
               {
                 label: 'Yes',
@@ -519,12 +587,14 @@ const ContributingFactors = memo(
           />
           {root_cause_identified && (
             <MyInput
+              isViewMode={isViewMode}
               inputType="text-area"
               name="root_cause_description"
               label="What is the root cause of this incident? Please consider and include all contributing factors"
             />
           )}
           <MyInput
+            isViewMode={isViewMode}
             radioOptions={[
               {
                 label: 'Yes',
@@ -541,6 +611,7 @@ const ContributingFactors = memo(
           />
           {root_cause_eliminated && (
             <MyInput
+              isViewMode={isViewMode}
               inputType="text-area"
               name="root_cause_elimination_method"
               label="How was the root cause rectified or eliminated?"
@@ -554,11 +625,18 @@ const ContributingFactors = memo(
 
 //  Signoff section
 const SignOffSection = memo(
-  ({ follow_up_required }: { follow_up_required: boolean }) => {
+  ({
+    follow_up_required,
+    isViewMode,
+  }: {
+    follow_up_required: boolean;
+    isViewMode: boolean;
+  }) => {
     return (
       <MyFormWrapper title="Sign Off">
         <div className="flex flex-col gap-4">
           <MyInput
+            isViewMode={isViewMode}
             radioOptions={[
               {
                 label: 'Yes',
@@ -576,6 +654,7 @@ const SignOffSection = memo(
           {follow_up_required && (
             <>
               <MyInput
+                isViewMode={isViewMode}
                 placeholder="Enter person/people to follow up "
                 inputType="text"
                 name="follow_up_responsible_person"
@@ -585,6 +664,7 @@ const SignOffSection = memo(
           )}
 
           <MyInput
+            isViewMode={isViewMode}
             inputType="text"
             placeholder="Enter name of investigator"
             name="investigator_name"

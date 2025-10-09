@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { incidents } from '@/utils/mock/incidentData';
 import {
   DateFormatter,
   EntityCard,
@@ -19,20 +18,51 @@ import {
   Colors,
   IncidentStatus,
   type Incident,
+  AsyncState,
 } from '@/interfaces';
-import { IncidentTypeLabels } from '@/utils';
+import { getResidentNameWithTitle, IncidentTypeLabels } from '@/utils';
+import { useIncidentApi } from '@/apiHooks';
+import { useAppDispatch } from '@/hooks';
+import { IncidentActions } from '@/store';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
+  const { getListHander, editHandler, list, listState } = useIncidentApi();
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    getListHander();
+  }, []);
+  const onUpdateFieldHandler = async (
+    index: number,
+    payload: Partial<Incident>
+  ) => {
+    const details = list[index];
+    await editHandler(
+      {
+        id: details?.id,
+        ...payload,
+      },
+      {
+        onSuccess: async (res) => {
+          const tempState = [...list];
+          tempState[index] = {
+            ...tempState[index],
+            ...res?.data,
+          };
+          dispatch(IncidentActions.setList(tempState));
+        },
+      }
+    );
+  };
   const TableColum: ITableColumns<Incident>[] = [
     {
       title: 'Resident',
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.resident?.room}
-            fullName={record?.resident?.full_name}
+            description={`Room: ${record?.resident?.room}`}
+            fullName={getResidentNameWithTitle(record?.resident)}
             profile={record?.resident?.photo}
           />
         );
@@ -42,7 +72,7 @@ export default function IncidentPage() {
     {
       title: 'DATE',
       render: (value, record) => {
-        return <DateFormatter date={record?.created_at} showTime />;
+        return <DateFormatter date={record?.reported_at} showTime />;
       },
     },
 
@@ -94,10 +124,15 @@ export default function IncidentPage() {
 
     {
       title: 'STATUS',
-      render: (value, record) => {
+      render: (value, record, index) => {
         return (
           <MyTag
             value={record?.status}
+            onChange={(value) => {
+              onUpdateFieldHandler(index, {
+                status: value,
+              });
+            }}
             options={[
               {
                 label: 'Completed',
@@ -116,7 +151,7 @@ export default function IncidentPage() {
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
@@ -124,12 +159,17 @@ export default function IncidentPage() {
               isRounded
               variant="outlined"
               size="middle"
+              onClick={() => {
+                navigate(PageLinks.INCIDENT.VIEW(record?.id));
+              }}
             />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.INCIDENT.EDIT(record?.id));
+                  },
                 },
                 {
                   label: 'Archive',
@@ -167,7 +207,8 @@ export default function IncidentPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={incidents}
+          isLoading={listState === AsyncState.LOADING}
+          data={list}
           columns={TableColum}
         />
         <Outlet />

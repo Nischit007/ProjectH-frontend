@@ -8,8 +8,10 @@ import useFormApi from './useFormApi';
 import useOptionApi from './useOptionApi';
 import useChartApi from './useChartApi';
 import useTaskApi from './useTaskApi';
+import useIncidentApi from './useIncidentApi';
 
 export {
+  useIncidentApi,
   useTaskApi,
   useChartApi,
   useOptionApi,
