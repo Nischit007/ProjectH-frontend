@@ -3,7 +3,7 @@ export interface BehaviourSupportPlanForm {
   behaviour_info: {
     description: string;
     occurance: {
-      date: string;
+      date: Date;
       duration: string;
       adverse_consequences: string[];
       related_incidents: string[];
@@ -19,7 +19,7 @@ export interface BehaviourSupportPlanForm {
   };
   restrictive_practice_info: {
     how_used: string;
-    start_date: string;
+    start_date: Date;
     start_date_description: string[];
     duration: string;
     duration_per_occasion: string;

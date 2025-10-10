@@ -13,7 +13,7 @@ export default function CareplanTab() {
     useState<TabOption>('extented_care_plan');
 
   return (
-    <div className="flex h-full w-full flex-col bg-white p-4">
+    <div className="flex h-full w-full flex-col overflow-scroll bg-white p-4">
       <div className="flex-shrink-0">
         <Segmented
           value={selectedTab}
@@ -26,9 +26,9 @@ export default function CareplanTab() {
         />
       </div>
 
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1">
         {selectedTab === 'extented_care_plan' ? (
-          <ExtendedCarePlan />
+          <ExtendedCarePlan resident={details} />
         ) : (
           <EvaluteTab resident={details} />
         )}

@@ -11,14 +11,13 @@ export default function useCarePlanApi() {
   const { postApi, getApi, putApi } = ApiClient();
   const dispatch = useAppDispatch();
   const {
-    carePlanEvaluation: { list, listState, details, detailsState },
+    carePlan: { details, state },
   } = useAppSelector((state) => state?.resident);
 
   const { setAppLoading } = useAuthorization();
 
   const editCommentHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
-      setAppLoading(true);
       const isEdit = payload?.id;
       let res: any;
       if (isEdit) {
@@ -44,7 +43,12 @@ export default function useCarePlanApi() {
     try {
       dispatch(ResidentActions.setCarePlanState(AsyncState.LOADING));
       const res = await getApi(ApiEndPoints.carePlan.get_list(resident, form));
-      dispatch(ResidentActions.setCarePlanEvaluationList(res?.data));
+      dispatch(
+        ResidentActions.setCarePlanDetails({
+          details: res?.data,
+          type: form,
+        })
+      );
       dispatch(ResidentActions.setCarePlanState(AsyncState.IDLE));
     } catch (err) {
       const handledError = handleUnknownError(err);
@@ -54,10 +58,8 @@ export default function useCarePlanApi() {
   };
 
   return {
-    list,
     details,
-    listState,
-    detailsState,
+    state,
     getListHander,
     editCommentHandler,
   };

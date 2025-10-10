@@ -40,7 +40,9 @@ export default function MobilityTransferAssessment({
       <AssessmentManagementSection isViewMode={isViewMode} />
       <PlannedInterventionSection
         isViewMode={isViewMode}
-        referral_required={values?.referral_required}
+        referral_required={
+          !!values?.interventions_and_goals?.referrals_required
+        }
       />
       <GoalChoiceSection isViewMode={isViewMode} />
     </div>

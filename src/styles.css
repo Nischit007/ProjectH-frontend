@@ -39,6 +39,10 @@ body {
   @apply bg-layout-background text-text-primary font-sans;
 }
 
+ul,
+ol {
+  @apply list-inside list-disc;
+}
 /* MARK:Table style 
 
 /* Apply spacing between rows (vertical gap) */
@@ -98,7 +102,6 @@ body {
   height: 70px !important;
   border-bottom: 1px solid #e5e7eb !important;
 }
-
 
 .ant-modal-title {
   width: 100%;

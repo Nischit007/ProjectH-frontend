@@ -10,8 +10,6 @@ export interface MobilityTransferAssessmentForm {
   history_of_falls: string;
   number_of_falls_3_months: string;
   medications: string;
-  referral_required: boolean;
-  referral_professionals: string;
   assessment_management: {
     right_upper_limb: string;
     left_upper_limb: string;
@@ -58,7 +56,8 @@ export interface MobilityTransferAssessmentForm {
   };
   interventions_and_goals: {
     planned_interventions: string[];
-    referrals_required: string;
+    referrals_required: boolean;
+    referral_professionals: string;
     resident_preferences: string;
     associated_risks: string;
     risk_mitigation_strategies: string;

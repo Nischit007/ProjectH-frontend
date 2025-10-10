@@ -1,3 +1,4 @@
+import type { Form } from './form';
 import type { Floor } from './home.interface';
 import type { IUser } from './user.interface';
 
@@ -56,7 +57,7 @@ export interface IResident {
 }
 
 export interface CarePlan<T> {
-  forms: T;
+  forms: Form<T>;
   comments: {
     id: string;
     comment: string;
