@@ -4,6 +4,6 @@ const ChartTab = lazy(() => import('./ChartTab'));
 const NoteTab = lazy(() => import('./NoteTab'));
 const FormTab = lazy(() => import('./formTab'));
 const OverviewTab = lazy(() => import('./overviewTab'));
-const CareplanTab = lazy(() => import('./CareplanTab'));
+const CareplanTab = lazy(() => import('./carePlanTab/index'));
 
 export { ChartTab, NoteTab, FormTab, OverviewTab, CareplanTab };

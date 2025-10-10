@@ -10,9 +10,9 @@ import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 export default function useResidentApi() {
   const { postApi, getApi, putApi } = ApiClient();
   const dispatch = useAppDispatch();
-  const { list, listState, details, detailsState } = useAppSelector(
-    (state) => state?.resident
-  );
+  const {
+    resident: { list, listState, details, detailsState },
+  } = useAppSelector((state) => state?.resident);
 
   const { setAppLoading } = useAuthorization();
 
@@ -66,27 +66,27 @@ export default function useResidentApi() {
 
   const getListHander = async () => {
     try {
-      dispatch(ResidentActions.setListState(AsyncState.LOADING));
+      dispatch(ResidentActions.setResidentListState(AsyncState.LOADING));
       const res = await getApi(ApiEndPoints.resident.get_list);
-      dispatch(ResidentActions.setList(res?.data));
-      dispatch(ResidentActions.setListState(AsyncState.IDLE));
+      dispatch(ResidentActions.setResidentList(res?.data));
+      dispatch(ResidentActions.setResidentListState(AsyncState.IDLE));
     } catch (err) {
       const handledError = handleUnknownError(err);
       toast.error(handledError?.message);
-      dispatch(ResidentActions.setListState(AsyncState.ERROR));
+      dispatch(ResidentActions.setResidentListState(AsyncState.ERROR));
     }
   };
 
   const getDetailsHander = async (id: string) => {
     try {
-      dispatch(ResidentActions.setDetailsState(AsyncState.LOADING));
+      dispatch(ResidentActions.setResidentDetailsState(AsyncState.LOADING));
       const res = await getApi(ApiEndPoints.resident.get_details(id));
-      dispatch(ResidentActions.setDetails(res?.data));
-      dispatch(ResidentActions.setDetailsState(AsyncState.IDLE));
+      dispatch(ResidentActions.setResidentDetails(res?.data));
+      dispatch(ResidentActions.setResidentDetailsState(AsyncState.IDLE));
     } catch (err) {
       const handledError = handleUnknownError(err);
       toast.error(handledError?.message);
-      dispatch(ResidentActions.setDetailsState(AsyncState.ERROR));
+      dispatch(ResidentActions.setResidentDetailsState(AsyncState.ERROR));
     }
   };
 

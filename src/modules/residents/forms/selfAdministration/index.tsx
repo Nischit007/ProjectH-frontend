@@ -125,6 +125,18 @@ const SelfMedicationSection = memo(
                     {({ insert, remove, push }) => {
                       const TableCoumns: ITableColumns<any>[] = [
                         {
+                          title: 'Name',
+                          render: (value, record, key) => {
+                            return (
+                              <MyInput
+                                isViewMode={isViewMode}
+                                placeholder="Eg: Nims"
+                                name={`data.medications.${key}.name`}
+                              />
+                            );
+                          },
+                        },
+                        {
                           title: 'Dose',
                           render: (value, record, key) => {
                             return (
@@ -198,7 +210,7 @@ const SelfMedicationSection = memo(
                               onClick={() =>
                                 push(SelfAdministrationFormik.medicationValue())
                               }
-                              name="data.Medications"
+                              name="Add Medications"
                               iconType={AppIcon.ADD}
                               variant="outlined"
                             />

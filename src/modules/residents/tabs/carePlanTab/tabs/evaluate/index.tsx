@@ -1,21 +1,30 @@
+import { useEffect, useState } from 'react';
 import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
-  MyButton,
   MyTable,
   ExpandableText,
 } from '@/components';
 import {
-  AppIcon,
   type ITableColumns,
-  type ICareplanEvalute,
+  type ICareplanEvalutation,
+  type IResident,
+  AsyncState,
 } from '@/interfaces';
-import { careplanEvaluations } from '@/utils/mock/careplanEvaluteData';
+import { useCarePlanEvaluatationApi } from '@/apiHooks';
+
 import EditEvaluate from './EditEvaluate';
 
-export default function CareplanEvaluationPage() {
-  const TableColum: ITableColumns<ICareplanEvalute>[] = [
+export default function CareplanEvaluationPage({
+  resident,
+}: {
+  resident: IResident;
+}) {
+  const [isEdit, setEdit] = useState('');
+
+  const { list, listState, getListHander } = useCarePlanEvaluatationApi();
+  const TableColum: ITableColumns<ICareplanEvalutation>[] = [
     {
       title: 'Evaluation Date',
       render: (value, record) => {
@@ -39,14 +48,14 @@ export default function CareplanEvaluationPage() {
 
     {
       title: 'Staff',
-      render: () => {
+      render: (value, record) => {
         return (
           <EntityCard
             config={{
               hideProfile: true,
             }}
-            description={''}
-            fullName={''}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
@@ -54,20 +63,16 @@ export default function CareplanEvaluationPage() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    setEdit(record?.id);
+                  },
                 },
                 {
                   label: 'Archive',
@@ -80,14 +85,26 @@ export default function CareplanEvaluationPage() {
       },
     },
   ];
+  useEffect(() => {
+    getListHander(resident?.id);
+  }, [resident]);
   return (
-    <div className="">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-end">
-          <EditEvaluate />
-        </div>
-        <MyTable data={careplanEvaluations} columns={TableColum} />
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-end">
+        <EditEvaluate resident={resident} />
       </div>
+      <MyTable
+        data={list}
+        isLoading={listState === AsyncState.LOADING}
+        columns={TableColum}
+      />
+      {isEdit && (
+        <EditEvaluate
+          onClose={() => setEdit('')}
+          edit_id={isEdit}
+          resident={resident}
+        />
+      )}
     </div>
   );
 }

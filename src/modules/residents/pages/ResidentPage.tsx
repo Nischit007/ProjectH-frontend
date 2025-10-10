@@ -41,7 +41,7 @@ export default function ResidentPage() {
         const tempList = [...list];
         const index = tempList?.findIndex((e) => e?.id == id);
         tempList[index] = res?.data;
-        dispatch(ResidentActions.setList(tempList));
+        dispatch(ResidentActions.setResidentList(tempList));
       },
     });
   };

@@ -15,8 +15,6 @@ export const MobilityTransferFormik = {
         medications: values?.data?.medications,
         present_pain: values?.data?.present_pain || false,
         pain_description: values?.data?.pain_description,
-        referral_required: values?.data?.referral_required || false,
-        referral_professionals: values?.data?.referral_professionals,
 
         assessment_management: {
           right_upper_limb:
@@ -79,6 +77,8 @@ export const MobilityTransferFormik = {
             values?.data?.interventions_and_goals?.referrals_required,
           resident_preferences:
             values?.data?.interventions_and_goals?.resident_preferences,
+          referral_professionals:
+            values?.data?.interventions_and_goals?.referral_professionals,
           associated_risks:
             values?.data?.interventions_and_goals?.associated_risks,
           risk_mitigation_strategies:

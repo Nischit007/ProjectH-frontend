@@ -1,26 +1,95 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { AsyncState, type AsyncResource, type IResident } from '@/interfaces';
+import {
+  AsyncState,
+  FormType,
+  type CarePlan,
+  type ICareplanEvalutation,
+  type IResident,
+} from '@/interfaces';
+import type { ResidentStateInterface } from './interface';
 
-const initialState = {} as AsyncResource<IResident>;
+const initialState = {
+  carePlan: {
+    details: {} as Record<FormType, CarePlan<any>>,
+    state: AsyncState.IDLE,
+  },
+  carePlanEvaluation: {
+    details: {} as ICareplanEvalutation,
+    detailsState: AsyncState.IDLE,
+    list: [],
+    listState: AsyncState.IDLE,
+  },
+  resident: {
+    details: {} as IResident,
+    detailsState: AsyncState.IDLE,
+    list: [],
+    listState: AsyncState.IDLE,
+  },
+} as ResidentStateInterface;
 
 const residentSlice = createSlice({
   name: 'resident',
   initialState: initialState,
   reducers: {
-    setListState: (state, action: PayloadAction<AsyncState>) => {
-      state.listState = action.payload;
+    // Resident
+    setResidentListState: (state, action: PayloadAction<AsyncState>) => {
+      state.resident.listState = action.payload;
       return state;
     },
-    setList: (state, action: PayloadAction<IResident[]>) => {
-      state.list = action.payload;
+    setResidentList: (state, action: PayloadAction<IResident[]>) => {
+      state.resident.list = action.payload;
       return state;
     },
-    setDetailsState: (state, action: PayloadAction<AsyncState>) => {
-      state.detailsState = action.payload;
+    setResidentDetailsState: (state, action: PayloadAction<AsyncState>) => {
+      state.resident.detailsState = action.payload;
       return state;
     },
-    setDetails: (state, action: PayloadAction<IResident>) => {
-      state.details = action.payload;
+    setResidentDetails: (state, action: PayloadAction<IResident>) => {
+      state.resident.details = action.payload;
+      return state;
+    },
+    // careplan evaluation
+    setCarePlanEvaluationListState: (
+      state,
+      action: PayloadAction<AsyncState>
+    ) => {
+      state.carePlanEvaluation.listState = action.payload;
+      return state;
+    },
+    setCarePlanEvaluationList: (
+      state,
+      action: PayloadAction<ICareplanEvalutation[]>
+    ) => {
+      state.carePlanEvaluation.list = action.payload;
+      return state;
+    },
+    setCarePlanEvaluationDetailsState: (
+      state,
+      action: PayloadAction<AsyncState>
+    ) => {
+      state.carePlanEvaluation.detailsState = action.payload;
+      return state;
+    },
+    setCarePlanEvaluationDetails: (
+      state,
+      action: PayloadAction<ICareplanEvalutation>
+    ) => {
+      state.carePlanEvaluation.details = action.payload;
+      return state;
+    },
+    // careplan
+    setCarePlanState: (state, action: PayloadAction<AsyncState>) => {
+      state.carePlan.state = action.payload;
+      return state;
+    },
+    setCarePlanDetails: (
+      state,
+      action: PayloadAction<{
+        type: FormType;
+        details: any;
+      }>
+    ) => {
+      state.carePlan.details[action.payload.type] = action.payload.details;
       return state;
     },
   },

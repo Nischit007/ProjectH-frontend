@@ -56,6 +56,19 @@ export const ApiEndPoints = {
     post_create: `/v1/api/residents`,
     put_details: (id: string) => `/v1/api/residents/${id}`,
   },
+  carePlanEvaluation: {
+    get_list: (resident: string) =>
+      `/v1/api/careplan-evaluation/residents/${resident}`,
+    get_details: (id: string) => `/v1/api/careplan-evaluation/${id}`,
+    post_create: `/v1/api/careplan-evaluation`,
+    put_details: (id: string) => `/v1/api/careplan-evaluation/${id}`,
+  },
+  carePlan: {
+    get_list: (resident: string, form: FormType) =>
+      `/v1/api/care-plan/formType/${form}/residents/${resident}`,
+    post_comment: (form: string) => `/v1/api/care-plan/forms/${form}`,
+    put_comment: (id: string) => `/v1/api/careplan-plan/${id}`,
+  },
   floor: {
     get_list: `/v1/api/floors`,
   },

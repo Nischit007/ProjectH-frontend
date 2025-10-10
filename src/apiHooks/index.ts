@@ -10,6 +10,8 @@ import useChartApi from './useChartApi';
 import useTaskApi from './useTaskApi';
 import useIncidentApi from './useIncidentApi';
 import useDocumentApi from './useDocumentApi';
+import useCarePlanApi from './useCarePlanApi';
+import useCarePlanEvaluatationApi from './useCarePlanEvaluatationApi';
 
 export {
   useDocumentApi,
@@ -24,4 +26,6 @@ export {
   useUserApi,
   useResidentApi,
   useNoteApi,
+  useCarePlanApi,
+  useCarePlanEvaluatationApi,
 };
