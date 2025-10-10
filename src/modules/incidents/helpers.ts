@@ -10,7 +10,8 @@ import { IncidentSeverityLevelLabel } from '@/utils';
 
 export const IncidentFormik = {
   initialValues: (values?: Partial<Incident>) => ({
-    reported_at: values?.reported_at,
+    ...(values?.id ? { id: values?.id } : {}),
+    date: values?.date || new Date(),
 
     // Related entities
     resident_id: values?.resident?.id,

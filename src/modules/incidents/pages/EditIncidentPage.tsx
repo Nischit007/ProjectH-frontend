@@ -32,13 +32,19 @@ export default function EditIncidentPage({
   isViewMode?: boolean;
 }) {
   const navigate = useNavigate();
-  const { editHandler, getDetailsHander, details, detailsState } =
-    useIncidentApi();
+  const {
+    editHandler,
+    getDetailsHander,
+    getListHander,
+    details,
+    detailsState,
+  } = useIncidentApi();
   const { id } = useParams<Params>();
   const onSubmit = async (values: any) => {
     await editHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.INCIDENT.LIST);
+        getListHander();
       },
       onError: async () => {},
     });
@@ -52,7 +58,10 @@ export default function EditIncidentPage({
     navigate(PageLinks.INCIDENT.LIST);
   };
   return (
-    <MyModal onCancel={onClose} title={`${id ? 'Edit' : 'New'}  Incident`}>
+    <MyModal
+      onCancel={onClose}
+      title={`${isViewMode ? 'View' : id ? 'Edit' : 'New'}  Incident`}
+    >
       <Formik
         enableReinitialize
         onSubmit={onSubmit}
@@ -151,7 +160,7 @@ const GeneralSection = memo(
           inputType="date"
           showTime
           isViewMode={isViewMode}
-          name="reported_at"
+          name="date"
           label="Date & Time of Incident"
         />
         <MyInput

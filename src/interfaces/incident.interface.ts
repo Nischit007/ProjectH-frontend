@@ -2,7 +2,7 @@ import type { IResident } from './resident.interface';
 import type { IUser } from './user.interface';
 
 export enum IncidentStatus {
-  COMPLETED = 'COMPLETED',
+  COMPLETE = 'COMPLETE',
   INPROGRESS = 'INPROGRESS',
 }
 
@@ -29,11 +29,10 @@ export interface Incident {
   // Basic identifiers
   id: string;
   incident_id: string;
-  reported_at: Date;
+  date: Date;
 
   // Related entities
   resident: IResident;
-  reported_by: Partial<IUser>;
   supervisor_name: string;
 
   // witness
@@ -93,4 +92,11 @@ export interface Incident {
   // Status & metadata
   status: IncidentStatus;
   created_at: Date;
+
+  last_completed_at: Date;
+  last_completed_by: IUser;
+  last_reported_at: Date;
+  last_reported_by: IUser;
+  reported_at: Date;
+  reported_by: IUser;
 }

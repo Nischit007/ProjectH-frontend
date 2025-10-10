@@ -20,7 +20,11 @@ import {
   type Incident,
   AsyncState,
 } from '@/interfaces';
-import { getResidentNameWithTitle, IncidentTypeLabels } from '@/utils';
+import {
+  dateFormatter,
+  getResidentNameWithTitle,
+  IncidentTypeLabels,
+} from '@/utils';
 import { useIncidentApi } from '@/apiHooks';
 import { useAppDispatch } from '@/hooks';
 import { IncidentActions } from '@/store';
@@ -72,7 +76,7 @@ export default function IncidentPage() {
     {
       title: 'DATE',
       render: (value, record) => {
-        return <DateFormatter date={record?.reported_at} showTime />;
+        return <DateFormatter date={record?.date} showTime />;
       },
     },
 
@@ -107,20 +111,37 @@ export default function IncidentPage() {
       },
     },
 
-    // {
-    //   title: 'REPORTED BY',
-    //   render: (value, record) => {
-    //     return (
-    //       <EntityCard
-    //         config={{
-    //           hideProfile: true,
-    //         }}
-    //         description={dateFormatter(record?.reported_date)}
-    //         fullName={`${record?.user.full_name}-${record?.user.designation}`}
-    //       />
-    //     );
-    //   },
-    // },
+    {
+      title: 'REPORTED',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.reported_at)}
+            fullName={`${record?.reported_by?.full_name}`}
+          />
+        );
+      },
+    },
+    {
+      title: 'Last Completed',
+      render: (value, record) => {
+        if (!record?.last_completed_at) {
+          return <>N/A</>;
+        }
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.last_completed_at)}
+            fullName={`${record?.last_completed_by?.full_name || 'N/A'}`}
+          />
+        );
+      },
+    },
 
     {
       title: 'STATUS',
@@ -136,7 +157,7 @@ export default function IncidentPage() {
             options={[
               {
                 label: 'Completed',
-                value: IncidentStatus.COMPLETED,
+                value: IncidentStatus.COMPLETE,
                 color: Colors.GREEN,
               },
               {
