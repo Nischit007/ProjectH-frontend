@@ -10,10 +10,11 @@ import { IncidentSeverityLevelLabel } from '@/utils';
 
 export const IncidentFormik = {
   initialValues: (values?: Partial<Incident>) => ({
-    reported_at: values?.reported_at,
+    ...(values?.id ? { id: values?.id } : {}),
+    date: values?.date || new Date(),
 
     // Related entities
-    resident: values?.resident?.id,
+    resident_id: values?.resident?.id,
     reported_by: values?.reported_by?.id,
     supervisor_name: values?.supervisor_name,
     // Witness related
@@ -39,8 +40,7 @@ export const IncidentFormik = {
     sirs_category: values?.sirs_category,
     sirs_priority_level: values?.sirs_priority_level || SIRSPriority.PRIORITY_1,
     sirs_reported_to_commission: values?.sirs_reported_to_commission ?? false,
-    sirs_reported_to_commission_at:
-      values?.sirs_reported_to_commission_at || null,
+    sirs_reported_to_commission_at: values?.sirs_reported_to_commission_at,
 
     // Medical attention
     medical_attention_administered:

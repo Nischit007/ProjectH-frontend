@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { documents } from '@/utils/mock/documentData';
 import {
   PageLayout,
   DateFormatter,
@@ -11,19 +10,33 @@ import {
   MyButton,
   MyTable,
 } from '@/components';
-import { AppIcon, type ITableColumns, type IDocument } from '@/interfaces';
-import { DocumentCategoryLabels } from '@/utils';
+import {
+  AppIcon,
+  type ITableColumns,
+  type IDocument,
+  AsyncState,
+} from '@/interfaces';
+import { DocumentCategoryLabels, getResidentNameWithTitle } from '@/utils';
+import { useDocumentApi } from '@/apiHooks';
+
 import { DocumentCard } from '../components';
 
 export default function DocumentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
+  const { getListHander, list, listState } = useDocumentApi();
+  useEffect(() => {
+    getListHander();
+  }, []);
   const TableColum: ITableColumns<IDocument>[] = [
     {
-      title: 'TITLE',
+      title: 'Title',
       render: (value, record) => {
         return (
-          <DocumentCard fileName={record?.file_name} title={record?.title} />
+          <DocumentCard
+            fileName={record?.file_name}
+            title={record?.file_name}
+          />
         );
       },
     },
@@ -33,8 +46,8 @@ export default function DocumentPage() {
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.resident?.room}
-            fullName={record?.resident?.full_name}
+            description={`Room: ${record?.resident?.room}`}
+            fullName={getResidentNameWithTitle(record?.resident)}
             profile={record?.resident?.photo}
           />
         );
@@ -44,7 +57,7 @@ export default function DocumentPage() {
     {
       title: 'CATEGORY',
       render: (value, record) => {
-        return <div> {DocumentCategoryLabels[record?.category]}</div>;
+        return <div> {DocumentCategoryLabels[record?.category] || 'N/A'}</div>;
       },
     },
 
@@ -72,20 +85,16 @@ export default function DocumentPage() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
-              iconType={AppIcon.EYE}
-              isRounded
-              variant="outlined"
-              size="middle"
-            />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.DOCUMENT.EDIT(record?.id));
+                  },
                 },
                 {
                   label: 'Archive',
@@ -115,7 +124,7 @@ export default function DocumentPage() {
         </div>
       }
     >
-      <div className="h-full rounded-lg bg-white p-4">
+      <div className="h-full overflow-scroll rounded-lg bg-white p-4">
         <MyTable
           rowSelection={{
             onChange: (keys) => {
@@ -123,7 +132,8 @@ export default function DocumentPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={documents}
+          isLoading={listState === AsyncState.LOADING}
+          data={list}
           columns={TableColum}
         />
         <Outlet />

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { incidents } from '@/utils/mock/incidentData';
 import {
   DateFormatter,
   EntityCard,
@@ -19,20 +18,55 @@ import {
   Colors,
   IncidentStatus,
   type Incident,
+  AsyncState,
 } from '@/interfaces';
-import { IncidentTypeLabels } from '@/utils';
+import {
+  dateFormatter,
+  getResidentNameWithTitle,
+  IncidentTypeLabels,
+} from '@/utils';
+import { useIncidentApi } from '@/apiHooks';
+import { useAppDispatch } from '@/hooks';
+import { IncidentActions } from '@/store';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
   const navigate = useNavigate();
+  const { getListHander, editHandler, list, listState } = useIncidentApi();
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    getListHander();
+  }, []);
+  const onUpdateFieldHandler = async (
+    index: number,
+    payload: Partial<Incident>
+  ) => {
+    const details = list[index];
+    await editHandler(
+      {
+        id: details?.id,
+        ...payload,
+      },
+      {
+        onSuccess: async (res) => {
+          const tempState = [...list];
+          tempState[index] = {
+            ...tempState[index],
+            ...res?.data,
+          };
+          dispatch(IncidentActions.setList(tempState));
+        },
+      }
+    );
+  };
   const TableColum: ITableColumns<Incident>[] = [
     {
       title: 'Resident',
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.resident?.room}
-            fullName={record?.resident?.full_name}
+            description={`Room: ${record?.resident?.room}`}
+            fullName={getResidentNameWithTitle(record?.resident)}
             profile={record?.resident?.photo}
           />
         );
@@ -42,7 +76,7 @@ export default function IncidentPage() {
     {
       title: 'DATE',
       render: (value, record) => {
-        return <DateFormatter date={record?.created_at} showTime />;
+        return <DateFormatter date={record?.date} showTime />;
       },
     },
 
@@ -77,31 +111,53 @@ export default function IncidentPage() {
       },
     },
 
-    // {
-    //   title: 'REPORTED BY',
-    //   render: (value, record) => {
-    //     return (
-    //       <EntityCard
-    //         config={{
-    //           hideProfile: true,
-    //         }}
-    //         description={dateFormatter(record?.reported_date)}
-    //         fullName={`${record?.user.full_name}-${record?.user.designation}`}
-    //       />
-    //     );
-    //   },
-    // },
+    {
+      title: 'REPORTED',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.reported_at)}
+            fullName={`${record?.reported_by?.full_name}`}
+          />
+        );
+      },
+    },
+    {
+      title: 'Last Completed',
+      render: (value, record) => {
+        if (!record?.last_completed_at) {
+          return <>N/A</>;
+        }
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.last_completed_at)}
+            fullName={`${record?.last_completed_by?.full_name || 'N/A'}`}
+          />
+        );
+      },
+    },
 
     {
       title: 'STATUS',
-      render: (value, record) => {
+      render: (value, record, index) => {
         return (
           <MyTag
             value={record?.status}
+            onChange={(value) => {
+              onUpdateFieldHandler(index, {
+                status: value,
+              });
+            }}
             options={[
               {
                 label: 'Completed',
-                value: IncidentStatus.COMPLETED,
+                value: IncidentStatus.COMPLETE,
                 color: Colors.GREEN,
               },
               {
@@ -116,7 +172,7 @@ export default function IncidentPage() {
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
@@ -124,12 +180,17 @@ export default function IncidentPage() {
               isRounded
               variant="outlined"
               size="middle"
+              onClick={() => {
+                navigate(PageLinks.INCIDENT.VIEW(record?.id));
+              }}
             />
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.INCIDENT.EDIT(record?.id));
+                  },
                 },
                 {
                   label: 'Archive',
@@ -167,7 +228,8 @@ export default function IncidentPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
-          data={incidents}
+          isLoading={listState === AsyncState.LOADING}
+          data={list}
           columns={TableColum}
         />
         <Outlet />

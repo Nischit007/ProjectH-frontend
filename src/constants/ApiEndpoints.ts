@@ -73,4 +73,16 @@ export const ApiEndPoints = {
     post_create: `/v1/api/tasks`,
     put_details: (id: string) => `/v1/api/tasks/${id}`,
   },
+  document: {
+    get_list: `/v1/api/documents`,
+    get_details: (id: string) => `/v1/api/documents/${id}`,
+    post_create: `/v1/api/documents`,
+    put_details: (id: string) => `/v1/api/documents/${id}`,
+  },
+  incident: {
+    get_list: `/v1/api/incidents`,
+    get_details: (id: string) => `/v1/api/incidents/${id}`,
+    post_create: `/v1/api/incidents`,
+    put_details: (id: string) => `/v1/api/incidents/${id}`,
+  },
 };

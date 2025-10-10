@@ -2,38 +2,37 @@ import type { IResident } from './resident.interface';
 import type { IUser } from './user.interface';
 
 export enum IncidentStatus {
-  COMPLETED = 'completed',
-  INPROGRESS = 'inprogress',
+  COMPLETE = 'COMPLETE',
+  INPROGRESS = 'INPROGRESS',
 }
 
 export enum IncidentType {
-  FALL = 'fall',
-  SKIN_WOUND = 'skin_wound',
-  MEDICATION = 'medication',
-  BEHAVIOURAL_PSYCHOLOGICAL = 'behavioural_psychological',
-  ENVIRONMENTAL_FACILITY = 'environmental_facility',
-  FINANCIAL_ADMINISTRATIVE = 'financial_administrative',
+  FALL = 'FALL',
+  SKIN_WOUND = 'SKIN_WOUND',
+  MEDICATION = 'MEDICATION',
+  BEHAVIOURAL_PSYCHOLOGICAL = 'BEHAVIOURAL_PSYCHOLOGICAL',
+  ENVIRONMENTAL_FACILITY = 'ENVIRONMENTAL_FACILITY',
+  FINANCIAL_ADMINISTRATIVE = 'FINANCIAL_ADMINISTRATIVE',
 }
 export enum IncidentSeverityLevel {
-  NEAR_MISS = 'near_miss',
-  MILD = 'mild',
-  MODERATE = 'moderate',
-  SEVERE = 'severe',
+  NEAR_MISS = 'NEAR_MISS',
+  MILD = 'MILD',
+  MODERATE = 'MODERATE',
+  SEVERE = 'SEVERE',
 }
 
 export enum SIRSPriority {
-  PRIORITY_1 = 'priority_1',
-  PRIORITY_2 = 'priority_2',
+  PRIORITY_1 = 'PRIORITY_1',
+  PRIORITY_2 = 'PRIORITY_2',
 }
 export interface Incident {
   // Basic identifiers
   id: string;
   incident_id: string;
-  reported_at: Date;
+  date: Date;
 
   // Related entities
   resident: IResident;
-  reported_by: Partial<IUser>;
   supervisor_name: string;
 
   // witness
@@ -93,4 +92,11 @@ export interface Incident {
   // Status & metadata
   status: IncidentStatus;
   created_at: Date;
+
+  last_completed_at: Date;
+  last_completed_by: IUser;
+  last_reported_at: Date;
+  last_reported_by: IUser;
+  reported_at: Date;
+  reported_by: IUser;
 }

@@ -45,10 +45,13 @@ export const PageLinks = {
   },
   INCIDENT: {
     LIST: '/incidents',
+    EDIT: (id: string) => `/incidents/edit/${id}`,
+    VIEW: (id: string) => `/incidents/view/${id}`,
     CREATE: '/incidents/create',
   },
   DOCUMENT: {
     LIST: '/documents',
     CREATE: '/documents/create',
+    EDIT: (id: string) => `/documents/edit/${id}`,
   },
 };

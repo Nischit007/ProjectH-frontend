@@ -68,6 +68,14 @@ export default function SelectInput({
     options: cacheOptions?.map((e) => ({
       label: e?.label,
       value: e?.value,
+      ...(e?.options?.length
+        ? {
+            options: e?.options?.map((_e) => ({
+              label: _e?.label,
+              value: _e?.value,
+            })),
+          }
+        : {}),
     })),
     name: props?.name,
     placeholder:

@@ -13,6 +13,8 @@ export const store = configureStore({
     form: Reducers.FormReducer,
     chart: Reducers.ChartReducer,
     task: Reducers.TaskReducer,
+    incident: Reducers.IncidentReducer,
+    document: Reducers.DocumentReducer,
   },
 });
 

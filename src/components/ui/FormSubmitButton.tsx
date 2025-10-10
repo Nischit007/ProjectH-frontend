@@ -31,7 +31,7 @@ export default function FormSubmitButton({
       {!submitButton?.hide && (
         <MyButton
           htmlType="submit"
-          name={submitButton?.label || 'Create'}
+          name={submitButton?.label || 'Submit'}
           color="primary"
         />
       )}
