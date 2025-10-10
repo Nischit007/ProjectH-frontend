@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Segmented } from 'antd';
 
+import { useResidentApi } from '@/apiHooks';
+
 import { EvaluteTab, ExtendedCarePlan } from './tabs';
 
 type TabOption = 'extented_care_plan' | 'evaluate';
 
 export default function CareplanTab() {
+  const { details } = useResidentApi();
   const [selectedTab, setSelectedTab] =
     useState<TabOption>('extented_care_plan');
 
@@ -27,7 +30,7 @@ export default function CareplanTab() {
         {selectedTab === 'extented_care_plan' ? (
           <ExtendedCarePlan />
         ) : (
-          <EvaluteTab />
+          <EvaluteTab resident={details} />
         )}
       </div>
     </div>

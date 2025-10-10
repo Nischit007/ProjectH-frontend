@@ -1,4 +1,3 @@
-import React from 'react';
 import MobilityTransferPage from './MobilityTransferPage';
 import SelfAdministrationPage from './SelfAdministrationPage';
 

@@ -18,7 +18,9 @@ import { useAppSelector } from '@/hooks';
 
 export default function ChartTab() {
   const [activeChart, setChart] = useState(Chart.WOUND);
-  const { details } = useAppSelector((state) => state.resident);
+  const {
+    resident: { details },
+  } = useAppSelector((state) => state.resident);
 
   const ActiveChart = (() => {
     switch (activeChart) {

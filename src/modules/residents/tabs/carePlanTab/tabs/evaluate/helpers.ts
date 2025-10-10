@@ -1,9 +1,9 @@
 import * as yup from 'yup';
 
-import { type ICareplanEvalute } from '@/interfaces';
+import { type ICareplanEvalutation } from '@/interfaces';
 
 export const CareplanEvaluateFormik = {
-  initialValues: (values?: Partial<ICareplanEvalute>) => ({
+  initialValues: (values?: Partial<ICareplanEvalutation>) => ({
     ...(values?.id ? { id: values?.id } : {}),
     date: values?.date,
     next_evaluation_due: values?.next_evaluation_due,

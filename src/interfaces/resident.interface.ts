@@ -1,4 +1,5 @@
 import type { Floor } from './home.interface';
+import type { IUser } from './user.interface';
 
 export enum ResidentGroupEnum {
   PERMANENT = 'PERMANENT',
@@ -52,4 +53,23 @@ export interface IResident {
   updated_at?: Date;
   groups?: ResidentGroupEnum[];
   status?: ResidentStatusEnum;
+}
+
+export interface CarePlan<T> {
+  forms: T;
+  comments: {
+    id: string;
+    comment: string;
+    user: IUser;
+    type: string;
+    created_at: Date;
+  }[];
+}
+
+export interface ICareplanEvalutation {
+  id: string;
+  date: Date;
+  next_evaluation_due: Date;
+  note: string;
+  user: Partial<IUser>;
 }
