@@ -1,11 +1,21 @@
 import { useState } from 'react';
 import { MoreOptionMenu } from '@/components';
-import { AppIcon } from '@/interfaces';
+import {
+  AppIcon,
+  type AdmissionIntakeForm,
+  type CarePlan,
+  type IResident,
+} from '@/interfaces';
 import { dateFormatter, getIconsHandler } from '@/utils';
-import { residents } from '@/utils/mock/residentData';
 
-export default function ResdientInformationSection() {
-  const residentDetails = residents[0];
+export default function ResdientInformationSection({
+  admissionForm,
+  residentDetails,
+}: {
+  residentDetails: IResident;
+  admissionForm: CarePlan<AdmissionIntakeForm>;
+}) {
+  const admissionDetails = admissionForm?.forms?.data;
   const [openResidentCard, setResidentCard] = useState('');
   const [openMedicalCard, setMedicalCard] = useState('');
 
@@ -18,83 +28,90 @@ export default function ResdientInformationSection() {
       Address: residentDetails?.address,
     },
     Identification: {
-      'Medicare Number': '0192352781',
-      'Medicare IRM': '14298',
-      'Medicare Expiry Date': new Date(),
-      'DVA Number': 'DI-09',
-      'Passport / ID Number': 'POR-01923',
-      Nationality: 'Indian',
-      Ethnicity: '',
-      'Aboriginal and/or Torres Strait Islander Status': 'Neither',
+      'Medicare Number': admissionDetails?.medicare_number,
+      'Medicare IRM': admissionDetails?.medicare_irn,
+      'Medicare Expiry Date': dateFormatter(
+        admissionDetails?.medicare_expiry_date
+      ),
+      'DVA Number': admissionDetails?.dva_number,
+      'Passport / ID Number': admissionDetails?.passport_number,
+      Nationality: admissionDetails?.nationality,
+      Ethnicity: admissionDetails?.ethnicity,
+      'Aboriginal and/or Torres Strait Islander Status':
+        admissionDetails?.aboriginal_torres_strait_islander,
     },
     'Primary Contact': {
-      Name: 'Bibek Shrestha',
-      Relationship: 'Friend',
-      Phone: '9866123983',
-      Address: 'Kathmandu',
-      'Preferred Contact Method': 'Phone',
+      Name: admissionDetails?.primary_contact_information?.full_name,
+      Relationship: admissionDetails?.primary_contact_information?.relationship,
+      Phone: admissionDetails?.primary_contact_information?.phone,
+      Address: admissionDetails?.primary_contact_information?.address,
+      'Preferred Contact Method':
+        admissionDetails?.primary_contact_information?.preferred_contact_method,
     },
     'Secondary Contact': {
-      Name: 'Ram Tharu',
-      Relationship: 'Friend',
-      Phone: '9866123983',
-      Address: 'Kathmandu',
-      'Preferred Contact Method': 'Phone',
+      Name: admissionDetails?.secondary_contact_information?.full_name,
+      Relationship:
+        admissionDetails?.secondary_contact_information?.relationship,
+      Phone: admissionDetails?.secondary_contact_information?.phone,
+      Address: admissionDetails?.secondary_contact_information?.address,
+      'Preferred Contact Method':
+        admissionDetails?.secondary_contact_information
+          ?.preferred_contact_method,
     },
-    'Power of Atttorney (POA)': {
-      Type: 'Financial',
-      Name: 'Bibek Shrestha',
-      Relationship: 'Friend',
-      Phone: '9866123983',
-      Email: 'bbks@gmail.com',
-      Address: 'Kathmandu',
-      'Address Notes': 'Near Shila Pharmacy',
-    },
+    ...(admissionDetails?.power_of_attorney?.has_power_of_attorney
+      ? {
+          'Power of Atttorney (POA)': {
+            Type: admissionDetails?.power_of_attorney
+              ?.type_of_power_of_attorney,
+            Name: admissionDetails?.power_of_attorney?.name,
+            Relationship: admissionDetails?.power_of_attorney?.relationship,
+            Phone: admissionDetails?.power_of_attorney?.phone,
+            Email: admissionDetails?.power_of_attorney?.email,
+            Address: admissionDetails?.power_of_attorney?.address,
+            'Address Notes': admissionDetails?.power_of_attorney?.notes,
+          },
+        }
+      : {}),
     'General Practitioner': {
-      Name: 'Bibek Shrestha',
-      'Clinic Name': 'Shila Pharmacy',
-      Phone: '9866123983',
-      Email: 'bbks@gmail.com',
-      Fax: '',
-      Address: 'Kathmandu',
+      Name: admissionDetails?.general_practitioner?.full_name,
+      'Clinic Name': admissionDetails?.general_practitioner?.clinic_name,
+      Phone: admissionDetails?.general_practitioner?.phone,
+      Email: admissionDetails?.general_practitioner?.email,
+      Fax: admissionDetails?.general_practitioner?.fax_number,
+      Address: admissionDetails?.general_practitioner?.address,
     },
     Insurance: {
-      'Has Private Health Insurance?': 'Yes',
-      'Health Fund Name': 'Techro Health Insurance',
-      'Membership Number': 'HT-2002-09',
-      'Other Insurance Type': '',
-      'Policy Start Date': new Date(),
-      'Policy Expiry Date': new Date(),
-      'Health Fund Contact Number': '',
-      'Additional Notes': '',
+      'Has Private Health Insurance?': admissionDetails?.insurance_details
+        ?.has_private_health_insurance
+        ? 'Yes'
+        : 'No',
+      ...(admissionDetails?.insurance_details?.has_private_health_insurance
+        ? {
+            'Health Fund Name':
+              admissionDetails?.insurance_details?.health_fund_name,
+            'Membership Number':
+              admissionDetails?.insurance_details?.membership_number,
+            'Other Insurance Type':
+              admissionDetails?.insurance_details?.other_insurance_type,
+            'Policy Start Date': dateFormatter(
+              admissionDetails?.insurance_details?.policy_start_date
+            ),
+            'Policy Expiry Date': dateFormatter(
+              admissionDetails?.insurance_details?.policy_expiry_date
+            ),
+            'Health Fund Contact Number':
+              admissionDetails?.insurance_details?.health_fund_contact_number,
+            'Additional Notes': admissionDetails?.insurance_details?.notes,
+          }
+        : {}),
     },
   };
 
   const MedicalHistory = {
-    'Current Diagnoses': [
-      'Hypertension (HTN)',
-      'Hyperlipidaemia',
-      'Osteoarthritis – bilateral knees',
-      ' Gastroesophageal Reflux Disease (GORD)',
-      'Mild Cognitive Impairment',
-    ],
-    'Past Medical History': [
-      'COVID-19 (Recovered, July 2022)',
-      'Falls (x2 in past 12 months, no major injury)',
-      'Ischaemic Heart Disease (diagnosed 2015, stable)',
-      'Depression (resolved, no current treatment)',
-    ],
-    'Surgical History': [
-      ' Cataract surgery – right eye (2021)',
-      'Appendectomy (1998)',
-      'Total knee replacement – left (2016)',
-    ],
-    'Vaccination History': [
-      'COVID-19 – 4 doses (last in March 2023)',
-      'Influenza – April 2024',
-      'Pneumococcal – 2022',
-      'Tetanus – 2021',
-    ],
+    'Current Diagnoses': [],
+    'Past Medical History': [],
+    'Surgical History': [],
+    'Vaccination History': [],
   };
   return (
     <div className="hide-scrollbar flex h-full flex-col gap-4 overflow-scroll rounded-md bg-white p-2">
