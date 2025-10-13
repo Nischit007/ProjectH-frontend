@@ -1,138 +1,48 @@
+import { useState } from 'react';
+
 import { MoreOptionMenu } from '@/components';
-import { AppIcon, type AboutMeAssessmentForm } from '@/interfaces';
+import {
+  AppIcon,
+  type AboutMeAssessmentForm,
+  type CarePlan,
+} from '@/interfaces';
 import { getIconsHandler } from '@/utils';
-import React, { useState } from 'react';
 
-export default function AboutSection() {
-  const sampleAboutMeAssessmentForm: AboutMeAssessmentForm = {
-    date: new Date(),
-    good_day_includes: [
-      'Spending time with family',
-      'Enjoying a cup of tea or coffee',
-      'Going for a walk or fresh air',
-    ],
-    preferred_morning_routine: [
-      'Having a cup of tea or coffee',
-      'Reading the newspaper or watching morning news',
-      'Personal care (shower, grooming, getting dressed)',
-    ],
-    preferred_afternoon_routine: [
-      'Spend time with family or visitors',
-      'Enjoy afternoon tea or coffee',
-      'Engage in hobbies (knitting, puzzles, crafts)',
-    ],
-    preferred_evening_routine: [
-      'Enjoy a light meal or dinner',
-      'Watch TV or listen to music',
-      'Prefer quiet, calm, and minimal disturbances',
-    ],
-    preferred_night_routine: [
-      'Having a warm drink (e.g., tea, milk)',
-      'Quiet reading or relaxation',
-      'Going to bed at a regular preferred time',
-    ],
+export default function AboutSection({
+  aboutDetails,
+}: {
+  aboutDetails: CarePlan<AboutMeAssessmentForm>;
+}) {
+  const details = aboutDetails?.forms?.data;
 
-    physical_comfort: [
-      'Sitting in a comfortable chair',
-      'Being kept warm with blankets or heating',
-      'Sitting outdoors or in natural light',
-    ],
-    dislikes: [
-      'Loud noises',
-      'Strong smells (e.g., perfumes, cleaning products)',
-      'Being rushed',
-    ],
-    when_upset_or_uncomfortable: [
-      'Withdraw or become quiet',
-      'Request to be left alone',
-      'Show signs of agitation (e.g., restlessness, pacing)',
-    ],
-    how_to_comfort: [
-      'Speak to me calmly and gently',
-      'Play my favourite music or calming sounds',
-      'Provide a warm drink or snack',
-    ],
-    worries_and_fears: [
-      'Being left alone for long periods',
-      'Medical procedures or equipment',
-      'Changes in routine or environment',
-    ],
-
-    high_points: [
-      'Getting married or having a life partner',
-      'Having children or grandchildren',
-      'Travelling and seeing new places',
-    ],
-    low_points: [
-      'Losing a loved one (family, partner, friend)',
-      'Experiencing serious illness or injury',
-      'Feeling lonely or isolated at times',
-    ],
-    best_known_for: [
-      'Cooking or baking',
-      'Being a good listener or giving advice',
-      'Sharing stories, humour, or wisdom',
-    ],
-    beliefs_and_practices: [
-      'My faith or religion is important to me',
-      'I value kindness and treating others with respect',
-      'I practice gratitude and positive thinking',
-    ],
-    how_time_is_spent: [
-      'Raising my family and caring for loved ones',
-      'Gardening, cooking, or home-making',
-      'Socializing with friends, attending clubs, or church groups',
-    ],
-    where_lived: ['In the city', 'Near the coast or by the sea'],
-    who_spent_time_with: [
-      'My partner or spouse',
-      'My children and grandchildren',
-      'Close friends or Neighbors',
-    ],
-    who_knows_me_best: [
-      'My partner or spouse',
-      'My children',
-      'A close friend or lifelong friend',
-    ],
-  };
   const [openCard, setOpenCard] = useState('');
 
   const Details = {
     'About Me': {
-      'A good day of me includes':
-        sampleAboutMeAssessmentForm?.good_day_includes,
-      'Morning - I start my day':
-        sampleAboutMeAssessmentForm?.preferred_morning_routine,
-      'Afternoon - I start my day':
-        sampleAboutMeAssessmentForm?.preferred_afternoon_routine,
-      'Evening - I start my day':
-        sampleAboutMeAssessmentForm?.preferred_evening_routine,
-      'Night - I end my day':
-        sampleAboutMeAssessmentForm?.preferred_night_routine,
+      'A good day of me includes': details?.good_day_includes,
+      'Morning - I start my day': details?.preferred_morning_routine,
+      'Afternoon - I start my day': details?.preferred_afternoon_routine,
+      'Evening - I start my day': details?.preferred_evening_routine,
+      'Night - I end my day': details?.preferred_night_routine,
     },
     'Preference and Comfort': {
-      'I am physically more comfortable when:':
-        sampleAboutMeAssessmentForm?.physical_comfort,
-      'I dislike': sampleAboutMeAssessmentForm?.dislikes,
+      'I am physically more comfortable when:': details?.physical_comfort,
+      'I dislike': details?.dislikes,
       "When I'm feeling upset or uncomfortable, I might":
-        sampleAboutMeAssessmentForm?.when_upset_or_uncomfortable,
+        details?.when_upset_or_uncomfortable,
       'What you can do to comfort me or put me at ease is':
-        sampleAboutMeAssessmentForm?.how_to_comfort,
-      'I am worried or frightened by':
-        sampleAboutMeAssessmentForm?.worries_and_fears,
+        details?.how_to_comfort,
+      'I am worried or frightened by': details?.worries_and_fears,
     },
     'History, Values and Relationship': {
-      'My high points in life are': sampleAboutMeAssessmentForm?.high_points,
-      'My low points in life are': sampleAboutMeAssessmentForm?.low_points,
-      'Thinks that I am good at / best known for':
-        sampleAboutMeAssessmentForm?.best_known_for,
-      'What I believe and practice is':
-        sampleAboutMeAssessmentForm?.beliefs_and_practices,
-      'How I spent my time': sampleAboutMeAssessmentForm?.how_time_is_spent,
-      'Where I grew up / lived': sampleAboutMeAssessmentForm?.where_lived,
-      'Who I spent my time with':
-        sampleAboutMeAssessmentForm?.who_spent_time_with,
-      'Who knows me best are': sampleAboutMeAssessmentForm?.who_knows_me_best,
+      'My high points in life are': details?.high_points,
+      'My low points in life are': details?.low_points,
+      'Thinks that I am good at / best known for': details?.best_known_for,
+      'What I believe and practice is': details?.beliefs_and_practices,
+      'How I spent my time': details?.how_time_is_spent,
+      'Where I grew up / lived': details?.where_lived,
+      'Who I spent my time with': details?.who_spent_time_with,
+      'Who knows me best are': details?.who_knows_me_best,
     },
   };
   return (
