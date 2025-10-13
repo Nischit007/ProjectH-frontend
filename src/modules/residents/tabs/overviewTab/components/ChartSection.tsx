@@ -1,25 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SortableList, { SortableItem } from 'react-easy-sort';
 
 import { MyButton } from '@/components';
 import { Charts } from '@/constants';
-import { AppIcon, Chart } from '@/interfaces';
+import { AppIcon, AsyncState, Chart } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
+import { useResidentPreferenceApi } from '@/apiHooks';
 
 export default function ChartSection() {
-  const [selectedChart, setCharts] = useState<Chart[]>([
-    Chart.ABBEY,
-    Chart.BOWEL,
-    Chart.FLUID_BALANCE,
-    Chart.FLUID_INTAKE,
-  ]);
+  const { editQuickChartHandler, quickChartState, quickCharts } =
+    useResidentPreferenceApi();
+  const [selectedChart, setCharts] = useState<Chart[]>([]);
   const [isEditMode, setEditMode] = useState(false);
+  const [shouldHitApi, setHitApi] = useState(false);
   const maxCount = 6;
   const remainingCharts = Charts?.filter(
     (e) => !selectedChart?.some((_e) => e?.key == _e)
   );
 
-  const isLimitReached = selectedChart?.length == maxCount;
+  const isLimitReached = selectedChart?.length >= maxCount;
 
   const editHandler = (type: Chart) => {
     setCharts((e) => {
@@ -31,12 +30,35 @@ export default function ChartSection() {
     });
   };
 
+  useEffect(() => {
+    if (isEditMode) {
+      setHitApi(true);
+    }
+    if (!isEditMode && shouldHitApi) {
+      editQuickChartHandler({
+        id: quickCharts?.id,
+        charts: selectedChart,
+      });
+    }
+  }, [isEditMode, shouldHitApi]);
+
+  useEffect(() => {
+    if (quickChartState === AsyncState.LOADING) return;
+    if (!quickCharts?.charts?.length) {
+      setCharts([Chart.ABBEY, Chart.WOUND, Chart.FOOD_FLUIDS]);
+    } else {
+      setCharts(quickCharts?.charts);
+    }
+  }, [quickCharts, quickChartState]);
+
+  const isLoading = quickChartState === AsyncState.LOADING;
+
   return (
-    <div className="overflow-hidden rounded-md bg-white">
+    <div className="min-h-[200px] overflow-hidden rounded-md bg-white">
       <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
         <span className="text-sm font-medium">Charts</span>
         <div className="flex items-center gap-2">
-          {isEditMode ? (
+          {!isLoading && isEditMode ? (
             <MyButton
               name="Done"
               onClick={() => setEditMode(false)}
@@ -55,34 +77,38 @@ export default function ChartSection() {
           )}
         </div>
       </div>
-      <SortableList
-        onSortEnd={(oldIndex, newIndex) => {
-          setCharts((e) => {
-            const temp = [...e];
-            const [movedItem] = temp.splice(oldIndex, 1);
-            temp.splice(newIndex, 0, movedItem);
-            return temp;
-          });
-        }}
-        allowDrag={isEditMode}
-        className="grid grid-cols-3 gap-3 p-3"
-      >
-        {/* selected sections */}
-        {selectedChart.map((e, key) => (
-          <SortableItem key={key}>
-            <div>
-              <CardDetails
-                className={`${isEditMode ? 'cursor-grab' : ''}`}
-                isEditMode={isEditMode}
-                onEditHandler={editHandler}
-                isSelected
-                key={key}
-                type={e}
-              />
-            </div>
-          </SortableItem>
-        ))}
-      </SortableList>
+      {isLoading ? (
+        <div className="text-text-secondary mt-2 text-center text-sm">
+          Loading...
+        </div>
+      ) : (
+        <SortableList
+          onSortEnd={(oldIndex, newIndex) => {
+            const newChart = [...selectedChart];
+            const [movedItem] = newChart.splice(oldIndex, 1);
+            newChart.splice(newIndex, 0, movedItem);
+            setCharts(newChart);
+          }}
+          allowDrag={isEditMode}
+          className="grid grid-cols-3 gap-3 p-3"
+        >
+          {/* selected sections */}
+          {selectedChart.map((e, key) => (
+            <SortableItem key={key}>
+              <div>
+                <CardDetails
+                  className={`${isEditMode ? 'cursor-grab' : ''}`}
+                  isEditMode={isEditMode}
+                  onEditHandler={editHandler}
+                  isSelected
+                  key={key}
+                  type={e}
+                />
+              </div>
+            </SortableItem>
+          ))}
+        </SortableList>
+      )}
 
       {/* other remaining sections */}
       {isEditMode && (
@@ -90,7 +116,7 @@ export default function ChartSection() {
           <p className="text-text-secondary text-center text-sm">
             {isLimitReached ? (
               <span className="text-red-400">
-                Chart limit reached — maximum of 8 allowed.
+                Chart limit reached — maximum of 6 allowed.
               </span>
             ) : (
               'Click Add to insert a new chart here.'

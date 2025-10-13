@@ -1,47 +1,38 @@
+import { useResidentPreferenceApi } from '@/apiHooks';
 import { MyButton, MyTable, MyTag } from '@/components';
 import { Forms } from '@/constants';
 import {
   AppIcon,
+  AsyncState,
   Colors,
-  type FormType,
+  FormStatus,
   type ITableColumns,
-  type IUser,
+  type ResidentRecentScreen,
 } from '@/interfaces';
 import { dateFormatter, FormTypeLabel } from '@/utils';
-import { users } from '@/utils/mock/userData';
-
-enum FormStatus {
-  COMPLETED = 'completed',
-  INPROGRESS = 'inprogress',
-  UNTOUCHED = 'untouched',
-}
-interface RecentScreen {
-  type: FormType;
-  status: FormStatus;
-  date: Date;
-  user: Partial<IUser>;
-}
 
 export default function RecentScreenSection() {
-  const recentScreens: RecentScreen[] = Forms.map((e) => {
-    return {
-      date: new Date(),
-      user: users[0],
-      type: e?.key,
-      status: [
-        FormStatus.COMPLETED,
-        FormStatus.INPROGRESS,
-        FormStatus.UNTOUCHED,
-      ][Math.floor(Math.random() * 3)],
-    };
-  });
+  const { recentScreen, recentScreenState } = useResidentPreferenceApi();
+
+  const recentScreens: Partial<ResidentRecentScreen>[] = (() => {
+    return Forms?.map((e) => {
+      const filledForm = recentScreen?.find((_e) => _e?.form_type == e?.key);
+      if (filledForm) {
+        return filledForm;
+      }
+      return {
+        form_type: e?.key,
+        status: FormStatus.UNTOUCHED,
+      } as Partial<ResidentRecentScreen>;
+    });
+  })();
   const StatusColor: Record<FormStatus, Colors> = {
     [FormStatus.COMPLETED]: Colors.GREEN,
     [FormStatus.INPROGRESS]: Colors.ORANGE,
     [FormStatus.UNTOUCHED]: Colors.GRAY,
   };
 
-  const Columns: ITableColumns<RecentScreen>[] = [
+  const Columns: ITableColumns<ResidentRecentScreen>[] = [
     {
       render: (val, record) => {
         return (
@@ -51,7 +42,7 @@ export default function RecentScreenSection() {
             }}
             className="border-l-2 pl-2 text-xs"
           >
-            {FormTypeLabel[record?.type]}
+            {FormTypeLabel[record?.form_type]}
           </div>
         );
       },
@@ -106,7 +97,7 @@ export default function RecentScreenSection() {
           <div className="flex flex-col text-xs">
             <span className="font-medium">{record?.user?.full_name}</span>
             <span className="text-text-secondary">
-              {dateFormatter(record?.date, { showTime: true })}
+              {dateFormatter(record?.reported_at, { showTime: true })}
             </span>
           </div>
         );
@@ -124,6 +115,7 @@ export default function RecentScreenSection() {
           hideHeader
           columns={Columns}
           data={recentScreens}
+          isLoading={recentScreenState == AsyncState.LOADING}
         />
       </div>
     </div>

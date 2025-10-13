@@ -4,6 +4,8 @@ import type {
   FormType,
   ICareplanEvalutation,
   IResident,
+  ResidentPreference,
+  ResidentRecentScreen,
 } from '@/interfaces';
 
 export interface ResidentStateInterface {
@@ -18,6 +20,15 @@ export interface ResidentStateInterface {
   carePlan: {
     state: AsyncState;
     details: Record<FormType, CarePlan<any>>;
+  };
+  // preference
+  preference: {
+    state: AsyncState;
+    details: ResidentPreference;
+  };
+  recentScreen: {
+    state: AsyncState;
+    list: ResidentRecentScreen[];
   };
   // careplan-evaluate
   carePlanEvaluation: {

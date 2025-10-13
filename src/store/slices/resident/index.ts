@@ -5,6 +5,8 @@ import {
   type CarePlan,
   type ICareplanEvalutation,
   type IResident,
+  type ResidentPreference,
+  type ResidentRecentScreen,
 } from '@/interfaces';
 import type { ResidentStateInterface } from './interface';
 
@@ -24,6 +26,14 @@ const initialState = {
     detailsState: AsyncState.IDLE,
     list: [],
     listState: AsyncState.IDLE,
+  },
+  recentScreen: {
+    list: [],
+    state: AsyncState.IDLE,
+  },
+  preference: {
+    details: {} as ResidentPreference,
+    state: AsyncState.IDLE,
   },
 } as ResidentStateInterface;
 
@@ -46,6 +56,27 @@ const residentSlice = createSlice({
     },
     setResidentDetails: (state, action: PayloadAction<IResident>) => {
       state.resident.details = action.payload;
+      return state;
+    },
+    // resident preference
+    setPreferenceState: (state, action: PayloadAction<AsyncState>) => {
+      state.preference.state = action.payload;
+      return state;
+    },
+    setPreferenceDetails: (
+      state,
+      action: PayloadAction<ResidentPreference>
+    ) => {
+      state.preference.details = action.payload;
+      return state;
+    },
+    // recent screen
+    setRecentScreenState: (state, action: PayloadAction<AsyncState>) => {
+      state.recentScreen.state = action.payload;
+      return state;
+    },
+    setRecentScreen: (state, action: PayloadAction<ResidentRecentScreen[]>) => {
+      state.recentScreen.list = action.payload;
       return state;
     },
     // careplan evaluation

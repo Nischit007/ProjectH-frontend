@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
-import { useParams, type Params } from 'react-router';
 
 import { FormType } from '@/interfaces';
-import { useCarePlanApi, useResidentApi } from '@/apiHooks';
+import {
+  useCarePlanApi,
+  useResidentApi,
+  useResidentPreferenceApi,
+} from '@/apiHooks';
 import {
   AboutSection,
   ChartSection,
@@ -14,16 +17,19 @@ import {
 } from './components';
 
 export default function OverviewTab() {
-  const { id } = useParams<Params>();
-
   const { details: residentDetails } = useResidentApi();
+  const id = residentDetails?.id;
   const { getListHander, details } = useCarePlanApi();
+  const { getQuickChartPositionHander, getRecentScreenHandler } =
+    useResidentPreferenceApi();
   useEffect(() => {
     if (!id) return;
     (async () => {
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
+        getQuickChartPositionHander(id),
+        getRecentScreenHandler(id),
       ]);
     })();
   }, [id]);
