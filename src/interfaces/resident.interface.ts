@@ -1,5 +1,6 @@
-import type { Form } from './form';
+import type { Form, FormStatus } from './form';
 import type { Floor } from './home.interface';
+import type { Chart, FormType } from './types';
 import type { IUser } from './user.interface';
 
 export enum ResidentGroupEnum {
@@ -31,6 +32,20 @@ export enum ResidentGender {
   PREFER_NOT_TO_SAY = 'PREFER_NOT_TO_SAY',
 }
 
+export interface ResidentPreference {
+  id: string;
+  charts: Chart[];
+}
+
+export interface ResidentRecentScreen {
+  id: number;
+  status: FormStatus;
+  user: IUser;
+  resident: IResident;
+  form_type: FormType;
+  form_id: string;
+  reported_at: Date;
+}
 export interface IResident {
   id: string;
   title?: string; // MR.,  MRs.,  Dr, Other

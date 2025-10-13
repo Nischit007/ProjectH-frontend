@@ -11,9 +11,11 @@ import useTaskApi from './useTaskApi';
 import useIncidentApi from './useIncidentApi';
 import useDocumentApi from './useDocumentApi';
 import useCarePlanApi from './useCarePlanApi';
+import useResidentPreferenceApi from './useResidentPreferenceApi';
 import useCarePlanEvaluatationApi from './useCarePlanEvaluatationApi';
 
 export {
+  useResidentPreferenceApi,
   useDocumentApi,
   useIncidentApi,
   useTaskApi,

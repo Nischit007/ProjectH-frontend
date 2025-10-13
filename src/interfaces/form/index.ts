@@ -5,6 +5,7 @@ import type { IUser } from '../user.interface';
 export enum FormStatus {
   COMPLETED = 'COMPLETE',
   INPROGRESS = 'INPROGRESS',
+  UNTOUCHED = 'UNTOUCHED',
 }
 export interface Form<T> {
   id: string;

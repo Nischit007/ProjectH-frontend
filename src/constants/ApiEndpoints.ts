@@ -55,6 +55,12 @@ export const ApiEndPoints = {
     get_details: (id: string) => `/v1/api/residents/${id}`,
     post_create: `/v1/api/residents`,
     put_details: (id: string) => `/v1/api/residents/${id}`,
+    // recent screen
+    get_residentScreen: (id: string) => `/v1/api/recent-screen/residents/${id}`,
+    // preferences
+    get_preference: (resident: string) =>
+      `/v1/api/quick-charts/residents/${resident}`,
+    put_preference: (id: string) => `/v1/api/quick-charts/${id}`,
   },
   carePlanEvaluation: {
     get_list: (resident: string) =>
