@@ -27,8 +27,9 @@ interface Props {
   type?: FormType;
   onClose?: () => void;
   form_id?: string;
-  resident: IResident;
+  resident?: Partial<IResident>;
   isViewMode?: boolean;
+  onEditSuccess?: () => void;
 }
 
 export default function EditForm({
@@ -38,15 +39,10 @@ export default function EditForm({
   onClose,
   stepController,
   type,
+  onEditSuccess,
 }: Props) {
   const [open, setOpen] = useState(false);
-  const {
-    editHandler,
-    getDetailsHander,
-    getListHander,
-    details,
-    detailsState,
-  } = useFormApi();
+  const { editHandler, getDetailsHander, details, detailsState } = useFormApi();
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.ORAL_HEALTH_ASSESSMENT_TOOL
   );
@@ -77,7 +73,7 @@ export default function EditForm({
       {
         onSuccess: async () => {
           onCloseModal();
-          await getListHander(resident?.id);
+          typeof onEditSuccess === 'function' && onEditSuccess();
         },
       }
     );
@@ -171,7 +167,7 @@ export default function EditForm({
 
                 return (
                   <Form className="flex flex-col gap-2">
-                    <ResidentDetails resident={resident} />
+                    {resident && <ResidentDetails resident={resident} />}
                     {Component}
                     {!isViewMode && (
                       <FormSubmitButton

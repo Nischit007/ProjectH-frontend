@@ -27,7 +27,7 @@ import {
   ModifiedResidentFormik,
   OralHealthAssessmentFormik,
   SelfAdministrationFormik,
-} from '../../forms';
+} from './types';
 
 export const FormRender = (type: FormType, isViewMode: boolean) => {
   switch (type) {

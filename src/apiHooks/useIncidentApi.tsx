@@ -37,10 +37,10 @@ export default function useIncidentApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query?: Record<any, any>) => {
     try {
       dispatch(IncidentActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.incident.get_list);
+      const res = await getApi(ApiEndPoints.incident.get_list, query);
       dispatch(IncidentActions.setList(res?.data));
       dispatch(IncidentActions.setListState(AsyncState.IDLE));
     } catch (err) {

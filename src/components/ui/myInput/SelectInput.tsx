@@ -63,7 +63,6 @@ export default function SelectInput({
     isDisabled: props?.disabled,
     className: 'react-select-container',
     classNamePrefix: 'custom-react-select',
-
     value: getSelectedValue() || (hasMultipleValues ? [] : ''),
     options: cacheOptions?.map((e) => ({
       label: e?.label,

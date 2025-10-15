@@ -17,7 +17,7 @@ export enum Params {
 }
 
 export interface StepController {
-  currentIndex: React.Key;
+  currentIndex: number;
   total: number;
   onChange: (delta: -1 | 1) => void; // 1=> increase, -1=> decrease
 }

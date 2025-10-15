@@ -25,7 +25,7 @@ import { getResidentNameWithTitle, getResidentStatusOptions } from '@/utils';
 import { ResidentGroupOptions } from '../helpers';
 
 export default function ResidentPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentHome } = useAuthorization();

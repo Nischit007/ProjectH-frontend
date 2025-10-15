@@ -13,7 +13,7 @@ import { useHomeApi } from '@/apiHooks';
 import { useAppSelector } from '@/hooks';
 
 export default function HomePage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
   const { list: data, listState } = useAppSelector((state) => state?.home);
   const { getListHander } = useHomeApi();

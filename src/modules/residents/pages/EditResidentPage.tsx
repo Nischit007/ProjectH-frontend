@@ -31,7 +31,6 @@ export default function EditResidentPage() {
     detailsState,
   } = useResidentApi();
   const { floor } = useOptionApi();
-  console.log(floor);
   const navigate = useNavigate();
   const onSubmit = async (values: any) => {
     if (isEdit) {

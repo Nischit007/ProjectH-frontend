@@ -22,7 +22,13 @@ export default function AdmissionIntake({
   } = useFormikContext<Form<AdmissionIntakeForm>>();
   return (
     <div className="flex flex-col gap-4">
-      <MyInput inputType="date" name="date" isRequired label="Date" />
+      <MyInput
+        inputType="date"
+        isViewMode
+        name="date"
+        isRequired
+        label="Date"
+      />
       <ResidentInformation isViewMode={isViewMode} />
       <ContactInformation
         isViewMode={isViewMode}

@@ -1,17 +1,23 @@
-import { memo, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { memo, useEffect, useState } from 'react';
 import { Formik, Form } from 'formik';
 
 import {
   FormSubmitButton,
+  MyButton,
   MyFormWrapper,
   MyInput,
   MyModal,
 } from '@/components';
-import { PageLinks } from '@/constants';
 
 import { decodeResidentOptions } from '@/utils';
-import { AsyncState, IncidentType, Params, SIRSPriority } from '@/interfaces';
+import {
+  AppIcon,
+  AsyncState,
+  IncidentType,
+  SIRSPriority,
+  type StepController,
+} from '@/interfaces';
+import { useIncidentApi, useOptionApi } from '@/apiHooks';
 
 import {
   ContributingFactorsOptions,
@@ -23,103 +29,118 @@ import {
   MedicalAttentions,
   PreIncidentConditionChangeOptions,
   SIRSCategory,
-} from '../helpers';
-import { useIncidentApi, useOptionApi } from '@/apiHooks';
+} from './helpers';
 
-export default function EditIncidentPage({
+export default function EditIncidentContent({
   isViewMode,
+  editId,
+  onSuccessHandler,
+  onCloseHandler,
+  stepController,
 }: {
   isViewMode?: boolean;
+  editId?: string;
+  stepController?: StepController;
+  onCloseHandler?: () => void;
+  onSuccessHandler?: () => void;
 }) {
-  const navigate = useNavigate();
-  const {
-    editHandler,
-    getDetailsHander,
-    getListHander,
-    details,
-    detailsState,
-  } = useIncidentApi();
-  const { id } = useParams<Params>();
+  const [isOpen, setOpen] = useState(editId || false);
+  const { editHandler, getDetailsHander, details, detailsState } =
+    useIncidentApi();
   const onSubmit = async (values: any) => {
     await editHandler(values, {
       onSuccess: async () => {
-        navigate(PageLinks.INCIDENT.LIST);
-        getListHander();
+        onClose();
+        typeof onSuccessHandler === 'function' && onSuccessHandler();
       },
       onError: async () => {},
     });
   };
 
   useEffect(() => {
-    if (!id) return;
-    getDetailsHander(id);
-  }, [id]);
+    if (!editId) return;
+    getDetailsHander(editId);
+  }, [editId]);
   const onClose = () => {
-    navigate(PageLinks.INCIDENT.LIST);
+    setOpen(false);
+    typeof onCloseHandler == 'function' && onCloseHandler();
   };
   return (
-    <MyModal
-      onCancel={onClose}
-      title={`${isViewMode ? 'View' : id ? 'Edit' : 'New'}  Incident`}
-    >
-      <Formik
-        enableReinitialize
-        onSubmit={onSubmit}
-        initialValues={IncidentFormik.initialValues(id ? details : {})}
-        validationSchema={IncidentFormik?.validationSchema}
-      >
-        {({ values, setFieldValue }) => {
-          if (id && detailsState == AsyncState.LOADING) {
-            return <span className="text-center text-sm">Loading...</span>;
-          }
-          return (
-            <Form className="flex flex-col gap-4">
-              <GeneralSection
-                isViewMode={!!isViewMode}
-                setFieldValue={setFieldValue}
-                severity_level={values?.severity_level}
-                incident_type={values?.incident_type}
-                medical_attention_administered={
-                  values?.medical_attention_administered
-                }
-                sirs_applicable={values?.sirs_applicable}
-                sirs_priority_level={values?.sirs_priority_level}
-                witness={values?.witness}
-              />
-              <IncidentSummerySection
-                isViewMode={!!isViewMode}
-                had_pre_incident_condition_change={
-                  values?.had_pre_incident_condition_change
-                }
-              />
-              <CorrectiveActionSection
-                isViewMode={!!isViewMode}
-                corrective_actions_required={
-                  values?.corrective_actions_required
-                }
-                manager_informed={values?.manager_informed}
-              />
-              <ContributingFactors
-                isViewMode={!!isViewMode}
-                root_cause_eliminated={values?.root_cause_eliminated}
-                root_cause_identified={values?.root_cause_identified}
-              />
-              <SignOffSection
-                isViewMode={!!isViewMode}
-                follow_up_required={values?.follow_up_required}
-              />
-              {!isViewMode && (
-                <FormSubmitButton
-                  discardButton={{
-                    onClick: onClose,
-                  }}
-                />
-              )}
-            </Form>
-          );
-        }}
-      </Formik>
-    </MyModal>
+    <>
+      {!editId && (
+        <MyButton
+          onClick={() => setOpen(true)}
+          iconType={AppIcon.ADD}
+          name="Create"
+          color="primary"
+        />
+      )}
+      {isOpen && (
+        <MyModal
+          stepConroller={isViewMode ? stepController : undefined}
+          onCancel={onClose}
+          title={`${isViewMode ? 'View' : editId ? 'Edit' : 'New'}  Incident`}
+        >
+          <Formik
+            enableReinitialize
+            onSubmit={onSubmit}
+            initialValues={IncidentFormik.initialValues(editId ? details : {})}
+            validationSchema={IncidentFormik?.validationSchema}
+          >
+            {({ values, setFieldValue }) => {
+              if (editId && detailsState == AsyncState.LOADING) {
+                return <span className="text-center text-sm">Loading...</span>;
+              }
+              return (
+                <Form className="flex flex-col gap-4">
+                  <GeneralSection
+                    isViewMode={!!isViewMode}
+                    setFieldValue={setFieldValue}
+                    severity_level={values?.severity_level}
+                    incident_type={values?.incident_type}
+                    medical_attention_administered={
+                      values?.medical_attention_administered
+                    }
+                    sirs_applicable={values?.sirs_applicable}
+                    sirs_priority_level={values?.sirs_priority_level}
+                    witness={values?.witness}
+                  />
+                  <IncidentSummerySection
+                    isViewMode={!!isViewMode}
+                    had_pre_incident_condition_change={
+                      values?.had_pre_incident_condition_change
+                    }
+                  />
+                  <CorrectiveActionSection
+                    isViewMode={!!isViewMode}
+                    corrective_actions_required={
+                      values?.corrective_actions_required
+                    }
+                    manager_informed={values?.manager_informed}
+                  />
+                  <ContributingFactors
+                    isViewMode={!!isViewMode}
+                    root_cause_eliminated={values?.root_cause_eliminated}
+                    root_cause_identified={values?.root_cause_identified}
+                  />
+                  <SignOffSection
+                    isViewMode={!!isViewMode}
+                    follow_up_required={values?.follow_up_required}
+                  />
+                  {!isViewMode && (
+                    <FormSubmitButton
+                      discardButton={{
+                        onClick: onClose,
+                      }}
+                    />
+                  )}
+                </Form>
+              );
+            }}
+          </Formik>
+        </MyModal>
+      )}
+    </>
   );
 }
 // General section

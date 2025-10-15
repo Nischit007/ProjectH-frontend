@@ -22,7 +22,7 @@ import { useDocumentApi } from '@/apiHooks';
 import { DocumentCard } from '../components';
 
 export default function DocumentPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
   const { getListHander, list, listState } = useDocumentApi();
   useEffect(() => {

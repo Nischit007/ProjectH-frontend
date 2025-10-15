@@ -25,7 +25,7 @@ import { UserTypeLabels } from '@/utils';
 import useOptionApi from '@/apiHooks/useOptionApi';
 
 export default function UserPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
   const { list: data, listState } = useAppSelector((state) => state?.user);
   const { getListHander, manageUserHomeHandler } = useUserApi();

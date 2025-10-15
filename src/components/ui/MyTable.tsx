@@ -11,8 +11,8 @@ interface IProps {
   hideHeader?: boolean;
   onRowClickHandler?: (data: unknown, index: number) => void;
   rowSelection?: {
-    selectedRowKeys: React.Key[];
-    onChange: (newSelectedRowKeys: React.Key[]) => void;
+    selectedRowKeys: number[];
+    onChange: (newSelectedRowKeys: number[]) => void;
   };
 }
 
@@ -34,7 +34,7 @@ function MyTable({
       size={size || 'large'}
       rowSelection={
         rowSelection && {
-          onChange: rowSelection?.onChange,
+          onChange: (rowKey) => rowSelection?.onChange(rowKey as number[]),
           selectedRowKeys: rowSelection?.selectedRowKeys,
         }
       }

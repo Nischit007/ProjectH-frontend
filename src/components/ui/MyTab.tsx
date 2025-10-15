@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Tabs, type TabsProps } from 'antd';
 import { useNavigate } from 'react-router';
 
@@ -23,13 +23,18 @@ function MyTab({
   tabPosition,
 }: MyTabProps) {
   const navigate = useNavigate();
+  useEffect(() => {
+    if (!activeTab && control !== 'routing') {
+      typeof setActiveTab === 'function' && setActiveTab(tabs?.[0]?.key || '');
+    }
+  }, [tabs]);
   return (
     <Tabs
       size={size || 'large'}
       type={'line'}
       tabPosition={tabPosition || 'top'}
       tabBarExtraContent={tabBarExtraContent}
-      activeKey={activeTab}
+      activeKey={activeTab || undefined}
       className={isFullWidth ? 'full-width-tabs' : 'auto-width-tabs'}
       onChange={(key) => {
         if (control == 'routing') {

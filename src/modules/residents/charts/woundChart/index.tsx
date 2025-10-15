@@ -96,7 +96,7 @@ function WoundDetails({
   resident: IResident;
   onEditWound: (id: string) => void;
 }) {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const [isEditWoundRecord, setEditWoundRecord] = useState('');
   const [openViewMode, setOpenViewMode] = useState(false);
 

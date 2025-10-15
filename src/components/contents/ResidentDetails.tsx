@@ -1,10 +1,13 @@
-import React from 'react';
 import type { IResident } from '@/interfaces';
 import { dateFormatter, getResidentNameWithTitle } from '@/utils';
 
 import { EntityImage } from '../ui';
 
-export default function ResidentProfle({ resident }: { resident: IResident }) {
+export default function ResidentProfle({
+  resident,
+}: {
+  resident: Partial<IResident>;
+}) {
   return (
     <div className="flex items-start gap-4 rounded-md bg-white p-3">
       <EntityImage

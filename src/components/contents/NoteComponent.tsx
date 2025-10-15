@@ -96,7 +96,7 @@ export default function NoteComponent({
     );
   }
   return (
-    <div className="flex w-full flex-col gap-2 rounded-xl bg-white p-4 shadow-xs">
+    <div className="border-layout-border flex w-full flex-col gap-2 rounded-xl border border-dotted bg-white p-4 shadow-xs">
       {renderContext == 'notes' && (
         <div className="flex items-center justify-between">
           <EntityCard
