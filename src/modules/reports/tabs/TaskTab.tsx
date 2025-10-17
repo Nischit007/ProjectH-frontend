@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { AsyncState, type ITask } from '@/interfaces';
+import {
+  AsyncState,
+  type GroupDataByResident,
+  type ITask,
+  type ReportFilterInterface,
+} from '@/interfaces';
 import { useTaskApi } from '@/apiHooks';
 import { TaskTable } from '@/contents/task';
+import { convertFilterToListQuery, groupDataByResident } from '@/utils';
+import { ReportResidentDetails } from '@/components';
 
-import { ResidentDetails } from '../components';
-import type { FilterInterface } from '../interface';
-import { groupDataByResident, type GroupDataByResident } from '../helpers';
-
-export default function TaskTab({ query }: { query?: FilterInterface }) {
+export default function TaskTab({ query }: { query?: ReportFilterInterface }) {
   const { list, listState, getListHander } = useTaskApi();
   const fetchDataHandler = () => {
-    getListHander();
+    getListHander(convertFilterToListQuery(query));
   };
   useEffect(() => {
     fetchDataHandler();
@@ -50,7 +53,7 @@ const GroupedComponent = ({
 
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
-      <ResidentDetails resident={groupData?.resident} />
+      <ReportResidentDetails resident={groupData?.resident} />
       <TaskTable
         list={groupData?.data}
         hideResidentDetails

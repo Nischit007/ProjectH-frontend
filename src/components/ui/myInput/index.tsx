@@ -37,7 +37,13 @@ function MyInput({
     typeof onChange == 'function' && onChange(value);
   };
   const className = `${props?.className || ''}  bg-transparent`;
-
+  const dateRangeValue = (): undefined | [dayjs.Dayjs, dayjs.Dayjs] => {
+    if (!(field?.value?.[0] || field?.value?.[1])) {
+      return undefined;
+    } else {
+      return [dayjs(field?.value[0]), dayjs(field?.value[1])];
+    }
+  };
   const InputComponent = () => {
     switch (inputType) {
       case 'date':
@@ -74,17 +80,14 @@ function MyInput({
             </div>
           );
         }
+
         return (
           <RangePicker
             status={isError ? 'error' : undefined}
             size={inputSize}
             variant={variant}
             needConfirm={false}
-            value={
-              field?.value?.length == 2
-                ? [dayjs(field?.value[0]), dayjs(field?.value[1])]
-                : undefined
-            }
+            value={dateRangeValue()}
             className={className}
             onChange={(date, dateString) => {
               handleChange(dateString);

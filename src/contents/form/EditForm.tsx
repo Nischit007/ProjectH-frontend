@@ -11,16 +11,11 @@ import {
 } from '@/interfaces';
 import { Forms } from '@/constants';
 import { FormTypeLabel } from '@/utils';
-import {
-  FormSubmitButton,
-  MyButton,
-  MyModal,
-  MyTag,
-  ResidentDetails,
-} from '@/components';
+import { FormSubmitButton, MyButton, MyModal, MyTag } from '@/components';
 import { useFormApi } from '@/apiHooks';
 
 import { FormRender } from './helpers';
+import { ResidentDetails } from './components';
 
 interface Props {
   stepController?: StepController;

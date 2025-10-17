@@ -1,5 +1,13 @@
-import { Colors, TaskStatus, type IResident } from '@/interfaces';
 import dayjs from 'dayjs';
+
+import {
+  Colors,
+  TaskStatus,
+  type GroupDataByResident,
+  type IResident,
+  type ListQuery,
+  type ReportFilterInterface,
+} from '@/interfaces';
 
 export function dateFormatter(
   date?: Date,
@@ -63,3 +71,41 @@ export function handleUnknownError(error: unknown): { message: string } {
   // For all other cases (null, undefined, numbers, etc.), return a generic message.
   return { message: 'An unknown error occurred.' };
 }
+
+export const convertFilterToListQuery = (
+  query?: Partial<ReportFilterInterface>
+): Partial<ListQuery> => {
+  if (!query) {
+    return {};
+  }
+  const payload = {
+    end_date: query?.date?.[1],
+    start_date: query?.date?.[0],
+    floor_no: query?.floors?.join(','),
+    room_no: query.room_no,
+    resident_id: query?.residents?.join(','),
+  };
+
+  return Object.fromEntries(
+    Object.entries(payload)
+      .filter(([key, value]) => key && value != null && value !== '') // skip null, undefined, or empty string
+      .map(([key, value]) => [key, String(value)]) // ensure values are strings
+  ) as Record<string, string>;
+};
+
+export const groupDataByResident = <T extends { resident: Partial<IResident> }>(
+  data: T[]
+): GroupDataByResident<T>[] => {
+  return data?.reduce<GroupDataByResident<T>[]>((acc, curr) => {
+    const existing = acc?.find((e) => e?.resident?.id == curr?.resident?.id);
+    if (existing) {
+      existing.data.push(curr);
+    } else {
+      acc.push({
+        resident: curr?.resident,
+        data: [curr],
+      });
+    }
+    return acc;
+  }, []);
+};

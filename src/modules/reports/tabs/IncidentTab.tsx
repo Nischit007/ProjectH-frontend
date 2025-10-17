@@ -1,16 +1,24 @@
 import { useIncidentApi } from '@/apiHooks';
 import { IncidentTable } from '@/contents/incident';
 import { useEffect, useMemo, useState } from 'react';
-import { AsyncState, type Incident } from '@/interfaces';
+import {
+  AsyncState,
+  type GroupDataByResident,
+  type Incident,
+  type ReportFilterInterface,
+} from '@/interfaces';
+import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
-import { ResidentDetails } from '../components';
-import type { FilterInterface } from '../interface';
-import { groupDataByResident, type GroupDataByResident } from '../helpers';
+import { ReportResidentDetails } from '@/components';
 
-export default function IncidentTab({ query }: { query?: FilterInterface }) {
+export default function IncidentTab({
+  query,
+}: {
+  query?: ReportFilterInterface;
+}) {
   const { list, listState, getListHander } = useIncidentApi();
   const fetchDataHandler = () => {
-    getListHander();
+    getListHander(convertFilterToListQuery(query));
   };
   useEffect(() => {
     fetchDataHandler();
@@ -50,7 +58,7 @@ const GroupedComponent = ({
 
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
-      <ResidentDetails resident={groupData?.resident} />
+      <ReportResidentDetails resident={groupData?.resident} />
       <IncidentTable
         list={groupData?.data}
         hideResidentDetails

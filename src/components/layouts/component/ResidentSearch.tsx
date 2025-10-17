@@ -5,7 +5,6 @@ import { Input } from 'antd';
 import { AppIcon, type IResident } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import { EntityImage } from '@/components/ui';
-import { residents } from '@/utils/mock/residentData';
 import { PageLinks } from '@/constants';
 
 export default function ResidentSearch() {
@@ -57,7 +56,7 @@ export default function ResidentSearch() {
             Recently Viewed
           </span>
           <div className="flex flex-col">
-            {residents?.map((e, key) => (
+            {[]?.map((e, key) => (
               <ResidentCard
                 key={key}
                 resident={e}

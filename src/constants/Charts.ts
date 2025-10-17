@@ -45,7 +45,6 @@ const Charts: {
     key: Chart.FOOD_FLUIDS,
     icon: AppIcon.WOUND_CHART,
   },
-
-];
+].sort((a, b) => a.name.localeCompare(b.name));
 
 export default Charts;

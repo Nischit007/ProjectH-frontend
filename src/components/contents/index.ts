@@ -1,4 +1,5 @@
 import NoteComponent from './NoteComponent';
-import ResidentDetails from './ResidentDetails';
+import ReportResidentDetails from './ReportResidentDetails';
+import ReportLoader from './ReportLoader';
 
-export { NoteComponent, ResidentDetails };
+export { NoteComponent, ReportResidentDetails, ReportLoader };

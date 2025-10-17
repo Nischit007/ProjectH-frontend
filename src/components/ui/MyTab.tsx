@@ -24,7 +24,8 @@ function MyTab({
 }: MyTabProps) {
   const navigate = useNavigate();
   useEffect(() => {
-    if (!activeTab && control !== 'routing') {
+    const hasActiveTabInOptions = tabs?.some((e) => e.key == activeTab);
+    if ((!activeTab || !hasActiveTabInOptions) && control !== 'routing') {
       typeof setActiveTab === 'function' && setActiveTab(tabs?.[0]?.key || '');
     }
   }, [tabs]);

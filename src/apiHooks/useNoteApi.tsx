@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { NoteActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useNoteApi() {
@@ -55,10 +59,10 @@ export default function useNoteApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query?: Partial<ListQuery>) => {
     try {
       dispatch(NoteActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.note.get_list);
+      const res = await getApi(ApiEndPoints.note.get_list, query);
       dispatch(NoteActions.setList(res?.data));
       dispatch(NoteActions.setListState(AsyncState.IDLE));
     } catch (err) {

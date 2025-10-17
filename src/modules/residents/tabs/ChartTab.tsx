@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { useParams } from 'react-router';
 
 import { MyTab } from '@/components';
 import { Charts } from '@/constants';
-import { Chart } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import {
   BowelChart,
@@ -13,33 +13,35 @@ import {
   FluidBalanceChart,
   NeurologicalChart,
   FoodFluidChart,
-} from '../charts';
-import { useAppSelector } from '@/hooks';
+} from '@/contents/chart';
+import { Chart, Params, type ListQuery } from '@/interfaces';
 
 export default function ChartTab() {
-  const [activeChart, setChart] = useState(Chart.WOUND);
-  const {
-    resident: { details },
-  } = useAppSelector((state) => state.resident);
+  const [activeChart, setChart] = useState(Chart.ABBEY);
+  const { id: resident_id } = useParams<Params>();
+
+  const query = {
+    resident_id,
+  } as ListQuery;
 
   const ActiveChart = (() => {
     switch (activeChart) {
       case Chart.BOWEL:
-        return <BowelChart resident={details} />;
+        return <BowelChart query={query} />;
       case Chart.VITAL_SIGN:
-        return <VitalSign resident={details} />;
+        return <VitalSign query={query} />;
       case Chart.WOUND:
-        return <WoundChart resident={details} />;
+        return <WoundChart query={query} />;
       case Chart.FOOD_FLUIDS:
-        return <FoodFluidChart resident={details} />;
+        return <FoodFluidChart query={query} />;
       case Chart.ABBEY:
-        return <AbbeyPain resident={details} />;
+        return <AbbeyPain query={query} />;
       case Chart.FLUID_INTAKE:
-        return <FluidIntakeChart resident={details} />;
+        return <FluidIntakeChart query={query} />;
       case Chart.NEUROLOGICAL:
-        return <NeurologicalChart resident={details} />;
+        return <NeurologicalChart query={query} />;
       case Chart.FLUID_BALANCE:
-        return <FluidBalanceChart resident={details} />;
+        return <FluidBalanceChart query={query} />;
       default:
         return <></>;
     }

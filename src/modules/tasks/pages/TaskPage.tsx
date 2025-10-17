@@ -9,7 +9,7 @@ export default function TaskPage() {
   const { list, listState, getListHander } = useTaskApi();
 
   const fetchHandler = () => {
-    getListHander();
+    getListHander({});
   };
   useEffect(() => {
     fetchHandler();

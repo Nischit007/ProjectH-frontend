@@ -33,7 +33,7 @@ function App() {
 function AuthInitializer() {
   const dispatch = useDispatch();
   const { getCurrentProfile } = useAuthorizationApi();
-  const { currentHome } = useAuthorization();
+  const { currentHome, profile } = useAuthorization();
   const { isAppLoading, authenticationState } = useAppSelector(
     (state) => state.app
   );
@@ -58,16 +58,16 @@ function AuthInitializer() {
 
   // fetch options on authenticate
   useEffect(() => {
-    if (authenticationState !== AppAuthState.AUTHROIZED) return;
+    if (authenticationState !== AppAuthState.AUTHROIZED && !profile) return;
     (async () => {
       await Promise.all([
         getHomeOptions(),
         getUserOptions(),
-        getFloorOptions(),
+        currentHome?.id && getFloorOptions(),
         getResidentOptions(),
       ]);
     })();
-  }, [authenticationState, currentHome]);
+  }, [authenticationState, currentHome, profile]);
 
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;

@@ -2,16 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useFormApi } from '@/apiHooks';
 import { FormList } from '@/contents/form';
-import { AsyncState, type Form } from '@/interfaces';
+import {
+  AsyncState,
+  type Form,
+  type GroupDataByResident,
+  type ReportFilterInterface,
+} from '@/interfaces';
+import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
-import { ResidentDetails } from '../components';
-import type { FilterInterface } from '../interface';
-import { groupDataByResident, type GroupDataByResident } from '../helpers';
+import { ReportResidentDetails } from '@/components';
 
-export default function FormTab({ query }: { query?: FilterInterface }) {
-  const { list, listState } = useFormApi();
+export default function FormTab({ query }: { query?: ReportFilterInterface }) {
+  const { list, listState, getListHander } = useFormApi();
   const fetchDataHandler = () => {
-    // getListHander('');
+    getListHander(convertFilterToListQuery(query));
   };
   useEffect(() => {
     fetchDataHandler();
@@ -49,7 +53,7 @@ const GroupedComponent = ({
   const [selectedKeys, setSelectedKeys] = useState<number[]>([]);
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
-      <ResidentDetails resident={groupData?.resident} />
+      <ReportResidentDetails resident={groupData?.resident} />
       <FormList
         selectedKeys={selectedKeys}
         setSelectedKey={(keys) => setSelectedKeys(keys)}

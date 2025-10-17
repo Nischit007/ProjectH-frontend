@@ -1,17 +1,20 @@
 import { useEffect, useMemo } from 'react';
 
 import { useNoteApi } from '@/apiHooks';
-import { AsyncState, type INote } from '@/interfaces';
-import NoteList from '@/contents/notes/NoteList';
+import {
+  AsyncState,
+  type GroupDataByResident,
+  type INote,
+  type ReportFilterInterface,
+} from '@/interfaces';
+import { convertFilterToListQuery, groupDataByResident } from '@/utils';
+import { NoteList } from '@/contents/notes';
+import { ReportResidentDetails } from '@/components';
 
-import { ResidentDetails } from '../components';
-import type { FilterInterface } from '../interface';
-import { groupDataByResident, type GroupDataByResident } from '../helpers';
-
-export default function NoteTab({ query }: { query?: FilterInterface }) {
+export default function NoteTab({ query }: { query?: ReportFilterInterface }) {
   const { list, listState, getListHander } = useNoteApi();
   const fetchDataHandler = () => {
-    getListHander();
+    getListHander(convertFilterToListQuery(query));
   };
   useEffect(() => {
     fetchDataHandler();
@@ -48,7 +51,7 @@ const GroupedComponent = ({
 }) => {
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
-      <ResidentDetails resident={groupData?.resident} />
+      <ReportResidentDetails resident={groupData?.resident} />
       <NoteList list={groupData?.data} hideResidentDetails />
     </div>
   );

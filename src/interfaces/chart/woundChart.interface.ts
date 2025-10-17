@@ -1,3 +1,5 @@
+import type { IResident } from '../resident.interface';
+
 export enum BodyDiagram {
   FRONT = 'front',
   BACK = 'back',
@@ -23,6 +25,7 @@ export interface IWound {
   date: Date;
   wound_type: WoundType;
   status: WoundStatus;
+  resident: Partial<IResident>;
   wound_classification?: string;
   location: {
     diagram: BodyDiagram;

@@ -1,7 +1,8 @@
 import type { TableColumnProps } from 'antd';
-import type { Colors } from './types';
+import type { Chart, Colors } from './types';
 import type { UserType } from './user.interface';
 import type { Home } from './home.interface';
+import type { IResident } from './resident.interface';
 
 export interface ITableColumns<Type> extends TableColumnProps<Type> {}
 
@@ -10,6 +11,35 @@ export interface ISelectOption {
   value?: string | number;
   color?: Colors;
   options?: ISelectOption[];
+}
+
+export interface ListQuery {
+  resident_id?: string | string[];
+  start_date?: Date | string;
+  end_date?: Date | string;
+  room_no?: string;
+  floor_no?: string;
+}
+
+export enum ReportFilterModule {
+  TASK = 'TASK',
+  NOTE = 'NOTE',
+  FORM = 'FORM',
+  CHART = 'CHART',
+  INCIDENT = 'INCIDENT',
+}
+export interface ReportFilterInterface {
+  modules: ReportFilterModule[];
+  charts: Chart[];
+  residents: string[];
+  floors: string[];
+  room_no: string;
+  date?: [start?: string, end?: string];
+}
+
+export interface GroupDataByResident<T> {
+  resident: Partial<IResident>;
+  data: T[];
 }
 
 export enum Params {

@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { FormActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useFormApi() {
@@ -37,10 +41,10 @@ export default function useFormApi() {
     }
   };
 
-  const getListHander = async (resident: string) => {
+  const getListHander = async (query?: Partial<ListQuery>) => {
     try {
       dispatch(FormActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.form.get_list(resident));
+      const res = await getApi(ApiEndPoints.form.get_list, query);
       dispatch(FormActions.setList(res?.data));
       dispatch(FormActions.setListState(AsyncState.IDLE));
     } catch (err) {

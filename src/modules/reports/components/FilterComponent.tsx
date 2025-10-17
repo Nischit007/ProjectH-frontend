@@ -1,16 +1,19 @@
 import { Formik, Form } from 'formik';
 import { MyButton, MyInput, MyTag } from '@/components';
 
-import { FilterModule, type FilterInterface } from '../interface';
 import { Charts } from '@/constants';
 import { useOptionApi } from '@/apiHooks';
 import { decodeFloorOptions, decodeResidentOptions } from '@/utils';
-import { AppIcon } from '@/interfaces';
+import {
+  AppIcon,
+  type ReportFilterInterface,
+  ReportFilterModule,
+} from '@/interfaces';
 
 export default function FilterComponent({
   onSubmit,
 }: {
-  onSubmit: (values: FilterInterface) => void;
+  onSubmit: (values: ReportFilterInterface) => void;
 }) {
   const initialValue = {
     charts: [],
@@ -19,7 +22,8 @@ export default function FilterComponent({
     modules: [],
     residents: [],
     date: [],
-  } as FilterInterface;
+    room_no: '',
+  } as ReportFilterInterface;
   const {
     floor: { list: floorList },
     resident: { list: residentList },
@@ -35,7 +39,7 @@ export default function FilterComponent({
         const canSelectFloors = !values?.residents?.length;
         const canSelectResident = !values?.floors?.length;
         const canSelectCharts = values?.modules?.some(
-          (e) => e == FilterModule.CHART
+          (e) => e == ReportFilterModule.CHART
         );
         return (
           <Form className="flex items-end gap-2 py-5">
@@ -49,29 +53,29 @@ export default function FilterComponent({
                 }}
                 placeholder="Select modules"
                 styles={{
-                  minWidth: 250,
+                  minWidth: 280,
                 }}
                 maxTagCount={2}
                 options={[
                   {
                     label: 'Tasks',
-                    value: FilterModule.TASK,
+                    value: ReportFilterModule.TASK,
                   },
                   {
                     label: 'Incidents',
-                    value: FilterModule.INCIDENT,
+                    value: ReportFilterModule.INCIDENT,
                   },
                   {
                     label: 'Notes',
-                    value: FilterModule.NOTE,
+                    value: ReportFilterModule.NOTE,
                   },
                   {
                     label: 'Charts',
-                    value: FilterModule.CHART,
+                    value: ReportFilterModule.CHART,
                   },
                   {
                     label: 'Forms',
-                    value: FilterModule.FORM,
+                    value: ReportFilterModule.FORM,
                   },
                 ]}
               />
@@ -88,7 +92,7 @@ export default function FilterComponent({
                   }}
                   placeholder="Select charts"
                   styles={{
-                    minWidth: 200,
+                    minWidth: 250,
                     maxWidth: 250,
                   }}
                   maxTagCount={1}
@@ -110,8 +114,7 @@ export default function FilterComponent({
                   }}
                   placeholder="Select residents"
                   styles={{
-                    minWidth: 150,
-                    maxWidth: 200,
+                    minWidth: 280,
                   }}
                   maxTagCount={1}
                   options={decodeResidentOptions(residentList)}
