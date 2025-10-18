@@ -46,7 +46,7 @@ function MyTable({
       }}
       showHeader={!hideHeader}
       loading={isLoading}
-      columns={columns}
+      columns={columns?.filter((e) => e?.title)}
       dataSource={data?.map((e, key) => ({ key, ...e }))}
       pagination={false}
     />

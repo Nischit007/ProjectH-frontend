@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
-import { MyTab, PageLayout } from '@/components';
+import { MyButton, MyTab, PageLayout } from '@/components';
 import {
+  AppIcon,
   Chart,
   FormType,
   type ReportFilterInterface,
@@ -23,12 +24,24 @@ import { convertFilterToListQuery } from '@/utils';
 
 import { FilterComponent } from '../components';
 import { IncidentTab, NoteTab, FormTab, TaskTab } from '../tabs';
+import { useReactToPrint } from 'react-to-print';
 
 export default function ReportPage() {
   const [selectedFilter, setFilter] = useState<ReportFilterInterface>();
   const [activeTab, setActiveTab] = useState<
     ReportFilterModule | Chart | FormType
   >();
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  const printFn = useReactToPrint({
+    contentRef,
+    onAfterPrint() {
+      console.log('Loged after print');
+    },
+    async onBeforePrint() {
+      console.log('Logged berfore print');
+    },
+  });
 
   const TabOptions = useMemo(() => {
     const tabs: { label: string; value: string }[] = [];
@@ -154,7 +167,18 @@ export default function ReportPage() {
           <></>
         )}
         {activeTab && TabOptions?.length ? (
-          <div className="w-full">{RenderComponent}</div>
+          <div className="flex w-full flex-col gap-2">
+            <div className="flex justify-end">
+              <MyButton
+                iconType={AppIcon.PRINT}
+                color="primary"
+                size="middle"
+                name="Print"
+                onClick={() => printFn()}
+              />
+            </div>
+            <div ref={contentRef}>{RenderComponent}</div>
+          </div>
         ) : (
           <></>
         )}
