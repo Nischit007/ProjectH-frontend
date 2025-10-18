@@ -17,24 +17,21 @@ export const ApiEndPoints = {
     get_list: '/v1/api/tenants',
   },
   form: {
-    get_list: (resident: string) => `/v1/api/forms/residents/${resident}`,
-    get_type: (type: FormType) => `/v1/api/forms/formType/${type}`,
+    get_list: `/v1/api/forms`,
+    get_formType: (type: FormType) => `/v1/api/forms/formType/${type}`,
     get_details: (id: string) => `/v1/api/forms/${id}`,
-
     post_create: '/v1/api/forms',
     put_details: (id: string) => `/v1/api/forms/${id}`,
   },
   chart: {
-    get_list: (resident: string, type: Chart) =>
-      `/v1/api/charts/chartType/${type}/residents/${resident}`,
+    get_list: (type: Chart) => `/v1/api/charts/chartType/${type}`,
     get_details: (id: string) => `/v1/api/charts/${id}`,
     put_details: (id: string) => `/v1/api/charts/${id}`,
     post_create: '/v1/api/charts',
 
     // wound
     post_create_wound: '/v1/api/wounds',
-    get_list_wound: (resident: string) =>
-      `/v1/api/wounds/residents/${resident}`,
+    get_list_wound: `/v1/api/wounds`,
     get_details_wound: (id: string) => `/v1/api/wounds/${id}`,
     put_details_wound: (id: string) => `/v1/api/wounds/${id}`,
 
@@ -103,5 +100,16 @@ export const ApiEndPoints = {
     get_details: (id: string) => `/v1/api/incidents/${id}`,
     post_create: `/v1/api/incidents`,
     put_details: (id: string) => `/v1/api/incidents/${id}`,
+  },
+  audit: {
+    get_chart: (id: string) => `/v1/api/audit/charts/${id}/revisions`,
+    get_user: (id: string) => `/v1/api/audit/users/${id}/revisions`,
+    get_wound: (id: string) => `/v1/api/audit/wounds/${id}/revisions`,
+    get_document: (id: string) => `/v1/api/audit/documents/${id}/revisions`,
+    get_form: (id: string) => `/v1/api/audit/forms/${id}/revisions`,
+    get_note: (id: string) => `/v1/api/audit/notes/${id}/revisions`,
+    get_resident: (id: string) => `/v1/api/audit/residents/${id}/revisions`,
+    get_task: (id: string) => `/v1/api/audit/tasks/${id}/revisions`,
+    get_incident: (id: string) => `/v1/api/audit/incidents/${id}/revisions`,
   },
 };

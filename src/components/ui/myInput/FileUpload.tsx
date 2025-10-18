@@ -10,7 +10,7 @@ const { Dragger } = Upload;
 
 export default function FileUpload({ ...props }: IInput) {
   const UploadFileIcon = getIconsHandler(AppIcon.UPLOAD_FILE);
-  //   const [field, meta, helpers] = useField(props);
+  // const [field, meta, helpers] = useField(props);
 
   //   TODO: update file logic
   const Props: UploadProps = {
@@ -20,7 +20,7 @@ export default function FileUpload({ ...props }: IInput) {
     onChange(info) {
       const { status } = info.file;
       if (status !== 'uploading') {
-        console.log(info.file, info.fileList);
+        console.log(info.file, info.fileList, props);
       }
     },
     onDrop(e) {

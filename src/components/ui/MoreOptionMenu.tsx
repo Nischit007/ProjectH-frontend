@@ -23,7 +23,7 @@ export default function MoreOptionMenu({
 }: MoreOptionMenu) {
   return (
     <Dropdown
-      overlayClassName="w-[120px]"
+      overlayClassName="w-[140px]"
       arrow
       menu={{
         items: menu

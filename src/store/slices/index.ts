@@ -10,6 +10,7 @@ import ChartReducer, { ChartActions } from './chart';
 import TaskReducer, { TaskActions } from './task';
 import IncidentReducer, { IncidentActions } from './incident';
 import DocumentReducer, { DocumentActions } from './document';
+import AuditReducer, { AuditActions } from './audit';
 
 const Reducers = {
   AppReducer,
@@ -24,6 +25,7 @@ const Reducers = {
   TaskReducer,
   IncidentReducer,
   DocumentReducer,
+  AuditReducer,
 };
 
 export {
@@ -39,5 +41,6 @@ export {
   NoteActions,
   OptionActions,
   TaskActions,
+  AuditActions,
   IncidentActions,
 };

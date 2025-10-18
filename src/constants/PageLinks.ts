@@ -23,7 +23,6 @@ export const PageLinks = {
   },
   TASK: {
     LIST: '/tasks',
-    CREATE: '/tasks/create',
   },
   RESIDENT: {
     LIST: '/residents',
@@ -45,9 +44,6 @@ export const PageLinks = {
   },
   INCIDENT: {
     LIST: '/incidents',
-    EDIT: (id: string) => `/incidents/edit/${id}`,
-    VIEW: (id: string) => `/incidents/view/${id}`,
-    CREATE: '/incidents/create',
   },
   DOCUMENT: {
     LIST: '/documents',

@@ -1,8 +1,10 @@
+import { useTaskApi } from '@/apiHooks';
 import { ExpandableText, MyTable, MyTag } from '@/components';
-import { type ITableColumns, type ITask } from '@/interfaces';
+import { AsyncState, type ITableColumns, type ITask } from '@/interfaces';
 import { dateFormatter, getTaskStatusOptions, TaskColors } from '@/utils';
 
 export default function TaskSection() {
+  const { list, listState } = useTaskApi();
   const Columns: ITableColumns<ITask>[] = [
     {
       render: (val, record) => {
@@ -52,7 +54,13 @@ export default function TaskSection() {
         <span className="text-sm font-medium">Tasks</span>
       </div>
       <div className="border-layout-border m-3 max-h-[40vh] overflow-y-scroll">
-        <MyTable size="small" hideHeader columns={Columns} data={[]} />
+        <MyTable
+          size="small"
+          hideHeader
+          columns={Columns}
+          isLoading={listState == AsyncState.LOADING}
+          data={list || []}
+        />
       </div>
     </div>
   );

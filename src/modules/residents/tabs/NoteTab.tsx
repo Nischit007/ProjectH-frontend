@@ -1,13 +1,27 @@
-import { notes } from '@/utils/mock/noteData';
+import { useEffect } from 'react';
+import { useParams, type Params } from 'react-router';
 
-import { NoteComponent } from '@/components';
+import { useNoteApi } from '@/apiHooks';
+import { EditNoteForm, NoteList } from '@/contents/notes';
 
 export default function NoteTab() {
+  const { id } = useParams<Params>();
+
+  const { list, listState, getListHander } = useNoteApi();
+
+  useEffect(() => {
+    getListHander({
+      resident_id: id,
+    });
+  }, [id]);
+
   return (
-    <div className="flex h-full flex-col gap-4 overflow-y-scroll">
-      {notes.map((item) => (
-        <NoteComponent renderContext="resident" key={item?.id} note={item} />
-      ))}
+    <div className="flex flex-col gap-2">
+      <div className="flex justify-end">
+        <EditNoteForm />
+      </div>
+
+      <NoteList hideResidentDetails list={list} listState={listState} />
     </div>
   );
 }

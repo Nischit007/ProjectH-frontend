@@ -19,7 +19,7 @@ import { useTenantApi } from '@/apiHooks';
 import { useAppSelector } from '@/hooks';
 
 export default function TenantPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
   const { list: data, listState } = useAppSelector((state) => state?.tenant);
   const { getListHander } = useTenantApi();

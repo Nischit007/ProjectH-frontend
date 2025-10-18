@@ -5,7 +5,7 @@ import type { IUser } from '../user.interface';
 export interface ChartGeneric<T> {
   id: string;
   data: T;
-  resident: IResident;
+  resident: Partial<IResident>;
   date: Date;
   user: IUser;
   chart_type: Chart;

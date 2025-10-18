@@ -17,15 +17,19 @@ import {
   type IUser,
   AsyncState,
   UserType,
+  SystemModule,
 } from '@/interfaces';
 import { useUserApi } from '@/apiHooks';
 import { useAppSelector } from '@/hooks';
 import { Options } from '../helpers';
-import { UserTypeLabels } from '@/utils';
+import { getNextStepIndex, UserTypeLabels } from '@/utils';
 import useOptionApi from '@/apiHooks/useOptionApi';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function UserPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'version_history' | 'none'>('none');
+
   const navigate = useNavigate();
   const { list: data, listState } = useAppSelector((state) => state?.user);
   const { getListHander, manageUserHomeHandler } = useUserApi();
@@ -92,8 +96,8 @@ export default function UserPage() {
           <MyTag
             onChange={(newState: string[]) => {
               const payload: {
-                assign: { user: number; home: string }[];
-                unassign: { user: number; home: string }[];
+                assign: { user: string; home: string }[];
+                unassign: { user: string; home: string }[];
               } = {
                 assign: [],
                 unassign: [],
@@ -142,7 +146,7 @@ export default function UserPage() {
     },
     {
       title: 'Actions',
-      render: (values, record) => {
+      render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
@@ -157,6 +161,13 @@ export default function UserPage() {
                 {
                   label: 'Update',
                   onClick: () => {},
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
+                  },
                 },
                 {
                   label: 'Archive',
@@ -199,6 +210,27 @@ export default function UserPage() {
           columns={TableColum}
         />
         <Outlet />
+        {selectedKeys?.length == 1 && mode == 'version_history' && (
+          <AuditModal
+            onClose={() => {
+              setMode('none');
+            }}
+            type={SystemModule.USER}
+            stepController={{
+              total: data?.length,
+              currentIndex: selectedKeys?.[0],
+              onChange: (delta) => {
+                const nextIndex = getNextStepIndex(
+                  delta,
+                  data?.length,
+                  selectedKeys?.[0] as number
+                );
+                setSelectedKey([nextIndex]);
+              },
+            }}
+            id={data[selectedKeys?.[0]]?.id}
+          />
+        )}
       </div>
     </PageLayout>
   );

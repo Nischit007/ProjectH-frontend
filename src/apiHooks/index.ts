@@ -13,8 +13,10 @@ import useDocumentApi from './useDocumentApi';
 import useCarePlanApi from './useCarePlanApi';
 import useResidentPreferenceApi from './useResidentPreferenceApi';
 import useCarePlanEvaluatationApi from './useCarePlanEvaluatationApi';
+import useAuditApi from './useAuditApi';
 
 export {
+  useAuditApi,
   useResidentPreferenceApi,
   useDocumentApi,
   useIncidentApi,

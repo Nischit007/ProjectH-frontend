@@ -39,13 +39,6 @@ export const NavLinks: {
     accessBy: [UserType.ADMIN, UserType.USER],
   },
   {
-    name: 'Reports',
-    icon: AppIcon.REPORT,
-    path: PageLinks.REPORT.LIST,
-    accessBy: [UserType.ADMIN, UserType.USER],
-  },
-
-  {
     name: 'Incidents',
     icon: AppIcon.INCIDENT,
     path: PageLinks.INCIDENT.LIST,
@@ -56,6 +49,12 @@ export const NavLinks: {
     icon: AppIcon.LEAD,
     accessBy: [UserType.ADMIN],
     path: PageLinks.USER.LIST,
+  },
+  {
+    name: 'Reports',
+    icon: AppIcon.REPORT,
+    path: PageLinks.REPORT.LIST,
+    accessBy: [UserType.ADMIN, UserType.USER],
   },
   {
     name: 'Documents',

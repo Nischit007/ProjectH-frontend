@@ -5,7 +5,6 @@ import {
   CertificateStatus,
   Colors,
 } from '@/interfaces';
-import { users } from '@/utils/mock/userData';
 
 export default function OverViewTab() {
   const TableColum: ITableColumns<
@@ -61,10 +60,7 @@ export default function OverViewTab() {
   return (
     <div className="flex h-full flex-col gap-2 rounded-lg bg-white p-4">
       <h3 className="font-semibold">Certification Summary</h3>
-      <MyTable
-        data={users[0]?.certification_summary || []}
-        columns={TableColum}
-      />
+      <MyTable data={[]} columns={TableColum} />
     </div>
   );
 }

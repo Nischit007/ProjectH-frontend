@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { TaskActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useTaskApi() {
@@ -37,10 +41,10 @@ export default function useTaskApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query: Partial<ListQuery>) => {
     try {
       dispatch(TaskActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.task.get_list);
+      const res = await getApi(ApiEndPoints.task.get_list, query);
       dispatch(TaskActions.setList(res?.data));
       dispatch(TaskActions.setListState(AsyncState.IDLE));
     } catch (err) {

@@ -15,7 +15,7 @@ export interface Form<T> {
   conducted_by: Partial<IUser>;
   conducted_on: Date;
   last_update: Date;
-  resident_id: IResident;
+  resident: IResident;
   date: Date;
   data: T;
 }

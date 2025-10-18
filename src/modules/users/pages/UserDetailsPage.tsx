@@ -8,7 +8,6 @@ import {
   NameValueComponent,
   PageLayout,
 } from '@/components';
-import { users } from '@/utils/mock/userData';
 import { dateFormatter, getIconsHandler } from '@/utils';
 
 export default function UserDetailsPage() {
@@ -24,7 +23,7 @@ export default function UserDetailsPage() {
       }}
     >
       <div className="flex flex-col gap-4">
-        <UserProfileDetail user={users[0]} />
+        <UserProfileDetail user={{}} />
         <div>
           <MyTab
             isFullWidth

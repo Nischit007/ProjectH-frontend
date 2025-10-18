@@ -1,7 +1,8 @@
 import type { TableColumnProps } from 'antd';
-import type { Colors } from './types';
-import type { UserType } from './user.interface';
+import type { Chart, Colors } from './types';
+import type { IUser, UserType } from './user.interface';
 import type { Home } from './home.interface';
+import type { IResident } from './resident.interface';
 
 export interface ITableColumns<Type> extends TableColumnProps<Type> {}
 
@@ -12,12 +13,45 @@ export interface ISelectOption {
   options?: ISelectOption[];
 }
 
+export interface ListQuery {
+  resident_id?: string | string[];
+  start_date?: Date | string;
+  end_date?: Date | string;
+  room_no?: string;
+  floor_no?: string;
+}
+
+export enum SystemModule {
+  TASK = 'TASK',
+  NOTE = 'NOTE',
+  FORM = 'FORM',
+  CHART = 'CHART',
+  RESIDENT = 'RESIDENT',
+  INCIDENT = 'INCIDENT',
+  DOCUMENT = 'DOCUMENT',
+  WOUND = 'WOUND',
+  USER = 'USER',
+}
+export interface FilterInterface {
+  modules: SystemModule[];
+  charts: Chart[];
+  residents: string[];
+  floors: string[];
+  room_no: string;
+  date?: [start?: string, end?: string];
+}
+
+export interface GroupDataByResident<T> {
+  resident: Partial<IResident>;
+  data: T[];
+}
+
 export enum Params {
   ID = 'id',
 }
 
 export interface StepController {
-  currentIndex: React.Key;
+  currentIndex: number;
   total: number;
   onChange: (delta: -1 | 1) => void; // 1=> increase, -1=> decrease
 }
@@ -56,4 +90,14 @@ export interface AsyncResource<t> {
 
   details: t;
   detailsState: AsyncState;
+}
+
+export interface Audit {
+  id: string;
+  revision: string;
+  revisionTimestamp: Date;
+  revisionType: 'ADD' | 'MOD';
+  entity: {
+    user: Partial<IUser>;
+  };
 }

@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { IncidentActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useIncidentApi() {
@@ -37,10 +41,10 @@ export default function useIncidentApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query?: Partial<ListQuery>) => {
     try {
       dispatch(IncidentActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.incident.get_list);
+      const res = await getApi(ApiEndPoints.incident.get_list, query);
       dispatch(IncidentActions.setList(res?.data));
       dispatch(IncidentActions.setListState(AsyncState.IDLE));
     } catch (err) {

@@ -4,7 +4,12 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { ChartActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, Chart, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  Chart,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useChartApi() {
@@ -58,20 +63,24 @@ export default function useChartApi() {
     }
   };
 
-  const getListHander = async (type: Chart, resident: string) => {
+  const getListHander = async (
+    type: Chart,
+    query: ListQuery,
+    woundId?: string
+  ) => {
     try {
       dispatch(ChartActions.setListState(AsyncState.LOADING));
       const endPoints = (() => {
         switch (type) {
           case Chart.WOUND:
-            return ApiEndPoints.chart.get_list_wound(resident);
+            return ApiEndPoints.chart.get_list_wound;
           case Chart.WOUND_RECORD:
-            return ApiEndPoints.chart.get_list_woundRecord(resident);
+            return ApiEndPoints.chart.get_list_woundRecord(woundId as string);
           default:
-            return ApiEndPoints.chart.get_list(resident, type);
+            return ApiEndPoints.chart.get_list(type);
         }
       })();
-      const res = await getApi(endPoints);
+      const res = await getApi(endPoints, query);
       dispatch(
         ChartActions.setList({
           data: res?.data || [],

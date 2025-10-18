@@ -16,16 +16,23 @@ import {
   type ITableColumns,
   type IResident,
   AsyncState,
+  SystemModule,
 } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
 import { useAppDispatch, useAuthorization } from '@/hooks';
 import { ResidentActions } from '@/store';
-import { getResidentNameWithTitle, getResidentStatusOptions } from '@/utils';
+import {
+  getNextStepIndex,
+  getResidentNameWithTitle,
+  getResidentStatusOptions,
+} from '@/utils';
 
 import { ResidentGroupOptions } from '../helpers';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function ResidentPage() {
-  const [selectedKeys, setSelectedKey] = useState<React.Key[]>([]);
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentHome } = useAuthorization();
@@ -110,7 +117,7 @@ export default function ResidentPage() {
     },
     {
       title: 'Actions',
-      render: (values, record) => {
+      render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MyButton
@@ -126,6 +133,13 @@ export default function ResidentPage() {
                   label: 'Update',
                   onClick: () => {
                     navigate(PageLinks.RESIDENT.EDIT(record.id));
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
                   },
                 },
                 {
@@ -169,6 +183,27 @@ export default function ResidentPage() {
           data={list}
           columns={TableColum}
         />
+        {selectedKeys?.length == 1 && mode == 'version_history' && (
+          <AuditModal
+            onClose={() => {
+              setMode('none');
+            }}
+            type={SystemModule.RESIDENT}
+            stepController={{
+              total: list?.length,
+              currentIndex: selectedKeys?.[0],
+              onChange: (delta) => {
+                const nextIndex = getNextStepIndex(
+                  delta,
+                  list?.length,
+                  selectedKeys?.[0] as number
+                );
+                setSelectedKey([nextIndex]);
+              },
+            }}
+            id={list[selectedKeys?.[0]]?.id}
+          />
+        )}
       </div>
     </PageLayout>
   );

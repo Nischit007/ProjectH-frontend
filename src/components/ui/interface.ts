@@ -36,6 +36,7 @@ export interface IInput extends FormikInputType {
     | 'checkbox'
     | 'time'
     | 'phone'
+    | 'date-range'
     | 'upload';
 
   accept?: string;

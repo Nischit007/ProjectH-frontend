@@ -15,6 +15,8 @@ import type { IInput } from '../interface';
 import SelectInput from './SelectInput';
 import FileUpload from './FileUpload';
 
+const { RangePicker } = DatePicker;
+
 function MyInput({
   isRequired,
   label,
@@ -35,7 +37,13 @@ function MyInput({
     typeof onChange == 'function' && onChange(value);
   };
   const className = `${props?.className || ''}  bg-transparent`;
-
+  const dateRangeValue = (): undefined | [dayjs.Dayjs, dayjs.Dayjs] => {
+    if (!(field?.value?.[0] || field?.value?.[1])) {
+      return undefined;
+    } else {
+      return [dayjs(field?.value[0]), dayjs(field?.value[1])];
+    }
+  };
   const InputComponent = () => {
     switch (inputType) {
       case 'date':
@@ -59,6 +67,30 @@ function MyInput({
             showTime={props?.showTime}
             onChange={(date, dateString) => {
               handleChange(dateString?.toString());
+            }}
+          />
+        );
+      case 'date-range':
+        if (isViewMode) {
+          return (
+            <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              {dateFormatter(field?.value, {
+                showTime: props?.showTime,
+              })}
+            </div>
+          );
+        }
+
+        return (
+          <RangePicker
+            status={isError ? 'error' : undefined}
+            size={inputSize}
+            variant={variant}
+            needConfirm={false}
+            value={dateRangeValue()}
+            className={className}
+            onChange={(date, dateString) => {
+              handleChange(dateString);
             }}
           />
         );
@@ -228,7 +260,7 @@ function MyInput({
   return (
     <div className="flex w-full flex-col gap-2">
       {shouldShowLabel && (
-        <label className="text-sm">
+        <label className="text-sm whitespace-nowrap">
           {label}{' '}
           {isRequired && !isViewMode && <span className="text-red-500">*</span>}
         </label>

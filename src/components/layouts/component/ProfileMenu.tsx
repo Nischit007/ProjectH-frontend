@@ -39,7 +39,7 @@ export default function UserProfile() {
           Account Settings
         </span>
       ),
-      onClick: () => console.log('Settings clicked'),
+      onClick: () => {},
     },
 
     {

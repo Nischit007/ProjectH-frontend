@@ -26,6 +26,7 @@ export default function RecentScreenSection() {
       } as Partial<ResidentRecentScreen>;
     });
   })();
+
   const StatusColor: Record<FormStatus, Colors> = {
     [FormStatus.COMPLETED]: Colors.GREEN,
     [FormStatus.INPROGRESS]: Colors.ORANGE,
