@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 
-import { FormType } from '@/interfaces';
+import { FormType, Params } from '@/interfaces';
 import {
   useCarePlanApi,
   useResidentApi,
   useResidentPreferenceApi,
+  useTaskApi,
 } from '@/apiHooks';
 import {
   AboutSection,
@@ -15,13 +16,15 @@ import {
   TaskSection,
   AlertSection,
 } from './components';
+import { useParams } from 'react-router';
 
 export default function OverviewTab() {
   const { details: residentDetails } = useResidentApi();
-  const id = residentDetails?.id;
+  const { id } = useParams<Params>();
   const { getListHander, details } = useCarePlanApi();
   const { getQuickChartPositionHander, getRecentScreenHandler } =
     useResidentPreferenceApi();
+  const { getListHander: getTaskListHandler } = useTaskApi();
   useEffect(() => {
     if (!id) return;
     (async () => {
@@ -30,6 +33,9 @@ export default function OverviewTab() {
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
         getQuickChartPositionHander(id),
         getRecentScreenHandler(id),
+        getTaskListHandler({
+          resident_id: id,
+        }),
       ]);
     })();
   }, [id]);

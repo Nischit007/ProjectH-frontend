@@ -3,16 +3,19 @@ import { useNavigate } from 'react-router';
 import { Input } from 'antd';
 
 import { AppIcon, type IResident } from '@/interfaces';
-import { getIconsHandler } from '@/utils';
+import { getIconsHandler, getResidentNameWithTitle } from '@/utils';
 import { EntityImage } from '@/components/ui';
 import { PageLinks } from '@/constants';
+import { useOptionApi } from '@/apiHooks';
 
 export default function ResidentSearch() {
   const SearchIcon = getIconsHandler(AppIcon.SEARCH);
   const [isOpen, setOpen] = useState(false);
   const inputRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-
+  const {
+    resident: { list: residentOptions },
+  } = useOptionApi();
   // Close popup if clicked outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -56,7 +59,7 @@ export default function ResidentSearch() {
             Recently Viewed
           </span>
           <div className="flex flex-col">
-            {[]?.map((e, key) => (
+            {residentOptions?.map((e, key) => (
               <ResidentCard
                 key={key}
                 resident={e}
@@ -94,7 +97,9 @@ const ResidentCard = ({
         profile={resident?.photo}
       />
       <div>
-        <span className="text-sm font-medium">{resident?.full_name}</span>
+        <span className="text-sm font-medium">
+          {getResidentNameWithTitle(resident)}
+        </span>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
           <span>Floor: Mars</span>
           <span>Room: {resident?.room}</span>
