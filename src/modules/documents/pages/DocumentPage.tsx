@@ -9,6 +9,7 @@ import {
   MoreOptionMenu,
   MyButton,
   MyTable,
+  FilterComponent,
 } from '@/components';
 import {
   AppIcon,
@@ -16,8 +17,10 @@ import {
   type IDocument,
   AsyncState,
   SystemModule,
+  type FilterInterface,
 } from '@/interfaces';
 import {
+  convertFilterToListQuery,
   DocumentCategoryLabels,
   getNextStepIndex,
   getResidentNameWithTitle,
@@ -32,8 +35,12 @@ export default function DocumentPage() {
   const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
   const { getListHander, list, listState } = useDocumentApi();
+  const fetchHandler = (query?: FilterInterface) => {
+    getListHander(convertFilterToListQuery(query));
+  };
+
   useEffect(() => {
-    getListHander();
+    fetchHandler();
   }, []);
   const TableColum: ITableColumns<IDocument>[] = [
     {
@@ -128,8 +135,21 @@ export default function DocumentPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
+        <div className="flex items-center gap-2">
+          <FilterComponent
+            config={{
+              hideLabel: true,
+            }}
+            onSubmit={(values) => fetchHandler(values)}
+            filters={{
+              dateRange: true,
+              residents: true,
+              room_no: true,
+              floors: true,
+            }}
+          />
           <MyButton
+            size="middle"
             onClick={() => navigate(PageLinks.DOCUMENT.CREATE)}
             iconType={AppIcon.ADD}
             name="Create"

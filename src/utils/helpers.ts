@@ -6,7 +6,7 @@ import {
   type GroupDataByResident,
   type IResident,
   type ListQuery,
-  type ReportFilterInterface,
+  type FilterInterface,
 } from '@/interfaces';
 
 export function dateFormatter(
@@ -73,7 +73,7 @@ export function handleUnknownError(error: unknown): { message: string } {
 }
 
 export const convertFilterToListQuery = (
-  query?: Partial<ReportFilterInterface>
+  query?: Partial<FilterInterface>
 ): Partial<ListQuery> => {
   if (!query) {
     return {};

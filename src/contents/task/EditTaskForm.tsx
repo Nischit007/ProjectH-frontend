@@ -50,6 +50,7 @@ export default function EditTaskPage({
           iconType={AppIcon.ADD}
           name="Create"
           color="primary"
+          size="middle"
         />
       )}
       {isOpen && (

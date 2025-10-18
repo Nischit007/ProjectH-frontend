@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
 
-import { MyButton, MyTab, PageLayout } from '@/components';
+import { MyButton, MyTab, PageLayout, FilterComponent } from '@/components';
 import {
   AppIcon,
   Chart,
   FormType,
-  type ReportFilterInterface,
+  type FilterInterface,
   SystemModule,
 } from '@/interfaces';
 import { Charts } from '@/constants';
@@ -22,12 +22,11 @@ import {
 } from '@/contents/chart';
 import { convertFilterToListQuery } from '@/utils';
 
-import { FilterComponent } from '../components';
 import { IncidentTab, NoteTab, FormTab, TaskTab } from '../tabs';
 import { useReactToPrint } from 'react-to-print';
 
 export default function ReportPage() {
-  const [selectedFilter, setFilter] = useState<ReportFilterInterface>();
+  const [selectedFilter, setFilter] = useState<FilterInterface>();
   const [activeTab, setActiveTab] = useState<SystemModule | Chart | FormType>();
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -147,7 +146,18 @@ export default function ReportPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <FilterComponent onSubmit={(values) => setFilter(values)} />
+        <FilterComponent
+          filters={{
+            charts: true,
+            dateRange: true,
+            floors: true,
+            forms: true,
+            modules: true,
+            residents: true,
+            room_no: true,
+          }}
+          onSubmit={(values) => setFilter(values)}
+        />
       }
     >
       <div className="hide-scrollbar h-full overflow-scroll">

@@ -5,17 +5,13 @@ import {
   AsyncState,
   type GroupDataByResident,
   type Incident,
-  type ReportFilterInterface,
+  type FilterInterface,
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
 import { ReportResidentDetails } from '@/components';
 
-export default function IncidentTab({
-  query,
-}: {
-  query?: ReportFilterInterface;
-}) {
+export default function IncidentTab({ query }: { query?: FilterInterface }) {
   const { list, listState, getListHander } = useIncidentApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));

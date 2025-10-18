@@ -73,6 +73,7 @@ export default function EditIncidentContent({
           iconType={AppIcon.ADD}
           name="Create"
           color="primary"
+          size="middle"
         />
       )}
       {isOpen && (

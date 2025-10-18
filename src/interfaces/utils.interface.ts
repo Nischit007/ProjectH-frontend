@@ -32,7 +32,7 @@ export enum SystemModule {
   WOUND = 'WOUND',
   USER = 'USER',
 }
-export interface ReportFilterInterface {
+export interface FilterInterface {
   modules: SystemModule[];
   charts: Chart[];
   residents: string[];

@@ -4,14 +4,14 @@ import {
   AsyncState,
   type GroupDataByResident,
   type ITask,
-  type ReportFilterInterface,
+  type FilterInterface,
 } from '@/interfaces';
 import { useTaskApi } from '@/apiHooks';
 import { TaskTable } from '@/contents/task';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 import { ReportResidentDetails } from '@/components';
 
-export default function TaskTab({ query }: { query?: ReportFilterInterface }) {
+export default function TaskTab({ query }: { query?: FilterInterface }) {
   const { list, listState, getListHander } = useTaskApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));

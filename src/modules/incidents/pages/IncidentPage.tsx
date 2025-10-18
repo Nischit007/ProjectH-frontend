@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 
-import { PageLayout } from '@/components';
+import { FilterComponent, PageLayout } from '@/components';
 
 import { useIncidentApi } from '@/apiHooks';
 import { EditIncidentForm, IncidentTable } from '@/contents/incident';
+import type { FilterInterface } from '@/interfaces';
+import { convertFilterToListQuery } from '@/utils';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const { getListHander, list, listState } = useIncidentApi();
 
-  const fetechDataHandler = () => {
-    getListHander();
+  const fetchHandler = (query?: FilterInterface) => {
+    getListHander(convertFilterToListQuery(query));
   };
 
   useEffect(() => {
-    fetechDataHandler();
+    fetchHandler();
   }, []);
 
   return (
@@ -25,8 +27,20 @@ export default function IncidentPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
-          <EditIncidentForm onSuccessHandler={fetechDataHandler} />
+        <div className="flex items-center gap-2">
+          <FilterComponent
+            config={{
+              hideLabel: true,
+            }}
+            onSubmit={(values) => fetchHandler(values)}
+            filters={{
+              dateRange: true,
+              residents: true,
+              room_no: true,
+              floors: true,
+            }}
+          />
+          <EditIncidentForm onSuccessHandler={fetchHandler} />
         </div>
       }
     >
@@ -34,7 +48,7 @@ export default function IncidentPage() {
         <IncidentTable
           list={list}
           selectedKeys={selectedKeys}
-          onEditSuccess={fetechDataHandler}
+          onEditSuccess={fetchHandler}
           setSelectedKey={(keys) => setSelectedKey(keys)}
           listState={listState}
         />

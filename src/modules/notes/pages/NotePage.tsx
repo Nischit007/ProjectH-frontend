@@ -1,15 +1,21 @@
 import { useEffect } from 'react';
 
-import { PageLayout } from '@/components';
+import { FilterComponent, PageLayout } from '@/components';
 import { useNoteApi } from '@/apiHooks';
 
 import { EditNoteForm, NoteList } from '@/contents/notes';
+import type { FilterInterface } from '@/interfaces';
+import { convertFilterToListQuery } from '@/utils';
 
 export default function NotePage() {
   const { list, listState, getListHander } = useNoteApi();
 
+  const fetchHandler = (query?: FilterInterface) => {
+    getListHander(convertFilterToListQuery(query));
+  };
+
   useEffect(() => {
-    getListHander();
+    fetchHandler();
   }, []);
 
   return (
@@ -19,7 +25,19 @@ export default function NotePage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
+        <div className="flex items-center gap-2">
+          <FilterComponent
+            config={{
+              hideLabel: true,
+            }}
+            onSubmit={(values) => fetchHandler(values)}
+            filters={{
+              dateRange: true,
+              residents: true,
+              room_no: true,
+              floors: true,
+            }}
+          />
           <EditNoteForm />
         </div>
       }

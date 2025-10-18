@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { DocumentActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useDocumentApi() {
@@ -37,10 +41,10 @@ export default function useDocumentApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query?: ListQuery) => {
     try {
       dispatch(DocumentActions.setListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.document.get_list);
+      const res = await getApi(ApiEndPoints.document.get_list, query);
       dispatch(DocumentActions.setList(res?.data));
       dispatch(DocumentActions.setListState(AsyncState.IDLE));
     } catch (err) {

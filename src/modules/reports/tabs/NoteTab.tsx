@@ -5,13 +5,13 @@ import {
   AsyncState,
   type GroupDataByResident,
   type INote,
-  type ReportFilterInterface,
+  type FilterInterface,
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 import { NoteList } from '@/contents/notes';
 import { ReportResidentDetails } from '@/components';
 
-export default function NoteTab({ query }: { query?: ReportFilterInterface }) {
+export default function NoteTab({ query }: { query?: FilterInterface }) {
   const { list, listState, getListHander } = useNoteApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));

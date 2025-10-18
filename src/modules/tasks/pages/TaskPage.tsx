@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 
-import { PageLayout } from '@/components';
+import { FilterComponent, PageLayout } from '@/components';
 import { useTaskApi } from '@/apiHooks';
 import { EditTaskForm, TaskTable } from '@/contents/task';
+import type { FilterInterface } from '@/interfaces';
+import { convertFilterToListQuery } from '@/utils';
 
 export default function TaskPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const { list, listState, getListHander } = useTaskApi();
 
-  const fetchHandler = () => {
-    getListHander({});
+  const fetchHandler = (query?: FilterInterface) => {
+    getListHander(convertFilterToListQuery(query));
   };
+
   useEffect(() => {
     fetchHandler();
   }, []);
@@ -22,7 +25,19 @@ export default function TaskPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
+        <div className="flex items-center gap-2">
+          <FilterComponent
+            config={{
+              hideLabel: true,
+            }}
+            onSubmit={(values) => fetchHandler(values)}
+            filters={{
+              dateRange: true,
+              residents: true,
+              room_no: true,
+              floors: true,
+            }}
+          />
           <EditTaskForm onSuccessHandler={() => fetchHandler()} />
         </div>
       }

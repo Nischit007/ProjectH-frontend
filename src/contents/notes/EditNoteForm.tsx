@@ -79,6 +79,7 @@ export default function EditNoteForm({
           iconType={AppIcon.ADD}
           name="Create"
           color="primary"
+          size="middle"
         />
       )}
       {isOpen && (

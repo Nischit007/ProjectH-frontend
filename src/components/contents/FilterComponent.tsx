@@ -4,16 +4,26 @@ import { MyButton, MyInput, MyTag } from '@/components';
 import { Charts } from '@/constants';
 import { useOptionApi } from '@/apiHooks';
 import { decodeFloorOptions, decodeResidentOptions } from '@/utils';
-import {
-  AppIcon,
-  type ReportFilterInterface,
-  SystemModule,
-} from '@/interfaces';
+import { AppIcon, type FilterInterface, SystemModule } from '@/interfaces';
 
 export default function FilterComponent({
   onSubmit,
+  filters,
+  config,
 }: {
-  onSubmit: (values: ReportFilterInterface) => void;
+  onSubmit: (values: FilterInterface) => void;
+  filters?: {
+    charts?: boolean;
+    floors?: boolean;
+    forms?: boolean;
+    modules?: boolean;
+    residents?: boolean;
+    dateRange?: boolean;
+    room_no?: boolean;
+  };
+  config?: {
+    hideLabel?: boolean;
+  };
 }) {
   const initialValue = {
     charts: [],
@@ -23,11 +33,26 @@ export default function FilterComponent({
     residents: [],
     date: [],
     room_no: '',
-  } as ReportFilterInterface;
+  } as FilterInterface;
   const {
     floor: { list: floorList },
     resident: { list: residentList },
   } = useOptionApi();
+  const hideLabel = config?.hideLabel;
+  const FilterHOC = ({
+    label,
+    children,
+  }: {
+    children: React.ReactNode;
+    label: string;
+  }) => {
+    return (
+      <div className="flex flex-col gap-2">
+        {!hideLabel && <span className="text-sm">{label}</span>}
+        {children}
+      </div>
+    );
+  };
   return (
     <Formik
       initialValues={initialValue}
@@ -43,47 +68,47 @@ export default function FilterComponent({
         );
         return (
           <Form className="flex items-end gap-2 py-5">
-            <div className="flex flex-col gap-2">
-              <span className="text-sm">Modules</span>
-              <MyTag
-                value={values?.modules}
-                multipleValue
-                onChange={(e) => {
-                  setFieldValue('modules', e);
-                }}
-                placeholder="Select modules"
-                styles={{
-                  minWidth: 280,
-                }}
-                maxTagCount={2}
-                options={[
-                  {
-                    label: 'Tasks',
-                    value: SystemModule.TASK,
-                  },
-                  {
-                    label: 'Incidents',
-                    value: SystemModule.INCIDENT,
-                  },
-                  {
-                    label: 'Notes',
-                    value: SystemModule.NOTE,
-                  },
-                  {
-                    label: 'Charts',
-                    value: SystemModule.CHART,
-                  },
-                  {
-                    label: 'Forms',
-                    value: SystemModule.FORM,
-                  },
-                ]}
-              />
-            </div>
+            {filters?.modules && (
+              <FilterHOC label="Modules">
+                <MyTag
+                  value={values?.modules}
+                  multipleValue
+                  onChange={(e) => {
+                    setFieldValue('modules', e);
+                  }}
+                  placeholder="Select modules"
+                  styles={{
+                    minWidth: 280,
+                  }}
+                  maxTagCount={2}
+                  options={[
+                    {
+                      label: 'Tasks',
+                      value: SystemModule.TASK,
+                    },
+                    {
+                      label: 'Incidents',
+                      value: SystemModule.INCIDENT,
+                    },
+                    {
+                      label: 'Notes',
+                      value: SystemModule.NOTE,
+                    },
+                    {
+                      label: 'Charts',
+                      value: SystemModule.CHART,
+                    },
+                    {
+                      label: 'Forms',
+                      value: SystemModule.FORM,
+                    },
+                  ]}
+                />
+              </FilterHOC>
+            )}
 
-            {canSelectCharts && (
-              <div className="flex flex-col gap-2">
-                <span className="text-sm">Charts</span>
+            {canSelectCharts && filters?.charts && (
+              <FilterHOC label="Charts">
                 <MyTag
                   value={values?.charts}
                   multipleValue
@@ -101,11 +126,10 @@ export default function FilterComponent({
                     value: e?.key,
                   }))}
                 />
-              </div>
+              </FilterHOC>
             )}
-            {canSelectResident && (
-              <div className="flex flex-col gap-2">
-                <span className="text-sm">Residents</span>
+            {canSelectResident && filters?.residents && (
+              <FilterHOC label="Residents">
                 <MyTag
                   value={values?.residents}
                   multipleValue
@@ -119,11 +143,10 @@ export default function FilterComponent({
                   maxTagCount={1}
                   options={decodeResidentOptions(residentList)}
                 />
-              </div>
+              </FilterHOC>
             )}
-            {canSelectFloors && (
-              <div className="flex flex-col gap-2">
-                <span className="text-sm">Floors</span>
+            {canSelectFloors && filters?.floors && (
+              <FilterHOC label="Floors">
                 <MyTag
                   value={values?.floors}
                   multipleValue
@@ -138,10 +161,17 @@ export default function FilterComponent({
                   maxTagCount={1}
                   options={decodeFloorOptions(floorList)}
                 />
-              </div>
+              </FilterHOC>
             )}
-            <MyInput name="date" label="Date" inputType="date-range" />
+            {filters?.dateRange && (
+              <MyInput
+                name="date"
+                label={hideLabel ? '' : 'Date'}
+                inputType="date-range"
+              />
+            )}
             <MyButton
+              variant="outlined"
               name="Apply Filter"
               iconType={AppIcon.FILTER}
               htmlType="submit"
