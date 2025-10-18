@@ -31,7 +31,7 @@ export enum TaskPriority {
 }
 
 export interface ITask {
-  id: number;
+  id: string;
   resident: IResident;
   title: string;
   description: string;

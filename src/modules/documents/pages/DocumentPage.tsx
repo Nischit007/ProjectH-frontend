@@ -15,14 +15,21 @@ import {
   type ITableColumns,
   type IDocument,
   AsyncState,
+  SystemModule,
 } from '@/interfaces';
-import { DocumentCategoryLabels, getResidentNameWithTitle } from '@/utils';
+import {
+  DocumentCategoryLabels,
+  getNextStepIndex,
+  getResidentNameWithTitle,
+} from '@/utils';
 import { useDocumentApi } from '@/apiHooks';
 
 import { DocumentCard } from '../components';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function DocumentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
   const { getListHander, list, listState } = useDocumentApi();
   useEffect(() => {
@@ -85,7 +92,7 @@ export default function DocumentPage() {
 
     {
       title: 'Actions',
-      render: (values, record) => {
+      render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
@@ -94,6 +101,13 @@ export default function DocumentPage() {
                   label: 'Update',
                   onClick: () => {
                     navigate(PageLinks.DOCUMENT.EDIT(record?.id));
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
                   },
                 },
                 {
@@ -137,6 +151,25 @@ export default function DocumentPage() {
           columns={TableColum}
         />
         <Outlet />
+        {selectedKeys?.length == 1 && mode == 'version_history' && (
+          <AuditModal
+            stepController={{
+              total: list?.length,
+              currentIndex: selectedKeys?.[0],
+              onChange: (delta) => {
+                const nextIndex = getNextStepIndex(
+                  delta,
+                  list?.length,
+                  selectedKeys?.[0] as number
+                );
+                setSelectedKey([nextIndex]);
+              },
+            }}
+            type={SystemModule.DOCUMENT}
+            onClose={() => setMode('none')}
+            id={list[selectedKeys?.[0]]?.id}
+          />
+        )}
       </div>
     </PageLayout>
   );

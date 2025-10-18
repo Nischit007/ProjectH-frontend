@@ -7,7 +7,7 @@ import { decodeFloorOptions, decodeResidentOptions } from '@/utils';
 import {
   AppIcon,
   type ReportFilterInterface,
-  ReportFilterModule,
+  SystemModule,
 } from '@/interfaces';
 
 export default function FilterComponent({
@@ -39,7 +39,7 @@ export default function FilterComponent({
         const canSelectFloors = !values?.residents?.length;
         const canSelectResident = !values?.floors?.length;
         const canSelectCharts = values?.modules?.some(
-          (e) => e == ReportFilterModule.CHART
+          (e) => e == SystemModule.CHART
         );
         return (
           <Form className="flex items-end gap-2 py-5">
@@ -59,23 +59,23 @@ export default function FilterComponent({
                 options={[
                   {
                     label: 'Tasks',
-                    value: ReportFilterModule.TASK,
+                    value: SystemModule.TASK,
                   },
                   {
                     label: 'Incidents',
-                    value: ReportFilterModule.INCIDENT,
+                    value: SystemModule.INCIDENT,
                   },
                   {
                     label: 'Notes',
-                    value: ReportFilterModule.NOTE,
+                    value: SystemModule.NOTE,
                   },
                   {
                     label: 'Charts',
-                    value: ReportFilterModule.CHART,
+                    value: SystemModule.CHART,
                   },
                   {
                     label: 'Forms',
-                    value: ReportFilterModule.FORM,
+                    value: SystemModule.FORM,
                   },
                 ]}
               />

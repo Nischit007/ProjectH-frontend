@@ -101,4 +101,15 @@ export const ApiEndPoints = {
     post_create: `/v1/api/incidents`,
     put_details: (id: string) => `/v1/api/incidents/${id}`,
   },
+  audit: {
+    get_chart: (id: string) => `/v1/api/audit/charts/${id}/revisions`,
+    get_user: (id: string) => `/v1/api/audit/users/${id}/revisions`,
+    get_wound: (id: string) => `/v1/api/audit/wounds/${id}/revisions`,
+    get_document: (id: string) => `/v1/api/audit/documents/${id}/revisions`,
+    get_form: (id: string) => `/v1/api/audit/forms/${id}/revisions`,
+    get_note: (id: string) => `/v1/api/audit/notes/${id}/revisions`,
+    get_resident: (id: string) => `/v1/api/audit/residents/${id}/revisions`,
+    get_task: (id: string) => `/v1/api/audit/tasks/${id}/revisions`,
+    get_incident: (id: string) => `/v1/api/audit/incidents/${id}/revisions`,
+  },
 };

@@ -16,6 +16,7 @@ import {
   AsyncState,
   Colors,
   IncidentStatus,
+  SystemModule,
   type Incident,
   type ITableColumns,
 } from '@/interfaces';
@@ -27,6 +28,7 @@ import {
   IncidentTypeLabels,
 } from '@/utils';
 import EditIncidentContent from './EditIncidentForm';
+import AuditModal from '../audit/AuditModal';
 
 export default function IncidentTable({
   listState,
@@ -43,7 +45,9 @@ export default function IncidentTable({
   onEditSuccess: () => void;
   hideResidentDetails?: boolean;
 }) {
-  const [mode, setMode] = useState<'view' | 'edit' | 'none'>('none'); // state of edit module
+  const [mode, setMode] = useState<
+    'view' | 'edit' | 'version_history' | 'none'
+  >('none'); // state of edit module
   const { editHandler } = useIncidentApi();
   const dispatch = useAppDispatch();
   const onUpdateFieldHandler = async (
@@ -206,6 +210,13 @@ export default function IncidentTable({
                   },
                 },
                 {
+                  label: 'Version History',
+                  onClick: () => {
+                    setMode('version_history');
+                    setSelectedKey([index]);
+                  },
+                },
+                {
                   label: 'Archive',
                   onClick: () => {},
                 },
@@ -229,7 +240,7 @@ export default function IncidentTable({
         data={list}
         columns={TableColum}
       />
-      {mode !== 'none' && selectedKeys?.length == 1 && (
+      {(mode == 'edit' || mode == 'view') && selectedKeys?.length == 1 && (
         <EditIncidentContent
           stepController={
             mode == 'view'
@@ -251,6 +262,26 @@ export default function IncidentTable({
           editId={list[selectedKeys[0]]?.id}
           isViewMode={mode == 'view'}
           onSuccessHandler={() => onEditSuccess()}
+        />
+      )}
+
+      {selectedKeys?.length == 1 && mode == 'version_history' && (
+        <AuditModal
+          stepController={{
+            total: list?.length,
+            currentIndex: selectedKeys?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                list?.length,
+                selectedKeys?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+          type={SystemModule.INCIDENT}
+          onClose={() => setMode('none')}
+          id={list[selectedKeys?.[0]]?.id}
         />
       )}
     </>

@@ -37,6 +37,7 @@ interface NoteProps {
     payload: any,
     cb?: ApiCallbackFunction
   ) => Promise<void>;
+  onVersionHistory?: (id: string) => void;
 }
 
 export default function NoteComponent({
@@ -45,6 +46,7 @@ export default function NoteComponent({
   isLoading,
   onComment,
   onEdit,
+  onVersionHistory,
 }: NoteProps) {
   const [editComment, setEditComment] = useState('');
   const [showCommentInput, setCommentInput] = useState(false);
@@ -156,6 +158,13 @@ export default function NoteComponent({
                 label: 'Flag as error',
                 hide: !!note?.flagged,
                 onClick: () => {},
+              },
+              {
+                label: 'Version History',
+                onClick: () => {
+                  typeof onVersionHistory == 'function' &&
+                    onVersionHistory(note?.id as string);
+                },
               },
               {
                 label: 'Archive',

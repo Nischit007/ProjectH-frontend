@@ -12,13 +12,19 @@ import {
 import {
   AsyncState,
   Chart,
+  SystemModule,
   type ChartGeneric,
   type IAbbey,
   type ITableColumns,
   type ListQuery,
 } from '@/interfaces';
-import { AbbeyTypeLabels, groupDataByResident } from '@/utils';
+import {
+  AbbeyTypeLabels,
+  getNextStepIndex,
+  groupDataByResident,
+} from '@/utils';
 import { useChartApi } from '@/apiHooks';
+import AuditModal from '@/contents/audit/AuditModal';
 
 import { OptionLabels } from './helpers';
 import EditAbbeyPain from './EditAbbeyPain';
@@ -32,7 +38,8 @@ export default function AbbeyPainChart({
   groupByResident?: boolean;
   hideCreateOption?: boolean;
 }) {
-  const [isEdit, setEdit] = useState('');
+  const [selectedKey, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
   const { getListHander, listState, list } = useChartApi();
 
   useEffect(() => {
@@ -143,7 +150,7 @@ export default function AbbeyPainChart({
 
     {
       title: 'Actions',
-      render: (values, record) => {
+      render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
@@ -151,7 +158,15 @@ export default function AbbeyPainChart({
                 {
                   label: 'Update',
                   onClick: () => {
-                    setEdit(record?.id);
+                    setSelectedKey([index]);
+                    setMode('edit');
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
                   },
                 },
                 {
@@ -208,11 +223,30 @@ export default function AbbeyPainChart({
           />
         </div>
       )}
-      {isEdit && (
+      {selectedKey?.length == 1 && mode == 'edit' && (
         <EditAbbeyPain
-          onClose={() => setEdit('')}
-          edit_id={isEdit}
+          onClose={() => setMode('none')}
+          edit_id={data[selectedKey?.[0] as number]?.id}
           query={query}
+        />
+      )}
+      {selectedKey?.length == 1 && mode == 'version_history' && (
+        <AuditModal
+          type={SystemModule.CHART}
+          id={data[selectedKey?.[0] as number]?.id}
+          stepController={{
+            total: data?.length,
+            currentIndex: selectedKey?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                data?.length,
+                selectedKey?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+          onClose={() => setMode('none')}
         />
       )}
     </div>

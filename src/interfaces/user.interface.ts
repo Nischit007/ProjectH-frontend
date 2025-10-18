@@ -42,7 +42,7 @@ export enum UserType {
 }
 
 export interface IUser {
-  id: number;
+  id: string;
   full_name: string;
   email: string;
   username: string;

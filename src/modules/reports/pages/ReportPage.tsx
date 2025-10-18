@@ -6,7 +6,7 @@ import {
   Chart,
   FormType,
   type ReportFilterInterface,
-  ReportFilterModule,
+  SystemModule,
 } from '@/interfaces';
 import { Charts } from '@/constants';
 
@@ -28,9 +28,7 @@ import { useReactToPrint } from 'react-to-print';
 
 export default function ReportPage() {
   const [selectedFilter, setFilter] = useState<ReportFilterInterface>();
-  const [activeTab, setActiveTab] = useState<
-    ReportFilterModule | Chart | FormType
-  >();
+  const [activeTab, setActiveTab] = useState<SystemModule | Chart | FormType>();
   const contentRef = useRef<HTMLDivElement>(null);
 
   const printFn = useReactToPrint({
@@ -47,25 +45,25 @@ export default function ReportPage() {
     const tabs: { label: string; value: string }[] = [];
     selectedFilter?.modules?.map((e) => {
       switch (e) {
-        case ReportFilterModule.INCIDENT:
+        case SystemModule.INCIDENT:
           tabs.push({
             label: 'Incident',
-            value: ReportFilterModule.INCIDENT,
+            value: SystemModule.INCIDENT,
           });
           break;
-        case ReportFilterModule.NOTE:
+        case SystemModule.NOTE:
           tabs.push({
             label: 'Note',
-            value: ReportFilterModule.NOTE,
+            value: SystemModule.NOTE,
           });
           break;
-        case ReportFilterModule.TASK:
+        case SystemModule.TASK:
           tabs.push({
             label: 'Task',
-            value: ReportFilterModule.TASK,
+            value: SystemModule.TASK,
           });
           break;
-        case ReportFilterModule.CHART:
+        case SystemModule.CHART:
           selectedFilter?.charts?.map((e) => {
             const chartDetails = Charts?.find((_e) => _e?.key == e);
             tabs.push({
@@ -74,10 +72,10 @@ export default function ReportPage() {
             });
           });
           break;
-        case ReportFilterModule.FORM:
+        case SystemModule.FORM:
           tabs.push({
             label: 'Form',
-            value: ReportFilterModule.FORM,
+            value: SystemModule.FORM,
           });
           break;
       }
@@ -89,13 +87,13 @@ export default function ReportPage() {
 
   const RenderComponent = (() => {
     switch (activeTab) {
-      case ReportFilterModule.INCIDENT:
+      case SystemModule.INCIDENT:
         return <IncidentTab query={selectedFilter} />;
-      case ReportFilterModule.NOTE:
+      case SystemModule.NOTE:
         return <NoteTab query={selectedFilter} />;
-      case ReportFilterModule.FORM:
+      case SystemModule.FORM:
         return <FormTab query={selectedFilter} />;
-      case ReportFilterModule.TASK:
+      case SystemModule.TASK:
         return <TaskTab query={selectedFilter} />;
       case Chart.BOWEL:
         return (

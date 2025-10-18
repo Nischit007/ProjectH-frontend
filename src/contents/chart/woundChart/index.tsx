@@ -23,6 +23,7 @@ import {
   AppIcon,
   AsyncState,
   Chart,
+  SystemModule,
   type ITableColumns,
   type IWound,
   type IWoundRecord,
@@ -33,6 +34,7 @@ import { useChartApi } from '@/apiHooks';
 import { EditWoundChart, EditWoundRecord } from './modals';
 import { ImageMarker } from './components';
 import { PainLevelDecorder } from './helpers';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function WoundChart({
   query,
@@ -44,7 +46,8 @@ export default function WoundChart({
   groupByResident?: boolean;
   hideCreateOption?: boolean;
 }) {
-  const [isEdit, setEdit] = useState('');
+  const [selectedId, setSelectedId] = useState('');
+  const [mode, setMode] = useState<'edit' | 'version_history' | 'none'>('none');
   const [selectedWound, setWound] = useState<string>('');
   const { getListHander, list } = useChartApi();
 
@@ -106,7 +109,12 @@ export default function WoundChart({
                           hideCreateOption={hideCreateOption}
                           key={wKey}
                           onEditWound={(id) => {
-                            setEdit(id);
+                            setSelectedId(id);
+                            setMode('edit');
+                          }}
+                          onVersionHistory={(id) => {
+                            setSelectedId(id);
+                            setMode('version_history');
                           }}
                           query={query}
                           details={wound}
@@ -123,19 +131,31 @@ export default function WoundChart({
         !!selectedWound &&
         selectedWoundDetails && (
           <WoundDetails
+            onVersionHistory={(id) => {
+              setSelectedId(id);
+              setMode('version_history');
+            }}
             onEditWound={(id) => {
-              setEdit(id);
+              setSelectedId(id);
+              setMode('edit');
             }}
             query={query}
             details={selectedWoundDetails}
           />
         )
       )}
-      {isEdit && (
+      {selectedId && mode == 'edit' && (
         <EditWoundChart
-          onClose={() => setEdit('')}
-          edit_id={isEdit}
+          onClose={() => setMode('none')}
+          edit_id={selectedId}
           query={query}
+        />
+      )}
+      {selectedId && mode == 'version_history' && (
+        <AuditModal
+          onClose={() => setMode('none')}
+          id={selectedId}
+          type={SystemModule.WOUND}
         />
       )}
     </div>
@@ -147,10 +167,12 @@ function WoundDetails({
   query,
   onEditWound,
   hideCreateOption,
+  onVersionHistory,
 }: {
   details: IWound;
   query: ListQuery;
   onEditWound: (id: string) => void;
+  onVersionHistory: (id: string) => void;
   hideCreateOption?: boolean;
 }) {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
@@ -282,6 +304,12 @@ function WoundDetails({
                   label: 'Edit',
                   onClick: () => {
                     onEditWound(details?.id);
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    onVersionHistory(details?.id);
                   },
                 },
                 {

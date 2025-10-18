@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { useChartApi } from '@/apiHooks';
-import { FoodFluidAmountLabels, groupDataByResident } from '@/utils';
+import {
+  FoodFluidAmountLabels,
+  getNextStepIndex,
+  groupDataByResident,
+} from '@/utils';
 import {
   DateFormatter,
   EntityCard,
@@ -13,6 +17,7 @@ import {
 import {
   AsyncState,
   Chart,
+  SystemModule,
   type ChartGeneric,
   type IFoodFluid,
   type ITableColumns,
@@ -20,6 +25,7 @@ import {
 } from '@/interfaces';
 
 import EditFoodFluid from './EditFoodFluid';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function FoodFluidChart({
   query,
@@ -30,7 +36,8 @@ export default function FoodFluidChart({
   groupByResident?: boolean;
   hideCreateOption?: boolean;
 }) {
-  const [isEdit, setEdit] = useState('');
+  const [selectedKey, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
   const { getListHander, listState, list } = useChartApi();
 
@@ -124,10 +131,9 @@ export default function FoodFluidChart({
         );
       },
     },
-
     {
       title: 'Actions',
-      render: (values, record) => {
+      render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
@@ -135,7 +141,15 @@ export default function FoodFluidChart({
                 {
                   label: 'Update',
                   onClick: () => {
-                    setEdit(record?.id);
+                    setSelectedKey([index]);
+                    setMode('edit');
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
                   },
                 },
                 {
@@ -192,11 +206,31 @@ export default function FoodFluidChart({
           />
         </div>
       )}
-      {isEdit && (
+
+      {selectedKey?.length == 1 && mode == 'edit' && (
         <EditFoodFluid
-          onClose={() => setEdit('')}
-          edit_id={isEdit}
+          onClose={() => setMode('none')}
+          edit_id={data[selectedKey?.[0] as number]?.id}
           query={query}
+        />
+      )}
+      {selectedKey?.length == 1 && mode == 'version_history' && (
+        <AuditModal
+          type={SystemModule.CHART}
+          id={data[selectedKey?.[0] as number]?.id}
+          stepController={{
+            total: data?.length,
+            currentIndex: selectedKey?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                data?.length,
+                selectedKey?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+          onClose={() => setMode('none')}
         />
       )}
     </div>

@@ -9,9 +9,20 @@ import {
   MyTag,
 } from '@/components';
 import { useAppDispatch } from '@/hooks';
-import { AsyncState, type ITableColumns, type ITask } from '@/interfaces';
+import {
+  AsyncState,
+  SystemModule,
+  type ITableColumns,
+  type ITask,
+} from '@/interfaces';
 import { TaskActions } from '@/store';
-import { getResidentNameWithTitle, getTaskStatusOptions } from '@/utils';
+import {
+  getNextStepIndex,
+  getResidentNameWithTitle,
+  getTaskStatusOptions,
+} from '@/utils';
+import { useState } from 'react';
+import AuditModal from '../audit/AuditModal';
 
 export default function TaskTable({
   listState,
@@ -26,6 +37,7 @@ export default function TaskTable({
   setSelectedKey: (keys: number[]) => void;
   hideResidentDetails?: boolean;
 }) {
+  const [mode, setMode] = useState<'version_history' | 'none'>('none');
   const { editHandler } = useIncidentApi();
   const dispatch = useAppDispatch();
   const onUpdateFieldHandler = async (
@@ -119,11 +131,18 @@ export default function TaskTable({
     },
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
               menu={[
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
+                  },
+                },
                 {
                   label: 'Archive',
                   onClick: () => {},
@@ -136,16 +155,38 @@ export default function TaskTable({
     },
   ];
   return (
-    <MyTable
-      rowSelection={{
-        onChange: (keys) => {
-          typeof setSelectedKey === 'function' && setSelectedKey(keys);
-        },
-        selectedRowKeys: selectedKeys || [],
-      }}
-      isLoading={listState === AsyncState.LOADING}
-      data={list}
-      columns={TableColum}
-    />
+    <>
+      <MyTable
+        rowSelection={{
+          onChange: (keys) => {
+            typeof setSelectedKey === 'function' && setSelectedKey(keys);
+          },
+          selectedRowKeys: selectedKeys || [],
+        }}
+        isLoading={listState === AsyncState.LOADING}
+        data={list}
+        columns={TableColum}
+      />
+
+      {selectedKeys?.length === 1 && mode == 'version_history' && (
+        <AuditModal
+          type={SystemModule.TASK}
+          stepController={{
+            total: list?.length,
+            currentIndex: selectedKeys?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                list?.length,
+                selectedKeys?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+          onClose={() => setMode('none')}
+          id={list[selectedKeys[0]]?.id}
+        />
+      )}
+    </>
   );
 }

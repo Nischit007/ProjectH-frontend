@@ -1,5 +1,6 @@
 import {
   AsyncState,
+  SystemModule,
   type ApiCallbackFunction,
   type INote,
   type INoteComment,
@@ -10,6 +11,8 @@ import { useAppDispatch } from '@/hooks';
 import { NoteActions } from '@/store';
 
 import _ from 'lodash';
+import { useState } from 'react';
+import AuditModal from '../audit/AuditModal';
 
 export default function NoteList({
   listState,
@@ -20,6 +23,8 @@ export default function NoteList({
   list: INote[];
   hideResidentDetails?: boolean;
 }) {
+  const [selectedId, setSelectedId] = useState('');
+  const [mode, setMode] = useState<'none' | 'verision_history'>('none');
   const dispatch = useAppDispatch();
   const {
     editHandler,
@@ -109,6 +114,10 @@ export default function NoteList({
           })
         : list?.map((item) => (
             <NoteComponent
+              onVersionHistory={(id) => {
+                setMode('verision_history');
+                setSelectedId(id);
+              }}
               onEdit={onNoteEdit}
               onComment={onComment}
               renderContext={hideResidentDetails ? 'resident' : 'notes'}
@@ -116,6 +125,13 @@ export default function NoteList({
               note={item}
             />
           ))}
+      {selectedId && mode == 'verision_history' && (
+        <AuditModal
+          id={selectedId}
+          onClose={() => setMode('none')}
+          type={SystemModule.NOTE}
+        />
+      )}
     </div>
   );
 }

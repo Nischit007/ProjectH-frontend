@@ -13,6 +13,7 @@ import {
   AsyncState,
   Colors,
   FormStatus,
+  SystemModule,
   type Form,
   type IResident,
   type ITableColumns,
@@ -20,6 +21,7 @@ import {
 import { FormTypeLabel, getNextStepIndex } from '@/utils';
 
 import EditForm from './EditForm';
+import AuditModal from '../audit/AuditModal';
 
 export default function FormTab({
   resident,
@@ -34,7 +36,9 @@ export default function FormTab({
   selectedKeys: number[];
   setSelectedKey: (key: number[]) => void;
 }) {
-  const [mode, setMode] = useState<'view' | 'edit' | 'none'>('none');
+  const [mode, setMode] = useState<
+    'view' | 'edit' | 'version_history' | 'none'
+  >('none');
 
   const TableColum: ITableColumns<Form<any>>[] = [
     {
@@ -121,6 +125,13 @@ export default function FormTab({
                   },
                 },
                 {
+                  label: 'Version History',
+                  onClick: () => {
+                    setMode('version_history');
+                    setSelectedKey([index]);
+                  },
+                },
+                {
                   label: 'Archive',
                   onClick: () => {},
                 },
@@ -148,7 +159,7 @@ export default function FormTab({
         />
       </div>
       {/* Form view  */}
-      {mode !== 'none' && selectedKeys?.length == 1 && (
+      {(mode == 'edit' || mode == 'view') && selectedKeys?.length == 1 && (
         <EditForm
           form_id={list[selectedKeys[0] as number]?.id}
           type={list[selectedKeys[0] as number]?.form_type}
@@ -157,6 +168,28 @@ export default function FormTab({
           }}
           isViewMode={mode == 'view'}
           resident={resident}
+          stepController={{
+            total: list?.length,
+            currentIndex: selectedKeys?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                list?.length,
+                selectedKeys?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+        />
+      )}
+
+      {mode == 'version_history' && selectedKeys?.length == 1 && (
+        <AuditModal
+          id={list[selectedKeys?.[0] as number]?.id}
+          type={SystemModule.FORM}
+          onClose={() => {
+            setMode('none');
+          }}
           stepController={{
             total: list?.length,
             currentIndex: selectedKeys?.[0],

@@ -1,6 +1,6 @@
 import type { TableColumnProps } from 'antd';
 import type { Chart, Colors } from './types';
-import type { UserType } from './user.interface';
+import type { IUser, UserType } from './user.interface';
 import type { Home } from './home.interface';
 import type { IResident } from './resident.interface';
 
@@ -21,15 +21,19 @@ export interface ListQuery {
   floor_no?: string;
 }
 
-export enum ReportFilterModule {
+export enum SystemModule {
   TASK = 'TASK',
   NOTE = 'NOTE',
   FORM = 'FORM',
   CHART = 'CHART',
+  RESIDENT = 'RESIDENT',
   INCIDENT = 'INCIDENT',
+  DOCUMENT = 'DOCUMENT',
+  WOUND = 'WOUND',
+  USER = 'USER',
 }
 export interface ReportFilterInterface {
-  modules: ReportFilterModule[];
+  modules: SystemModule[];
   charts: Chart[];
   residents: string[];
   floors: string[];
@@ -86,4 +90,14 @@ export interface AsyncResource<t> {
 
   details: t;
   detailsState: AsyncState;
+}
+
+export interface Audit {
+  id: string;
+  revision: string;
+  revisionTimestamp: Date;
+  revisionType: 'ADD' | 'MOD';
+  entity: {
+    user: Partial<IUser>;
+  };
 }

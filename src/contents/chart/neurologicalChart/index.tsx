@@ -12,6 +12,7 @@ import {
 import {
   AsyncState,
   Chart,
+  SystemModule,
   type ChartGeneric,
   type ITableColumns,
   type ListQuery,
@@ -24,11 +25,13 @@ import {
   StrengthLabel,
   SpeechLabels,
   groupDataByResident,
+  getNextStepIndex,
 } from '@/utils';
 import { useChartApi } from '@/apiHooks';
 
 import EditNeurological from './EditNeurological';
 import { OptionLabel } from './helpers';
+import AuditModal from '@/contents/audit/AuditModal';
 
 export default function Neurological({
   query,
@@ -39,7 +42,8 @@ export default function Neurological({
   groupByResident?: boolean;
   hideCreateOption?: boolean;
 }) {
-  const [isEdit, setEdit] = useState('');
+  const [selectedKey, setSelectedKey] = useState<number[]>([]);
+  const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
   const { getListHander, listState, list } = useChartApi();
 
@@ -197,7 +201,7 @@ export default function Neurological({
 
     {
       title: 'Actions',
-      render: (value, record) => {
+      render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
@@ -205,7 +209,15 @@ export default function Neurological({
                 {
                   label: 'Update',
                   onClick: () => {
-                    setEdit(record?.id);
+                    setSelectedKey([index]);
+                    setMode('edit');
+                  },
+                },
+                {
+                  label: 'Version History',
+                  onClick: () => {
+                    setSelectedKey([index]);
+                    setMode('version_history');
                   },
                 },
                 {
@@ -262,11 +274,31 @@ export default function Neurological({
           />
         </div>
       )}
-      {isEdit && (
+
+      {selectedKey?.length == 1 && mode == 'edit' && (
         <EditNeurological
-          onClose={() => setEdit('')}
-          edit_id={isEdit}
+          onClose={() => setMode('none')}
+          edit_id={data[selectedKey?.[0] as number]?.id}
           query={query}
+        />
+      )}
+      {selectedKey?.length == 1 && mode == 'version_history' && (
+        <AuditModal
+          type={SystemModule.CHART}
+          id={data[selectedKey?.[0] as number]?.id}
+          stepController={{
+            total: data?.length,
+            currentIndex: selectedKey?.[0],
+            onChange: (delta) => {
+              const nextIndex = getNextStepIndex(
+                delta,
+                data?.length,
+                selectedKey?.[0] as number
+              );
+              setSelectedKey([nextIndex]);
+            },
+          }}
+          onClose={() => setMode('none')}
         />
       )}
     </div>
