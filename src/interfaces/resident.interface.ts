@@ -89,3 +89,12 @@ export interface ICareplanEvalutation {
   note: string;
   user: Partial<IUser>;
 }
+
+export interface Handover {
+  id: string;
+  notes: string;
+  user: Partial<IUser>;
+  resident: Partial<IResident>;
+  created_at: Date;
+  updated_at: Date;
+}

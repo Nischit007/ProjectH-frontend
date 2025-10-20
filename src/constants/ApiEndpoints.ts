@@ -59,6 +59,13 @@ export const ApiEndPoints = {
       `/v1/api/quick-charts/residents/${resident}`,
     put_preference: (id: string) => `/v1/api/quick-charts/${id}`,
   },
+  handover: {
+    get_current: (resident_id: string) =>
+      `v1/api/handovers/recent/residents/${resident_id}`,
+    get_list: (resident_id: string) =>
+      `v1/api/handovers/residents/${resident_id}`,
+    post_create: `/v1/api/handovers`,
+  },
   carePlanEvaluation: {
     get_list: (resident: string) =>
       `/v1/api/careplan-evaluation/residents/${resident}`,

@@ -2,6 +2,7 @@ import type {
   AsyncState,
   CarePlan,
   FormType,
+  Handover,
   ICareplanEvalutation,
   IResident,
   ResidentPreference,
@@ -36,5 +37,12 @@ export interface ResidentStateInterface {
     list: ICareplanEvalutation[];
     details: ICareplanEvalutation;
     detailsState: AsyncState;
+  };
+  // handover
+  handover: {
+    current: Partial<Handover>;
+    currentState: AsyncState;
+    list: Handover[];
+    listState: AsyncState;
   };
 }

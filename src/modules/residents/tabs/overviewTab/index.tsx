@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import { useParams } from 'react-router';
 
 import { FormType, Params } from '@/interfaces';
 import {
   useCarePlanApi,
   useResidentApi,
+  useResidentHandoverApi,
   useResidentPreferenceApi,
   useTaskApi,
 } from '@/apiHooks';
@@ -16,7 +18,6 @@ import {
   TaskSection,
   AlertSection,
 } from './components';
-import { useParams } from 'react-router';
 
 export default function OverviewTab() {
   const { details: residentDetails } = useResidentApi();
@@ -24,6 +25,7 @@ export default function OverviewTab() {
   const { getListHander, details } = useCarePlanApi();
   const { getQuickChartPositionHander, getRecentScreenHandler } =
     useResidentPreferenceApi();
+  const { getCurrentHandoverHander } = useResidentHandoverApi();
   const { getListHander: getTaskListHandler } = useTaskApi();
   useEffect(() => {
     if (!id) return;
@@ -36,6 +38,7 @@ export default function OverviewTab() {
         getTaskListHandler({
           resident_id: id,
         }),
+        getCurrentHandoverHander(id),
       ]);
     })();
   }, [id]);
@@ -56,7 +59,7 @@ export default function OverviewTab() {
           <RecentScreenSection />
         </div>
         <div className="flex flex-col gap-4">
-          <HandoverNoteSection />
+          <HandoverNoteSection resident_id={residentDetails?.id} />
           <ChartSection />
           <TaskSection />
         </div>

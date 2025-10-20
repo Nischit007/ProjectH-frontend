@@ -17,14 +17,17 @@ function MyModal({
   className,
   stepConroller,
   headerRightChildren,
+  ...props
 }: IProps) {
   return (
     <Modal
       open
-      mask={false}
+      mask={props?.mask || false}
       width={width}
+      centered={props?.centered}
       closable={typeof onCancel === 'function'}
       footer={<></>}
+      className={`${props?.centered ? '' : 'ant-modal-right'}`}
       title={
         stepConroller ? (
           <StepControllerHeader
@@ -39,7 +42,7 @@ function MyModal({
       onCancel={onCancel}
     >
       <div
-        className={`hide-scrollbar h-full overflow-scroll px-5 py-4 ${className}`}
+        className={`hide-scrollbar ${props?.centered ? '' : 'ant-modal-body-full-height'} h-full overflow-scroll px-5 py-4 ${className}`}
       >
         {children}
       </div>

@@ -3,6 +3,7 @@ import {
   AsyncState,
   FormType,
   type CarePlan,
+  type Handover,
   type ICareplanEvalutation,
   type IResident,
   type ResidentPreference,
@@ -34,6 +35,12 @@ const initialState = {
   preference: {
     details: {} as ResidentPreference,
     state: AsyncState.IDLE,
+  },
+  handover: {
+    current: {},
+    currentState: AsyncState.IDLE,
+    list: [],
+    listState: AsyncState.IDLE,
   },
 } as ResidentStateInterface;
 
@@ -121,6 +128,23 @@ const residentSlice = createSlice({
       }>
     ) => {
       state.carePlan.details[action.payload.type] = action.payload.details;
+      return state;
+    },
+    // handover
+    setCurrentHandoverState: (state, action: PayloadAction<AsyncState>) => {
+      state.handover.currentState = action.payload;
+      return state;
+    },
+    setHandoverListState: (state, action: PayloadAction<AsyncState>) => {
+      state.handover.listState = action.payload;
+      return state;
+    },
+    setCurrentHandover: (state, action: PayloadAction<Handover>) => {
+      state.handover.current = action.payload;
+      return state;
+    },
+    setHandoverList: (state, action: PayloadAction<Handover[]>) => {
+      state.handover.list = action.payload;
       return state;
     },
   },
