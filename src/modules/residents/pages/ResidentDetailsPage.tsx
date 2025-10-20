@@ -84,6 +84,7 @@ export default function EditResidentPage() {
 }
 
 function ResidentProfle({ resident }: { resident: IResident }) {
+  const age = calculateAge(resident?.birth_date);
   return (
     <div className="flex items-start gap-4 rounded-md bg-white p-3">
       <EntityImage
@@ -106,16 +107,17 @@ function ResidentProfle({ resident }: { resident: IResident }) {
           <span>
             Birth date:{' '}
             <span className="text-text-primary">
-              {dateFormatter(resident?.birth_date)} (
-              {calculateAge(resident?.birth_date)} yrs)
+              {dateFormatter(resident?.birth_date)} ({age?.years} yrs{' '}
+              {age?.days} days)
             </span>
           </span>
           <div className="flex items-center justify-between">
             <span>
-              Room: <span className="text-text-primary">{resident?.room}</span>
+              Floor:{' '}
+              <span className="text-text-primary">{resident?.floor?.name}</span>
             </span>
             <span>
-              Level: <span className="text-text-primary">{resident?.room}</span>
+              Room: <span className="text-text-primary">{resident?.room}</span>
             </span>
           </div>
         </div>

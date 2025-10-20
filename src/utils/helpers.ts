@@ -22,7 +22,15 @@ export function dateFormatter(
 }
 
 export function calculateAge(date?: Date) {
-  return dayjs().diff(date, 'year');
+  if (!date) return null;
+
+  const birthDate = dayjs(date);
+  const now = dayjs();
+
+  const years = now.diff(birthDate, 'year');
+  const days = now.diff(birthDate.add(years, 'year'), 'day');
+
+  return { years, days };
 }
 
 export function getResidentNameWithTitle(resident?: Partial<IResident>) {

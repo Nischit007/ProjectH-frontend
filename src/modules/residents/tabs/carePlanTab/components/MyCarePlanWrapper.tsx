@@ -28,7 +28,7 @@ export default function MyCareplanWrapper({
       >
         <span className="text-sm font-medium">{title}</span>
         <div className="flex items-center gap-2 text-sm">
-          {lastUpdate && (
+          {lastUpdate?.date && (
             <div>
               Last update: {lastUpdate?.user?.full_name} on{' '}
               {dateFormatter(lastUpdate?.date, {
