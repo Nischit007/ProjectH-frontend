@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Outlet, useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation, useParams } from 'react-router';
 
 import { useRouting } from '@/hooks';
 import type { IResident, Params } from '@/interfaces';
@@ -16,8 +16,13 @@ export default function EditResidentPage() {
   const { id } = useParams<Params>();
   const { getDetailsHander, details } = useResidentApi();
   const { getLastSegment } = useRouting();
-  const activeTab = getLastSegment();
-  const tabKey = activeTab == id ? '' : activeTab;
+  const [activeTab, setActiveTab] = useState('');
+  const location = useLocation();
+  useEffect(() => {
+    const urlLastSegment = getLastSegment();
+    const tabKey = urlLastSegment == id ? '' : urlLastSegment;
+    setActiveTab(tabKey);
+  }, [location]);
 
   useEffect(() => {
     if (!id) return;
@@ -25,7 +30,7 @@ export default function EditResidentPage() {
   }, [id]);
 
   const PageTitle = (() => {
-    switch (tabKey) {
+    switch (activeTab) {
       case 'forms':
         return 'Forms';
       case 'charts':
@@ -74,7 +79,7 @@ export default function EditResidentPage() {
                 label: 'Care Plan',
               },
             ]}
-            activeTab={tabKey}
+            activeTab={activeTab}
           />
         </div>
         <Outlet />
@@ -98,6 +103,7 @@ function ResidentProfle({ resident }: { resident: IResident }) {
             {getResidentNameWithTitle(resident)}
           </span>
           <MyTag
+            viewMode
             size="small"
             options={getResidentStatusOptions()}
             value={resident?.status}

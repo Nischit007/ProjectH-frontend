@@ -18,10 +18,17 @@ import {
   TaskSection,
   AlertSection,
 } from './components';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { ResidentActions } from '@/store';
 
 export default function OverviewTab() {
-  const { details: residentDetails } = useResidentApi();
   const { id } = useParams<Params>();
+
+  const PAGE_ID = `resident_page_${id}`;
+
+  const lastLoadedId = useAppSelector((state) => state.resident.lastLoadedId);
+  const { details: residentDetails } = useResidentApi();
+  const dispatch = useAppDispatch();
   const { getListHander, details } = useCarePlanApi();
   const { getQuickChartPositionHander, getRecentScreenHandler } =
     useResidentPreferenceApi();
@@ -30,6 +37,7 @@ export default function OverviewTab() {
   useEffect(() => {
     if (!id) return;
     (async () => {
+      if (lastLoadedId == PAGE_ID) return;
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
@@ -40,8 +48,9 @@ export default function OverviewTab() {
         }),
         getCurrentHandoverHander(id),
       ]);
+      dispatch(ResidentActions.setLastLoadedId(PAGE_ID));
     })();
-  }, [id]);
+  }, [id, lastLoadedId, PAGE_ID]);
   const aboutMeDetails = details?.[FormType.ABOUT_ME_ASSESSMENT];
   const admissionDetails = details?.[FormType.ADMISSION_AND_INTAKE];
 

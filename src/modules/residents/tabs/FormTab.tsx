@@ -5,22 +5,30 @@ import { Params } from '@/interfaces';
 import { useFormApi, useResidentApi } from '@/apiHooks';
 
 import { EditForm, FormList } from '@/contents/form';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { FormActions } from '@/store';
 
 export default function FormTab() {
-  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
-
   const { id } = useParams<Params>();
+
+  const [selectedKeys, setSelectedKey] = useState<number[]>([]);
+  const PAGE_ID = `resident_form_page_${id}`;
+
+  const lastLoadedId = useAppSelector((state) => state.form.lastLoadedId);
 
   const { list, listState, getListHander } = useFormApi();
   const { details: resident } = useResidentApi();
+  const dispatch = useAppDispatch();
   const fetchHandler = () => {
     getListHander({ resident_id: id });
+    dispatch(FormActions.setLastLoadedId(PAGE_ID));
   };
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || PAGE_ID == lastLoadedId) return;
+
     fetchHandler();
-  }, [id]);
+  }, [id, lastLoadedId, PAGE_ID]);
 
   return (
     <div className="hide-scrollbar flex h-full flex-col gap-2 overflow-scroll rounded-md bg-white p-4">

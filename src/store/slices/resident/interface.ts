@@ -10,6 +10,7 @@ import type {
 } from '@/interfaces';
 
 export interface ResidentStateInterface {
+  lastLoadedId?: string;
   // residents
   resident: {
     listState: AsyncState;

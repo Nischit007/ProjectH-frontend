@@ -88,6 +88,8 @@ export enum AsyncState {
 }
 
 export interface AsyncResource<t> {
+  lastLoadedId?: string;
+
   listState: AsyncState;
   list: t[];
 

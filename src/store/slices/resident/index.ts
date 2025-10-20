@@ -12,6 +12,7 @@ import {
 import type { ResidentStateInterface } from './interface';
 
 const initialState = {
+  lastLoadedId: undefined,
   carePlan: {
     details: {} as Record<FormType, CarePlan<any>>,
     state: AsyncState.IDLE,
@@ -48,6 +49,10 @@ const residentSlice = createSlice({
   name: 'resident',
   initialState: initialState,
   reducers: {
+    setLastLoadedId: (state, action: PayloadAction<string>) => {
+      state.lastLoadedId = action.payload;
+      return state;
+    },
     // Resident
     setResidentListState: (state, action: PayloadAction<AsyncState>) => {
       state.resident.listState = action.payload;
