@@ -49,6 +49,9 @@ export interface GroupDataByResident<T> {
 export enum Params {
   ID = 'id',
 }
+export enum SearchParams {
+  ACTIVE_FORM = 'activeForm',
+}
 
 export interface StepController {
   currentIndex: number;

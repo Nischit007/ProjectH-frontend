@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router';
+
 import { useResidentPreferenceApi } from '@/apiHooks';
 import { MyButton, MyTable, MyTag } from '@/components';
 import { Forms } from '@/constants';
@@ -6,6 +8,7 @@ import {
   AsyncState,
   Colors,
   FormStatus,
+  SearchParams,
   type ITableColumns,
   type ResidentRecentScreen,
 } from '@/interfaces';
@@ -13,7 +16,7 @@ import { dateFormatter, FormTypeLabel } from '@/utils';
 
 export default function RecentScreenSection() {
   const { recentScreen, recentScreenState } = useResidentPreferenceApi();
-
+  const navigate = useNavigate();
   const recentScreens: Partial<ResidentRecentScreen>[] = (() => {
     return Forms?.map((e) => {
       const filledForm = recentScreen?.find((_e) => _e?.form_type == e?.key);
@@ -87,6 +90,12 @@ export default function RecentScreenSection() {
                 size="small"
                 variant="outlined"
                 iconPosition="end"
+                onClick={() => {
+                  navigate({
+                    pathname: 'forms',
+                    search: `?${SearchParams.ACTIVE_FORM}=${record?.form_type}`,
+                  });
+                }}
                 iconType={AppIcon.RIGHT}
                 color="primary"
                 name="Fill now"

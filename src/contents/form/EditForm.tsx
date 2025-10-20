@@ -6,6 +6,7 @@ import {
   AsyncState,
   FormStatus,
   FormType,
+  SearchParams,
   type IResident,
   type StepController,
 } from '@/interfaces';
@@ -16,6 +17,7 @@ import { useFormApi } from '@/apiHooks';
 
 import { FormRender } from './helpers';
 import { ResidentDetails } from './components';
+import { useSearchParams } from 'react-router';
 
 interface Props {
   stepController?: StepController;
@@ -38,6 +40,8 @@ export default function EditForm({
 }: Props) {
   const [open, setOpen] = useState(false);
   const { editHandler, getDetailsHander, details, detailsState } = useFormApi();
+  const [query, setQuery] = useSearchParams();
+  const activeForm = query.get(SearchParams.ACTIVE_FORM) as FormType;
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.ORAL_HEALTH_ASSESSMENT_TOOL
   );
@@ -52,6 +56,8 @@ export default function EditForm({
   const onCloseModal = () => {
     typeof onClose == 'function' && onClose();
     setOpen(false);
+    query.delete(SearchParams.ACTIVE_FORM);
+    setQuery(query);
   };
   const onSubmit = async (values: any) => {
     await editHandler(
@@ -79,8 +85,13 @@ export default function EditForm({
     getDetailsHander(form_id);
   }, [form_id]);
   useEffect(() => {
-    setSelectedForm(type || FormType.ORAL_HEALTH_ASSESSMENT_TOOL);
-  }, [type]);
+    if (activeForm) {
+      setOpen(true);
+      setSelectedForm(activeForm || FormType.ORAL_HEALTH_ASSESSMENT_TOOL);
+    } else {
+      setSelectedForm(type || FormType.ORAL_HEALTH_ASSESSMENT_TOOL);
+    }
+  }, [type, activeForm]);
 
   useEffect(() => {
     if (!form_id || !details) return;
