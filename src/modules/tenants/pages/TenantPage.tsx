@@ -43,7 +43,7 @@ export default function TenantPage() {
     {
       title: 'Phone',
       render: (value, record) => {
-        return <div>{record?.tenant_contact}</div>;
+        return <div>{record?.tenant_contact || 'N/A'}</div>;
       },
     },
     {
@@ -111,6 +111,9 @@ export default function TenantPage() {
               setSelectedKey(keys);
             },
             selectedRowKeys: selectedKeys,
+          }}
+          pagination={{
+            pageSize: 10,
           }}
           isLoading={listState == AsyncState.LOADING}
           data={data}

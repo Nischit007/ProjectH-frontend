@@ -59,6 +59,9 @@ export default function TaskPage() {
           selectedKeys={selectedKeys}
           setSelectedKey={(keys) => setSelectedKey(keys)}
           listState={listState}
+          pagination={{
+            pageSize: 10,
+          }}
         />
       </div>
     </PageLayout>

@@ -193,6 +193,9 @@ export default function ResidentPage() {
           isLoading={listState === AsyncState.LOADING}
           data={list}
           columns={TableColum}
+          pagination={{
+            pageSize: 10,
+          }}
         />
         {selectedKeys?.length == 1 && mode == 'version_history' && (
           <AuditModal

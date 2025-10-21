@@ -62,6 +62,9 @@ export default function IncidentPage() {
           onEditSuccess={fetchHandler}
           setSelectedKey={(keys) => setSelectedKey(keys)}
           listState={listState}
+          pagination={{
+            pageSize: 10,
+          }}
         />
         <Outlet />
       </div>

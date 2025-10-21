@@ -217,6 +217,9 @@ export default function UserPage() {
             },
             selectedRowKeys: selectedKeys,
           }}
+          pagination={{
+            pageSize: 10,
+          }}
           isLoading={listState == AsyncState.LOADING}
           data={data}
           columns={TableColum}

@@ -169,6 +169,9 @@ export default function DocumentPage() {
           isLoading={listState === AsyncState.LOADING}
           data={list}
           columns={TableColum}
+          pagination={{
+            pageSize: 10,
+          }}
         />
         <Outlet />
         {selectedKeys?.length == 1 && mode == 'version_history' && (
