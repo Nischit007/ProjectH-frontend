@@ -1,6 +1,5 @@
 import { useIncidentApi } from '@/apiHooks';
 import {
-  DateFormatter,
   EntityCard,
   ExpandableText,
   FavToggle,
@@ -23,6 +22,7 @@ import {
 } from '@/utils';
 import { useState } from 'react';
 import AuditModal from '../audit/AuditModal';
+import type { TableProps } from 'antd';
 
 export default function TaskTable({
   listState,
@@ -30,12 +30,14 @@ export default function TaskTable({
   setSelectedKey,
   list,
   hideResidentDetails,
+  pagination,
 }: {
   listState?: AsyncState;
   list: ITask[];
   selectedKeys: number[];
   setSelectedKey: (keys: number[]) => void;
   hideResidentDetails?: boolean;
+  pagination?: TableProps['pagination'];
 }) {
   const [mode, setMode] = useState<'version_history' | 'none'>('none');
   const { editHandler } = useIncidentApi();
@@ -80,7 +82,7 @@ export default function TaskTable({
               <span className="text-base font-medium">{record?.title}</span>
               <ExpandableText
                 className="text-text-secondary"
-                text={record?.description + record?.description}
+                text={record?.description}
               />
             </div>
           </div>
@@ -120,7 +122,7 @@ export default function TaskTable({
     {
       title: 'Time',
       render: (value, record) => {
-        return <DateFormatter showTime date={record?.created_at} />;
+        return record?.time;
       },
     },
     {
@@ -165,6 +167,7 @@ export default function TaskTable({
         }}
         isLoading={listState === AsyncState.LOADING}
         data={list}
+        pagination={pagination}
         columns={TableColum}
       />
 

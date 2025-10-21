@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 
-import { FilterComponent, PageLayout } from '@/components';
+import { FilterComponent, MyButton, PageLayout } from '@/components';
 
 import { useIncidentApi } from '@/apiHooks';
 import { EditIncidentForm, IncidentTable } from '@/contents/incident';
-import type { FilterInterface } from '@/interfaces';
+import { AppIcon, type FilterInterface } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
+import { exportIncidentToExcel } from '@/utils/excel/exportIncident';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
@@ -40,6 +41,16 @@ export default function IncidentPage() {
               floors: true,
             }}
           />
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportIncidentToExcel(list)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditIncidentForm onSuccessHandler={fetchHandler} />
         </div>
       }

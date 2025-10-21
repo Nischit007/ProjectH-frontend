@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 
-import { FilterComponent, PageLayout } from '@/components';
+import { FilterComponent, MyButton, PageLayout } from '@/components';
 import { useNoteApi } from '@/apiHooks';
 
 import { EditNoteForm, NoteList } from '@/contents/notes';
-import type { FilterInterface } from '@/interfaces';
+import { AppIcon, type FilterInterface } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
+import { exportNoteToExcel } from '@/utils/excel';
 
 export default function NotePage() {
   const { list, listState, getListHander } = useNoteApi();
@@ -38,6 +39,16 @@ export default function NotePage() {
               floors: true,
             }}
           />
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportNoteToExcel(list)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditNoteForm />
         </div>
       }

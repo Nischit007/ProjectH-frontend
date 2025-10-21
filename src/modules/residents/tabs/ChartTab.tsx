@@ -49,7 +49,7 @@ export default function ChartTab() {
 
   return (
     <div className="hide-scrollbar grid h-full grid-cols-[220px_1fr] gap-2 overflow-scroll">
-      <div className="hide-scrollbar h-full overflow-y-scroll bg-white">
+      <div className="hide-scrollbar h-full overflow-y-scroll rounded-md bg-white pt-2">
         <MyTab
           tabPosition="left"
           size="middle"
@@ -65,7 +65,9 @@ export default function ChartTab() {
           })}
         />
       </div>
-      <div className="hide-scrollbar overflow-scroll">{ActiveChart}</div>
+      <div className="hide-scrollbar h-full overflow-scroll rounded-md bg-white">
+        {ActiveChart}
+      </div>
     </div>
   );
 }

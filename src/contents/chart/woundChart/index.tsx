@@ -35,6 +35,7 @@ import { EditWoundChart, EditWoundRecord } from './modals';
 import { ImageMarker } from './components';
 import { PainLevelDecorder } from './helpers';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportWoundRecordsToExcel } from '@/utils/excel/chart';
 
 export default function WoundChart({
   query,
@@ -198,6 +199,7 @@ function WoundDetails({
     {
       title: 'Size',
       render: (value, record) => {
+        if (!record?.size) return 'N/A';
         return (
           <div className="flex items-center gap-2">
             <span className="whitespace-nowrap">
@@ -219,22 +221,22 @@ function WoundDetails({
     {
       title: 'Pain level',
       render: (value, record) => {
-        return <div>{PainLevelDecorder(record?.pain_level)}</div>;
+        return PainLevelDecorder(record?.pain_level) || 'N/A';
       },
     },
     {
       title: 'Status',
       render: (value, record) => {
-        return <div>{WoundRecordStatusLabels[record?.status]}</div>;
+        return WoundRecordStatusLabels[record?.status] || 'N/A';
       },
     },
     {
       title: 'Coducted by',
-      render: () => {
+      render: (value, record) => {
         return (
           <EntityCard
-            fullName={''} // TODO: udpate its value
-            description={dateFormatter(new Date())}
+            fullName={record?.user?.full_name}
+            description={dateFormatter(record?.date)}
           />
         );
       },
@@ -242,11 +244,16 @@ function WoundDetails({
     {
       title: 'Next Review',
       render: (values, record) => {
-        return <DateFormatter date={record?.follow_up?.next_visit} />;
+        return record?.follow_up?.next_visit ? (
+          <DateFormatter date={record?.follow_up?.next_visit} />
+        ) : (
+          'N/A'
+        );
       },
     },
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -357,9 +364,21 @@ function WoundDetails({
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <span className="text-base font-medium">Records</span>
-          {!hideCreateOption && (
-            <EditWoundRecord query={query} wound={details} />
-          )}
+          <div className="flex items-center gap-2">
+            {woundRecordLists?.length > 0 && (
+              <MyButton
+                onClick={() => exportWoundRecordsToExcel(woundRecordLists)}
+                name="Export to XLSX"
+                color="primary"
+                iconType={AppIcon.EXCEL}
+                variant="outlined"
+                size="middle"
+              />
+            )}
+            {!hideCreateOption && (
+              <EditWoundRecord query={query} wound={details} />
+            )}
+          </div>
         </div>
         <div className="overflow-x-scroll">
           <MyTable

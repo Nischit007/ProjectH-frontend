@@ -25,6 +25,7 @@ import { Options } from '../helpers';
 import { getNextStepIndex, UserTypeLabels } from '@/utils';
 import useOptionApi from '@/apiHooks/useOptionApi';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportUsersToExcel } from '@/utils/excel';
 
 export default function UserPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
@@ -187,11 +188,22 @@ export default function UserPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
+        <div className="flex items-center gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportUsersToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <MyButton
             onClick={() => navigate(PageLinks.USER.CREATE)}
             iconType={AppIcon.ADD}
             name="Create"
+            size="middle"
             color="primary"
           />
         </div>

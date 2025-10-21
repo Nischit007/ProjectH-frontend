@@ -6,10 +6,12 @@ import {
   type GroupDataByResident,
   type Incident,
   type FilterInterface,
+  AppIcon,
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
-import { ReportResidentDetails } from '@/components';
+import { MyButton, ReportResidentDetails } from '@/components';
+import { exportIncidentToExcel } from '@/utils/excel/exportIncident';
 
 export default function IncidentTab({ query }: { query?: FilterInterface }) {
   const { list, listState, getListHander } = useIncidentApi();
@@ -55,7 +57,22 @@ const GroupedComponent = ({
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
       <ReportResidentDetails resident={groupData?.resident} />
+      <div className="flex justify-end">
+        {groupData?.data?.length > 0 && (
+          <MyButton
+            onClick={() => exportIncidentToExcel(groupData?.data)}
+            name="Export to XLSX"
+            color="primary"
+            iconType={AppIcon.EXCEL}
+            variant="outlined"
+            size="middle"
+          />
+        )}
+      </div>
       <IncidentTable
+        pagination={{
+          pageSize: 5,
+        }}
         list={groupData?.data}
         hideResidentDetails
         selectedKeys={selectedKeys}

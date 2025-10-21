@@ -29,6 +29,7 @@ import {
 } from '@/utils';
 import EditIncidentContent from './EditIncidentForm';
 import AuditModal from '../audit/AuditModal';
+import type { TableProps } from 'antd';
 
 export default function IncidentTable({
   listState,
@@ -37,9 +38,11 @@ export default function IncidentTable({
   list,
   onEditSuccess,
   hideResidentDetails,
+  pagination,
 }: {
   listState?: AsyncState;
   list: Incident[];
+  pagination?: TableProps['pagination'];
   selectedKeys: number[];
   setSelectedKey: (keys: number[]) => void;
   onEditSuccess: () => void;
@@ -122,7 +125,11 @@ export default function IncidentTable({
     {
       title: 'DESCRIPTION',
       render: (value, record) => {
-        return <ExpandableText text={record?.description} />;
+        return record?.description ? (
+          <ExpandableText text={record?.description} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
@@ -239,6 +246,7 @@ export default function IncidentTable({
         isLoading={listState === AsyncState.LOADING}
         data={list}
         columns={TableColum}
+        pagination={pagination}
       />
       {(mode == 'edit' || mode == 'view') && selectedKeys?.length == 1 && (
         <EditIncidentContent

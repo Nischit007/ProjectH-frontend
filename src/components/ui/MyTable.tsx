@@ -9,6 +9,7 @@ interface IProps {
   virtual?: boolean;
   isLoading?: boolean;
   hideHeader?: boolean;
+  pagination?: TableProps['pagination'];
   onRowClickHandler?: (data: unknown, index: number) => void;
   rowSelection?: {
     selectedRowKeys: number[];
@@ -25,6 +26,7 @@ function MyTable({
   hideHeader,
   rowSelection,
   size,
+  pagination,
 }: IProps) {
   const onRowClick = (data: unknown, index: number): void => {
     typeof onRowClickHandler === 'function' && onRowClickHandler(data, index);
@@ -48,7 +50,7 @@ function MyTable({
       loading={isLoading}
       columns={columns?.filter((e) => Object.keys(e)?.length > 0)}
       dataSource={data?.map((e, key) => ({ key, ...e }))}
-      pagination={false}
+      pagination={pagination || false}
     />
   );
 }

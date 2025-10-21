@@ -260,7 +260,7 @@ function MyInput({
   return (
     <div className="flex w-full flex-col gap-2">
       {shouldShowLabel && (
-        <label className="text-sm whitespace-nowrap">
+        <label className="text-sm">
           {label}{' '}
           {isRequired && !isViewMode && <span className="text-red-500">*</span>}
         </label>

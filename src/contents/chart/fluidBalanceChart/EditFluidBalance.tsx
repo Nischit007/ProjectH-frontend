@@ -123,8 +123,8 @@ export default function EditFluidBalance({
                     fluids={values?.data?.fluid_output}
                   />
                   <SummerySection
-                    fluidOutput={values?.data?.fluid_output}
-                    fluidIntake={values?.data?.fluid_intake}
+                    fluidOutput={values?.data?.fluid_output || []}
+                    fluidIntake={values?.data?.fluid_intake || []}
                   />
                   <FormSubmitButton
                     submitButton={{

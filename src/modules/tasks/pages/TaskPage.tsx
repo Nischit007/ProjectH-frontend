@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 
-import { FilterComponent, PageLayout } from '@/components';
+import { FilterComponent, MyButton, PageLayout } from '@/components';
 import { useTaskApi } from '@/apiHooks';
 import { EditTaskForm, TaskTable } from '@/contents/task';
-import type { FilterInterface } from '@/interfaces';
+import { AppIcon, type FilterInterface } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
+import { exportTaskToExcel } from '@/utils/excel';
 
 export default function TaskPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
@@ -38,6 +39,16 @@ export default function TaskPage() {
               floors: true,
             }}
           />
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportTaskToExcel(list)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditTaskForm onSuccessHandler={() => fetchHandler()} />
         </div>
       }

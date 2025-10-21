@@ -4,11 +4,13 @@ import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   Colors,
@@ -22,6 +24,7 @@ import { getNextStepIndex, groupDataByResident } from '@/utils';
 
 import EditFluidIntakeChart from './EditFluidIntakeChart';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportFluidIntakeToExcel } from '@/utils/excel/chart';
 
 export default function FluidIntakeChart({
   query,
@@ -64,7 +67,11 @@ export default function FluidIntakeChart({
     {
       title: 'Amount',
       render: (value, record) => {
-        return <div>{record?.data?.amount}ml</div>;
+        return record?.data?.amount ? (
+          <div>{record?.data?.amount}ml</div>
+        ) : (
+          'N/A'
+        );
       },
     },
     {
@@ -127,6 +134,7 @@ export default function FluidIntakeChart({
     },
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -163,7 +171,17 @@ export default function FluidIntakeChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportFluidIntakeToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditFluidIntakeChart query={query} />
         </div>
       )}
@@ -179,10 +197,23 @@ export default function FluidIntakeChart({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportFluidIntakeToExcel(e?.data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                       columns={TableColum}
                     />
                   </div>
@@ -196,6 +227,9 @@ export default function FluidIntakeChart({
           <MyTable
             isLoading={listState == AsyncState.LOADING}
             data={data}
+            pagination={{
+              pageSize: 10,
+            }}
             columns={TableColum}
           />
         </div>
