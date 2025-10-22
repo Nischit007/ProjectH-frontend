@@ -13,6 +13,7 @@ import { AppActions } from './store/slices/app';
 import { useAuthorizationApi, useOptionApi } from './apiHooks';
 import { AppAuthState } from './interfaces';
 import { useAppSelector, useAuthorization } from './hooks';
+import { FilterContextProvider } from './context';
 
 function App() {
   return (
@@ -20,9 +21,13 @@ function App() {
       <Suspense fallback={<MyLoader />}>
         <ErrorBoundary>
           <Provider store={store}>
-            <ToastContainer position="bottom-right" />
-            <AppRoutes />
-            <AuthInitializer />
+            <FilterContextProvider>
+              <>
+                <ToastContainer position="bottom-right" />
+                <AppRoutes />
+                <AuthInitializer />
+              </>
+            </FilterContextProvider>
           </Provider>
         </ErrorBoundary>
       </Suspense>

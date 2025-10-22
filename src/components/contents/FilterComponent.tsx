@@ -1,17 +1,30 @@
-import { Formik, Form } from 'formik';
-import { MyButton, MyInput, MyTag } from '@/components';
+import { useEffect } from 'react';
+import { Formik, Form, useFormikContext } from 'formik';
 
+import { MyButton, MyInput, MyTag } from '@/components';
 import { Charts } from '@/constants';
 import { useOptionApi } from '@/apiHooks';
 import { decodeFloorOptions, decodeResidentOptions } from '@/utils';
 import { AppIcon, type FilterInterface, SystemModule } from '@/interfaces';
+import { useAuthorization, useFilterContext } from '@/hooks';
+
+const initialValue = {
+  charts: [],
+  floors: [],
+  forms: [],
+  modules: [],
+  residents: [],
+  date: [],
+  room_no: '',
+  is_archive: false,
+} as FilterInterface;
 
 export default function FilterComponent({
   onSubmit,
   filters,
   config,
 }: {
-  onSubmit: (values: FilterInterface) => void;
+  onSubmit?: (values: FilterInterface) => void;
   filters?: {
     charts?: boolean;
     floors?: boolean;
@@ -25,20 +38,14 @@ export default function FilterComponent({
     hideLabel?: boolean;
   };
 }) {
-  const initialValue = {
-    charts: [],
-    floors: [],
-    forms: [],
-    modules: [],
-    residents: [],
-    date: [],
-    room_no: '',
-  } as FilterInterface;
+  const { setFilter } = useFilterContext();
+
   const {
     floor: { list: floorList },
     resident: { list: residentList },
   } = useOptionApi();
   const hideLabel = config?.hideLabel;
+
   const FilterHOC = ({
     label,
     children,
@@ -53,11 +60,17 @@ export default function FilterComponent({
       </div>
     );
   };
+
+  useEffect(() => {
+    // reinitialze the filter value in context
+    setFilter(initialValue);
+  }, []);
   return (
     <Formik
       initialValues={initialValue}
       onSubmit={(values) => {
-        onSubmit(values);
+        setFilter(values);
+        typeof onSubmit === 'function' && onSubmit(values);
       }}
     >
       {({ values, setFieldValue }) => {
@@ -68,6 +81,7 @@ export default function FilterComponent({
         );
         return (
           <Form className="flex items-end gap-2 py-5">
+            <InitializeValue />
             {filters?.modules && (
               <FilterHOC label="Modules">
                 <MyTag
@@ -184,3 +198,18 @@ export default function FilterComponent({
     </Formik>
   );
 }
+
+const InitializeValue = () => {
+  const { setFilter } = useFilterContext();
+  const { setValues } = useFormikContext();
+  const { currentHome } = useAuthorization();
+
+  useEffect(() => {
+    setValues(initialValue);
+    setFilter(initialValue);
+    return () => {
+      setFilter(initialValue);
+    };
+  }, [currentHome]);
+  return <></>;
+};

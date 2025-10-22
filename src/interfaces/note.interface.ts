@@ -28,6 +28,7 @@ export interface INote {
   user: Partial<IUser>;
   note_comments: INoteComment[];
 
+  is_archive: boolean;
   flagged?: {
     user: Partial<IUser>;
     date: Date;

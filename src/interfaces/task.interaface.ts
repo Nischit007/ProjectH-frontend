@@ -51,4 +51,5 @@ export interface ITask {
   repeat_hour: number;
   repeat_min: number;
   time: string;
+  is_archive: boolean;
 }

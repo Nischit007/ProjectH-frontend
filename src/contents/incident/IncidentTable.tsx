@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { TableProps } from 'antd';
 
 import { useIncidentApi } from '@/apiHooks';
 import {
@@ -10,7 +11,6 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import { useAppDispatch } from '@/hooks';
 import {
   AppIcon,
   AsyncState,
@@ -20,7 +20,6 @@ import {
   type Incident,
   type ITableColumns,
 } from '@/interfaces';
-import { IncidentActions } from '@/store';
 import {
   dateFormatter,
   getNextStepIndex,
@@ -29,7 +28,6 @@ import {
 } from '@/utils';
 import EditIncidentContent from './EditIncidentForm';
 import AuditModal from '../audit/AuditModal';
-import type { TableProps } from 'antd';
 
 export default function IncidentTable({
   listState,
@@ -52,7 +50,6 @@ export default function IncidentTable({
     'view' | 'edit' | 'version_history' | 'none'
   >('none'); // state of edit module
   const { editHandler } = useIncidentApi();
-  const dispatch = useAppDispatch();
   const onUpdateFieldHandler = async (
     index: number,
     payload: Partial<Incident>
@@ -64,13 +61,8 @@ export default function IncidentTable({
         ...payload,
       },
       {
-        onSuccess: async (res) => {
-          const tempState = [...list];
-          tempState[index] = {
-            ...tempState[index],
-            ...res?.data,
-          };
-          dispatch(IncidentActions.setList(tempState));
+        onSuccess: async () => {
+          onEditSuccess();
         },
       }
     );
@@ -179,7 +171,7 @@ export default function IncidentTable({
             options={[
               {
                 label: 'Completed',
-                value: IncidentStatus.COMPLETE,
+                value: IncidentStatus.COMPLETED,
                 color: Colors.GREEN,
               },
               {

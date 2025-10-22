@@ -1,4 +1,7 @@
-import { useIncidentApi } from '@/apiHooks';
+import { useState } from 'react';
+import type { TableProps } from 'antd';
+
+import { useTaskApi } from '@/apiHooks';
 import {
   EntityCard,
   ExpandableText,
@@ -7,22 +10,18 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import { useAppDispatch } from '@/hooks';
 import {
   AsyncState,
   SystemModule,
   type ITableColumns,
   type ITask,
 } from '@/interfaces';
-import { TaskActions } from '@/store';
 import {
   getNextStepIndex,
   getResidentNameWithTitle,
   getTaskStatusOptions,
 } from '@/utils';
-import { useState } from 'react';
 import AuditModal from '../audit/AuditModal';
-import type { TableProps } from 'antd';
 
 export default function TaskTable({
   listState,
@@ -31,6 +30,7 @@ export default function TaskTable({
   list,
   hideResidentDetails,
   pagination,
+  onEditSuccessHandler,
 }: {
   listState?: AsyncState;
   list: ITask[];
@@ -38,10 +38,10 @@ export default function TaskTable({
   setSelectedKey: (keys: number[]) => void;
   hideResidentDetails?: boolean;
   pagination?: TableProps['pagination'];
+  onEditSuccessHandler?: () => void;
 }) {
   const [mode, setMode] = useState<'version_history' | 'none'>('none');
-  const { editHandler } = useIncidentApi();
-  const dispatch = useAppDispatch();
+  const { editHandler } = useTaskApi();
   const onUpdateFieldHandler = async (
     index: number,
     payload: Partial<ITask>
@@ -53,13 +53,8 @@ export default function TaskTable({
         ...payload,
       },
       {
-        onSuccess: async (res) => {
-          const tempState = [...list];
-          tempState[index] = {
-            ...tempState[index],
-            ...res?.data,
-          };
-          dispatch(TaskActions.setList(tempState));
+        onSuccess: async () => {
+          typeof onEditSuccessHandler == 'function' && onEditSuccessHandler();
         },
       }
     );
@@ -146,8 +141,12 @@ export default function TaskTable({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onUpdateFieldHandler(index, {
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />

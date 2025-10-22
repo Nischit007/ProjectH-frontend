@@ -1,23 +1,31 @@
 import { useEffect } from 'react';
 
-import { FilterComponent, MyButton, PageLayout } from '@/components';
+import {
+  ArchiveComponent,
+  FilterComponent,
+  MyButton,
+  PageLayout,
+} from '@/components';
 import { useNoteApi } from '@/apiHooks';
 
 import { EditNoteForm, NoteList } from '@/contents/notes';
-import { AppIcon, type FilterInterface } from '@/interfaces';
+import { AppIcon } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
 import { exportNoteToExcel } from '@/utils/excel';
+import { useAuthorization, useFilterContext } from '@/hooks';
 
 export default function NotePage() {
   const { list, listState, getListHander } = useNoteApi();
+  const { currentHome } = useAuthorization();
+  const { filter } = useFilterContext();
 
-  const fetchHandler = (query?: FilterInterface) => {
-    getListHander(convertFilterToListQuery(query));
+  const fetchHandler = () => {
+    getListHander(convertFilterToListQuery(filter));
   };
 
   useEffect(() => {
     fetchHandler();
-  }, []);
+  }, [currentHome, filter]);
 
   return (
     <PageLayout
@@ -31,7 +39,6 @@ export default function NotePage() {
             config={{
               hideLabel: true,
             }}
-            onSubmit={(values) => fetchHandler(values)}
             filters={{
               dateRange: true,
               residents: true,
@@ -50,10 +57,15 @@ export default function NotePage() {
             />
           )}
           <EditNoteForm />
+          <ArchiveComponent />
         </div>
       }
     >
-      <NoteList list={list} listState={listState} />
+      <NoteList
+        list={list}
+        onEditSuccess={() => fetchHandler()}
+        listState={listState}
+      />
     </PageLayout>
   );
 }

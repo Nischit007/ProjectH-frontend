@@ -39,7 +39,7 @@ export const exportIncidentToExcel = (incident: Incident[]) => {
         : 'N/A',
 
       Status:
-        i?.status === IncidentStatus.COMPLETE
+        i?.status === IncidentStatus.COMPLETED
           ? 'Completed'
           : i?.status === IncidentStatus.INPROGRESS
             ? 'In Progress'

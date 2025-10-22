@@ -38,6 +38,7 @@ export interface FilterInterface {
   residents: string[];
   floors: string[];
   room_no: string;
+  is_archive?: boolean;
   date?: [start?: string, end?: string];
 }
 

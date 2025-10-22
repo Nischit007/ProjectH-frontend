@@ -7,6 +7,7 @@ export enum AppIcon {
   NOTE = 'NOTE',
   TASK = 'TASK',
   EDIT = 'EDIT',
+  ARCHIVE = 'ARCHIVE',
   TIMELINE = 'TIMELINE',
   HOME = 'HOME',
   DOCUMENT = 'DOCUMENT',

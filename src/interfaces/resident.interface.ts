@@ -69,6 +69,7 @@ export interface IResident {
   updated_at?: Date;
   groups?: ResidentGroupEnum[];
   status?: ResidentStatusEnum;
+  isArchive: boolean;
 }
 
 export interface CarePlan<T> {

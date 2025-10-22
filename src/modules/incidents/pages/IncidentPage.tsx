@@ -1,25 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 
-import { FilterComponent, MyButton, PageLayout } from '@/components';
-
+import { AppIcon } from '@/interfaces';
 import { useIncidentApi } from '@/apiHooks';
-import { EditIncidentForm, IncidentTable } from '@/contents/incident';
-import { AppIcon, type FilterInterface } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
-import { exportIncidentToExcel } from '@/utils/excel/exportIncident';
+import { exportIncidentToExcel } from '@/utils/excel';
+import { useAuthorization, useFilterContext } from '@/hooks';
+import { FilterComponent, MyButton, PageLayout } from '@/components';
+import { EditIncidentForm, IncidentTable } from '@/contents/incident';
 
 export default function IncidentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const { getListHander, list, listState } = useIncidentApi();
+  const { filter } = useFilterContext();
+  const { currentHome } = useAuthorization();
 
-  const fetchHandler = (query?: FilterInterface) => {
-    getListHander(convertFilterToListQuery(query));
+  const fetchHandler = () => {
+    getListHander(convertFilterToListQuery(filter));
   };
 
   useEffect(() => {
     fetchHandler();
-  }, []);
+  }, [currentHome, filter]);
 
   return (
     <PageLayout
@@ -33,7 +35,6 @@ export default function IncidentPage() {
             config={{
               hideLabel: true,
             }}
-            onSubmit={(values) => fetchHandler(values)}
             filters={{
               dateRange: true,
               residents: true,
@@ -55,7 +56,7 @@ export default function IncidentPage() {
         </div>
       }
     >
-      <div className="hide-scrollbar h-full w-full overflow-scroll rounded-lg bg-white p-4">
+      <div className="hide-scrollbar h-full w-full overflow-x-scroll rounded-lg bg-white p-4">
         <IncidentTable
           list={list}
           selectedKeys={selectedKeys}
@@ -63,7 +64,7 @@ export default function IncidentPage() {
           setSelectedKey={(keys) => setSelectedKey(keys)}
           listState={listState}
           pagination={{
-            pageSize: 10,
+            pageSize: 5,
           }}
         />
         <Outlet />

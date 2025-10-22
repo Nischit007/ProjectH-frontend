@@ -167,8 +167,13 @@ export default function NoteComponent({
                 },
               },
               {
-                label: 'Archive',
-                onClick: () => {},
+                label: note?.is_archive ? 'Unarchive' : 'Archive',
+                onClick: () => {
+                  typeof onEdit == 'function' &&
+                    onEdit(note?.id as string, {
+                      is_archive: !note?.is_archive,
+                    });
+                },
               },
             ]}
           />

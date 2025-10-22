@@ -107,7 +107,7 @@ export default function ResidentPage() {
           <MyTag
             value={record?.status}
             onChange={async (value) => {
-              await onUpdateHandler(`${record?.id}`, {
+              await onUpdateHandler(record?.id, {
                 status: value,
               });
             }}
@@ -145,7 +145,11 @@ export default function ResidentPage() {
                 },
                 {
                   label: 'Archive',
-                  onClick: () => {},
+                  onClick: async () => {
+                    await onUpdateHandler(record?.id, {
+                      isArchive: record?.isArchive,
+                    });
+                  },
                 },
               ]}
             />
