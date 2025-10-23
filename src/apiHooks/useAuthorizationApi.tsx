@@ -72,6 +72,8 @@ export default function useAuthorizationApi() {
   };
 
   const logoutHandler = () => {
+    setAccessToken('');
+    window.location.reload();
     dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
   };
 

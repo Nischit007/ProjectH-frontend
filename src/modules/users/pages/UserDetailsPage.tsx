@@ -1,7 +1,7 @@
 import { useParams, Outlet } from 'react-router';
 
 import { useRouting } from '@/hooks';
-import { AppIcon, type IUser, type Params } from '@/interfaces';
+import { AppIcon, AsyncState, type IUser, type Params } from '@/interfaces';
 import {
   EntityImage,
   MyTab,
@@ -9,12 +9,19 @@ import {
   PageLayout,
 } from '@/components';
 import { dateFormatter, getIconsHandler } from '@/utils';
+import { useUserApi } from '@/apiHooks';
+import { useEffect } from 'react';
 
 export default function UserDetailsPage() {
   const { id } = useParams<Params>();
   const { getLastSegment } = useRouting();
+  const { details, getDetailsHandler, detailsState } = useUserApi();
   const activeTab = getLastSegment();
   const tabKey = activeTab == id ? '' : activeTab;
+  useEffect(() => {
+    if (!id) return;
+    getDetailsHandler(id);
+  }, [id]);
   return (
     <PageLayout
       title={{
@@ -22,39 +29,45 @@ export default function UserDetailsPage() {
         pageName: 'Profile',
       }}
     >
-      <div className="flex flex-col gap-4">
-        <UserProfileDetail user={{}} />
-        <div>
-          <MyTab
-            isFullWidth
-            control="routing"
-            tabs={[
-              {
-                key: '',
-                label: 'Overview',
-              },
-              {
-                key: 'tasks',
-                label: 'Tasks',
-              },
-              {
-                key: 'notes-reviews',
-                label: 'Notes & Reviews',
-              },
-              {
-                key: 'documents-downloads',
-                label: 'Documents & Downloads',
-              },
-              {
-                key: 'access-activity',
-                label: 'Access & Activity',
-              },
-            ]}
-            activeTab={tabKey}
-          />
-          <Outlet />
+      {detailsState === AsyncState.LOADING ? (
+        <div className="texgt-center text-text-secondary text-sm">
+          Loading...
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <UserProfileDetail user={details} />
+          <div>
+            <MyTab
+              isFullWidth
+              control="routing"
+              tabs={[
+                {
+                  key: '',
+                  label: 'Overview',
+                },
+                // {
+                //   key: 'tasks',
+                //   label: 'Tasks',
+                // },
+                // {
+                //   key: 'notes-reviews',
+                //   label: 'Notes & Reviews',
+                // },
+                // {
+                //   key: 'documents-downloads',
+                //   label: 'Documents & Downloads',
+                // },
+                // {
+                //   key: 'access-activity',
+                //   label: 'Access & Activity',
+                // },
+              ]}
+              activeTab={tabKey}
+            />
+            <Outlet />
+          </div>
+        </div>
+      )}
     </PageLayout>
   );
 }
@@ -73,7 +86,7 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
         )}
 
         <div className="absolute top-3 right-3 bg-[#3454d1] p-2 text-sm text-white">
-          {user?.designation}
+          {user?.designation || 'Admin'}
         </div>
       </div>
       <div className="flex flex-col gap-4 p-4 pt-2">
@@ -94,7 +107,8 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
               <div className="flex items-center gap-2 text-sm">
                 <TimeIcon className="text-text-secondary text-xl" />
                 <span className="text-text-secondary font-light">
-                  last active on {dateFormatter(new Date(), { showTime: true })}
+                  created at{' '}
+                  {dateFormatter(user?.created_at, { showTime: true })}
                 </span>
               </div>
             </div>
@@ -107,8 +121,8 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
               value={user?.language || 'N/A'}
             />
             <NameValueComponent
-              label="language:"
-              value={user?.language || 'N/A'}
+              label="Employment Type:"
+              value={user?.employment_type || 'N/A'}
             />
           </div>
         </div>

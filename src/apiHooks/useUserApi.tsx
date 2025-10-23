@@ -4,18 +4,28 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { UserActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { useAppDispatch, useAuthorization } from '@/hooks';
+import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useUserApi() {
-  const { postApi, getApi } = ApiClient();
+  const { postApi, getApi, putApi } = ApiClient();
   const dispatch = useAppDispatch();
+  const { list, listState, details, detailsState } = useAppSelector(
+    (state) => state.user
+  );
   const { setAppLoading } = useAuthorization();
 
-  const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
+  const editHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
       setAppLoading(true);
-      const res: any = await postApi(ApiEndPoints.user.post_create, payload);
+      const editId = payload?.id;
+      let res: any;
+      if (editId) {
+        res = await putApi(ApiEndPoints.user.put_edit(editId), payload);
+      } else {
+        res = await postApi(ApiEndPoints.user.post_create, payload);
+      }
+
       const isSuccess = res?.status;
       if (!isSuccess) {
         throw res?.message;
@@ -41,6 +51,18 @@ export default function useUserApi() {
       const handledError = handleUnknownError(err);
       toast.error(handledError?.message);
       dispatch(UserActions.setListState(AsyncState.ERROR));
+    }
+  };
+  const getDetailsHandler = async (id: string) => {
+    try {
+      dispatch(UserActions.setDetailsState(AsyncState.LOADING));
+      const res = await getApi(ApiEndPoints.user.get_details(id));
+      dispatch(UserActions.setDetails(res?.data));
+      dispatch(UserActions.setDetailsState(AsyncState.IDLE));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      dispatch(UserActions.setDetailsState(AsyncState.ERROR));
     }
   };
 
@@ -69,8 +91,13 @@ export default function useUserApi() {
     }
   };
   return {
+    list,
+    listState,
+    details,
+    detailsState,
     getListHander,
-    createHandler,
+    editHandler,
+    getDetailsHandler,
     manageUserHomeHandler,
   };
 }

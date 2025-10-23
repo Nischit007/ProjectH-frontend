@@ -4,22 +4,28 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { HomeActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { useAppDispatch, useAuthorization } from '@/hooks';
+import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useHomeApi() {
-  const { postApi, getApi } = ApiClient();
+  const { postApi, getApi, putApi } = ApiClient();
   const dispatch = useAppDispatch();
+  const { details, detailsState, list, listState } = useAppSelector(
+    (state) => state.home
+  );
   const { setAppLoading } = useAuthorization();
 
-  const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
+  const editHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
       setAppLoading(true);
-      const res: any = await postApi(ApiEndPoints.home.post_create, payload);
-      const isSuccess = res?.status;
-      if (!isSuccess) {
-        throw res?.message;
+      const editId = payload?.id;
+      let res: any;
+      if (editId) {
+        res = await putApi(ApiEndPoints.home.put_edit(editId), payload);
+      } else {
+        res = await postApi(ApiEndPoints.home.post_create, payload);
       }
+
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
       const handledError = handleUnknownError(err);
@@ -44,8 +50,26 @@ export default function useHomeApi() {
     }
   };
 
+  const getDetailsHandler = async (id: string) => {
+    try {
+      dispatch(HomeActions.setDetailsState(AsyncState.LOADING));
+      const res = await getApi(ApiEndPoints.home.get_details(id));
+      dispatch(HomeActions.setDetails(res?.data));
+      dispatch(HomeActions.setDetailsState(AsyncState.IDLE));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      dispatch(HomeActions.setDetailsState(AsyncState.ERROR));
+    }
+  };
+
   return {
+    list,
+    listState,
+    details,
+    detailsState,
     getListHander,
-    createHandler,
+    editHandler,
+    getDetailsHandler,
   };
 }

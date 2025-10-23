@@ -35,6 +35,11 @@ function MyModal({
             stepController={stepConroller}
             rightChildren={headerRightChildren}
           />
+        ) : !stepConroller && headerRightChildren ? (
+          <div className="flex items-center justify-between">
+            <span className="text-base font-medium">{title || ''}</span>
+            {headerRightChildren}
+          </div>
         ) : (
           title
         )

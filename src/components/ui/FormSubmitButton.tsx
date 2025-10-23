@@ -18,7 +18,7 @@ export default function FormSubmitButton({
 }: FormSubmitButtonProps) {
   return (
     <div className="border-layout-border flex items-center justify-end gap-2 border-t pt-4">
-      {!discardButton?.hide && (
+      {!discardButton?.hide && typeof discardButton?.onClick === 'function' && (
         <MyButton
           onClick={() =>
             typeof discardButton?.onClick === 'function' &&

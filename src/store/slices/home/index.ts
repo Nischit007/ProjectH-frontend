@@ -15,6 +15,14 @@ const homeSlice = createSlice({
       state.listState = action.payload;
       return state;
     },
+    setDetails: (state, action: PayloadAction<Home>) => {
+      state.details = action.payload;
+      return state;
+    },
+    setDetailsState: (state, action: PayloadAction<AsyncState>) => {
+      state.detailsState = action.payload;
+      return state;
+    },
   },
 });
 

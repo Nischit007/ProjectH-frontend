@@ -4,44 +4,15 @@ import { Dropdown, type MenuProps } from 'antd';
 import { AppIcon } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import { useAuthorizationApi } from '@/apiHooks';
-import { useAppSelector } from '@/hooks';
 import { EntityImage } from '@/components/ui';
+import { useAuthorization } from '@/hooks';
 
 export default function UserProfile() {
-  const Setting = getIconsHandler(AppIcon.SETTING);
   const Logout = getIconsHandler(AppIcon.LOGOUT);
-  const ProfileIcon = getIconsHandler(AppIcon.PROFILE);
   const { logoutHandler } = useAuthorizationApi();
-  const profile = useAppSelector((state) => state?.app?.profile);
-
-  const profileDetails = {
-    full_name: profile?.full_name,
-    designation: profile?.type || '',
-    photo: profile?.profile_photo,
-    email: profile?.username,
-  };
-
+  const { profile } = useAuthorization();
+  const tenantInfo = profile?.tenant;
   const profileMenuItems = [
-    {
-      label: (
-        <span className="flex items-center gap-2 py-1 text-sm">
-          <ProfileIcon size={16} />
-          Profile Details
-        </span>
-      ),
-      onClick: () => {},
-    },
-
-    {
-      label: (
-        <span className="flex items-center gap-2 py-1 text-sm">
-          <Setting size={16} />
-          Account Settings
-        </span>
-      ),
-      onClick: () => {},
-    },
-
     {
       label: (
         <span className="flex items-center gap-2 py-1 text-sm">
@@ -50,26 +21,22 @@ export default function UserProfile() {
         </span>
       ),
       onClick: () => logoutHandler(),
-      showDividerBefore: true,
+      showDividerBefore: false,
     },
   ];
 
   return (
-    <UserProfileMenu
-      name={profileDetails?.full_name || ''}
-      email={profileDetails?.email || ''}
-      designation={profileDetails?.designation || ''}
-      profile={profileDetails?.photo}
-      menu={profileMenuItems}
-    />
+    <div className="flex items-center gap-3">
+      <div className="bg-brand-blue/10 border-brand-blue text-brand-blue flex min-w-[150px] cursor-default flex-col rounded-sm border px-2 py-0.5">
+        <span className="text-sm font-medium">{tenantInfo?.name}</span>
+        <span className="text-xs text-black">Tenant</span>
+      </div>
+      <UserProfileMenu menu={profileMenuItems} />
+    </div>
   );
 }
 
 interface UserProfileMenuProps {
-  name: string;
-  email: string;
-  designation: string;
-  profile?: string;
   menu: {
     label: React.ReactNode;
     hide?: boolean;
@@ -77,36 +44,36 @@ interface UserProfileMenuProps {
   }[];
 }
 
-export function UserProfileMenu({
-  name,
-  email,
-  profile,
-  designation,
-  menu,
-}: UserProfileMenuProps) {
+export function UserProfileMenu({ menu }: UserProfileMenuProps) {
+  const { profile } = useAuthorization();
   const items: MenuProps['items'] = [
     {
       key: 'user-info',
       label: (
         <div className="flex cursor-default flex-col gap-2">
           <div className="flex items-center gap-4">
-            <EntityImage fullName={name} profile={profile} />
+            <EntityImage
+              fullName={profile?.full_name}
+              profile={profile?.profile_photo}
+            />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-text-primary text-sm font-medium">
-                  {name}
+                  {profile?.full_name}
                 </span>
                 <span className="rounded-sm bg-[#cbf5dd] px-2 py-0.5 text-xs font-medium text-[#41dc86]">
-                  {designation}
+                  {profile?.designation || 'Admin'}
                 </span>
               </div>
-              <span className="text-text-secondary text-xs">{email}</span>
+              <span className="text-text-secondary text-xs">
+                {profile?.username}
+              </span>
             </div>
           </div>
         </div>
       ),
     },
-    { type: 'divider' },
+
     ...menu.flatMap((item, idx) => {
       const menuItem = {
         key: idx,
@@ -132,13 +99,11 @@ export function UserProfileMenu({
       menu={{ items }}
     >
       <button>
-        <EntityImage fullName={name} profile={profile} />
+        <EntityImage
+          fullName={profile?.full_name}
+          profile={profile?.profile_photo}
+        />
       </button>
-      {/* <img
-        src={profile}
-        alt="User Avatar"
-        className="h-10 w-10 cursor-pointer rounded-full object-cover"
-      /> */}
     </Dropdown>
   );
 }

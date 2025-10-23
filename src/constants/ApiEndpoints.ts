@@ -9,7 +9,10 @@ export const ApiEndPoints = {
   },
   user: {
     post_create: '/v1/api/users/register',
+    put_edit: (id: string) => `/v1/api/users/${id}`,
     get_list: '/v1/api/users',
+    get_details: (id: string) => `/v1/api/users/${id}`,
+
     post_assignHome: '/v1/api/users/assign-home',
   },
   tenant: {
@@ -45,7 +48,9 @@ export const ApiEndPoints = {
   },
   home: {
     post_create: '/v1/api/homes',
+    put_edit: (id: string) => `v1/api/homes/${id}`,
     get_list: '/v1/api/homes',
+    get_details: (id: string) => `v1/api/homes/${id}`,
   },
   resident: {
     get_list: `/v1/api/residents`,

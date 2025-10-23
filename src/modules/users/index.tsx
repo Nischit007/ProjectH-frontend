@@ -12,6 +12,11 @@ function Index() {
       <Route path={''} element={(<UserPage />) as React.ReactNode} />
       <Route path={'create'} element={(<EditUserPage />) as React.ReactNode} />
       <Route
+        path={`edit/:${Params.ID}`}
+        element={(<EditUserPage />) as React.ReactNode}
+      />
+
+      <Route
         path={`details/:${Params.ID}`}
         element={(<UserDetailsPage />) as React.ReactNode}
       >

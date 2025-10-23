@@ -1,6 +1,6 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { Formik, Form, FieldArray } from 'formik';
-import { useNavigate } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 import {
   FormSubmitButton,
@@ -11,42 +11,64 @@ import {
 } from '@/components';
 import {
   AppIcon,
+  AsyncState,
   CertificateStatus,
+  Params,
   type ITableColumns,
   type IUser,
 } from '@/interfaces';
 import { PageLinks } from '@/constants';
 
-import { useUserApi } from '@/apiHooks';
+import { useOptionApi, useUserApi } from '@/apiHooks';
 
 import { Options, UserFormik } from '../helpers';
 
 export default function EditUserPage() {
   const navigate = useNavigate();
-  const { createHandler } = useUserApi();
+  const { id } = useParams<Params>();
+  const { editHandler, getDetailsHandler, details, detailsState } =
+    useUserApi();
+  const {
+    user: { list: userList },
+    getUserOptions,
+  } = useOptionApi();
   const onSubmit = async (values: any) => {
-    await createHandler(values, {
+    await editHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.USER.LIST);
+        getUserOptions();
       },
       onError: async () => {},
     });
   };
 
+  useEffect(() => {
+    if (!id) return;
+    getDetailsHandler(id);
+  }, [id]);
+
   return (
     <PageLayout
       title={{
         moduleName: 'Users',
-        pageName: 'Create',
+        pageName: id ? 'Edit' : 'Create',
       }}
     >
       <div className="h-auto rounded-lg bg-white p-5">
         <Formik
+          enableReinitialize
           onSubmit={onSubmit}
           validationSchema={UserFormik.validationSchema}
-          initialValues={UserFormik.initialValues()}
+          initialValues={UserFormik.initialValues(id && details ? details : {})}
         >
           {({ values }) => {
+            if (detailsState === AsyncState.LOADING) {
+              return (
+                <div className="text-text-secondary text-center text-sm">
+                  Loading...
+                </div>
+              );
+            }
             return (
               <Form className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
@@ -86,6 +108,11 @@ export default function EditUserPage() {
                     placeholder="Assigned Manager"
                     label="Assigned Manager"
                     name="assigned_manager_id"
+                    inputType="select"
+                    options={userList?.map((e) => ({
+                      label: e?.full_name,
+                      value: e?.id,
+                    }))}
                   />
                   {/* <MyInput
                     isRequired
