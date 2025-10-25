@@ -5,11 +5,13 @@ import {
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   SystemModule,
@@ -28,6 +30,7 @@ import {
 
 import EditVitalSigns from './EditVitalSigns';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportVitalSignsToExcel } from '@/utils/excel/chart';
 
 export default function VitalSign({
   query,
@@ -62,84 +65,88 @@ export default function VitalSign({
     {
       title: 'Temperature',
       render: (value, record) => {
-        return <div>{record?.data?.temperature} °C</div>;
+        return `${record?.data?.temperature ? `${record?.data?.temperature} °C ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Heart Rate',
       render: (value, record) => {
-        return <div> {record?.data?.heart_rate} bpm</div>;
+        return `${record?.data?.heart_rate ? `${record?.data?.heart_rate} bpm ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Respiratory Rate',
       render: (value, record) => {
-        return <div> {record?.data?.respiratory_rate} bpm</div>;
+        return `${record?.data?.respiratory_rate ? `${record?.data?.respiratory_rate} bpm ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Blood Pressure (Systolic)',
       render: (value, record) => {
-        return <div> {record?.data?.blood_pressure?.systolic} mmHg</div>;
+        return `${record?.data?.blood_pressure?.systolic ? `${record?.data?.blood_pressure?.systolic} mmHg ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Blood Pressure (Diastolic)',
       render: (value, record) => {
-        return <div> {record?.data?.blood_pressure?.diastolic} mmHg</div>;
+        return `${record?.data?.blood_pressure?.diastolic ? `${record?.data?.blood_pressure?.diastolic} mmHg ` : 'N/A'}`;
       },
     },
 
     {
       title: 'O₂ Saturation',
       render: (value, record) => {
-        return <div> {record?.data?.o2_saturation}%</div>;
+        return `${record?.data?.o2_saturation ? `${record?.data?.o2_saturation}% ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Oxygen Therapy',
       render: (value, record) => {
-        return <div> {OxygenTherapyLabels[record?.data?.oxygen_therapy]}</div>;
+        return OxygenTherapyLabels[record?.data?.oxygen_therapy] || 'N/A';
       },
     },
 
     {
       title: 'O₂ flow Rate',
       render: (value, record) => {
-        return <div> {record?.data?.o2_flow_rate}L/min</div>;
+        return `${record?.data?.o2_flow_rate ? `${record?.data?.o2_flow_rate}L/min ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Weight',
       render: (value, record) => {
-        return <div> {record?.data?.weight}kg</div>;
+        return `${record?.data?.weight ? `${record?.data?.weight}kg ` : 'N/A'}`;
       },
     },
 
     {
       title: 'BGL',
       render: (value, record) => {
-        return <div> {record?.data?.bgl}mmol/l</div>;
+        return `${record?.data?.bgl ? `${record?.data?.bgl}mmol/l ` : 'N/A'}`;
       },
     },
 
     {
       title: 'Conscious State',
       render: (value, record) => {
-        return <div> {ConsciousStateLabel[record?.data?.conscious_state]}</div>;
+        return ConsciousStateLabel[record?.data?.conscious_state] || 'N/A';
       },
     },
 
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.data?.notes} />;
+        return record?.data?.notes ? (
+          <ExpandableText text={record?.data?.notes} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
@@ -159,6 +166,7 @@ export default function VitalSign({
     },
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -195,7 +203,17 @@ export default function VitalSign({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportVitalSignsToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditVitalSigns query={query} />
         </div>
       )}
@@ -211,11 +229,24 @@ export default function VitalSign({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportVitalSignsToExcel(data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
                       columns={TableColum}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                     />
                   </div>
                 </div>
@@ -229,6 +260,9 @@ export default function VitalSign({
             isLoading={listState == AsyncState.LOADING}
             data={data}
             columns={TableColum}
+            pagination={{
+              pageSize: 10,
+            }}
           />
         </div>
       )}

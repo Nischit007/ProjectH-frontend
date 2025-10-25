@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { TableProps } from 'antd';
 
 import { useIncidentApi } from '@/apiHooks';
 import {
@@ -10,7 +11,6 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import { useAppDispatch } from '@/hooks';
 import {
   AppIcon,
   AsyncState,
@@ -20,7 +20,6 @@ import {
   type Incident,
   type ITableColumns,
 } from '@/interfaces';
-import { IncidentActions } from '@/store';
 import {
   dateFormatter,
   getNextStepIndex,
@@ -37,9 +36,11 @@ export default function IncidentTable({
   list,
   onEditSuccess,
   hideResidentDetails,
+  pagination,
 }: {
   listState?: AsyncState;
   list: Incident[];
+  pagination?: TableProps['pagination'];
   selectedKeys: number[];
   setSelectedKey: (keys: number[]) => void;
   onEditSuccess: () => void;
@@ -49,7 +50,6 @@ export default function IncidentTable({
     'view' | 'edit' | 'version_history' | 'none'
   >('none'); // state of edit module
   const { editHandler } = useIncidentApi();
-  const dispatch = useAppDispatch();
   const onUpdateFieldHandler = async (
     index: number,
     payload: Partial<Incident>
@@ -61,13 +61,8 @@ export default function IncidentTable({
         ...payload,
       },
       {
-        onSuccess: async (res) => {
-          const tempState = [...list];
-          tempState[index] = {
-            ...tempState[index],
-            ...res?.data,
-          };
-          dispatch(IncidentActions.setList(tempState));
+        onSuccess: async () => {
+          onEditSuccess();
         },
       }
     );
@@ -122,7 +117,11 @@ export default function IncidentTable({
     {
       title: 'DESCRIPTION',
       render: (value, record) => {
-        return <ExpandableText text={record?.description} />;
+        return record?.description ? (
+          <ExpandableText text={record?.description} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
@@ -172,7 +171,7 @@ export default function IncidentTable({
             options={[
               {
                 label: 'Completed',
-                value: IncidentStatus.COMPLETE,
+                value: IncidentStatus.COMPLETED,
                 color: Colors.GREEN,
               },
               {
@@ -239,6 +238,7 @@ export default function IncidentTable({
         isLoading={listState === AsyncState.LOADING}
         data={list}
         columns={TableColum}
+        pagination={pagination}
       />
       {(mode == 'edit' || mode == 'view') && selectedKeys?.length == 1 && (
         <EditIncidentContent

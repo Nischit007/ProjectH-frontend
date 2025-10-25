@@ -29,6 +29,7 @@ function MyTab({
       typeof setActiveTab === 'function' && setActiveTab(tabs?.[0]?.key || '');
     }
   }, [tabs]);
+
   return (
     <Tabs
       size={size || 'large'}

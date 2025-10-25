@@ -69,6 +69,7 @@ export interface IResident {
   updated_at?: Date;
   groups?: ResidentGroupEnum[];
   status?: ResidentStatusEnum;
+  isArchive: boolean;
 }
 
 export interface CarePlan<T> {
@@ -88,4 +89,13 @@ export interface ICareplanEvalutation {
   next_evaluation_due: Date;
   note: string;
   user: Partial<IUser>;
+}
+
+export interface Handover {
+  id: string;
+  notes: string;
+  user: Partial<IUser>;
+  resident: Partial<IResident>;
+  created_at: Date;
+  updated_at: Date;
 }

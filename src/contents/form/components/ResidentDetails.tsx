@@ -24,10 +24,15 @@ export default function ResidentProfle({
         <div className="text-text-secondary flex flex-col text-sm">
           <span>
             Birth date:{' '}
-            <span className="text-text-primary">
-              {dateFormatter(resident?.birth_date)} (
-              {calculateAge(resident?.birth_date)} yrs)
-            </span>
+            {resident?.birth_date ? (
+              <span className="text-text-primary">
+                {dateFormatter(resident?.birth_date)} (
+                {calculateAge(resident?.birth_date)?.years || 0}yrs{' '}
+                {calculateAge(resident?.birth_date)?.days || 0})
+              </span>
+            ) : (
+              <></>
+            )}
           </span>
           <div className="flex items-center gap-10">
             <span>

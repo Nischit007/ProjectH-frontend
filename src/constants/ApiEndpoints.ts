@@ -9,7 +9,10 @@ export const ApiEndPoints = {
   },
   user: {
     post_create: '/v1/api/users/register',
+    put_edit: (id: string) => `/v1/api/users/${id}`,
     get_list: '/v1/api/users',
+    get_details: (id: string) => `/v1/api/users/${id}`,
+
     post_assignHome: '/v1/api/users/assign-home',
   },
   tenant: {
@@ -45,7 +48,9 @@ export const ApiEndPoints = {
   },
   home: {
     post_create: '/v1/api/homes',
+    put_edit: (id: string) => `v1/api/homes/${id}`,
     get_list: '/v1/api/homes',
+    get_details: (id: string) => `v1/api/homes/${id}`,
   },
   resident: {
     get_list: `/v1/api/residents`,
@@ -58,6 +63,13 @@ export const ApiEndPoints = {
     get_preference: (resident: string) =>
       `/v1/api/quick-charts/residents/${resident}`,
     put_preference: (id: string) => `/v1/api/quick-charts/${id}`,
+  },
+  handover: {
+    get_current: (resident_id: string) =>
+      `v1/api/handovers/recent/residents/${resident_id}`,
+    get_list: (resident_id: string) =>
+      `v1/api/handovers/residents/${resident_id}`,
+    post_create: `/v1/api/handovers`,
   },
   carePlanEvaluation: {
     get_list: (resident: string) =>

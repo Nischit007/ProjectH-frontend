@@ -1,22 +1,30 @@
 import { useEffect, useState } from 'react';
 
-import { FilterComponent, PageLayout } from '@/components';
+import {
+  ArchiveComponent,
+  FilterComponent,
+  MyButton,
+  PageLayout,
+} from '@/components';
 import { useTaskApi } from '@/apiHooks';
 import { EditTaskForm, TaskTable } from '@/contents/task';
-import type { FilterInterface } from '@/interfaces';
+import { AppIcon } from '@/interfaces';
 import { convertFilterToListQuery } from '@/utils';
+import { exportTaskToExcel } from '@/utils/excel';
+import { useAuthorization, useFilterContext } from '@/hooks';
 
 export default function TaskPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const { list, listState, getListHander } = useTaskApi();
-
-  const fetchHandler = (query?: FilterInterface) => {
-    getListHander(convertFilterToListQuery(query));
+  const { filter } = useFilterContext();
+  const { currentHome } = useAuthorization();
+  const fetchHandler = () => {
+    getListHander(convertFilterToListQuery(filter));
   };
 
   useEffect(() => {
     fetchHandler();
-  }, []);
+  }, [filter, currentHome]);
 
   return (
     <PageLayout
@@ -30,7 +38,6 @@ export default function TaskPage() {
             config={{
               hideLabel: true,
             }}
-            onSubmit={(values) => fetchHandler(values)}
             filters={{
               dateRange: true,
               residents: true,
@@ -38,7 +45,18 @@ export default function TaskPage() {
               floors: true,
             }}
           />
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportTaskToExcel(list)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditTaskForm onSuccessHandler={() => fetchHandler()} />
+          <ArchiveComponent />
         </div>
       }
     >
@@ -48,6 +66,10 @@ export default function TaskPage() {
           selectedKeys={selectedKeys}
           setSelectedKey={(keys) => setSelectedKey(keys)}
           listState={listState}
+          onEditSuccessHandler={fetchHandler}
+          pagination={{
+            pageSize: 8,
+          }}
         />
       </div>
     </PageLayout>

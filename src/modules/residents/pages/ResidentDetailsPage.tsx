@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Outlet, useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation, useParams } from 'react-router';
 
 import { useRouting } from '@/hooks';
 import type { IResident, Params } from '@/interfaces';
@@ -16,8 +16,13 @@ export default function EditResidentPage() {
   const { id } = useParams<Params>();
   const { getDetailsHander, details } = useResidentApi();
   const { getLastSegment } = useRouting();
-  const activeTab = getLastSegment();
-  const tabKey = activeTab == id ? '' : activeTab;
+  const [activeTab, setActiveTab] = useState('');
+  const location = useLocation();
+  useEffect(() => {
+    const urlLastSegment = getLastSegment();
+    const tabKey = urlLastSegment == id ? '' : urlLastSegment;
+    setActiveTab(tabKey);
+  }, [location]);
 
   useEffect(() => {
     if (!id) return;
@@ -25,7 +30,7 @@ export default function EditResidentPage() {
   }, [id]);
 
   const PageTitle = (() => {
-    switch (tabKey) {
+    switch (activeTab) {
       case 'forms':
         return 'Forms';
       case 'charts':
@@ -74,7 +79,7 @@ export default function EditResidentPage() {
                 label: 'Care Plan',
               },
             ]}
-            activeTab={tabKey}
+            activeTab={activeTab}
           />
         </div>
         <Outlet />
@@ -84,6 +89,7 @@ export default function EditResidentPage() {
 }
 
 function ResidentProfle({ resident }: { resident: IResident }) {
+  const age = calculateAge(resident?.birth_date);
   return (
     <div className="flex items-start gap-4 rounded-md bg-white p-3">
       <EntityImage
@@ -97,6 +103,7 @@ function ResidentProfle({ resident }: { resident: IResident }) {
             {getResidentNameWithTitle(resident)}
           </span>
           <MyTag
+            viewMode
             size="small"
             options={getResidentStatusOptions()}
             value={resident?.status}
@@ -106,16 +113,17 @@ function ResidentProfle({ resident }: { resident: IResident }) {
           <span>
             Birth date:{' '}
             <span className="text-text-primary">
-              {dateFormatter(resident?.birth_date)} (
-              {calculateAge(resident?.birth_date)} yrs)
+              {dateFormatter(resident?.birth_date)} ({age?.years} yrs{' '}
+              {age?.days} days)
             </span>
           </span>
           <div className="flex items-center justify-between">
             <span>
-              Room: <span className="text-text-primary">{resident?.room}</span>
+              Floor:{' '}
+              <span className="text-text-primary">{resident?.floor?.name}</span>
             </span>
             <span>
-              Level: <span className="text-text-primary">{resident?.room}</span>
+              Room: <span className="text-text-primary">{resident?.room}</span>
             </span>
           </div>
         </div>

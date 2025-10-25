@@ -1,6 +1,8 @@
-import { useIncidentApi } from '@/apiHooks';
+import { useState } from 'react';
+import type { TableProps } from 'antd';
+
+import { useTaskApi } from '@/apiHooks';
 import {
-  DateFormatter,
   EntityCard,
   ExpandableText,
   FavToggle,
@@ -8,20 +10,17 @@ import {
   MyTable,
   MyTag,
 } from '@/components';
-import { useAppDispatch } from '@/hooks';
 import {
   AsyncState,
   SystemModule,
   type ITableColumns,
   type ITask,
 } from '@/interfaces';
-import { TaskActions } from '@/store';
 import {
   getNextStepIndex,
   getResidentNameWithTitle,
   getTaskStatusOptions,
 } from '@/utils';
-import { useState } from 'react';
 import AuditModal from '../audit/AuditModal';
 
 export default function TaskTable({
@@ -30,16 +29,19 @@ export default function TaskTable({
   setSelectedKey,
   list,
   hideResidentDetails,
+  pagination,
+  onEditSuccessHandler,
 }: {
   listState?: AsyncState;
   list: ITask[];
   selectedKeys: number[];
   setSelectedKey: (keys: number[]) => void;
   hideResidentDetails?: boolean;
+  pagination?: TableProps['pagination'];
+  onEditSuccessHandler?: () => void;
 }) {
   const [mode, setMode] = useState<'version_history' | 'none'>('none');
-  const { editHandler } = useIncidentApi();
-  const dispatch = useAppDispatch();
+  const { editHandler } = useTaskApi();
   const onUpdateFieldHandler = async (
     index: number,
     payload: Partial<ITask>
@@ -51,13 +53,8 @@ export default function TaskTable({
         ...payload,
       },
       {
-        onSuccess: async (res) => {
-          const tempState = [...list];
-          tempState[index] = {
-            ...tempState[index],
-            ...res?.data,
-          };
-          dispatch(TaskActions.setList(tempState));
+        onSuccess: async () => {
+          typeof onEditSuccessHandler == 'function' && onEditSuccessHandler();
         },
       }
     );
@@ -80,7 +77,7 @@ export default function TaskTable({
               <span className="text-base font-medium">{record?.title}</span>
               <ExpandableText
                 className="text-text-secondary"
-                text={record?.description + record?.description}
+                text={record?.description}
               />
             </div>
           </div>
@@ -120,7 +117,7 @@ export default function TaskTable({
     {
       title: 'Time',
       render: (value, record) => {
-        return <DateFormatter showTime date={record?.created_at} />;
+        return record?.time;
       },
     },
     {
@@ -144,8 +141,12 @@ export default function TaskTable({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onUpdateFieldHandler(index, {
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -165,6 +166,7 @@ export default function TaskTable({
         }}
         isLoading={listState === AsyncState.LOADING}
         data={list}
+        pagination={pagination}
         columns={TableColum}
       />
 

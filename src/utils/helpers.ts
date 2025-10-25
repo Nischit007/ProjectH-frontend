@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
-
+import * as XLSX from 'xlsx';
+import { saveAs } from 'file-saver';
 import {
   Colors,
   TaskStatus,
@@ -22,7 +23,15 @@ export function dateFormatter(
 }
 
 export function calculateAge(date?: Date) {
-  return dayjs().diff(date, 'year');
+  if (!date) return null;
+
+  const birthDate = dayjs(date);
+  const now = dayjs();
+
+  const years = now.diff(birthDate, 'year');
+  const days = now.diff(birthDate.add(years, 'year'), 'day');
+
+  return { years, days };
 }
 
 export function getResidentNameWithTitle(resident?: Partial<IResident>) {
@@ -84,6 +93,7 @@ export const convertFilterToListQuery = (
     floor_no: query?.floors?.join(','),
     room_no: query.room_no,
     resident_id: query?.residents?.join(','),
+    is_archive: query?.is_archive || false,
   };
 
   return Object.fromEntries(
@@ -108,4 +118,20 @@ export const groupDataByResident = <T extends { resident: Partial<IResident> }>(
     }
     return acc;
   }, []);
+};
+
+export const exportToExcel = (fileModule: string, worksheetData: unknown[]) => {
+  const worksheet = XLSX.utils.json_to_sheet(worksheetData);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, fileModule);
+
+  const excelBuffer = XLSX.write(workbook, {
+    bookType: 'xlsx',
+    type: 'array',
+  });
+
+  const blob = new Blob([excelBuffer], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8',
+  });
+  saveAs(blob, `${fileModule}_${dayjs().format('YYYY-MM-DD_HHmm')}.xlsx`);
 };

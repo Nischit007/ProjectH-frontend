@@ -10,11 +10,13 @@ import {
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   SystemModule,
@@ -26,6 +28,7 @@ import {
 
 import EditFoodFluid from './EditFoodFluid';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportFoodFluidToExcel } from '@/utils/excel/chart';
 
 export default function FoodFluidChart({
   query,
@@ -52,6 +55,9 @@ export default function FoodFluidChart({
   }, [query]);
 
   const LabelFormatter = ({ items }: { items: IFoodFluid['breakfast'] }) => {
+    if (!items?.length) {
+      return 'N/A';
+    }
     return (
       <div className="flex max-w-[250px] flex-wrap gap-1">
         {items?.map((e, key) => {
@@ -119,6 +125,7 @@ export default function FoodFluidChart({
 
     {
       title: 'Staff Name',
+      fixed: 'right',
       render: (value, record) => {
         return (
           <EntityCard
@@ -133,6 +140,7 @@ export default function FoodFluidChart({
     },
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -169,7 +177,17 @@ export default function FoodFluidChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportFoodFluidToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditFoodFluid query={query} />
         </div>
       )}
@@ -185,10 +203,23 @@ export default function FoodFluidChart({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportFoodFluidToExcel(e?.data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                       columns={TableColum}
                     />
                   </div>
@@ -202,6 +233,9 @@ export default function FoodFluidChart({
           <MyTable
             isLoading={listState == AsyncState.LOADING}
             data={data}
+            pagination={{
+              pageSize: 10,
+            }}
             columns={TableColum}
           />
         </div>

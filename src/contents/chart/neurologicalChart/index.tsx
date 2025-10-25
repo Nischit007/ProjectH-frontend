@@ -5,11 +5,13 @@ import {
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   SystemModule,
@@ -32,6 +34,7 @@ import { useChartApi } from '@/apiHooks';
 import EditNeurological from './EditNeurological';
 import { OptionLabel } from './helpers';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportNeurologicalChartToExcel } from '@/utils/excel/chart';
 
 export default function Neurological({
   query,
@@ -68,9 +71,7 @@ export default function Neurological({
     {
       title: 'Eye Opening',
       render: (value, record) => {
-        return (
-          <div>{OptionLabel?.eyeOpen[record?.data?.eye_opening] || 'N/A'}</div>
-        );
+        return OptionLabel?.eyeOpen[record?.data?.eye_opening] || 'N/A';
       },
     },
 
@@ -78,10 +79,7 @@ export default function Neurological({
       title: 'Verbal Response',
       render: (value, record) => {
         return (
-          <div>
-            {OptionLabel?.verbalResponse[record?.data?.verbal_response] ||
-              'N/A'}
-          </div>
+          OptionLabel?.verbalResponse[record?.data?.verbal_response] || 'N/A'
         );
       },
     },
@@ -90,79 +88,80 @@ export default function Neurological({
       title: 'Motor Response',
       render: (value, record) => {
         return (
-          <div>
-            {' '}
-            {OptionLabel?.motorResponse[record?.data?.motor_response] || 'N/A'}
-          </div>
+          OptionLabel?.motorResponse[record?.data?.motor_response] || 'N/A'
         );
       },
     },
     {
       title: 'Right Eye Size',
       render: (value, record) => {
-        return <div> {record?.data?.right_eye_size}mm</div>;
+        return record?.data?.right_eye_size
+          ? `${record?.data?.right_eye_size}mm`
+          : 'N/A';
       },
     },
     {
       title: 'Left Eye Size',
       render: (value, record) => {
-        return <div> {record?.data?.left_eye_size}mm</div>;
+        return record?.data?.left_eye_size
+          ? `${record?.data?.left_eye_size}mm`
+          : 'N/A';
       },
     },
 
     {
       title: 'Right Eye',
       render: (value, record) => {
-        return <div> {EyeReactionLabel[record?.data?.right_eye_reaction]}</div>;
+        return EyeReactionLabel[record?.data?.right_eye_reaction] || 'N/A';
       },
     },
 
     {
       title: 'Left Eye',
       render: (value, record) => {
-        return <div> {EyeReactionLabel[record?.data?.left_eye_reaction]}</div>;
+        return EyeReactionLabel[record?.data?.left_eye_reaction] || 'N/A';
       },
     },
 
     {
       title: 'Right Arm',
       render: (value, record) => {
-        return <div> {StrengthLabel[record?.data?.right_arm]}</div>;
+        return StrengthLabel[record?.data?.right_arm] || 'N/A';
       },
     },
 
     {
       title: 'Left Arm',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.data?.left_arm]}</div>;
+        return StrengthLabel[record?.data?.left_arm] || 'N/A';
       },
     },
 
     {
       title: 'Right Leg',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.data?.right_leg]}</div>;
+        return StrengthLabel[record?.data?.right_leg] || 'N/A';
       },
     },
 
     {
       title: 'Left Leg',
       render: (value, record) => {
-        return <div>{StrengthLabel[record?.data?.left_leg]}</div>;
+        return StrengthLabel[record?.data?.left_leg] || 'N/A';
       },
     },
 
     {
       title: 'Speech',
       render: (value, record) => {
-        return <div>{SpeechLabels[record?.data?.speech]}</div>;
+        return SpeechLabels[record?.data?.speech] || 'N/A';
       },
     },
 
     {
       title: 'Behavior',
       render: (value, record) => {
-        return <div>{BehaviorLabels[record?.data?.behavior]}</div>;
+        return BehaviorLabels[record?.data?.behavior] || 'N/A';
       },
     },
 
@@ -170,9 +169,7 @@ export default function Neurological({
       title: 'Delirium Indicators',
       render: (value, record) => {
         return (
-          <div>
-            {DeliriumIndicatorsLabels[record?.data?.delirium_indicators]}
-          </div>
+          DeliriumIndicatorsLabels[record?.data?.delirium_indicators] || 'N/A'
         );
       },
     },
@@ -180,27 +177,35 @@ export default function Neurological({
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.data?.notes} />;
+        return record?.data?.notes ? (
+          <ExpandableText text={record?.data?.notes} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
     {
       title: 'Staff Name',
+      fixed: 'right',
       render: (value, record) => {
-        return (
+        return record?.user ? (
           <EntityCard
             config={{
               hideProfile: true,
             }}
-            description={record?.data?.user?.designation}
-            fullName={record?.data?.user?.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
+        ) : (
+          'N/A'
         );
       },
     },
 
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -237,7 +242,17 @@ export default function Neurological({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportNeurologicalChartToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditNeurological query={query} />
         </div>
       )}
@@ -253,11 +268,24 @@ export default function Neurological({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportNeurologicalChartToExcel(e?.data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
                       columns={TableColum}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                     />
                   </div>
                 </div>
@@ -270,6 +298,9 @@ export default function Neurological({
           <MyTable
             isLoading={listState == AsyncState.LOADING}
             data={data}
+            pagination={{
+              pageSize: 10,
+            }}
             columns={TableColum}
           />
         </div>

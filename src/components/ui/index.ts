@@ -15,8 +15,10 @@ import MyFormWrapper from './MyFormWrapper';
 import MyLoader from './MyLoader';
 import InputFieldWrapper from './InputFieldWrapper';
 import FavToggle from './FavToggle';
+import EmptyMessage from './EmptyMessage';
 
 export {
+  EmptyMessage,
   FavToggle,
   InputFieldWrapper,
   MyLoader,

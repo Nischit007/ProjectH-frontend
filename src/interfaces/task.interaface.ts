@@ -50,4 +50,6 @@ export interface ITask {
   created_at: Date;
   repeat_hour: number;
   repeat_min: number;
+  time: string;
+  is_archive: boolean;
 }

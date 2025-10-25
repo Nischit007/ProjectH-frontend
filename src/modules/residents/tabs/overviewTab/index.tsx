@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import { useParams } from 'react-router';
 
 import { FormType, Params } from '@/interfaces';
 import {
   useCarePlanApi,
   useResidentApi,
+  useResidentHandoverApi,
   useResidentPreferenceApi,
   useTaskApi,
 } from '@/apiHooks';
@@ -16,18 +18,26 @@ import {
   TaskSection,
   AlertSection,
 } from './components';
-import { useParams } from 'react-router';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { ResidentActions } from '@/store';
 
 export default function OverviewTab() {
-  const { details: residentDetails } = useResidentApi();
   const { id } = useParams<Params>();
+
+  const PAGE_ID = `resident_page_${id}`;
+
+  const lastLoadedId = useAppSelector((state) => state.resident.lastLoadedId);
+  const { details: residentDetails } = useResidentApi();
+  const dispatch = useAppDispatch();
   const { getListHander, details } = useCarePlanApi();
   const { getQuickChartPositionHander, getRecentScreenHandler } =
     useResidentPreferenceApi();
+  const { getCurrentHandoverHander } = useResidentHandoverApi();
   const { getListHander: getTaskListHandler } = useTaskApi();
   useEffect(() => {
     if (!id) return;
     (async () => {
+      if (lastLoadedId == PAGE_ID) return;
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
@@ -36,9 +46,11 @@ export default function OverviewTab() {
         getTaskListHandler({
           resident_id: id,
         }),
+        getCurrentHandoverHander(id),
       ]);
+      dispatch(ResidentActions.setLastLoadedId(PAGE_ID));
     })();
-  }, [id]);
+  }, [id, lastLoadedId, PAGE_ID]);
   const aboutMeDetails = details?.[FormType.ABOUT_ME_ASSESSMENT];
   const admissionDetails = details?.[FormType.ADMISSION_AND_INTAKE];
 
@@ -56,7 +68,7 @@ export default function OverviewTab() {
           <RecentScreenSection />
         </div>
         <div className="flex flex-col gap-4">
-          <HandoverNoteSection />
+          <HandoverNoteSection resident_id={residentDetails?.id} />
           <ChartSection />
           <TaskSection />
         </div>

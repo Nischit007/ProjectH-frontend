@@ -36,6 +36,7 @@
 
 body {
   background-color: lightgray;
+  /* counteract shrinking to maintain full width */
   @apply bg-layout-background text-text-primary font-sans;
 }
 
@@ -77,13 +78,18 @@ ol {
   @apply rounded-r-md border-r;
 }
 
+.ant-table-cell-fix-right {
+  background-color: white !important;
+  @apply border-l
+}
+
 /* MARK: Modal style */
 
 .ant-modal-wrap {
   overflow: hidden !important;
 }
 
-.ant-modal {
+.ant-modal-right {
   position: absolute;
   right: 0px !important;
   top: 70px;
@@ -91,7 +97,7 @@ ol {
 
 .ant-modal-content {
   padding: 0px !important;
-  height: calc(100vh - 70px) !important;
+  /* height: calc(100vh - 70px) !important; */
 }
 
 .ant-modal-header {
@@ -113,7 +119,7 @@ ol {
   top: 20px !important;
 }
 
-.ant-modal-body {
+.ant-modal-body-full-height {
   overflow: scroll;
   /* height = Screen height - Top absoult position - Menu title */
   height: calc(100vh - 70px - 70px) !important;

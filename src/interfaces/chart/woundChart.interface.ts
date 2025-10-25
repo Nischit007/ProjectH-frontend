@@ -1,4 +1,5 @@
 import type { IResident } from '../resident.interface';
+import type { IUser } from '../user.interface';
 
 export enum BodyDiagram {
   FRONT = 'front',
@@ -146,4 +147,5 @@ export interface IWoundRecord {
       date: Date;
     };
   };
+  user: Partial<IUser>;
 }

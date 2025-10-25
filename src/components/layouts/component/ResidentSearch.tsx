@@ -56,7 +56,7 @@ export default function ResidentSearch() {
       {isOpen && (
         <div className="absolute top-9 left-0 z-10 flex w-full flex-col gap-2 rounded-b-sm bg-white p-2 shadow-md">
           <span className="text-text-secondary text-xs font-medium uppercase">
-            Recently Viewed
+            Residents
           </span>
           <div className="flex flex-col">
             {residentOptions?.map((e, key) => (
@@ -93,7 +93,7 @@ const ResidentCard = ({
     >
       <EntityImage
         size="medium"
-        fullName={resident?.full_name}
+        fullName={resident?.first_name}
         profile={resident?.photo}
       />
       <div>
@@ -101,7 +101,7 @@ const ResidentCard = ({
           {getResidentNameWithTitle(resident)}
         </span>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
-          <span>Floor: Mars</span>
+          <span>Floor: {resident?.floor?.name || 'N/A'}</span>
           <span>Room: {resident?.room}</span>
         </div>
       </div>

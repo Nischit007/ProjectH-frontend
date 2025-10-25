@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MoreOptionMenu } from '@/components';
 import {
   AppIcon,
   type AdmissionIntakeForm,
@@ -119,7 +118,7 @@ export default function ResdientInformationSection({
       <div className="border-layout-border rounded-md border">
         <div className="border-layout-border flex h-[50px] items-center justify-between border-b bg-gray-100 p-3 py-2">
           <span className="text-sm font-medium">Resident Info</span>
-          <MoreOptionMenu
+          {/* <MoreOptionMenu
             varient="text"
             size="small"
             menu={[
@@ -128,7 +127,7 @@ export default function ResdientInformationSection({
                 onClick: () => {},
               },
             ]}
-          />
+          /> */}
         </div>
         <div className="rounded-md">
           {Object.entries(ResidentDetails).map(([key, data], index) => {
@@ -179,7 +178,7 @@ export default function ResdientInformationSection({
       <div className="border-layout-border rounded-md border">
         <div className="border-layout-border flex h-[50px] items-center justify-between border-b bg-gray-50 p-3 py-2">
           <span className="text-sm font-medium">Medical History</span>
-          <MoreOptionMenu
+          {/* <MoreOptionMenu
             size="small"
             varient="text"
             menu={[
@@ -188,7 +187,7 @@ export default function ResdientInformationSection({
                 onClick: () => {},
               },
             ]}
-          />
+          /> */}
         </div>
         <div className="">
           {Object.entries(MedicalHistory).map(([key, data], index) => {

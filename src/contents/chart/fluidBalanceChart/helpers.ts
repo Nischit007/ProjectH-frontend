@@ -32,25 +32,33 @@ export const getDayNightFluilds = (
   dayFluid: number;
   nightFluid: number;
 } => {
-  const data: {
-    dayFluid: IFluidBalanceRecord[];
-    nightFluid: IFluidBalanceRecord[];
-  } = {
-    dayFluid: [],
-    nightFluid: [],
-  };
+  try {
+    const data: {
+      dayFluid: IFluidBalanceRecord[];
+      nightFluid: IFluidBalanceRecord[];
+    } = {
+      dayFluid: [],
+      nightFluid: [],
+    };
 
-  fluids?.forEach((e) => {
-    const hour = parseInt(e.time.split(':')[0], 10);
-    (hour >= 6 && hour < 18 ? data.dayFluid : data.nightFluid).push(e);
-  });
+    fluids?.forEach((e) => {
+      const hour = parseInt(e?.time?.split(':')[0], 10);
+      (hour >= 6 && hour < 18 ? data.dayFluid : data.nightFluid).push(e);
+    });
 
-  return {
-    dayFluid: data?.dayFluid?.reduce((pre, curr) => {
-      return pre + curr?.amount;
-    }, 0),
-    nightFluid: data?.nightFluid?.reduce((pre, curr) => {
-      return pre + curr?.amount;
-    }, 0),
-  };
+    return {
+      dayFluid: data?.dayFluid?.reduce((pre, curr) => {
+        return pre + curr?.amount;
+      }, 0),
+      nightFluid: data?.nightFluid?.reduce((pre, curr) => {
+        return pre + curr?.amount;
+      }, 0),
+    };
+  } catch (err) {
+    console.log(err);
+    return {
+      dayFluid: 0,
+      nightFluid: 0,
+    };
+  }
 };

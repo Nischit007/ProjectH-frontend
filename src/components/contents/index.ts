@@ -2,5 +2,12 @@ import NoteComponent from './NoteComponent';
 import ReportResidentDetails from './ReportResidentDetails';
 import ReportLoader from './ReportLoader';
 import FilterComponent from './FilterComponent';
+import ArchiveComponent from './ArchiveComponent';
 
-export { NoteComponent, ReportResidentDetails, ReportLoader, FilterComponent };
+export {
+  ArchiveComponent,
+  NoteComponent,
+  ReportResidentDetails,
+  ReportLoader,
+  FilterComponent,
+};

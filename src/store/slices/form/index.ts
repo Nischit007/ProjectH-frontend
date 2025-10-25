@@ -40,6 +40,10 @@ const formSlice = createSlice({
   name: 'form',
   initialState: initialState,
   reducers: {
+    setLastLoadedId: (state, action: PayloadAction<string>) => {
+      state.lastLoadedId = action.payload;
+      return state;
+    },
     setListState: (state, action: PayloadAction<AsyncState>) => {
       state.listState = action.payload;
       return state;

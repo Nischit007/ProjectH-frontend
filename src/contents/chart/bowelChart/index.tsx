@@ -4,11 +4,13 @@ import {
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   SystemModule,
@@ -31,6 +33,7 @@ import { useChartApi } from '@/apiHooks';
 
 import EditBowelRecord from './EditBowelRecord';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportBowelChartToExcel } from '@/utils/excel/chart';
 
 export default function BowelChart({
   query,
@@ -64,9 +67,7 @@ export default function BowelChart({
       title: 'Continence Status',
       render: (value, record) => {
         return (
-          <div>
-            {BowelContinenceStatusLabels[record?.data?.continence_status]}
-          </div>
+          BowelContinenceStatusLabels[record?.data?.continence_status] || 'N/A'
         );
       },
     },
@@ -76,8 +77,8 @@ export default function BowelChart({
       render: (value, record) => {
         return (
           <div>
-            {BowelTypeLabels[record?.data?.type]}-{''}{' '}
-            {record?.data?.classification}
+            {BowelTypeLabels[record?.data?.type] || 'N/A'}-{''}{' '}
+            {record?.data?.classification || 'N/A'}
           </div>
         );
       },
@@ -86,35 +87,39 @@ export default function BowelChart({
     {
       title: 'Quantity',
       render: (value, record) => {
-        return <div> {BowelQuantityLabels[record?.data?.quantity]}</div>;
+        return BowelQuantityLabels[record?.data?.quantity] || 'N/A';
       },
     },
 
     {
       title: 'Colour',
       render: (value, record) => {
-        return <div> {BowelColorLabels[record?.data?.color]}</div>;
+        return BowelColorLabels[record?.data?.color] || 'N/A';
       },
     },
 
     {
       title: 'Odour',
       render: (value, record) => {
-        return <div> {BowelOdourLabels[record?.data?.odour]}</div>;
+        return BowelOdourLabels[record?.data?.odour] || 'N/A';
       },
     },
 
     {
       title: 'Urgency',
       render: (value, record) => {
-        return <div> {BowelUrgencyLabels[record?.data?.urgency]}</div>;
+        return BowelUrgencyLabels[record?.data?.urgency] || 'N/A';
       },
     },
 
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.data?.notes} />;
+        return record?.data?.notes ? (
+          <ExpandableText text={record?.data?.notes} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
@@ -135,6 +140,7 @@ export default function BowelChart({
 
     {
       title: 'Actions',
+      fixed: 'right',
       render: (value, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -171,7 +177,17 @@ export default function BowelChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportBowelChartToExcel(data)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <EditBowelRecord query={query} />
         </div>
       )}
@@ -187,11 +203,24 @@ export default function BowelChart({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportBowelChartToExcel(e?.data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
                       columns={TableColum}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                     />
                   </div>
                 </div>
@@ -205,6 +234,9 @@ export default function BowelChart({
             data={data}
             isLoading={listState == AsyncState.LOADING}
             columns={TableColum}
+            pagination={{
+              pageSize: 10,
+            }}
           />
         </div>
       )}

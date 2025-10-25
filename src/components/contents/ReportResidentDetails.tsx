@@ -7,10 +7,13 @@ export default function ResidentDetails({
 }: {
   resident: Partial<IResident>;
 }) {
+  const age = calculateAge(resident?.birth_date);
   const Details = [
     {
       label: 'Birth date',
-      value: `${dateFormatter(resident?.birth_date)} (${calculateAge(resident?.birth_date)} yrs)`,
+      value: resident?.birth_date
+        ? `${dateFormatter(resident?.birth_date)} ${resident?.birth_date ? `(${age?.years || 0} yrs ${age?.days || 0} days)` : ''} `
+        : 'N/A',
     },
     {
       label: 'Sex',

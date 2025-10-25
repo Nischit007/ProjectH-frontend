@@ -1,3 +1,4 @@
+import { EmptyMessage } from '@/components';
 import { CareplanCard, MyCareplanWrapper } from '../../components';
 import type { CarePlan, SelfAdministrationForm } from '@/interfaces';
 
@@ -207,39 +208,43 @@ export default function SelfAdministrationPage({
       }}
       title="Self-Administration of Medication Assessment"
     >
-      <div className="grid grid-cols-3 gap-4">
-        {Sections.map((value, key) => {
-          const thisSectionComments = comments?.filter(
-            (e) => e?.type == value?.index
-          );
-          return (
-            <div key={key}>
-              <CareplanCard
-                carePlan={data}
-                comments={thisSectionComments}
-                index={value?.index}
-                title={value.title}
-              >
-                <div className="flex flex-col gap-2">
-                  {value?.fields?.map((field, key) => {
-                    if (!field) return;
-                    return (
-                      <div key={key}>
-                        <h4 className="text-text-primary text-sm font-medium">
-                          {field?.title}
-                        </h4>
-                        <div className="text-sm font-light">
-                          {field?.render}
+      {formData ? (
+        <div className="grid grid-cols-3 gap-4">
+          {Sections.map((value, key) => {
+            const thisSectionComments = comments?.filter(
+              (e) => e?.type == value?.index
+            );
+            return (
+              <div key={key}>
+                <CareplanCard
+                  carePlan={data}
+                  comments={thisSectionComments}
+                  index={value?.index}
+                  title={value.title}
+                >
+                  <div className="flex flex-col gap-2">
+                    {value?.fields?.map((field, key) => {
+                      if (!field) return;
+                      return (
+                        <div key={key}>
+                          <h4 className="text-text-primary text-sm font-medium">
+                            {field?.title}
+                          </h4>
+                          <div className="text-sm font-light">
+                            {field?.render}
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </CareplanCard>
-            </div>
-          );
-        })}
-      </div>
+                      );
+                    })}
+                  </div>
+                </CareplanCard>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <EmptyMessage />
+      )}
     </MyCareplanWrapper>
   );
 }

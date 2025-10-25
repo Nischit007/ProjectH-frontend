@@ -5,14 +5,14 @@ import { Provider, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 
 import { store } from '@/store';
-
 import AppRoutes from './AppRoutes';
-import { MyLoader, ErrorBoundary } from './components';
-import { getAccessToken } from './utils';
-import { AppActions } from './store/slices/app';
-import { useAuthorizationApi, useOptionApi } from './apiHooks';
-import { AppAuthState } from './interfaces';
-import { useAppSelector, useAuthorization } from './hooks';
+import { MyLoader, ErrorBoundary } from '@/components';
+import { getAccessToken } from '@/utils';
+import { AppActions } from '@/store/slices/app';
+import { useAuthorizationApi, useOptionApi } from '@/apiHooks';
+import { AppAuthState } from '@/interfaces';
+import { useAppSelector, useAuthorization } from '@/hooks';
+import { FilterContextProvider } from '@/context';
 
 function App() {
   return (
@@ -20,9 +20,13 @@ function App() {
       <Suspense fallback={<MyLoader />}>
         <ErrorBoundary>
           <Provider store={store}>
-            <ToastContainer position="bottom-right" />
-            <AppRoutes />
-            <AuthInitializer />
+            <FilterContextProvider>
+              <>
+                <ToastContainer position="bottom-right" />
+                <AppRoutes />
+                <AuthInitializer />
+              </>
+            </FilterContextProvider>
           </Provider>
         </ErrorBoundary>
       </Suspense>
@@ -58,7 +62,7 @@ function AuthInitializer() {
 
   // fetch options on authenticate
   useEffect(() => {
-    if (authenticationState !== AppAuthState.AUTHROIZED && !profile) return;
+    if (authenticationState !== AppAuthState.AUTHROIZED || !profile) return;
     (async () => {
       await Promise.all([
         getHomeOptions(),
@@ -72,7 +76,12 @@ function AuthInitializer() {
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;
   }
-  return <></>;
+  return (
+    <>
+      {/* {authenticationState == AppAuthState.AUTHROIZED &&
+        !profile?.force_password_change && <InitialSetup />} */}
+    </>
+  );
 }
 
 function AntConfigProvider({ children }: { children: React.ReactElement }) {

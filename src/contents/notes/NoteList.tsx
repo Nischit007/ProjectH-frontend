@@ -1,3 +1,6 @@
+import _ from 'lodash';
+import { useState } from 'react';
+
 import {
   AsyncState,
   SystemModule,
@@ -10,18 +13,18 @@ import { useNoteApi } from '@/apiHooks';
 import { useAppDispatch } from '@/hooks';
 import { NoteActions } from '@/store';
 
-import _ from 'lodash';
-import { useState } from 'react';
 import AuditModal from '../audit/AuditModal';
 
 export default function NoteList({
   listState,
   list,
+  onEditSuccess,
   hideResidentDetails,
 }: {
   listState?: AsyncState;
   list: INote[];
   hideResidentDetails?: boolean;
+  onEditSuccess?: () => void;
 }) {
   const [selectedId, setSelectedId] = useState('');
   const [mode, setMode] = useState<'none' | 'verision_history'>('none');
@@ -85,17 +88,10 @@ export default function NoteList({
     );
   };
 
-  const onNoteEdit = async (
-    note_id: string,
-    payload: any,
-    cb?: ApiCallbackFunction
-  ) => {
+  const onNoteEdit = async (note_id: string, payload: any) => {
     await editHandler(note_id, payload, {
-      onSuccess: async (res) => {
-        const tempList = [...(allData || [])];
-        _.update(tempList, _.findIndex(tempList, { id: note_id }), res?.data);
-        dispatch(NoteActions.setList(tempList));
-        typeof cb?.onSuccess == 'function' && cb?.onSuccess(res);
+      onSuccess: async () => {
+        typeof onEditSuccess === 'function' && onEditSuccess();
       },
     });
   };

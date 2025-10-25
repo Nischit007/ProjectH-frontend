@@ -8,7 +8,7 @@ const Charts: {
   {
     name: 'Bowel Chart',
     key: Chart.BOWEL,
-    icon: AppIcon.BOWEL_CHART,
+    icon: AppIcon.BOWEL,
   },
   {
     name: 'Vital Sign',
@@ -33,17 +33,17 @@ const Charts: {
   {
     name: 'Fluid Balance',
     key: Chart.FLUID_BALANCE,
-    icon: AppIcon.WOUND_CHART,
+    icon: AppIcon.FLUID_BALANCE,
   },
   {
     name: 'Fluid Intake',
     key: Chart.FLUID_INTAKE,
-    icon: AppIcon.WOUND_CHART,
+    icon: AppIcon.FLUID_INTAKE,
   },
   {
     name: 'Food and Fluids',
     key: Chart.FOOD_FLUIDS,
-    icon: AppIcon.WOUND_CHART,
+    icon: AppIcon.FOOD_FLUIDS,
   },
 ].sort((a, b) => a.name.localeCompare(b.name));
 

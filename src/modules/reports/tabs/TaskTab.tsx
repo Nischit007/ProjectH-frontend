@@ -5,11 +5,13 @@ import {
   type GroupDataByResident,
   type ITask,
   type FilterInterface,
+  AppIcon,
 } from '@/interfaces';
 import { useTaskApi } from '@/apiHooks';
 import { TaskTable } from '@/contents/task';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
-import { ReportResidentDetails } from '@/components';
+import { MyButton, ReportResidentDetails } from '@/components';
+import { exportTaskToExcel } from '@/utils/excel/exportTask';
 
 export default function TaskTab({ query }: { query?: FilterInterface }) {
   const { list, listState, getListHander } = useTaskApi();
@@ -54,7 +56,23 @@ const GroupedComponent = ({
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
       <ReportResidentDetails resident={groupData?.resident} />
+      <div className="flex justify-end">
+        {groupData?.data?.length > 0 && (
+          <MyButton
+            onClick={() => exportTaskToExcel(groupData?.data)}
+            name="Export to XLSX"
+            color="primary"
+            iconType={AppIcon.EXCEL}
+            variant="outlined"
+            size="middle"
+          />
+        )}
+      </div>
+
       <TaskTable
+        pagination={{
+          pageSize: 5,
+        }}
         list={groupData?.data}
         hideResidentDetails
         selectedKeys={selectedKeys}

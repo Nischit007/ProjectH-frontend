@@ -5,11 +5,13 @@ import {
   EntityCard,
   ExpandableText,
   MoreOptionMenu,
+  MyButton,
   MyTable,
   ReportLoader,
   ReportResidentDetails,
 } from '@/components';
 import {
+  AppIcon,
   AsyncState,
   Chart,
   SystemModule,
@@ -28,6 +30,7 @@ import AuditModal from '@/contents/audit/AuditModal';
 
 import { OptionLabels } from './helpers';
 import EditAbbeyPain from './EditAbbeyPain';
+import { exportAbbeyPainScaleToExcel } from '@/utils/excel/chart';
 
 export default function AbbeyPainChart({
   query,
@@ -63,56 +66,60 @@ export default function AbbeyPainChart({
     {
       title: 'Vocalisation',
       render: (value, record) => {
-        return <div>{OptionLabels[record?.data?.vocalisation]}</div>;
+        return OptionLabels[record?.data?.vocalisation] || 'N/A';
       },
     },
 
     {
       title: 'Facial Expression',
       render: (value, record) => {
-        return <div>{OptionLabels[record?.data?.facial_expression]}</div>;
+        return OptionLabels[record?.data?.facial_expression] || 'N/A';
       },
     },
 
     {
       title: 'Body Language Change',
       render: (value, record) => {
-        return <div> {OptionLabels[record?.data?.body_language_change]}</div>;
+        return OptionLabels[record?.data?.body_language_change] || 'N/A';
       },
     },
 
     {
       title: 'Behavioural Change',
       render: (value, record) => {
-        return <div> {OptionLabels[record?.data?.behavioural_change]}</div>;
+        return OptionLabels[record?.data?.behavioural_change] || 'N/A';
       },
     },
 
     {
       title: 'Physiological Change',
       render: (value, record) => {
-        return <div> {OptionLabels[record?.data?.physiological_change]}</div>;
+        return OptionLabels[record?.data?.physiological_change] || 'N/A';
       },
     },
 
     {
       title: 'Physical Change',
       render: (value, record) => {
-        return <div> {OptionLabels[record?.data?.physical_change]}</div>;
+        return OptionLabels[record?.data?.physical_change] || 'N/A';
       },
     },
 
     {
       title: 'Type of pain',
       render: (value, record) => {
-        return <div> {AbbeyTypeLabels[record?.data?.type_of_pain]}</div>;
+        return record?.data?.type_of_pain ? (
+          <div> {AbbeyTypeLabels[record?.data?.type_of_pain]}</div>
+        ) : (
+          'N/A'
+        );
       },
     },
 
     {
       title: 'Action Taken',
       render: (value, record) => {
-        return (
+        return record?.data?.action_taken?.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {record?.data?.action_taken?.map((e, key) => {
               return (
@@ -122,6 +129,8 @@ export default function AbbeyPainChart({
               );
             })}
           </div>
+        ) : (
+          'N/A'
         );
       },
     },
@@ -129,7 +138,11 @@ export default function AbbeyPainChart({
     {
       title: 'Additional Comments',
       render: (value, record) => {
-        return <ExpandableText text={record?.data?.notes} />;
+        return record?.data?.notes ? (
+          <ExpandableText text={record?.data?.notes} />
+        ) : (
+          'N/A'
+        );
       },
     },
 
@@ -150,6 +163,7 @@ export default function AbbeyPainChart({
 
     {
       title: 'Actions',
+      fixed: 'right',
       render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -185,11 +199,19 @@ export default function AbbeyPainChart({
     <div
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
-      {!hideCreateOption && (
-        <div className="flex items-center justify-end">
-          <EditAbbeyPain query={query} />
-        </div>
-      )}
+      <div className="flex items-center justify-end gap-2">
+        {!groupByResident && (
+          <MyButton
+            onClick={() => exportAbbeyPainScaleToExcel(data)}
+            name="Export to XLSX"
+            color="primary"
+            iconType={AppIcon.EXCEL}
+            variant="outlined"
+            size="middle"
+          />
+        )}
+        {!hideCreateOption && <EditAbbeyPain query={query} />}
+      </div>
 
       {groupByResident ? (
         <>
@@ -202,11 +224,24 @@ export default function AbbeyPainChart({
                   key={key}
                 >
                   <ReportResidentDetails resident={e?.resident} />
+                  <div className="flex justify-end">
+                    <MyButton
+                      onClick={() => exportAbbeyPainScaleToExcel(e?.data)}
+                      name="Export to XLSX"
+                      color="primary"
+                      iconType={AppIcon.EXCEL}
+                      variant="outlined"
+                      size="middle"
+                    />
+                  </div>
                   <div className="w-full overflow-x-scroll">
                     <MyTable
                       isLoading={listState == AsyncState.LOADING}
                       data={e?.data || []}
                       columns={TableColum}
+                      pagination={{
+                        pageSize: 5,
+                      }}
                     />
                   </div>
                 </div>
@@ -219,6 +254,9 @@ export default function AbbeyPainChart({
           <MyTable
             isLoading={listState == AsyncState.LOADING}
             data={data}
+            pagination={{
+              pageSize: 10,
+            }}
             columns={TableColum}
           />
         </div>

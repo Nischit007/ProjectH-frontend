@@ -29,6 +29,7 @@ import {
 
 import { ResidentGroupOptions } from '../helpers';
 import AuditModal from '@/contents/audit/AuditModal';
+import { exportResidentsToExcel } from '@/utils/excel';
 
 export default function ResidentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
@@ -59,7 +60,7 @@ export default function ResidentPage() {
       render: (value, record) => {
         return (
           <EntityCard
-            description={record?.room}
+            description={`Floor: ${record?.floor?.name || 'N/A'}  Room: ${record?.room || 'N/A'}`}
             fullName={getResidentNameWithTitle(record)}
             profile={record?.photo}
           />
@@ -106,7 +107,7 @@ export default function ResidentPage() {
           <MyTag
             value={record?.status}
             onChange={async (value) => {
-              await onUpdateHandler(`${record?.id}`, {
+              await onUpdateHandler(record?.id, {
                 status: value,
               });
             }}
@@ -144,7 +145,11 @@ export default function ResidentPage() {
                 },
                 {
                   label: 'Archive',
-                  onClick: () => {},
+                  onClick: async () => {
+                    await onUpdateHandler(record?.id, {
+                      isArchive: record?.isArchive,
+                    });
+                  },
                 },
               ]}
             />
@@ -160,7 +165,17 @@ export default function ResidentPage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div>
+        <div className="flex items-center gap-2">
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportResidentsToExcel(list)}
+              name="Export to XLSX"
+              color="primary"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
           <MyButton
             onClick={() => navigate(PageLinks.RESIDENT.CREATE)}
             iconType={AppIcon.ADD}
@@ -182,6 +197,9 @@ export default function ResidentPage() {
           isLoading={listState === AsyncState.LOADING}
           data={list}
           columns={TableColum}
+          pagination={{
+            pageSize: 10,
+          }}
         />
         {selectedKeys?.length == 1 && mode == 'version_history' && (
           <AuditModal

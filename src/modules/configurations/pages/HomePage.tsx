@@ -10,13 +10,11 @@ import {
   type Home,
 } from '@/interfaces';
 import { useHomeApi } from '@/apiHooks';
-import { useAppSelector } from '@/hooks';
 
 export default function HomePage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const navigate = useNavigate();
-  const { list: data, listState } = useAppSelector((state) => state?.home);
-  const { getListHander } = useHomeApi();
+  const { getListHander, list, listState } = useHomeApi();
 
   useEffect(() => {
     getListHander();
@@ -32,18 +30,16 @@ export default function HomePage() {
 
     {
       title: 'Actions',
-      render: () => {
+      render: (value, record) => {
         return (
           <div className="flex items-center gap-2">
             <MoreOptionMenu
               menu={[
                 {
-                  label: 'Update',
-                  onClick: () => {},
-                },
-                {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: 'Edit',
+                  onClick: () => {
+                    navigate(PageLinks.HOME.EDIT(record?.id));
+                  },
                 },
               ]}
             />
@@ -70,6 +66,7 @@ export default function HomePage() {
       }
     >
       <div className="h-full rounded-lg bg-white p-4">
+        <Outlet />
         <MyTable
           rowSelection={{
             onChange: (keys) => {
@@ -78,10 +75,9 @@ export default function HomePage() {
             selectedRowKeys: selectedKeys,
           }}
           isLoading={listState == AsyncState.LOADING}
-          data={data}
+          data={list}
           columns={TableColum}
         />
-        <Outlet />
       </div>
     </PageLayout>
   );

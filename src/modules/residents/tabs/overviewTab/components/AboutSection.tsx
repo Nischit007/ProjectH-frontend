@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { MoreOptionMenu } from '@/components';
 import {
   AppIcon,
   type AboutMeAssessmentForm,
@@ -49,7 +48,7 @@ export default function AboutSection({
     <div className="overflow-hidden rounded-md bg-white">
       <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3 py-2">
         <span className="text-sm font-medium">About Resident</span>
-        <MoreOptionMenu
+        {/* <MoreOptionMenu
           varient="text"
           size="small"
           menu={[
@@ -58,7 +57,7 @@ export default function AboutSection({
               onClick: () => {},
             },
           ]}
-        />
+        /> */}
       </div>
       <div className="border-layout-border m-3 rounded-md border">
         {Object.entries(Details).map(([key, data], index) => {

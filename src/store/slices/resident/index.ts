@@ -3,6 +3,7 @@ import {
   AsyncState,
   FormType,
   type CarePlan,
+  type Handover,
   type ICareplanEvalutation,
   type IResident,
   type ResidentPreference,
@@ -11,6 +12,7 @@ import {
 import type { ResidentStateInterface } from './interface';
 
 const initialState = {
+  lastLoadedId: undefined,
   carePlan: {
     details: {} as Record<FormType, CarePlan<any>>,
     state: AsyncState.IDLE,
@@ -35,12 +37,22 @@ const initialState = {
     details: {} as ResidentPreference,
     state: AsyncState.IDLE,
   },
+  handover: {
+    current: {},
+    currentState: AsyncState.IDLE,
+    list: [],
+    listState: AsyncState.IDLE,
+  },
 } as ResidentStateInterface;
 
 const residentSlice = createSlice({
   name: 'resident',
   initialState: initialState,
   reducers: {
+    setLastLoadedId: (state, action: PayloadAction<string>) => {
+      state.lastLoadedId = action.payload;
+      return state;
+    },
     // Resident
     setResidentListState: (state, action: PayloadAction<AsyncState>) => {
       state.resident.listState = action.payload;
@@ -121,6 +133,23 @@ const residentSlice = createSlice({
       }>
     ) => {
       state.carePlan.details[action.payload.type] = action.payload.details;
+      return state;
+    },
+    // handover
+    setCurrentHandoverState: (state, action: PayloadAction<AsyncState>) => {
+      state.handover.currentState = action.payload;
+      return state;
+    },
+    setHandoverListState: (state, action: PayloadAction<AsyncState>) => {
+      state.handover.listState = action.payload;
+      return state;
+    },
+    setCurrentHandover: (state, action: PayloadAction<Handover>) => {
+      state.handover.current = action.payload;
+      return state;
+    },
+    setHandoverList: (state, action: PayloadAction<Handover[]>) => {
+      state.handover.list = action.payload;
       return state;
     },
   },

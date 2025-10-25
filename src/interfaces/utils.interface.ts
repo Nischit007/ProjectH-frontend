@@ -38,6 +38,7 @@ export interface FilterInterface {
   residents: string[];
   floors: string[];
   room_no: string;
+  is_archive?: boolean;
   date?: [start?: string, end?: string];
 }
 
@@ -48,6 +49,9 @@ export interface GroupDataByResident<T> {
 
 export enum Params {
   ID = 'id',
+}
+export enum SearchParams {
+  ACTIVE_FORM = 'activeForm',
 }
 
 export interface StepController {
@@ -61,21 +65,25 @@ export interface ApiCallbackFunction {
   onError?: (error: string) => Promise<void>;
 }
 
-export interface Tenant {
-  tenantId: string;
-  tenantKey: string;
-  tenantName: string;
-  parentTenant: Tenant;
-}
-
 export interface LoginProfile {
   id: number;
   username: string;
   current_home: Home;
+  designation: string;
   full_name: string;
   homes: Home[];
   profile_photo: string;
   type: UserType;
+  force_password_change: boolean;
+  tenant: {
+    contact: string;
+    email: string;
+    id: string;
+    key: string;
+    logo: string;
+    name: string;
+    website: string;
+  };
 }
 
 export enum AsyncState {
@@ -85,6 +93,8 @@ export enum AsyncState {
 }
 
 export interface AsyncResource<t> {
+  lastLoadedId?: string;
+
   listState: AsyncState;
   list: t[];
 
