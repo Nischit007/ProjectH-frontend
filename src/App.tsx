@@ -3,9 +3,9 @@ import '@ant-design/v5-patch-for-react-19';
 import { ConfigProvider } from 'antd';
 import { Provider, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
-
 import { store } from '@/store';
 import AppRoutes from './AppRoutes';
+// import InitialSetup from '@/contents/initialSetup';
 import { MyLoader, ErrorBoundary } from '@/components';
 import { getAccessToken } from '@/utils';
 import { AppActions } from '@/store/slices/app';

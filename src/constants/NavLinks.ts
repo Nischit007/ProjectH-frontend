@@ -47,7 +47,7 @@ export const NavLinks: {
   {
     name: 'Users',
     icon: AppIcon.LEAD,
-    accessBy: [UserType.ADMIN],
+    accessBy: [UserType.ADMIN, UserType.USER],
     path: PageLinks.USER.LIST,
   },
   {
@@ -72,6 +72,6 @@ export const NavLinks: {
     name: 'Configurations',
     icon: AppIcon.SETTING,
     path: PageLinks.SYSTEM.CONFIGURATION,
-    accessBy: [UserType.ADMIN],
+    accessBy: [UserType.ADMIN, UserType.USER],
   },
 ];

@@ -1,3 +1,4 @@
+import { useUserApi } from '@/apiHooks';
 import { DateFormatter, MyTable, MyTag } from '@/components';
 import {
   type ITableColumns,
@@ -7,6 +8,7 @@ import {
 } from '@/interfaces';
 
 export default function OverViewTab() {
+  const { details } = useUserApi();
   const TableColum: ITableColumns<
     NonNullable<IUser['certification_summary']>[number]
   >[] = [
@@ -60,7 +62,10 @@ export default function OverViewTab() {
   return (
     <div className="flex h-full flex-col gap-2 rounded-lg bg-white p-4">
       <h3 className="font-semibold">Certification Summary</h3>
-      <MyTable data={[]} columns={TableColum} />
+      <MyTable
+        data={details?.certification_summary || []}
+        columns={TableColum}
+      />
     </div>
   );
 }

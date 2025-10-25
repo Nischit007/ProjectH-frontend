@@ -72,7 +72,9 @@ export default function EditUserPage() {
             return (
               <Form className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <h2 className="text-xl font-semibold">User Creation</h2>
+                  <h2 className="text-xl font-semibold">
+                    User {id ? 'Edit' : 'Creation'}
+                  </h2>
                   <p className="text-text-secondary text-xs">
                     This page facilities the creation of a new user and ensure
                     their successfu integration into the system
@@ -168,6 +170,7 @@ export default function EditUserPage() {
                   </div>
                   <div className="col-span-5">
                     <MyInput
+                      disabled={!!id}
                       isRequired
                       placeholder="abc@gmail.com"
                       name="email"
@@ -183,6 +186,7 @@ export default function EditUserPage() {
                   <div className="col-span-5">
                     <MyInput
                       isRequired
+                      disabled={!!id}
                       placeholder="User Name"
                       name="username"
                     />

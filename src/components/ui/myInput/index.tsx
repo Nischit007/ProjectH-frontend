@@ -250,6 +250,7 @@ function MyInput({
             className={` ${inputSize == 'small' ? 'h-[27px] text-sm' : inputSize == 'middle' ? 'h-[32px]' : ''} rounded-md border-[#D8D8D9] bg-transparent hover:border-blue-500`}
             status={isError ? 'error' : undefined}
             size={inputSize}
+            disabled={props?.disabled}
             variant={variant}
             onChange={(e) => handleChange(e.target.value)}
           />

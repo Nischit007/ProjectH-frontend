@@ -170,7 +170,7 @@ export default function IncidentTable({
             }}
             options={[
               {
-                label: 'Completed',
+                label: 'Complete',
                 value: IncidentStatus.COMPLETED,
                 color: Colors.GREEN,
               },

@@ -2,7 +2,7 @@ import type { IResident } from './resident.interface';
 import type { IUser } from './user.interface';
 
 export enum IncidentStatus {
-  COMPLETED = 'COMPLETED',
+  COMPLETED = 'COMPLETE',
   INPROGRESS = 'INPROGRESS',
 }
 

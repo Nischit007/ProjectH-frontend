@@ -20,7 +20,7 @@ import {
   SystemModule,
 } from '@/interfaces';
 import { useUserApi } from '@/apiHooks';
-import { useAppSelector, useAuthorization } from '@/hooks';
+import { useAppSelector } from '@/hooks';
 import { Options } from '../helpers';
 import { getNextStepIndex, UserTypeLabels } from '@/utils';
 import useOptionApi from '@/apiHooks/useOptionApi';
@@ -32,13 +32,12 @@ export default function UserPage() {
   const [mode, setMode] = useState<'version_history' | 'none'>('none');
 
   const navigate = useNavigate();
-  const { currentHome } = useAuthorization();
   const { list: data, listState } = useAppSelector((state) => state?.user);
   const { getListHander, manageUserHomeHandler } = useUserApi();
   const { home } = useOptionApi();
   useEffect(() => {
     getListHander();
-  }, [currentHome]);
+  }, []);
 
   const onAssignHome = async (payload: any) => {
     await manageUserHomeHandler(payload, {
