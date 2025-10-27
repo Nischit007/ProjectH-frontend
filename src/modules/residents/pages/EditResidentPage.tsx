@@ -30,18 +30,20 @@ export default function EditResidentPage() {
     editHandler,
     detailsState,
   } = useResidentApi();
-  const { floor } = useOptionApi();
+  const { floor, getResidentOptions } = useOptionApi();
   const navigate = useNavigate();
   const onSubmit = async (values: any) => {
     if (isEdit) {
       await editHandler(id, values, {
         onSuccess: async () => {
+          getResidentOptions();
           navigate(PageLinks.RESIDENT.LIST);
         },
       });
     } else {
       await createHandler(values, {
         onSuccess: async () => {
+          getResidentOptions();
           navigate(PageLinks.RESIDENT.LIST);
         },
       });
@@ -150,6 +152,7 @@ export default function EditResidentPage() {
               </div>
               <div className="col-span-5">
                 <MyInput
+                  maxDate={new Date()}
                   isRequired
                   inputType="date"
                   placeholder="Date of birth"

@@ -30,8 +30,6 @@ export const ResidentFormik = {
   validationSchema: yup.object().shape({
     title: yup.string().required(' '),
     first_name: yup.string().required(' '),
-    middle_name: yup.string().required(' '),
-    last_name: yup.string().required(' '),
   }),
 };
 

@@ -3,13 +3,14 @@ import { useNavigate } from 'react-router';
 
 import { PageLinks } from '@/constants';
 import {
+  ArchiveComponent,
   DateFormatter,
-  EntityCard,
   MoreOptionMenu,
   MyButton,
   MyTable,
   MyTag,
   PageLayout,
+  TableResidentDetails,
 } from '@/components';
 import {
   AppIcon,
@@ -19,11 +20,10 @@ import {
   SystemModule,
 } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
-import { useAppDispatch, useAuthorization } from '@/hooks';
-import { ResidentActions } from '@/store';
+import { useAuthorization, useFilterContext } from '@/hooks';
 import {
+  convertFilterToListQuery,
   getNextStepIndex,
-  getResidentNameWithTitle,
   getResidentStatusOptions,
 } from '@/utils';
 
@@ -35,21 +35,20 @@ export default function ResidentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
   const { currentHome } = useAuthorization();
   const { getListHander, list, listState, editHandler } = useResidentApi();
-
+  const { filter } = useFilterContext();
+  const fetchHandler = () => {
+    getListHander(convertFilterToListQuery(filter));
+  };
   useEffect(() => {
-    getListHander();
-  }, [currentHome?.id]);
+    fetchHandler();
+  }, [currentHome?.id, filter]);
 
   const onUpdateHandler = async (id: string, payload: any) => {
     await editHandler(id, payload, {
-      onSuccess: async (res) => {
-        const tempList = [...list];
-        const index = tempList?.findIndex((e) => e?.id == id);
-        tempList[index] = res?.data;
-        dispatch(ResidentActions.setResidentList(tempList));
+      onSuccess: async () => {
+        fetchHandler();
       },
     });
   };
@@ -58,13 +57,7 @@ export default function ResidentPage() {
     {
       title: 'Full Name',
       render: (value, record) => {
-        return (
-          <EntityCard
-            description={`Floor: ${record?.floor?.name || 'N/A'}  Room: ${record?.room || 'N/A'}`}
-            fullName={getResidentNameWithTitle(record)}
-            profile={record?.photo}
-          />
-        );
+        return <TableResidentDetails resident={record} />;
       },
     },
     {
@@ -144,10 +137,10 @@ export default function ResidentPage() {
                   },
                 },
                 {
-                  label: 'Archive',
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
                   onClick: async () => {
                     await onUpdateHandler(record?.id, {
-                      isArchive: record?.isArchive,
+                      is_archive: !record?.is_archive,
                     });
                   },
                 },
@@ -183,6 +176,7 @@ export default function ResidentPage() {
             size="middle"
             color="primary"
           />
+          <ArchiveComponent />
         </div>
       }
     >
