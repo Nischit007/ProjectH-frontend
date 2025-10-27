@@ -34,7 +34,7 @@ export default function NotePage() {
         pageName: 'List',
       }}
       rightChildren={
-        <div className="flex items-center gap-2">
+        <div className="flex items-end gap-2">
           <FilterComponent
             config={{
               hideLabel: true,
@@ -56,7 +56,7 @@ export default function NotePage() {
               size="middle"
             />
           )}
-          <EditNoteForm />
+          <EditNoteForm onSuccessHandler={() => fetchHandler()} />
           <ArchiveComponent />
         </div>
       }

@@ -8,7 +8,9 @@ import {
   type IResident,
   type ListQuery,
   type FilterInterface,
+  type IUser,
 } from '@/interfaces';
+import { UserDesignationLabels } from './labelMappings';
 
 export function dateFormatter(
   date?: Date,
@@ -134,4 +136,8 @@ export const exportToExcel = (fileModule: string, worksheetData: unknown[]) => {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8',
   });
   saveAs(blob, `${fileModule}_${dayjs().format('YYYY-MM-DD_HHmm')}.xlsx`);
+};
+
+export const getUserWithDesignation = (user?: Partial<IUser>): string => {
+  return `${user?.full_name || ''} ${user?.designation ? `- ${UserDesignationLabels[user?.designation]}` : ''}`;
 };

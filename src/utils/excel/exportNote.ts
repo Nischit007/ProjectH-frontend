@@ -12,7 +12,7 @@ export const exportNoteToExcel = (notes: INote[]) => {
       Resident: i?.resident ? getResidentNameWithTitle(i.resident) : 'N/A',
       Room: i?.resident?.room || 'N/A',
       Note: i?.note || 'N/A',
-      'Flagged Description': i?.flagged?.description || 'N/A',
+      'Flagged Description': i?.error_note || 'N/A',
       Category: i?.category ? NoteCategoryLabels[i?.category] : 'N/A',
       'Created by': i?.user?.full_name || 'N/A',
       Date: i?.date ? dateFormatter(i.date, { showTime: true }) : 'N/A',

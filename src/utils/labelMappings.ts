@@ -70,6 +70,8 @@ export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
 };
 
 export const UserDesignationLabels: Record<UserDesignation, string> = {
+  [UserDesignation.ADMIN]: 'Admin',
+  [UserDesignation.SUPER_ADMIN]: 'Super Admin',
   [UserDesignation.CLINICAL_MANAGER]: 'Clinical Manager',
   [UserDesignation.CARE_STAFF]: 'Care Staff',
   [UserDesignation.DOCTOR]: 'Doctor',
@@ -222,13 +224,6 @@ export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
   [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
   [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
   [FoodFluidAmount.ZERO]: 'None',
-};
-
-export const UserRoleLabels: Record<UserDesignation, string> = {
-  [UserDesignation.CARE_STAFF]: 'Care Staff',
-  [UserDesignation.CLINICAL_MANAGER]: 'Clinical Manager',
-  [UserDesignation.DOCTOR]: 'Doctor',
-  [UserDesignation.REGISTERED_NURSE]: 'Registered Nurse',
 };
 
 export const UserTypeLabels: Record<UserType, string> = {

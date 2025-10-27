@@ -28,6 +28,8 @@ export enum CertificateStatus {
 }
 
 export enum UserDesignation {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+  ADMIN = 'ADMIN',
   DOCTOR = 'DOCTOR',
   CLINICAL_MANAGER = 'CLINICAL_MANAGER',
   REGISTERED_NURSE = 'REGISTERED_NURSE',

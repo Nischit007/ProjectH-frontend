@@ -75,6 +75,10 @@ function ApiClient() {
     return await apiAxiosInstance().put(url, body);
   }
 
+  async function patchApi(url: string, body?: Record<string, any>) {
+    return await apiAxiosInstance().patch(url, body);
+  }
+
   async function deleteApi(url: string, body?: Record<string, any>) {
     return await apiAxiosInstance().delete(url, {
       data: body, // Attach data to the DELETE request
@@ -95,6 +99,7 @@ function ApiClient() {
     postApi,
     putApi,
     deleteApi,
+    patchApi,
     postFormApi,
     getBlobResApi,
   };

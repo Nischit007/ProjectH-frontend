@@ -2,18 +2,14 @@ import { useState } from 'react';
 import { Skeleton } from 'antd';
 
 import { Formik, Form, type FormikHelpers } from 'formik';
-
-import {
-  AppIcon,
-  type ApiCallbackFunction,
-  type INote,
-  type INoteComment,
-} from '@/interfaces';
+import * as yup from 'yup';
+import { AppIcon, type INote, type INoteComment } from '@/interfaces';
 import {
   getIconsHandler,
   dateFormatter,
   getResidentNameWithTitle,
   getNoteCategoryOptions,
+  getUserWithDesignation,
 } from '@/utils';
 import {
   EntityCard,
@@ -21,22 +17,16 @@ import {
   MoreOptionMenu,
   MyButton,
   MyInput,
+  MyModal,
   MyTag,
 } from '@/components';
+import { useNoteApi } from '@/apiHooks';
 
 interface NoteProps {
   note?: INote;
   renderContext?: 'resident' | 'notes';
   isLoading?: boolean;
-  onComment?: (
-    payload: { note_id: string; comment: string; comment_id: string },
-    cb: ApiCallbackFunction
-  ) => Promise<void>;
-  onEdit?: (
-    note_id: string,
-    payload: any,
-    cb?: ApiCallbackFunction
-  ) => Promise<void>;
+  onSuccess: () => void;
   onVersionHistory?: (id: string) => void;
 }
 
@@ -44,10 +34,11 @@ export default function NoteComponent({
   note,
   renderContext,
   isLoading,
-  onComment,
-  onEdit,
+  onSuccess,
   onVersionHistory,
 }: NoteProps) {
+  const [openFlagError, setOpenFlagError] = useState(false);
+  const { flagErrorHandler, createCommentHandler, editHandler } = useNoteApi();
   const [editComment, setEditComment] = useState('');
   const [showCommentInput, setCommentInput] = useState(false);
   const MessageIcon = getIconsHandler(AppIcon.CHAT);
@@ -60,6 +51,13 @@ export default function NoteComponent({
     />
   );
 
+  const onEditField = async (payload: Partial<INote>) => {
+    await editHandler(payload, {
+      onSuccess: async () => {
+        onSuccess();
+      },
+    });
+  };
   const editCommentDetails = (() => {
     return note?.note_comments?.find((e) => e?.id == editComment);
   })();
@@ -69,21 +67,33 @@ export default function NoteComponent({
     helpers: FormikHelpers<any>
   ) => {
     helpers?.setSubmitting(true);
-    typeof onComment == 'function' &&
-      (await onComment(
-        {
-          note_id: note?.id as string,
-          comment: values?.comment,
-          comment_id: editComment,
+    await createCommentHandler(
+      note?.id as string,
+      {
+        comment: values?.comment,
+      },
+      {
+        onSuccess: async () => {
+          helpers?.setSubmitting(false);
+          typeof onSuccess == 'function' && onSuccess();
         },
-        {
-          onSuccess: async () => {
-            helpers?.resetForm({});
-            setEditComment('');
-          },
-        }
-      ));
-    helpers?.setSubmitting(false);
+      }
+    );
+  };
+
+  const onFlagErrorHandler = async (message: string) => {
+    await flagErrorHandler(
+      {
+        id: note?.id,
+        note: message,
+      },
+      {
+        onSuccess: async () => {
+          setOpenFlagError(false);
+          onSuccess();
+        },
+      }
+    );
   };
 
   if (isLoading) {
@@ -115,16 +125,14 @@ export default function NoteComponent({
         </div>
         <div>
           <p className={`text-text-primary text-base`}>
-            {note?.note && (
+            {note?.error_flag && (
               <span
-                className={`${note?.flagged && 'line-through blur-[0.7px]'}`}
+                className={`${note?.error_flag && 'line-through blur-[0.5px]'}`}
               >
-                {note?.note}
+                {note?.error_note}
               </span>
             )}
-            {note?.flagged?.description && (
-              <span> {note?.flagged?.description}</span>
-            )}
+            <span> {note?.note}</span>
           </p>
         </div>
       </div>
@@ -141,11 +149,11 @@ export default function NoteComponent({
           <button className="text-lg">
             <FavToggle
               isFav={note?.is_favouriate}
-              onChange={async (state) => {
-                typeof onEdit == 'function' &&
-                  onEdit(note?.id as string, {
-                    is_favouriate: state,
-                  });
+              onChange={(state) => {
+                onEditField({
+                  id: note?.id,
+                  is_favouriate: state,
+                });
               }}
             />
           </button>
@@ -156,8 +164,10 @@ export default function NoteComponent({
             menu={[
               {
                 label: 'Flag as error',
-                hide: !!note?.flagged,
-                onClick: () => {},
+                hide: note?.error_flag,
+                onClick: () => {
+                  setOpenFlagError(true);
+                },
               },
               {
                 label: 'Version History',
@@ -169,22 +179,26 @@ export default function NoteComponent({
               {
                 label: note?.is_archive ? 'Unarchive' : 'Archive',
                 onClick: () => {
-                  typeof onEdit == 'function' &&
-                    onEdit(note?.id as string, {
-                      is_archive: !note?.is_archive,
-                    });
+                  onEditField({
+                    id: note?.id,
+                    is_archive: !note?.is_archive,
+                  });
                 },
               },
             ]}
           />
         </div>
         <div className="text-text-secondary text-xs">
-          {note?.flagged ? 'Flagged by ' : ''}
-          {note?.flagged?.user?.username || note?.user?.username}
-          on{' '}
-          {dateFormatter(note?.flagged?.date || note?.date, { showTime: true })}
+          {getUserWithDesignation(note?.user)} on{' '}
+          {dateFormatter(note?.date, { showTime: true })}
         </div>
       </div>
+      {openFlagError && (
+        <FlagErrorModal
+          onEdit={onFlagErrorHandler}
+          onClose={() => setOpenFlagError(false)}
+        />
+      )}
       {(showCommentInput || editComment) && (
         <Formik
           enableReinitialize
@@ -238,38 +252,74 @@ export default function NoteComponent({
 
 function CommentCard({
   comment,
-  onEdit,
 }: {
   comment: INoteComment;
   onEdit: (id: string) => void;
 }) {
+  if (!comment?.comment) {
+    return <></>;
+  }
   return (
-    <div className="flex flex-col rounded-md bg-gray-50 p-1 px-3">
+    <div className="flex flex-col rounded-md bg-gray-50 p-2 px-3">
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="text-text-primary font-medium">
-          {comment?.user?.username}
+          {getUserWithDesignation(comment?.user)}
         </div>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
           {dateFormatter(comment?.created_at, { showTime: true })}
-          <MoreOptionMenu
+          {/* <MoreOptionMenu
             size="small"
             varient="text"
             menu={[
-              {
-                label: 'Edit',
-                onClick: () => {
-                  onEdit(comment?.id);
-                },
-              },
+              // {
+              //   label: 'Edit',
+              //   onClick: () => {
+              //     onEdit(comment?.id);
+              //   },
+              // },
               {
                 label: 'Delete',
                 onClick: () => {},
               },
             ]}
-          />
+          /> */}
         </div>
       </div>
       <p className="text-sm">{comment?.comment}</p>
     </div>
+  );
+}
+
+function FlagErrorModal({
+  onEdit,
+  onClose,
+}: {
+  onEdit: (message: string) => void;
+  onClose: () => void;
+}) {
+  return (
+    <MyModal
+      centered
+      mask
+      onCancel={() => onClose()}
+      title="Submit Corrected Note"
+    >
+      <Formik
+        validationSchema={yup.object().shape({
+          message: yup.string().required(' '),
+        })}
+        initialValues={{ message: '' }}
+        onSubmit={(value) => onEdit(value?.message)}
+      >
+        <Form className="flex flex-col gap-2">
+          <MyInput
+            name="message"
+            label="Correct Note (Please enter the accurate information)"
+            inputType="text-area"
+          />
+          <MyButton color="primary" htmlType="submit" name="Submit" />
+        </Form>
+      </Formik>
+    </MyModal>
   );
 }

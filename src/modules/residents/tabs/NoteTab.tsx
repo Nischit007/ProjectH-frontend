@@ -8,17 +8,24 @@ export default function NoteTab() {
   const { id } = useParams<Params>();
 
   const { list, listState, getListHander } = useNoteApi();
-
-  useEffect(() => {
+  const onFetchHandler = () => {
     getListHander({
       resident_id: id,
     });
+  };
+  useEffect(() => {
+    onFetchHandler();
   }, [id]);
 
   return (
     <div className="flex flex-col gap-2">
       <div className="flex justify-end">
-        <EditNoteForm />
+        <EditNoteForm
+          residentDetails={{
+            id: id,
+          }}
+          onSuccessHandler={onFetchHandler}
+        />
       </div>
 
       <NoteList hideResidentDetails list={list} listState={listState} />
