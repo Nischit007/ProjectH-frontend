@@ -27,6 +27,7 @@ export default function HandoverSection({
             onClick={() => setEditHandover(true)}
             iconType={AppIcon.EDIT}
             size="middle"
+            htmlType="button"
           />
         </div>
       </div>
@@ -38,7 +39,7 @@ export default function HandoverSection({
         ) : editHandover ? (
           <>
             <CreateHandeOverNotes
-              onSuccess={() => setEditHandover(false)}
+              onClose={() => setEditHandover(false)}
               resident_id={resident_id}
             />
           </>
@@ -65,10 +66,10 @@ export default function HandoverSection({
 
 const CreateHandeOverNotes = ({
   resident_id,
-  onSuccess,
+  onClose,
 }: {
   resident_id: string;
-  onSuccess: () => void;
+  onClose: () => void;
 }) => {
   const { createHandler, getCurrentHandoverHander } = useResidentHandoverApi();
   const onSubmit = async (values: any) => {
@@ -79,7 +80,7 @@ const CreateHandeOverNotes = ({
       },
       {
         onSuccess: async () => {
-          typeof onSuccess == 'function' && onSuccess();
+          typeof onClose == 'function' && onClose();
           getCurrentHandoverHander(resident_id);
         },
       }
@@ -95,7 +96,14 @@ const CreateHandeOverNotes = ({
     >
       <Form className="flex flex-col gap-2">
         <MyInput name="notes" label="Notes" inputType="text-area" />
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
+          <MyButton
+            variant="outlined"
+            onClick={() => onClose()}
+            size="middle"
+            htmlType="button"
+            name="Cancel"
+          />
           <MyButton
             color="primary"
             size="middle"
