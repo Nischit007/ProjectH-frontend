@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router';
+import { useState } from 'react';
 
 import { useResidentPreferenceApi } from '@/apiHooks';
 import { MyButton, MyTable, MyTag } from '@/components';
@@ -8,15 +8,28 @@ import {
   AsyncState,
   Colors,
   FormStatus,
-  SearchParams,
+  FormType,
+  type IResident,
   type ITableColumns,
   type ResidentRecentScreen,
 } from '@/interfaces';
-import { dateFormatter, FormTypeLabel } from '@/utils';
+import { FormTypeLabel } from '@/utils';
+import { EditForm } from '@/contents/form';
 
-export default function RecentScreenSection() {
-  const { recentScreen, recentScreenState } = useResidentPreferenceApi();
-  const navigate = useNavigate();
+export default function RecentScreenSection({
+  resident,
+}: {
+  resident: Partial<IResident>;
+}) {
+  const { recentScreen, recentScreenState, getRecentScreenHandler } =
+    useResidentPreferenceApi();
+  const [openForm, setForm] = useState<{
+    formType: FormType | undefined;
+    id?: string;
+  }>({
+    formType: undefined,
+    id: undefined,
+  });
   const recentScreens: Partial<ResidentRecentScreen>[] = (() => {
     return Forms?.map((e) => {
       const filledForm = recentScreen?.find((_e) => _e?.form_type == e?.key);
@@ -83,7 +96,7 @@ export default function RecentScreenSection() {
     },
     {
       render: (val, record) => {
-        if (record?.status == FormStatus.UNTOUCHED) {
+        if (record?.status == FormStatus.UNTOUCHED && !record?.form_id) {
           return (
             <div>
               <MyButton
@@ -91,9 +104,8 @@ export default function RecentScreenSection() {
                 variant="outlined"
                 iconPosition="end"
                 onClick={() => {
-                  navigate({
-                    pathname: 'forms',
-                    search: `?${SearchParams.ACTIVE_TAB}=${record?.form_type}`,
+                  setForm({
+                    formType: record?.form_type,
                   });
                 }}
                 iconType={AppIcon.RIGHT}
@@ -104,11 +116,28 @@ export default function RecentScreenSection() {
           );
         }
         return (
-          <div className="flex flex-col text-xs">
-            <span className="font-medium">{record?.user?.full_name}</span>
-            <span className="text-text-secondary">
-              {dateFormatter(record?.reported_at, { showTime: true })}
-            </span>
+          <div className="flex items-center gap-2">
+            {/* <EntityCard
+              config={{
+                hideProfile: true,
+              }}
+              description={dateFormatter(record?.reported_at, {
+                showTime: true,
+              })}
+              fullName={record?.user?.full_name}
+            /> */}
+            <MyButton
+              size="middle"
+              onClick={() =>
+                setForm({
+                  formType: record?.form_type,
+                  id: record?.form_id,
+                })
+              }
+              isRounded
+              variant="outlined"
+              iconType={AppIcon.EYE}
+            />
           </div>
         );
       },
@@ -128,6 +157,23 @@ export default function RecentScreenSection() {
           isLoading={recentScreenState == AsyncState.LOADING}
         />
       </div>
+
+      {openForm?.formType && (
+        <EditForm
+          defaultOpen
+          form_id={openForm?.id}
+          onEditSuccess={() => getRecentScreenHandler(resident?.id as string)}
+          isViewMode={!!openForm?.id}
+          onClose={() => {
+            setForm({
+              formType: undefined,
+              id: undefined,
+            });
+          }}
+          resident={resident}
+          type={openForm?.formType}
+        />
+      )}
     </div>
   );
 }

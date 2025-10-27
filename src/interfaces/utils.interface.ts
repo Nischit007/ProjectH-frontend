@@ -19,6 +19,7 @@ export interface ListQuery {
   end_date?: Date | string;
   room_no?: string;
   floor_no?: string;
+  is_archive?: boolean;
 }
 
 export enum SystemModule {

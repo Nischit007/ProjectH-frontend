@@ -18,6 +18,7 @@ export interface Form<T> {
   resident: IResident;
   date: Date;
   data: T;
+  is_archive: boolean;
 }
 
 export * from './aboutMeAssessmentForm.interface';

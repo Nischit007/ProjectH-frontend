@@ -18,10 +18,15 @@ import {
   type IResident,
   type ITableColumns,
 } from '@/interfaces';
-import { FormTypeLabel, getNextStepIndex } from '@/utils';
+import {
+  FormTypeLabel,
+  getNextStepIndex,
+  UserDesignationLabels,
+} from '@/utils';
 
 import EditForm from './EditForm';
 import AuditModal from '../audit/AuditModal';
+import { useFormApi } from '@/apiHooks';
 
 export default function FormTab({
   resident,
@@ -29,13 +34,24 @@ export default function FormTab({
   listState,
   selectedKeys,
   setSelectedKey,
+  onSuccess,
 }: {
   resident: Partial<IResident>;
   list: Form<any>[];
   listState?: AsyncState;
   selectedKeys: number[];
   setSelectedKey: (key: number[]) => void;
+  onSuccess: () => void;
 }) {
+  const { editHandler } = useFormApi();
+
+  const onEditFieldHandler = (payload: Partial<Form<any>>) => {
+    editHandler(payload, {
+      onSuccess: async () => {
+        typeof onSuccess == 'function' && onSuccess();
+      },
+    });
+  };
   const [mode, setMode] = useState<
     'view' | 'edit' | 'version_history' | 'none'
   >('none');
@@ -93,7 +109,11 @@ export default function FormTab({
         return (
           <EntityCard
             config={{ hideProfile: true }}
-            description={record?.user?.designation}
+            description={
+              record?.user?.designation
+                ? UserDesignationLabels[record?.user?.designation]
+                : ''
+            }
             fullName={record?.user?.full_name}
           />
         );
@@ -132,8 +152,13 @@ export default function FormTab({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditFieldHandler({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -152,6 +177,9 @@ export default function FormTab({
               setSelectedKey(keys);
             },
             selectedRowKeys: selectedKeys,
+          }}
+          pagination={{
+            pageSize: 10,
           }}
           isLoading={listState === AsyncState.LOADING}
           data={list || []}

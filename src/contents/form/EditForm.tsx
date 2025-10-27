@@ -27,6 +27,7 @@ interface Props {
   resident?: Partial<IResident>;
   isViewMode?: boolean;
   onEditSuccess?: () => void;
+  defaultOpen?: boolean;
 }
 
 export default function EditForm({
@@ -37,8 +38,9 @@ export default function EditForm({
   stepController,
   type,
   onEditSuccess,
+  defaultOpen,
 }: Props) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen || false);
   const { editHandler, getDetailsHander, details, detailsState } = useFormApi();
   const [query, setQuery] = useSearchParams();
   const activeForm = query.get(SearchParams.ACTIVE_TAB) as FormType;
