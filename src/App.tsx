@@ -5,7 +5,7 @@ import { Provider, useDispatch } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import { store } from '@/store';
 import AppRoutes from './AppRoutes';
-// import InitialSetup from '@/contents/initialSetup';
+import InitialSetup from '@/contents/initialSetup';
 import { MyLoader, ErrorBoundary } from '@/components';
 import { getAccessToken } from '@/utils';
 import { AppActions } from '@/store/slices/app';
@@ -78,8 +78,8 @@ function AuthInitializer() {
   }
   return (
     <>
-      {/* {authenticationState == AppAuthState.AUTHROIZED &&
-        !profile?.force_password_change && <InitialSetup />} */}
+      {authenticationState !== AppAuthState.UNAUTHROIZED &&
+        profile?.force_password_change && <InitialSetup />}
     </>
   );
 }

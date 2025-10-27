@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Formik, Form } from 'formik';
 
 import { FormSubmitButton, MyButton, MyInput, MyModal } from '@/components';
-import { decodeResidentOptions, getDay } from '@/utils';
+import { decodeResidentOptions, getDay, getDesignationOptions } from '@/utils';
 import {
   AppIcon,
   TaskActiveFrequency,
@@ -108,12 +108,7 @@ export default function EditTaskPage({
                   <MyInput
                     inputType="select"
                     isRequired
-                    options={[
-                      {
-                        label: 'Clinical Manager',
-                        value: 'CLINICAL_MANAGER',
-                      },
-                    ]}
+                    options={getDesignationOptions()}
                     placeholder="Select role"
                     label="Assigned To"
                     name="assigned_to"
@@ -180,11 +175,13 @@ export default function EditTaskPage({
                     isRequired
                     label="Start Date"
                     name="start_date"
+                    minDate={new Date()}
                   />
                   {values?.task_occurance !== TaskOccurance?.ONCE && (
                     <MyInput
                       inputType="date"
                       isRequired
+                      minDate={values?.start_date}
                       label="End Date"
                       name="end_date"
                     />

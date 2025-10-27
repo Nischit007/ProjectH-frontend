@@ -37,7 +37,7 @@ export default function OverviewTab() {
   useEffect(() => {
     if (!id) return;
     (async () => {
-      if (lastLoadedId == PAGE_ID) return;
+      // if (lastLoadedId == PAGE_ID) return;
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
@@ -65,7 +65,7 @@ export default function OverviewTab() {
         <div className="flex flex-col gap-4">
           <AboutSection aboutDetails={aboutMeDetails} />
           <AlertSection />
-          <RecentScreenSection />
+          <RecentScreenSection resident={residentDetails} />
         </div>
         <div className="flex flex-col gap-4">
           <HandoverNoteSection resident_id={residentDetails?.id} />

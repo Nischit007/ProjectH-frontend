@@ -17,7 +17,7 @@ export default function Index() {
 
   const isHomeSetup = homeList?.length > 0;
   const [activeTab, setActive] = useState<TabEnum>(TabEnum.PASSWORD_CHANGE);
-  const { logoutHandler } = useAuthorizationApi();
+  const { logoutHandler, getCurrentProfile } = useAuthorizationApi();
   const Tabs = [
     {
       title: 'Password Change',
@@ -30,9 +30,10 @@ export default function Index() {
   const nextStepHandler = () => {
     switch (activeTab) {
       case TabEnum.HOME_SETUP:
+        getCurrentProfile();
         break;
       case TabEnum.PASSWORD_CHANGE:
-        setActive(TabEnum.HOME_SETUP);
+        !isHomeSetup ? setActive(TabEnum.HOME_SETUP) : getCurrentProfile();
         break;
     }
   };
@@ -58,7 +59,7 @@ export default function Index() {
           />
         </>
       }
-      width={800}
+      width={600}
       centered
       title="Initial Setup"
     >

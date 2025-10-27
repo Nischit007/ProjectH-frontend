@@ -4,7 +4,11 @@ import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { ResidentActions } from '@/store';
 import { handleUnknownError } from '@/utils';
-import { AsyncState, type ApiCallbackFunction } from '@/interfaces';
+import {
+  AsyncState,
+  type ApiCallbackFunction,
+  type ListQuery,
+} from '@/interfaces';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useResidentApi() {
@@ -64,10 +68,10 @@ export default function useResidentApi() {
     }
   };
 
-  const getListHander = async () => {
+  const getListHander = async (query?: ListQuery) => {
     try {
       dispatch(ResidentActions.setResidentListState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.resident.get_list);
+      const res = await getApi(ApiEndPoints.resident.get_list, query);
       dispatch(ResidentActions.setResidentList(res?.data));
       dispatch(ResidentActions.setResidentListState(AsyncState.IDLE));
     } catch (err) {

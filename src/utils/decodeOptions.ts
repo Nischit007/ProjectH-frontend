@@ -4,13 +4,14 @@ import {
   NoteCategory,
   ResidentStatusEnum,
   TaskStatus,
+  UserDesignation,
   type Floor,
   type IResident,
   type ISelectOption,
 } from '@/interfaces';
 
 import { getResidentNameWithTitle, TaskColors } from './helpers';
-import { NoteCategoryLabels } from './labelMappings';
+import { NoteCategoryLabels, UserDesignationLabels } from './labelMappings';
 
 export const getResidentStatusOptions = (): ISelectOption[] => {
   return [
@@ -180,6 +181,28 @@ export const getNoteCategoryOptions = (): ISelectOption[] => {
     },
   ];
 };
+
+export const getDesignationOptions = () => {
+  return [
+    {
+      label: UserDesignationLabels[UserDesignation.CLINICAL_MANAGER],
+      value: UserDesignation.CLINICAL_MANAGER,
+    },
+    {
+      label: UserDesignationLabels[UserDesignation.CARE_STAFF],
+      value: UserDesignation.CARE_STAFF,
+    },
+    {
+      label: UserDesignationLabels[UserDesignation.DOCTOR],
+      value: UserDesignation.DOCTOR,
+    },
+    {
+      label: UserDesignationLabels[UserDesignation.REGISTERED_NURSE],
+      value: UserDesignation.REGISTERED_NURSE,
+    },
+  ];
+};
+
 export const decodeFloorOptions = (option: Floor[]): ISelectOption[] => {
   return option?.map((e) => {
     return {

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { useParams, useSearchParams } from 'react-router';
 
 import { MyTab } from '@/components';
 import { Charts } from '@/constants';
@@ -14,15 +14,29 @@ import {
   NeurologicalChart,
   FoodFluidChart,
 } from '@/contents/chart';
-import { Chart, Params, type ListQuery } from '@/interfaces';
+import { Chart, Params, SearchParams, type ListQuery } from '@/interfaces';
+import { useFilterContext } from '@/hooks';
 
 export default function ChartTab() {
   const [activeChart, setChart] = useState(Chart.ABBEY);
   const { id: resident_id } = useParams<Params>();
-
+  const [searchQuery, setSearchQuery] = useSearchParams();
+  const { filter } = useFilterContext();
   const query = {
     resident_id,
+    is_archive: filter?.is_archive,
   } as ListQuery;
+
+  const redirectedActiveTab = searchQuery.get(SearchParams.ACTIVE_TAB);
+
+  useEffect(() => {
+    if (redirectedActiveTab) {
+      setChart(redirectedActiveTab as any);
+
+      searchQuery.delete(SearchParams.ACTIVE_TAB);
+      setSearchQuery(searchQuery);
+    }
+  }, [redirectedActiveTab]);
 
   const ActiveChart = (() => {
     switch (activeChart) {

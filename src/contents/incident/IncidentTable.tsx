@@ -10,6 +10,7 @@ import {
   MyButton,
   MyTable,
   MyTag,
+  TableResidentDetails,
 } from '@/components';
 import {
   AppIcon,
@@ -20,12 +21,7 @@ import {
   type Incident,
   type ITableColumns,
 } from '@/interfaces';
-import {
-  dateFormatter,
-  getNextStepIndex,
-  getResidentNameWithTitle,
-  IncidentTypeLabels,
-} from '@/utils';
+import { dateFormatter, getNextStepIndex, IncidentTypeLabels } from '@/utils';
 import EditIncidentContent from './EditIncidentForm';
 import AuditModal from '../audit/AuditModal';
 
@@ -50,14 +46,10 @@ export default function IncidentTable({
     'view' | 'edit' | 'version_history' | 'none'
   >('none'); // state of edit module
   const { editHandler } = useIncidentApi();
-  const onUpdateFieldHandler = async (
-    index: number,
-    payload: Partial<Incident>
-  ) => {
-    const details = list[index];
+  const onUpdateFieldHandler = async (payload: Partial<Incident>) => {
     await editHandler(
       {
-        id: details?.id,
+        id: payload?.id,
         ...payload,
       },
       {
@@ -73,13 +65,7 @@ export default function IncidentTable({
       ? {
           title: 'Resident',
           render: (value, record) => {
-            return (
-              <EntityCard
-                description={`Room: ${record?.resident?.room}`}
-                fullName={getResidentNameWithTitle(record?.resident)}
-                profile={record?.resident?.photo}
-              />
-            );
+            return <TableResidentDetails resident={record?.resident} />;
           },
         }
       : {},
@@ -93,7 +79,7 @@ export default function IncidentTable({
     {
       title: 'INCIDENT ID',
       render: (value, record) => {
-        return <div>{record?.incident_id}</div>;
+        return <div>{record?.incident_id || 'N/A'}</div>;
       },
     },
 
@@ -102,7 +88,7 @@ export default function IncidentTable({
       render: (value, record) => {
         return (
           <div className="whitespace-nowrap">
-            {IncidentTypeLabels[record?.incident_type]}
+            {IncidentTypeLabels[record?.incident_type] || 'N/A'}
           </div>
         );
       },
@@ -111,7 +97,7 @@ export default function IncidentTable({
     {
       title: 'LOCATION',
       render: (value, record) => {
-        return <div>{record?.location_description}</div>;
+        return <div>{record?.location_description || 'N/A'}</div>;
       },
     },
     {
@@ -126,7 +112,7 @@ export default function IncidentTable({
     },
 
     {
-      title: 'REPORTED',
+      title: 'REPORTED By',
       render: (value, record) => {
         return (
           <EntityCard
@@ -140,9 +126,29 @@ export default function IncidentTable({
       },
     },
     {
-      title: 'Last Completed',
+      title: 'Last Reported By',
       render: (value, record) => {
-        if (!record?.last_completed_at) {
+        if (!record?.last_reported_at) {
+          return <>N/A</>;
+        }
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={dateFormatter(record?.last_reported_at)}
+            fullName={`${record?.last_reported_by?.full_name || 'N/A'}`}
+          />
+        );
+      },
+    },
+    {
+      title: 'Last Completed By',
+      render: (value, record) => {
+        if (
+          !record?.last_completed_at ||
+          record?.status == IncidentStatus.INPROGRESS
+        ) {
           return <>N/A</>;
         }
         return (
@@ -159,12 +165,13 @@ export default function IncidentTable({
 
     {
       title: 'STATUS',
-      render: (value, record, index) => {
+      render: (value, record) => {
         return (
           <MyTag
             value={record?.status}
             onChange={(value) => {
-              onUpdateFieldHandler(index, {
+              onUpdateFieldHandler({
+                ...record,
                 status: value,
               });
             }}
@@ -186,6 +193,7 @@ export default function IncidentTable({
     },
     {
       title: 'Actions',
+      fixed: 'right',
       render: (values, record, index) => {
         return (
           <div className="flex items-center gap-2">
@@ -216,8 +224,13 @@ export default function IncidentTable({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onUpdateFieldHandler({
+                      ...record,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />

@@ -10,6 +10,7 @@ import { FormSubmitButton, MyInput, MyModal } from '@/components';
 
 import { useDocumentApi, useOptionApi } from '@/apiHooks';
 import { DocumentFormik } from '../helpers';
+import { useFilterContext } from '@/hooks';
 
 export default function EditDocumentPage() {
   const navigate = useNavigate();
@@ -23,12 +24,14 @@ export default function EditDocumentPage() {
     details,
     detailsState,
   } = useDocumentApi();
+  const { filter } = useFilterContext();
+
   const { id } = useParams<Params>();
   const onSubmit = async (values: any) => {
     await editHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.DOCUMENT.LIST);
-        getListHander();
+        getListHander(filter);
       },
       onError: async () => {},
     });

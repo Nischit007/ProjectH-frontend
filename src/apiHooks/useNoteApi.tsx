@@ -12,7 +12,7 @@ import {
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useNoteApi() {
-  const { postApi, getApi, putApi } = ApiClient();
+  const { postApi, getApi, putApi, patchApi } = ApiClient();
   const dispatch = useAppDispatch();
   const { list, listState, details, detailsState } = useAppSelector(
     (state) => state?.note
@@ -20,14 +20,13 @@ export default function useNoteApi() {
 
   const { setAppLoading } = useAuthorization();
 
-  const createHandler = async (payload: any, cb?: ApiCallbackFunction) => {
+  const editHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
       setAppLoading(true);
-      const res: any = await postApi(ApiEndPoints.note.post_create, payload);
-      const isSuccess = res?.status;
-      if (!isSuccess) {
-        throw res?.message;
-      }
+      const isEdit = payload?.id;
+      const res: any = isEdit
+        ? await putApi(ApiEndPoints.note.put_details(isEdit), payload)
+        : await postApi(ApiEndPoints.note.post_create, payload);
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
       const handledError = handleUnknownError(err);
@@ -39,23 +38,21 @@ export default function useNoteApi() {
     }
   };
 
-  const editHandler = async (
-    id: string,
-    payload: any,
-    cb?: ApiCallbackFunction
-  ) => {
+  const flagErrorHandler = async (payload: any, cb?: ApiCallbackFunction) => {
     try {
-      const res: any = await putApi(ApiEndPoints.note.put_details(id), payload);
-      const isSuccess = res?.status;
-      if (!isSuccess) {
-        throw res?.message;
-      }
+      setAppLoading(true);
+      const res = await patchApi(
+        ApiEndPoints.note.patch_flagError(payload.id),
+        payload
+      );
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
       const handledError = handleUnknownError(err);
       toast.error(handledError?.message);
       typeof cb?.onError == 'function' &&
         (await cb?.onError(handledError?.message));
+    } finally {
+      setAppLoading(false);
     }
   };
 
@@ -135,8 +132,8 @@ export default function useNoteApi() {
     detailsState,
     getListHander,
     getDetailsHander,
-    createHandler,
     editHandler,
+    flagErrorHandler,
     createCommentHandler,
     editCommentHandler,
   };

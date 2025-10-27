@@ -204,7 +204,7 @@ export default function SelfAdministrationPage({
     <MyCareplanWrapper
       lastUpdate={{
         date: data?.forms?.last_update,
-        user: data?.forms?.conducted_by,
+        user: data?.forms?.user,
       }}
       title="Self-Administration of Medication Assessment"
     >

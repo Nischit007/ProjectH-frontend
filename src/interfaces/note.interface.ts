@@ -29,9 +29,7 @@ export interface INote {
   note_comments: INoteComment[];
 
   is_archive: boolean;
-  flagged?: {
-    user: Partial<IUser>;
-    date: Date;
-    description: string;
-  };
+
+  error_flag?: boolean;
+  error_note?: string;
 }

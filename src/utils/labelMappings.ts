@@ -22,8 +22,8 @@ import {
   DeliriumIndicators,
   TypeOfPain,
   FoodFluidAmount,
-  UserRole,
   UserType,
+  UserDesignation,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -67,6 +67,15 @@ export const BodyDiagramLabels: Record<BodyDiagram, string> = {
 export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
   [DocumentCategory.MEDICAL]: 'Medical',
   [DocumentCategory.CLINICAL]: 'Clinical',
+};
+
+export const UserDesignationLabels: Record<UserDesignation, string> = {
+  [UserDesignation.ADMIN]: 'Admin',
+  [UserDesignation.SUPER_ADMIN]: 'Super Admin',
+  [UserDesignation.CLINICAL_MANAGER]: 'Clinical Manager',
+  [UserDesignation.CARE_STAFF]: 'Care Staff',
+  [UserDesignation.DOCTOR]: 'Doctor',
+  [UserDesignation.REGISTERED_NURSE]: 'Registered Nurse',
 };
 
 export const BowelContinenceStatusLabels: Record<
@@ -215,14 +224,6 @@ export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
   [FoodFluidAmount.POINT_SEVEN_FIVE]: '3/4',
   [FoodFluidAmount.POINT_TWO_FIVE]: '1/4',
   [FoodFluidAmount.ZERO]: 'None',
-};
-
-export const UserRoleLabels: Record<UserRole, string> = {
-  [UserRole.CARE_STAFF]: 'Care Staff',
-  [UserRole.CLINICAL_MANAGER]: 'Clinical Manager',
-  [UserRole.DOCTOR]: 'Doctor',
-  [UserRole.REGISTERED_NURSE]: 'Registered Nurse',
-  [UserRole.SUPER_ADMIN]: 'Super Admin',
 };
 
 export const UserTypeLabels: Record<UserType, string> = {

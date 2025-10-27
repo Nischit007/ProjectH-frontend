@@ -1,6 +1,5 @@
-import { useParams, Outlet } from 'react-router';
+import { useParams } from 'react-router';
 
-import { useRouting } from '@/hooks';
 import { AppIcon, AsyncState, type IUser, type Params } from '@/interfaces';
 import {
   EntityImage,
@@ -8,16 +7,30 @@ import {
   NameValueComponent,
   PageLayout,
 } from '@/components';
-import { dateFormatter, getIconsHandler } from '@/utils';
+import { dateFormatter, getIconsHandler, UserDesignationLabels } from '@/utils';
 import { useUserApi } from '@/apiHooks';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { OverViewTab } from '../tabs';
 
 export default function UserDetailsPage() {
   const { id } = useParams<Params>();
-  const { getLastSegment } = useRouting();
   const { details, getDetailsHandler, detailsState } = useUserApi();
-  const activeTab = getLastSegment();
-  const tabKey = activeTab == id ? '' : activeTab;
+  const [activeTab, setActiveTab] = useState('overview');
+
+  const RenderedTab = () => {
+    switch (activeTab) {
+      case 'overview':
+        return <OverViewTab />;
+
+      default:
+        return (
+          <div className="text-text-secondary text-center text-sm">
+            <span>Coming soon...</span>
+          </div>
+        );
+    }
+  };
+
   useEffect(() => {
     if (!id) return;
     getDetailsHandler(id);
@@ -30,7 +43,7 @@ export default function UserDetailsPage() {
       }}
     >
       {detailsState === AsyncState.LOADING ? (
-        <div className="texgt-center text-text-secondary text-sm">
+        <div className="text-text-secondary text-center text-sm">
           Loading...
         </div>
       ) : (
@@ -39,32 +52,32 @@ export default function UserDetailsPage() {
           <div>
             <MyTab
               isFullWidth
-              control="routing"
               tabs={[
                 {
-                  key: '',
+                  key: 'overview',
                   label: 'Overview',
                 },
-                // {
-                //   key: 'tasks',
-                //   label: 'Tasks',
-                // },
-                // {
-                //   key: 'notes-reviews',
-                //   label: 'Notes & Reviews',
-                // },
-                // {
-                //   key: 'documents-downloads',
-                //   label: 'Documents & Downloads',
-                // },
-                // {
-                //   key: 'access-activity',
-                //   label: 'Access & Activity',
-                // },
+                {
+                  key: 'tasks',
+                  label: 'Tasks',
+                },
+                {
+                  key: 'notes-reviews',
+                  label: 'Notes & Reviews',
+                },
+                {
+                  key: 'documents-downloads',
+                  label: 'Documents & Downloads',
+                },
+                {
+                  key: 'access-activity',
+                  label: 'Access & Activity',
+                },
               ]}
-              activeTab={tabKey}
+              setActiveTab={(value) => setActiveTab(value)}
+              activeTab={activeTab}
             />
-            <Outlet />
+            {RenderedTab()}
           </div>
         </div>
       )}
@@ -86,7 +99,9 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
         )}
 
         <div className="absolute top-3 right-3 bg-[#3454d1] p-2 text-sm text-white">
-          {user?.designation || 'Admin'}
+          {user?.designation
+            ? UserDesignationLabels[user?.designation]
+            : 'Admin'}
         </div>
       </div>
       <div className="flex flex-col gap-4 p-4 pt-2">
@@ -118,7 +133,7 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
             <NameValueComponent label="Phone:" value={user?.contact || 'N/A'} />
             <NameValueComponent
               label="language:"
-              value={user?.language || 'N/A'}
+              value={user?.languages?.join(', ') || 'N/A'}
             />
             <NameValueComponent
               label="Employment Type:"
@@ -130,7 +145,7 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
           <div className="flex flex-col gap-1">
             <span className="text-base font-medium">About</span>
             <span className="text-text-secondary text-justify text-sm">
-              {user?.description}
+              {user?.description || 'N/A'}
             </span>
           </div>
         )}

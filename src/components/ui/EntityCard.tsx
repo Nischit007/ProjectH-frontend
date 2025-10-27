@@ -29,7 +29,9 @@ export default function EntityCard({
           {fullName}
         </span>
         {description && (
-          <span className="text-text-secondary text-xs">{description}</span>
+          <span className="text-text-secondary text-xs whitespace-nowrap">
+            {description}
+          </span>
         )}
       </div>
     </div>

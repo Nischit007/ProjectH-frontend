@@ -14,4 +14,5 @@ export interface IDocument {
   uploaded_on: Date;
   resident: IResident;
   user: Partial<IUser>;
+  is_archive: boolean;
 }

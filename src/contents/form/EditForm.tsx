@@ -27,6 +27,7 @@ interface Props {
   resident?: Partial<IResident>;
   isViewMode?: boolean;
   onEditSuccess?: () => void;
+  defaultOpen?: boolean;
 }
 
 export default function EditForm({
@@ -37,11 +38,12 @@ export default function EditForm({
   stepController,
   type,
   onEditSuccess,
+  defaultOpen,
 }: Props) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen || false);
   const { editHandler, getDetailsHander, details, detailsState } = useFormApi();
   const [query, setQuery] = useSearchParams();
-  const activeForm = query.get(SearchParams.ACTIVE_FORM) as FormType;
+  const activeForm = query.get(SearchParams.ACTIVE_TAB) as FormType;
   const [selectedForm, setSelectedForm] = useState<FormType>(
     FormType.ORAL_HEALTH_ASSESSMENT_TOOL
   );
@@ -56,7 +58,7 @@ export default function EditForm({
   const onCloseModal = () => {
     typeof onClose == 'function' && onClose();
     setOpen(false);
-    query.delete(SearchParams.ACTIVE_FORM);
+    query.delete(SearchParams.ACTIVE_TAB);
     setQuery(query);
   };
   const onSubmit = async (values: any) => {

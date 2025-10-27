@@ -1,5 +1,6 @@
 import type { IResident } from './resident.interface';
 import type { Day } from './types';
+import type { UserDesignation } from './user.interface';
 
 export enum TaskOccurance {
   ONCE = 'ONCE',
@@ -40,7 +41,7 @@ export interface ITask {
   is_favourite: boolean;
   is_completed: boolean;
   days: Day[];
-  assigned_to: string;
+  assigned_to: UserDesignation;
   task_occurance: TaskOccurance;
   active_frequency: TaskActiveFrequency;
   start_date: Date;

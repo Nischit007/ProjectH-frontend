@@ -1,6 +1,6 @@
 import type { TableColumnProps } from 'antd';
 import type { Chart, Colors } from './types';
-import type { IUser, UserType } from './user.interface';
+import type { IUser, UserDesignation, UserType } from './user.interface';
 import type { Home } from './home.interface';
 import type { IResident } from './resident.interface';
 
@@ -19,6 +19,7 @@ export interface ListQuery {
   end_date?: Date | string;
   room_no?: string;
   floor_no?: string;
+  is_archive?: boolean;
 }
 
 export enum SystemModule {
@@ -51,7 +52,7 @@ export enum Params {
   ID = 'id',
 }
 export enum SearchParams {
-  ACTIVE_FORM = 'activeForm',
+  ACTIVE_TAB = 'activeTab',
 }
 
 export interface StepController {
@@ -69,7 +70,7 @@ export interface LoginProfile {
   id: number;
   username: string;
   current_home: Home;
-  designation: string;
+  designation: UserDesignation;
   full_name: string;
   homes: Home[];
   profile_photo: string;

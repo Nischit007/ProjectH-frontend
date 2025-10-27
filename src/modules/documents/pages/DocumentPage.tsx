@@ -10,6 +10,8 @@ import {
   MyButton,
   MyTable,
   FilterComponent,
+  TableResidentDetails,
+  ArchiveComponent,
 } from '@/components';
 import {
   AppIcon,
@@ -17,31 +19,47 @@ import {
   type IDocument,
   AsyncState,
   SystemModule,
-  type FilterInterface,
 } from '@/interfaces';
 import {
   convertFilterToListQuery,
   DocumentCategoryLabels,
   getNextStepIndex,
-  getResidentNameWithTitle,
 } from '@/utils';
 import { useDocumentApi } from '@/apiHooks';
+import AuditModal from '@/contents/audit/AuditModal';
 
 import { DocumentCard } from '../components';
-import AuditModal from '@/contents/audit/AuditModal';
+import { useFilterContext } from '@/hooks';
 
 export default function DocumentPage() {
   const [selectedKeys, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
-  const { getListHander, list, listState } = useDocumentApi();
-  const fetchHandler = (query?: FilterInterface) => {
-    getListHander(convertFilterToListQuery(query));
+  const { getListHander, list, listState, editHandler } = useDocumentApi();
+  const { filter } = useFilterContext();
+
+  const fetchHandler = () => {
+    getListHander(convertFilterToListQuery(filter));
   };
 
   useEffect(() => {
     fetchHandler();
-  }, []);
+  }, [filter]);
+
+  const onUpdateFieldHandler = async (payload: Partial<IDocument>) => {
+    await editHandler(
+      {
+        id: payload?.id,
+        ...payload,
+      },
+      {
+        onSuccess: async () => {
+          fetchHandler();
+        },
+      }
+    );
+  };
+
   const TableColum: ITableColumns<IDocument>[] = [
     {
       title: 'Title',
@@ -58,13 +76,7 @@ export default function DocumentPage() {
     {
       title: 'Resident',
       render: (value, record) => {
-        return (
-          <EntityCard
-            description={`Room: ${record?.resident?.room}`}
-            fullName={getResidentNameWithTitle(record?.resident)}
-            profile={record?.resident?.photo}
-          />
-        );
+        return <TableResidentDetails resident={record?.resident} />;
       },
     },
 
@@ -90,8 +102,8 @@ export default function DocumentPage() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user.designation}
-            fullName={record?.user.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },
@@ -118,8 +130,13 @@ export default function DocumentPage() {
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onUpdateFieldHandler({
+                      ...record,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -140,7 +157,6 @@ export default function DocumentPage() {
             config={{
               hideLabel: true,
             }}
-            onSubmit={(values) => fetchHandler(values)}
             filters={{
               dateRange: true,
               residents: true,
@@ -155,6 +171,7 @@ export default function DocumentPage() {
             name="Create"
             color="primary"
           />
+          <ArchiveComponent />
         </div>
       }
     >

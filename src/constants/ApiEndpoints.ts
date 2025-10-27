@@ -6,6 +6,7 @@ export const ApiEndPoints = {
     post_superAdminLogin: '/v1/auth/super-admin/login',
     get_curret: '/v1/api/users/current',
     post_switchHome: (home: string) => `/v1/api/users/switch-home/${home}`,
+    patch_passwordChange: `/v1/api/users/change-password`,
   },
   user: {
     post_create: '/v1/api/users/register',
@@ -94,6 +95,7 @@ export const ApiEndPoints = {
     put_details: (id: string) => `/v1/api/notes/${id}`,
     post_comment: (note_id: string) => `/v1/api/note-comments/notes/${note_id}`,
     put_comment: (id: string) => `/v1/note-comments/${id}`,
+    patch_flagError: (id: string) => `/v1/api/notes/${id}/flag-as-error`,
   },
   task: {
     get_list: `/v1/api/tasks`,

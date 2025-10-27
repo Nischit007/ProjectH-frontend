@@ -80,7 +80,7 @@ export default function FilterComponent({
           (e) => e == SystemModule.CHART
         );
         return (
-          <Form className="flex items-end gap-2 py-5">
+          <Form className="flex items-end gap-2">
             <InitializeValue />
             {filters?.modules && (
               <FilterHOC label="Modules">
@@ -92,9 +92,9 @@ export default function FilterComponent({
                   }}
                   placeholder="Select modules"
                   styles={{
-                    minWidth: 280,
+                    minWidth: 250,
                   }}
-                  maxTagCount={2}
+                  maxTagCount={1}
                   options={[
                     {
                       label: 'Tasks',
@@ -132,7 +132,6 @@ export default function FilterComponent({
                   placeholder="Select charts"
                   styles={{
                     minWidth: 250,
-                    maxWidth: 250,
                   }}
                   maxTagCount={1}
                   options={Charts.map((e) => ({
@@ -152,7 +151,7 @@ export default function FilterComponent({
                   }}
                   placeholder="Select residents"
                   styles={{
-                    minWidth: 280,
+                    minWidth: 180,
                   }}
                   maxTagCount={1}
                   options={decodeResidentOptions(residentList)}

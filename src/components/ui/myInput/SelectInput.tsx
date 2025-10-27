@@ -159,7 +159,7 @@ export default function SelectInput({
     if (Array.isArray(selectedValue) && hasMultipleValues) {
       return (
         <div className="flex flex-wrap items-center gap-1">
-          {Array.isArray(selectedValue) &&
+          {Array.isArray(selectedValue) && selectedValue?.length ? (
             selectedValue?.map((e, key) => {
               return (
                 <div
@@ -169,13 +169,20 @@ export default function SelectInput({
                   {e?.label || 'N/A'}
                 </div>
               );
-            })}
+            })
+          ) : (
+            <div className="w-full rounded-sm bg-gray-100 p-2 px-3 text-sm">
+              N/A
+            </div>
+          )}
         </div>
       );
     } else {
       return (
         <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
-          {!Array.isArray(selectedValue) && (selectedValue?.label || 'N/A')}
+          {!Array.isArray(selectedValue)
+            ? selectedValue?.label || 'N/A'
+            : 'N/A'}
         </div>
       );
     }

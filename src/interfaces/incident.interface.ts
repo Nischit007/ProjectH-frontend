@@ -30,7 +30,7 @@ export interface Incident {
   id: string;
   incident_id: string;
   date: Date;
-
+  is_archive: boolean;
   // Related entities
   resident: IResident;
   supervisor_name: string;
