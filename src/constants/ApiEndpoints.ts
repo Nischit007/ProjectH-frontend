@@ -6,6 +6,7 @@ export const ApiEndPoints = {
     post_superAdminLogin: '/v1/auth/super-admin/login',
     get_curret: '/v1/api/users/current',
     post_switchHome: (home: string) => `/v1/api/users/switch-home/${home}`,
+    patch_passwordChange: `/v1/api/users/change-password`,
   },
   user: {
     post_create: '/v1/api/users/register',

@@ -8,7 +8,7 @@ import { handleUnknownError, setAccessToken } from '@/utils';
 import { AppAuthState, UserType, type ApiCallbackFunction } from '@/interfaces';
 
 export default function useAuthorizationApi() {
-  const { postApi, getApi } = ApiClient();
+  const { postApi, getApi, patchApi } = ApiClient();
   const dispatch = useAppDispatch();
   const { setAppLoading } = useAuthorization();
   const loginHandler = async (
@@ -71,6 +71,27 @@ export default function useAuthorizationApi() {
     }
   };
 
+  const passwordChangeHandler = async (
+    payload: any,
+    cb: ApiCallbackFunction
+  ) => {
+    try {
+      setAppLoading(true);
+      const res: any = await patchApi(
+        ApiEndPoints.auth.patch_passwordChange,
+        payload
+      );
+      typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
+    } catch (err) {
+      const handledError = handleUnknownError(err);
+      toast.error(handledError?.message);
+      typeof cb?.onError == 'function' &&
+        (await cb?.onError(handledError?.message));
+    } finally {
+      setAppLoading(false);
+    }
+  };
+
   const logoutHandler = () => {
     setAccessToken('');
     window.location.reload();
@@ -82,5 +103,6 @@ export default function useAuthorizationApi() {
     loginHandler,
     logoutHandler,
     switchHomeHandler,
+    passwordChangeHandler,
   };
 }

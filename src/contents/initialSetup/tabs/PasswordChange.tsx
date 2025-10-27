@@ -2,14 +2,20 @@ import { Form, Formik } from 'formik';
 import * as yup from 'yup';
 
 import { FormSubmitButton, MyInput } from '@/components';
+import { useAuthorizationApi } from '@/apiHooks';
 
 export default function PasswordChange({
   onSuccess,
 }: {
   onSuccess: () => void;
 }) {
-  const onSubmit = async () => {
-    onSuccess();
+  const { passwordChangeHandler } = useAuthorizationApi();
+  const onSubmit = async (values: any) => {
+    passwordChangeHandler(values, {
+      onSuccess: async () => {
+        onSuccess();
+      },
+    });
   };
 
   return (
