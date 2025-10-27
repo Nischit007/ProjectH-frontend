@@ -181,6 +181,7 @@ const GeneralSection = memo(
           isRequired
           inputType="date"
           showTime
+          maxDate={new Date()}
           isViewMode={isViewMode}
           name="date"
           label="Date & Time of Incident"

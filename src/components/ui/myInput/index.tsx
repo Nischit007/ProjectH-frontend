@@ -165,7 +165,7 @@ function MyInput({
         if (isViewMode) {
           return (
             <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
-              {field?.value}
+              {field?.value || 'N/A'}
             </div>
           );
         }
@@ -243,7 +243,7 @@ function MyInput({
         if (isViewMode) {
           return (
             <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">
-              {field?.value}
+              {field?.value || 'N/A'}
             </div>
           );
         }

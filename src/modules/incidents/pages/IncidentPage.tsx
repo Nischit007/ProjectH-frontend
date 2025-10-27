@@ -6,7 +6,12 @@ import { useIncidentApi } from '@/apiHooks';
 import { convertFilterToListQuery } from '@/utils';
 import { exportIncidentToExcel } from '@/utils/excel';
 import { useAuthorization, useFilterContext } from '@/hooks';
-import { FilterComponent, MyButton, PageLayout } from '@/components';
+import {
+  ArchiveComponent,
+  FilterComponent,
+  MyButton,
+  PageLayout,
+} from '@/components';
 import { EditIncidentForm, IncidentTable } from '@/contents/incident';
 
 export default function IncidentPage() {
@@ -53,6 +58,7 @@ export default function IncidentPage() {
             />
           )}
           <EditIncidentForm onSuccessHandler={fetchHandler} />
+          <ArchiveComponent />
         </div>
       }
     >
