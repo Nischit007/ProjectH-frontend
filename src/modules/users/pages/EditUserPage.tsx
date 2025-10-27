@@ -22,6 +22,7 @@ import { PageLinks } from '@/constants';
 import { useOptionApi, useUserApi } from '@/apiHooks';
 
 import { Options, UserFormik } from '../helpers';
+import { getDesignationOptions } from '@/utils';
 
 export default function EditUserPage() {
   const navigate = useNavigate();
@@ -116,35 +117,14 @@ export default function EditUserPage() {
                       value: e?.id,
                     }))}
                   />
-                  {/* <MyInput
+                  <MyInput
                     isRequired
                     placeholder="Designation"
                     label="Designation"
                     inputType="select"
-                    options={[
-                      {
-                        label: 'Care Staff',
-                        value: UserRole.CARE_STAFF,
-                      },
-                      {
-                        label: 'Clinical Manager',
-                        value: UserRole.CLINICAL_MANAGER,
-                      },
-                      {
-                        label: 'Doctor',
-                        value: UserRole.DOCTOR,
-                      },
-                      {
-                        label: 'Registered Nurse',
-                        value: UserRole.REGISTERED_NURSE,
-                      },
-                      {
-                        label: 'Super Admin',
-                        value: UserRole.SUPER_ADMIN,
-                      },
-                    ]}
+                    options={getDesignationOptions()}
                     name="designation"
-                  /> */}
+                  />
                 </div>
 
                 <div className="flex-col gap-1">
@@ -214,7 +194,7 @@ export default function EditUserPage() {
                     <MyInput
                       isRequired
                       placeholder="Organization"
-                      name="organization"
+                      name="organisation"
                     />
                   </div>
                   <div className="col-span-4"></div>
@@ -249,7 +229,9 @@ export default function EditUserPage() {
                   <div className="col-span-4"></div>
 
                   <div className="col-span-3 flex items-start">
-                    <span className="text-sm whitespace-nowrap">Language:</span>
+                    <span className="text-sm whitespace-nowrap">
+                      Languages:
+                    </span>
                   </div>
                   <div className="col-span-5">
                     <MyInput
@@ -261,7 +243,7 @@ export default function EditUserPage() {
                         value: e?.value,
                       }))}
                       placeholder="Language"
-                      name="language"
+                      name="languages"
                     />
                   </div>
                   <div className="col-span-4"></div>
@@ -371,6 +353,7 @@ const CertificationSummary = memo(
                 render: (value, record, key) => {
                   return (
                     <MyInput
+                      maxDate={new Date()}
                       inputType="date"
                       name={`certification_summary.${key}.issue_date`}
                     />
@@ -382,6 +365,7 @@ const CertificationSummary = memo(
                 render: (value, record, key) => {
                   return (
                     <MyInput
+                      minDate={record?.issue_date || undefined}
                       inputType="date"
                       name={`certification_summary.${key}.expiry_date`}
                     />

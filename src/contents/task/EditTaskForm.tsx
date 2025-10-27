@@ -3,10 +3,9 @@ import { useState } from 'react';
 import { Formik, Form } from 'formik';
 
 import { FormSubmitButton, MyButton, MyInput, MyModal } from '@/components';
-import { TaskAssignedToLabels, decodeResidentOptions, getDay } from '@/utils';
+import { decodeResidentOptions, getDay, getDesignationOptions } from '@/utils';
 import {
   AppIcon,
-  TaskAssignedTo,
   TaskActiveFrequency,
   TaskOccurance,
   TaskPriority,
@@ -109,26 +108,7 @@ export default function EditTaskPage({
                   <MyInput
                     inputType="select"
                     isRequired
-                    options={[
-                      {
-                        label:
-                          TaskAssignedToLabels[TaskAssignedTo.CLINICAL_MANAGER],
-                        value: TaskAssignedTo.CLINICAL_MANAGER,
-                      },
-                      {
-                        label: TaskAssignedToLabels[TaskAssignedTo.CARE_STAFF],
-                        value: TaskAssignedTo.CARE_STAFF,
-                      },
-                      {
-                        label: TaskAssignedToLabels[TaskAssignedTo.DOCTOR],
-                        value: TaskAssignedTo.DOCTOR,
-                      },
-                      {
-                        label:
-                          TaskAssignedToLabels[TaskAssignedTo.REGISTERED_NURSE],
-                        value: TaskAssignedTo.REGISTERED_NURSE,
-                      },
-                    ]}
+                    options={getDesignationOptions()}
                     placeholder="Select role"
                     label="Assigned To"
                     name="assigned_to"

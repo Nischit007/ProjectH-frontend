@@ -23,6 +23,7 @@ export default function OverViewTab() {
       render: (value, record) => {
         return (
           <MyTag
+            viewMode
             value={record?.status}
             options={[
               {

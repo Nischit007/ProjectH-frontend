@@ -58,6 +58,8 @@ function MyInput({
         }
         return (
           <DatePicker
+            minDate={props?.minDate ? dayjs(props?.minDate) : undefined}
+            maxDate={props?.maxDate ? dayjs(props?.maxDate) : undefined}
             status={isError ? 'error' : undefined}
             size={inputSize}
             variant={variant}
@@ -83,6 +85,8 @@ function MyInput({
 
         return (
           <RangePicker
+            minDate={props?.minDate ? dayjs(props?.minDate) : undefined}
+            maxDate={props?.maxDate ? dayjs(props?.maxDate) : undefined}
             status={isError ? 'error' : undefined}
             size={inputSize}
             variant={variant}

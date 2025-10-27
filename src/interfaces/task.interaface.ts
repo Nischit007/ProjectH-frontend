@@ -1,5 +1,6 @@
 import type { IResident } from './resident.interface';
 import type { Day } from './types';
+import type { UserDesignation } from './user.interface';
 
 export enum TaskOccurance {
   ONCE = 'ONCE',
@@ -30,13 +31,6 @@ export enum TaskPriority {
   LOW = 'LOW',
 }
 
-export enum TaskAssignedTo {
-  CLINICAL_MANAGER = 'CLINICAL_MANAGER',
-  DOCTOR = 'DOCTOR',
-  REGISTERED_NURSE = 'REGISTERED_NURSE',
-  CARE_STAFF = 'CARE_STAFF',
-}
-
 export interface ITask {
   id: string;
   resident: IResident;
@@ -47,7 +41,7 @@ export interface ITask {
   is_favourite: boolean;
   is_completed: boolean;
   days: Day[];
-  assigned_to: TaskAssignedTo;
+  assigned_to: UserDesignation;
   task_occurance: TaskOccurance;
   active_frequency: TaskActiveFrequency;
   start_date: Date;

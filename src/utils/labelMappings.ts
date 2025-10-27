@@ -22,9 +22,8 @@ import {
   DeliriumIndicators,
   TypeOfPain,
   FoodFluidAmount,
-  UserRole,
   UserType,
-  TaskAssignedTo,
+  UserDesignation,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -70,11 +69,11 @@ export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
   [DocumentCategory.CLINICAL]: 'Clinical',
 };
 
-export const TaskAssignedToLabels: Record<TaskAssignedTo, string> = {
-  [TaskAssignedTo.CLINICAL_MANAGER]: 'Clinical Manager',
-  [TaskAssignedTo.CARE_STAFF]: 'Care Staff',
-  [TaskAssignedTo.DOCTOR]: 'Doctor',
-  [TaskAssignedTo.REGISTERED_NURSE]: 'Registered Nurse',
+export const UserDesignationLabels: Record<UserDesignation, string> = {
+  [UserDesignation.CLINICAL_MANAGER]: 'Clinical Manager',
+  [UserDesignation.CARE_STAFF]: 'Care Staff',
+  [UserDesignation.DOCTOR]: 'Doctor',
+  [UserDesignation.REGISTERED_NURSE]: 'Registered Nurse',
 };
 
 export const BowelContinenceStatusLabels: Record<
@@ -225,12 +224,11 @@ export const FoodFluidAmountLabels: Record<FoodFluidAmount, string> = {
   [FoodFluidAmount.ZERO]: 'None',
 };
 
-export const UserRoleLabels: Record<UserRole, string> = {
-  [UserRole.CARE_STAFF]: 'Care Staff',
-  [UserRole.CLINICAL_MANAGER]: 'Clinical Manager',
-  [UserRole.DOCTOR]: 'Doctor',
-  [UserRole.REGISTERED_NURSE]: 'Registered Nurse',
-  [UserRole.SUPER_ADMIN]: 'Super Admin',
+export const UserRoleLabels: Record<UserDesignation, string> = {
+  [UserDesignation.CARE_STAFF]: 'Care Staff',
+  [UserDesignation.CLINICAL_MANAGER]: 'Clinical Manager',
+  [UserDesignation.DOCTOR]: 'Doctor',
+  [UserDesignation.REGISTERED_NURSE]: 'Registered Nurse',
 };
 
 export const UserTypeLabels: Record<UserType, string> = {

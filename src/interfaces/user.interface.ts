@@ -27,8 +27,7 @@ export enum CertificateStatus {
   EXPIRED = 'EXPIRED',
 }
 
-export enum UserRole {
-  SUPER_ADMIN = 'SUPER_ADMIN',
+export enum UserDesignation {
   DOCTOR = 'DOCTOR',
   CLINICAL_MANAGER = 'CLINICAL_MANAGER',
   REGISTERED_NURSE = 'REGISTERED_NURSE',
@@ -47,15 +46,15 @@ export interface IUser {
   email: string;
   username: string;
   contact: string;
-  organization: string;
+  organisation: string;
   full_address: string;
-  language: string;
+  languages: string[];
   profile_photo: string;
   employment_type: UserEmploymentType;
   source: UserSource;
   visibility: UserVisibility;
   assigned_manager_id: string;
-  designation: UserRole;
+  designation: UserDesignation;
   description: string;
   created_at: Date;
   cover_photo?: string;

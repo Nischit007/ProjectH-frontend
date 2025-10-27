@@ -16,7 +16,6 @@ import {
   type ITableColumns,
   type IUser,
   AsyncState,
-  UserType,
   SystemModule,
 } from '@/interfaces';
 import { useUserApi } from '@/apiHooks';
@@ -90,9 +89,6 @@ export default function UserPage() {
     {
       title: 'Assigned Home',
       render: (value, record) => {
-        if (record?.type === UserType.ADMIN) {
-          return <></>;
-        }
         return (
           <MyTag
             onChange={(newState: string[]) => {
@@ -171,10 +167,6 @@ export default function UserPage() {
                     setSelectedKey([index]);
                     setMode('version_history');
                   },
-                },
-                {
-                  label: 'Archive',
-                  onClick: () => {},
                 },
               ]}
             />

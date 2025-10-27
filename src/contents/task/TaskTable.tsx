@@ -17,7 +17,7 @@ import {
   type ITask,
 } from '@/interfaces';
 import {
-  TaskAssignedToLabels,
+  UserDesignationLabels,
   getNextStepIndex,
   getResidentNameWithTitle,
   getTaskStatusOptions,
@@ -124,7 +124,7 @@ export default function TaskTable({
     {
       title: 'Assigned to',
       render: (value, record) => {
-        return TaskAssignedToLabels[record?.assigned_to];
+        return UserDesignationLabels[record?.assigned_to];
       },
     },
     {
