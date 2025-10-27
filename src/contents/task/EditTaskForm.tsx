@@ -175,11 +175,13 @@ export default function EditTaskPage({
                     isRequired
                     label="Start Date"
                     name="start_date"
+                    minDate={new Date()}
                   />
                   {values?.task_occurance !== TaskOccurance?.ONCE && (
                     <MyInput
                       inputType="date"
                       isRequired
+                      minDate={values?.start_date}
                       label="End Date"
                       name="end_date"
                     />
