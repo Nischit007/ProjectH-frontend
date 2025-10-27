@@ -93,7 +93,7 @@ export default function RecentScreenSection() {
                 onClick={() => {
                   navigate({
                     pathname: 'forms',
-                    search: `?${SearchParams.ACTIVE_FORM}=${record?.form_type}`,
+                    search: `?${SearchParams.ACTIVE_TAB}=${record?.form_type}`,
                   });
                 }}
                 iconType={AppIcon.RIGHT}

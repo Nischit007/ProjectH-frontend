@@ -25,7 +25,7 @@ export default function FormTab() {
   };
 
   useEffect(() => {
-    if (!id || PAGE_ID == lastLoadedId) return;
+    // if (!id || PAGE_ID == lastLoadedId) return;
 
     fetchHandler();
   }, [id, lastLoadedId, PAGE_ID]);

@@ -29,9 +29,9 @@ export default function ResdientInformationSection({
     Identification: {
       'Medicare Number': admissionDetails?.medicare_number,
       'Medicare IRM': admissionDetails?.medicare_irn,
-      'Medicare Expiry Date': dateFormatter(
-        admissionDetails?.medicare_expiry_date
-      ),
+      'Medicare Expiry Date': admissionDetails?.medicare_expiry_date
+        ? dateFormatter(admissionDetails?.medicare_expiry_date)
+        : '',
       'DVA Number': admissionDetails?.dva_number,
       'Passport / ID Number': admissionDetails?.passport_number,
       Nationality: admissionDetails?.nationality,
@@ -154,11 +154,11 @@ export default function ResdientInformationSection({
                     {Object.entries(data).map(([key, value]) => {
                       return (
                         <div
-                          className="text-text-secondary grid grid-cols-3 items-start gap-2 text-xs"
+                          className="text-text-secondary grid grid-cols-2 items-center gap-2 text-xs"
                           key={key}
                         >
-                          <span>{key}:</span>
-                          <div className="text-text-primary col-span-2 overflow-clip text-ellipsis">
+                          <span className="">{key}:</span>
+                          <div className="text-text-primary overflow-clip text-ellipsis">
                             {typeof value == 'object'
                               ? dateFormatter(value)
                               : value || 'N/A'}
@@ -210,9 +210,11 @@ export default function ResdientInformationSection({
                   <div
                     className={`border-layout-border flex flex-col gap-1 text-xs ${isLastItem ? '' : 'border-b'} px-3 py-2`}
                   >
-                    {data?.map((e, key) => {
-                      return <div key={key}>- {e}</div>;
-                    })}
+                    {data?.length
+                      ? data?.map((e, key) => {
+                          return <div key={key}>- {e}</div>;
+                        })
+                      : 'N/A'}
                   </div>
                 )}
               </div>

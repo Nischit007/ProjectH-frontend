@@ -14,13 +14,20 @@ export default function HandoverSection({
   resident_id: string;
 }) {
   const { current, currentState } = useResidentHandoverApi();
+  const [editHandover, setEditHandover] = useState(false);
   return (
     <div className="overflow-hidden rounded-md bg-white">
       <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
         <span className="text-sm font-medium">Hand Over Notes</span>
         <div className="flex items-center gap-2">
           <TimelineComponent resident_id={resident_id} />
-          <CreateHandeOverNotes resident_id={resident_id} />
+          <MyButton
+            name="Edit"
+            variant="filled"
+            onClick={() => setEditHandover(true)}
+            iconType={AppIcon.EDIT}
+            size="middle"
+          />
         </div>
       </div>
       <div className="flex flex-col gap-2 p-3">
@@ -28,6 +35,13 @@ export default function HandoverSection({
           <div className="text-text-secondary text-center text-sm">
             Loading...
           </div>
+        ) : editHandover ? (
+          <>
+            <CreateHandeOverNotes
+              onSuccess={() => setEditHandover(false)}
+              resident_id={resident_id}
+            />
+          </>
         ) : !current ? (
           <div className="text-text-secondary text-center text-sm">
             No record yet.
@@ -37,6 +51,7 @@ export default function HandoverSection({
             <div className="rounded-md bg-gray-100 p-3 text-sm">
               {current?.notes}
             </div>
+
             <div className="text-text-secondary text-right text-xs">
               last update on{' '}
               {dateFormatter(current?.created_at, { showTime: true })}
@@ -48,8 +63,13 @@ export default function HandoverSection({
   );
 }
 
-const CreateHandeOverNotes = ({ resident_id }: { resident_id: string }) => {
-  const [isOpen, setOpen] = useState(false);
+const CreateHandeOverNotes = ({
+  resident_id,
+  onSuccess,
+}: {
+  resident_id: string;
+  onSuccess: () => void;
+}) => {
   const { createHandler, getCurrentHandoverHander } = useResidentHandoverApi();
   const onSubmit = async (values: any) => {
     await createHandler(
@@ -59,42 +79,32 @@ const CreateHandeOverNotes = ({ resident_id }: { resident_id: string }) => {
       },
       {
         onSuccess: async () => {
+          typeof onSuccess == 'function' && onSuccess();
           getCurrentHandoverHander(resident_id);
-          setOpen(false);
         },
       }
     );
   };
   return (
-    <>
-      <MyButton
-        variant="filled"
-        size="middle"
-        onClick={() => setOpen(true)}
-        iconType={AppIcon.EDIT}
-      />
-      {isOpen && (
-        <MyModal
-          centered
-          mask
-          onCancel={() => setOpen(false)}
-          title="Handover Notes"
-        >
-          <Formik
-            validationSchema={yup.object().shape({
-              notes: yup.string().required(' '),
-            })}
-            initialValues={{ notes: '' }}
-            onSubmit={onSubmit}
-          >
-            <Form className="flex flex-col gap-2">
-              <MyInput name="notes" label="Notes" inputType="text-area" />
-              <MyButton htmlType="submit" name="Submit" />
-            </Form>
-          </Formik>
-        </MyModal>
-      )}
-    </>
+    <Formik
+      validationSchema={yup.object().shape({
+        notes: yup.string().required(' '),
+      })}
+      initialValues={{ notes: '' }}
+      onSubmit={onSubmit}
+    >
+      <Form className="flex flex-col gap-2">
+        <MyInput name="notes" label="Notes" inputType="text-area" />
+        <div className="flex justify-end">
+          <MyButton
+            color="primary"
+            size="middle"
+            htmlType="submit"
+            name="Submit"
+          />
+        </div>
+      </Form>
+    </Formik>
   );
 };
 

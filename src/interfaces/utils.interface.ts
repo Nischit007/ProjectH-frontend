@@ -51,7 +51,7 @@ export enum Params {
   ID = 'id',
 }
 export enum SearchParams {
-  ACTIVE_FORM = 'activeForm',
+  ACTIVE_TAB = 'activeTab',
 }
 
 export interface StepController {

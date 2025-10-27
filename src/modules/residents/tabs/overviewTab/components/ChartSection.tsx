@@ -3,9 +3,10 @@ import SortableList, { SortableItem } from 'react-easy-sort';
 
 import { MyButton } from '@/components';
 import { Charts } from '@/constants';
-import { AppIcon, AsyncState, Chart } from '@/interfaces';
+import { AppIcon, AsyncState, Chart, SearchParams } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import { useResidentPreferenceApi } from '@/apiHooks';
+import { useNavigate } from 'react-router';
 
 export default function ChartSection() {
   const { editQuickChartHandler, quickChartState, quickCharts } =
@@ -158,10 +159,17 @@ const CardDetails = ({
   const Icon = getIconsHandler(details?.icon);
   const CloseIcon = getIconsHandler(AppIcon.CLOSE);
   const AddIcon = getIconsHandler(AppIcon.ADD);
-
+  const navigate = useNavigate();
   return (
     <div
-      className={`border-layout-border relative flex min-h-[80px] w-full flex-col items-center justify-center gap-2 rounded-md border bg-white p-2 text-center ${className}`}
+      onClick={() => {
+        if (isEditMode) return;
+        navigate({
+          pathname: 'charts',
+          search: `?${SearchParams.ACTIVE_TAB}=${details?.key}`,
+        });
+      }}
+      className={`border-layout-border ${!isEditMode ? 'cursor-pointer' : ''} relative flex min-h-[80px] w-full flex-col items-center justify-center gap-2 rounded-md border bg-white p-2 text-center ${className}`}
     >
       <Icon />
       <span className="text-xs">{details?.name}</span>

@@ -37,7 +37,7 @@ export default function OverviewTab() {
   useEffect(() => {
     if (!id) return;
     (async () => {
-      if (lastLoadedId == PAGE_ID) return;
+      // if (lastLoadedId == PAGE_ID) return;
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),

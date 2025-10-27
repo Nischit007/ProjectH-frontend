@@ -24,7 +24,7 @@ export default function AdmissionIntake({
     <div className="flex flex-col gap-4">
       <MyInput
         inputType="date"
-        isViewMode
+        isViewMode={isViewMode}
         name="date"
         isRequired
         label="Date"

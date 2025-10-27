@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { AsyncState, SystemModule, type INote } from '@/interfaces';
-import { NoteComponent } from '@/components';
+import { EmptyMessage, NoteComponent } from '@/components';
 
 import AuditModal from '../audit/AuditModal';
 
@@ -21,31 +21,35 @@ export default function NoteList({
 
   return (
     <div className="flex flex-col gap-4">
-      {listState === AsyncState.LOADING
-        ? new Array(5).fill('').map((e, key) => {
-            return (
-              <NoteComponent
-                isLoading
-                onSuccess={() => {}}
-                renderContext={hideResidentDetails ? 'resident' : 'notes'}
-                key={key}
-              />
-            );
-          })
-        : list?.map((item) => (
+      {listState === AsyncState.LOADING ? (
+        new Array(5).fill('').map((e, key) => {
+          return (
             <NoteComponent
-              onVersionHistory={(id) => {
-                setMode('verision_history');
-                setSelectedId(id);
-              }}
-              onSuccess={() => {
-                typeof onEditSuccess == 'function' && onEditSuccess();
-              }}
+              isLoading
+              onSuccess={() => {}}
               renderContext={hideResidentDetails ? 'resident' : 'notes'}
-              key={item?.id}
-              note={item}
+              key={key}
             />
-          ))}
+          );
+        })
+      ) : list?.length == 0 ? (
+        <EmptyMessage />
+      ) : (
+        list?.map((item) => (
+          <NoteComponent
+            onVersionHistory={(id) => {
+              setMode('verision_history');
+              setSelectedId(id);
+            }}
+            onSuccess={() => {
+              typeof onEditSuccess == 'function' && onEditSuccess();
+            }}
+            renderContext={hideResidentDetails ? 'resident' : 'notes'}
+            key={item?.id}
+            note={item}
+          />
+        ))
+      )}
       {selectedId && mode == 'verision_history' && (
         <AuditModal
           id={selectedId}

@@ -1,10 +1,13 @@
 import { useTaskApi } from '@/apiHooks';
 import { ExpandableText, MyTable, MyTag } from '@/components';
+import { PageLinks } from '@/constants';
 import { AsyncState, type ITableColumns, type ITask } from '@/interfaces';
 import { dateFormatter, getTaskStatusOptions, TaskColors } from '@/utils';
+import { useNavigate } from 'react-router';
 
 export default function TaskSection() {
   const { list, listState } = useTaskApi();
+  const navigate = useNavigate();
   const Columns: ITableColumns<ITask>[] = [
     {
       render: (val, record) => {
@@ -58,8 +61,12 @@ export default function TaskSection() {
           size="small"
           hideHeader
           columns={Columns}
+          onRowClickHandler={() => navigate(PageLinks.TASK.LIST)}
           isLoading={listState == AsyncState.LOADING}
           data={list || []}
+          pagination={{
+            defaultPageSize: 10,
+          }}
         />
       </div>
     </div>

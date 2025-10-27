@@ -25,7 +25,7 @@ export default function Index({ resident }: { resident: IResident }) {
     return <div className="text-center text-sm">Loading...</div>;
   }
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-2">
       <AboutMeAssessment data={details[FormType.ABOUT_ME_ASSESSMENT]} />
       <MobilityTransferPage
         data={details[FormType.MOBILITY_AND_TRANSFER_ASSESSMENT]}
