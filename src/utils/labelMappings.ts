@@ -24,6 +24,7 @@ import {
   FoodFluidAmount,
   UserRole,
   UserType,
+  TaskAssignedTo,
 } from '@/interfaces';
 
 export const NoteCategoryLabels: Record<NoteCategory, string> = {
@@ -67,6 +68,13 @@ export const BodyDiagramLabels: Record<BodyDiagram, string> = {
 export const DocumentCategoryLabels: Record<DocumentCategory, string> = {
   [DocumentCategory.MEDICAL]: 'Medical',
   [DocumentCategory.CLINICAL]: 'Clinical',
+};
+
+export const TaskAssignedToLabels: Record<TaskAssignedTo, string> = {
+  [TaskAssignedTo.CLINICAL_MANAGER]: 'Clinical Manager',
+  [TaskAssignedTo.CARE_STAFF]: 'Care Staff',
+  [TaskAssignedTo.DOCTOR]: 'Doctor',
+  [TaskAssignedTo.REGISTERED_NURSE]: 'Registered Nurse',
 };
 
 export const BowelContinenceStatusLabels: Record<

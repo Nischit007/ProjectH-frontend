@@ -58,7 +58,7 @@ export default function FormTab({
     {
       title: 'Number',
       render: (value, record) => {
-        return <div> {record?.number}</div>;
+        return <div> {record?.form_id || 'N/A'}</div>;
       },
     },
     {
@@ -93,8 +93,8 @@ export default function FormTab({
         return (
           <EntityCard
             config={{ hideProfile: true }}
-            description={record?.conducted_by?.designation}
-            fullName={record?.conducted_by?.full_name}
+            description={record?.user?.designation}
+            fullName={record?.user?.full_name}
           />
         );
       },

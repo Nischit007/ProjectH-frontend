@@ -10,9 +10,9 @@ export enum FormStatus {
 export interface Form<T> {
   id: string;
   form_type: FormType;
-  number: string;
   status: FormStatus;
-  conducted_by: Partial<IUser>;
+  user: Partial<IUser>;
+  form_id?: number;
   conducted_on: Date;
   last_update: Date;
   resident: IResident;

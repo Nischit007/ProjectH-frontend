@@ -306,7 +306,7 @@ export default function MobilityTransferPage({
     <MyCareplanWrapper
       lastUpdate={{
         date: data?.forms?.last_update,
-        user: data?.forms?.conducted_by,
+        user: data?.forms?.user,
       }}
       title="Mobility and Transfer Assessment"
     >

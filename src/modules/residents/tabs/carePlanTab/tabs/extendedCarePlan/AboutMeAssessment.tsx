@@ -218,7 +218,7 @@ export default function AboutMeAssessment({
     <MyCareplanWrapper
       lastUpdate={{
         date: data?.forms?.last_update,
-        user: data?.forms?.conducted_by,
+        user: data?.forms?.user,
       }}
       title="Daily Life, Preferences & History"
     >

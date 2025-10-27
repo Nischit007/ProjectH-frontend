@@ -30,6 +30,13 @@ export enum TaskPriority {
   LOW = 'LOW',
 }
 
+export enum TaskAssignedTo {
+  CLINICAL_MANAGER = 'CLINICAL_MANAGER',
+  DOCTOR = 'DOCTOR',
+  REGISTERED_NURSE = 'REGISTERED_NURSE',
+  CARE_STAFF = 'CARE_STAFF',
+}
+
 export interface ITask {
   id: string;
   resident: IResident;
@@ -40,7 +47,7 @@ export interface ITask {
   is_favourite: boolean;
   is_completed: boolean;
   days: Day[];
-  assigned_to: string;
+  assigned_to: TaskAssignedTo;
   task_occurance: TaskOccurance;
   active_frequency: TaskActiveFrequency;
   start_date: Date;

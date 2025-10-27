@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import { MyButton } from '@/components';
 import { AppIcon } from '@/interfaces';
 import { dateFormatter, getIconsHandler } from '@/utils';
-import React, { useState } from 'react';
 
 interface Alert {
   id: string;
