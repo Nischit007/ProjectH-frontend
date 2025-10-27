@@ -1,6 +1,6 @@
 import type { TableColumnProps } from 'antd';
 import type { Chart, Colors } from './types';
-import type { IUser, UserType } from './user.interface';
+import type { IUser, UserDesignation, UserType } from './user.interface';
 import type { Home } from './home.interface';
 import type { IResident } from './resident.interface';
 
@@ -70,7 +70,7 @@ export interface LoginProfile {
   id: number;
   username: string;
   current_home: Home;
-  designation: string;
+  designation: UserDesignation;
   full_name: string;
   homes: Home[];
   profile_photo: string;

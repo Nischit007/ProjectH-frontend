@@ -2,7 +2,7 @@ import React from 'react';
 import { Dropdown, type MenuProps } from 'antd';
 
 import { AppIcon } from '@/interfaces';
-import { getIconsHandler } from '@/utils';
+import { getIconsHandler, UserDesignationLabels } from '@/utils';
 import { useAuthorizationApi } from '@/apiHooks';
 import { EntityImage } from '@/components/ui';
 import { useAuthorization } from '@/hooks';
@@ -62,7 +62,9 @@ export function UserProfileMenu({ menu }: UserProfileMenuProps) {
                   {profile?.full_name}
                 </span>
                 <span className="rounded-sm bg-[#cbf5dd] px-2 py-0.5 text-xs font-medium text-[#41dc86]">
-                  {profile?.designation || 'Admin'}
+                  {profile?.designation
+                    ? UserDesignationLabels[profile?.designation]
+                    : 'Admin'}
                 </span>
               </div>
               <span className="text-text-secondary text-xs">
