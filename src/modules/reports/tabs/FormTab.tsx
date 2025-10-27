@@ -46,6 +46,7 @@ export default function FormTab({ query }: { query?: FilterInterface }) {
 
 const GroupedComponent = ({
   groupData,
+  fetchDataHandler,
 }: {
   fetchDataHandler: () => void;
   groupData: GroupDataByResident<Form<any>>;
@@ -55,6 +56,7 @@ const GroupedComponent = ({
     <div className="flex flex-col gap-2 rounded-lg bg-white p-4">
       <ReportResidentDetails resident={groupData?.resident} />
       <FormList
+        onSuccess={() => fetchDataHandler()}
         selectedKeys={selectedKeys}
         setSelectedKey={(keys) => setSelectedKeys(keys)}
         resident={groupData?.resident}

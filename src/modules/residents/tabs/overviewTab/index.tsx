@@ -65,7 +65,7 @@ export default function OverviewTab() {
         <div className="flex flex-col gap-4">
           <AboutSection aboutDetails={aboutMeDetails} />
           <AlertSection />
-          <RecentScreenSection />
+          <RecentScreenSection resident={residentDetails} />
         </div>
         <div className="flex flex-col gap-4">
           <HandoverNoteSection resident_id={residentDetails?.id} />
