@@ -15,13 +15,16 @@ import {
   FoodFluidChart,
 } from '@/contents/chart';
 import { Chart, Params, SearchParams, type ListQuery } from '@/interfaces';
+import { useFilterContext } from '@/hooks';
 
 export default function ChartTab() {
   const [activeChart, setChart] = useState(Chart.ABBEY);
   const { id: resident_id } = useParams<Params>();
   const [searchQuery, setSearchQuery] = useSearchParams();
+  const { filter } = useFilterContext();
   const query = {
     resident_id,
+    is_archive: filter?.is_archive,
   } as ListQuery;
 
   const redirectedActiveTab = searchQuery.get(SearchParams.ACTIVE_TAB);

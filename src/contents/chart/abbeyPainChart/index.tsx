@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   ExpandableText,
@@ -43,10 +44,28 @@ export default function AbbeyPainChart({
 }) {
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
+
+  const fetchHandler = () => {
+    getListHander(Chart.ABBEY, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(
+      Chart.ABBEY,
+      {
+        payload,
+      },
+      {
+        onSuccess: async () => {
+          fetchHandler();
+        },
+      }
+    );
+  };
 
   useEffect(() => {
-    getListHander(Chart.ABBEY, query);
+    fetchHandler();
   }, [query]);
 
   const data = list[Chart.ABBEY] || [];
@@ -184,8 +203,13 @@ export default function AbbeyPainChart({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -210,7 +234,9 @@ export default function AbbeyPainChart({
             size="middle"
           />
         )}
+
         {!hideCreateOption && <EditAbbeyPain query={query} />}
+        <ArchiveComponent />
       </div>
 
       {groupByResident ? (
