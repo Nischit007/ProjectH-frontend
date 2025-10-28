@@ -8,6 +8,10 @@ export const ApiEndPoints = {
     post_switchHome: (home: string) => `/v1/api/users/switch-home/${home}`,
     patch_passwordChange: `/v1/api/users/change-password`,
   },
+  file: {
+    post_upload: '/v1/api/file/upload',
+    get_file: (file: string) => `/v1/api/file/${file}`,
+  },
   user: {
     post_create: '/v1/api/users/register',
     put_edit: (id: string) => `/v1/api/users/${id}`,

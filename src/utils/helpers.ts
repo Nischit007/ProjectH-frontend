@@ -93,7 +93,11 @@ export const convertFilterToListQuery = (
     end_date: query?.date?.[1],
     start_date: query?.date?.[0],
     floor_no: query?.floors?.join(','),
-    room_no: query.room_no,
+    ...(query?.room_no
+      ? {
+          room_no: query.room_no,
+        }
+      : {}),
     resident_id: query?.residents?.join(','),
     is_archive: query?.is_archive || false,
   };

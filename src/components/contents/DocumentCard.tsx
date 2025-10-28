@@ -37,7 +37,7 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
       };
     }
     return {
-      text: '',
+      text: fileExtension?.toUpperCase(),
       badgeBgColor: 'bg-gray-500',
     };
   }, [fileExtension]);
@@ -49,7 +49,7 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
           <FileIcon className="h-8 w-8 text-gray-200" />
           {text && (
             <span
-              className={`absolute top-4 ${badgeBgColor} px-1 py-0.5 text-[7px] font-medium whitespace-nowrap text-white`}
+              className={`absolute top-4 ${badgeBgColor} px-1 py-0.5 text-[10px] font-medium whitespace-nowrap text-white`}
             >
               {text}
             </span>

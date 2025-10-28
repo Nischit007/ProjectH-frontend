@@ -21,7 +21,12 @@ import {
   type Incident,
   type ITableColumns,
 } from '@/interfaces';
-import { dateFormatter, getNextStepIndex, IncidentTypeLabels } from '@/utils';
+import {
+  dateFormatter,
+  getNextStepIndex,
+  getUserWithDesignation,
+  IncidentTypeLabels,
+} from '@/utils';
 import EditIncidentContent from './EditIncidentForm';
 import AuditModal from '../audit/AuditModal';
 
@@ -120,7 +125,7 @@ export default function IncidentTable({
               hideProfile: true,
             }}
             description={dateFormatter(record?.reported_at)}
-            fullName={`${record?.reported_by?.full_name}`}
+            fullName={getUserWithDesignation(record?.reported_by)}
           />
         );
       },
@@ -137,7 +142,7 @@ export default function IncidentTable({
               hideProfile: true,
             }}
             description={dateFormatter(record?.last_reported_at)}
-            fullName={`${record?.last_reported_by?.full_name || 'N/A'}`}
+            fullName={getUserWithDesignation(record?.last_completed_by)}
           />
         );
       },
@@ -157,7 +162,7 @@ export default function IncidentTable({
               hideProfile: true,
             }}
             description={dateFormatter(record?.last_completed_at)}
-            fullName={`${record?.last_completed_by?.full_name || 'N/A'}`}
+            fullName={getUserWithDesignation(record?.last_completed_by)}
           />
         );
       },

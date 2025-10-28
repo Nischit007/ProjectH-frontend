@@ -62,6 +62,12 @@ export default function WoundChart({
   }, [data, groupByResident]);
 
   useEffect(() => {
+    if (data?.length > 0 && !groupByResident) {
+      setWound(data?.[0]?.id);
+    }
+  }, [data, groupByResident]);
+
+  useEffect(() => {
     getListHander(Chart.WOUND, query);
   }, [query]);
 

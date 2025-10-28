@@ -24,7 +24,8 @@ export default tseslint.config([
       "@typescript-eslint/no-unused-expressions": "off",
       "@typescript-eslint/no-empty-object-type": "off",
       "react-hooks/exhaustive-deps": "off",
-      "react-refresh/only-export-components": "off"
+      "react-refresh/only-export-components": "off",
+      "eslint/no-unused-vars": "warn"
     }
   },
 ])

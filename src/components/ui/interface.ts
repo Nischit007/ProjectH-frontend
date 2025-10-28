@@ -21,6 +21,7 @@ export interface IInput extends FormikInputType {
   addonBefore?: string;
   addonAfter?: string;
   isCreatable?: boolean;
+  renderImage?: boolean;
   inputType?:
     | 'text'
     | 'date'

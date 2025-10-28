@@ -231,9 +231,7 @@ export default function EditResidentPage() {
                 <MyInput
                   name="photo"
                   inputType="upload"
-                  multiple
-                  accept=".png,.jpg,.pdf,.doc"
-                  maxCount={3}
+                  renderImage
                   buttonText="Upload Files"
                 />
               </div>
