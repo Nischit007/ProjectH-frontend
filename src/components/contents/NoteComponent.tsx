@@ -74,6 +74,7 @@ export default function NoteComponent({
       },
       {
         onSuccess: async () => {
+          helpers?.resetForm({});
           helpers?.setSubmitting(false);
           typeof onSuccess == 'function' && onSuccess();
         },
@@ -148,11 +149,11 @@ export default function NoteComponent({
           </button>
           <button className="text-lg">
             <FavToggle
-              isFav={note?.is_favouriate}
+              isFav={note?.is_favourite}
               onChange={(state) => {
                 onEditField({
                   id: note?.id,
-                  is_favouriate: state,
+                  is_favourite: state,
                 });
               }}
             />

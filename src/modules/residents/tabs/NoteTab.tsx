@@ -28,7 +28,12 @@ export default function NoteTab() {
         />
       </div>
 
-      <NoteList hideResidentDetails list={list} listState={listState} />
+      <NoteList
+        hideResidentDetails
+        onEditSuccess={() => onFetchHandler()}
+        list={list}
+        listState={listState}
+      />
     </div>
   );
 }

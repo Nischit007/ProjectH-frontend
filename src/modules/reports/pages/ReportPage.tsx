@@ -24,9 +24,10 @@ import { convertFilterToListQuery } from '@/utils';
 
 import { IncidentTab, NoteTab, FormTab, TaskTab } from '../tabs';
 import { useReactToPrint } from 'react-to-print';
+import { useFilterContext } from '@/hooks';
 
 export default function ReportPage() {
-  const [selectedFilter, setFilter] = useState<FilterInterface>();
+  const { filter } = useFilterContext();
   const [activeTab, setActiveTab] = useState<SystemModule | Chart | FormType>();
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -42,7 +43,7 @@ export default function ReportPage() {
 
   const TabOptions = useMemo(() => {
     const tabs: { label: string; value: string }[] = [];
-    selectedFilter?.modules?.map((e) => {
+    filter?.modules?.map((e) => {
       switch (e) {
         case SystemModule.INCIDENT:
           tabs.push({
@@ -63,7 +64,7 @@ export default function ReportPage() {
           });
           break;
         case SystemModule.CHART:
-          selectedFilter?.charts?.map((e) => {
+          filter?.charts?.map((e) => {
             const chartDetails = Charts?.find((_e) => _e?.key == e);
             tabs.push({
               label: chartDetails?.name || 'N/A',
@@ -80,20 +81,20 @@ export default function ReportPage() {
       }
     });
     return tabs;
-  }, [selectedFilter]);
+  }, [filter]);
 
-  const listQuery = convertFilterToListQuery(selectedFilter);
+  const listQuery = convertFilterToListQuery(filter);
 
   const RenderComponent = (() => {
     switch (activeTab) {
       case SystemModule.INCIDENT:
-        return <IncidentTab query={selectedFilter} />;
+        return <IncidentTab query={filter} />;
       case SystemModule.NOTE:
-        return <NoteTab query={selectedFilter} />;
+        return <NoteTab query={filter} />;
       case SystemModule.FORM:
-        return <FormTab query={selectedFilter} />;
+        return <FormTab query={filter} />;
       case SystemModule.TASK:
-        return <TaskTab query={selectedFilter} />;
+        return <TaskTab query={filter} />;
       case Chart.BOWEL:
         return (
           <BowelChart groupByResident hideCreateOption query={listQuery} />
@@ -155,8 +156,8 @@ export default function ReportPage() {
             modules: true,
             residents: true,
             room_no: true,
+            archive: true,
           }}
-          onSubmit={(values) => setFilter(values)}
         />
       }
     >
@@ -179,9 +180,9 @@ export default function ReportPage() {
             <div className="flex justify-end">
               <MyButton
                 iconType={AppIcon.PRINT}
-                color="primary"
                 size="middle"
                 name="Print"
+                variant="outlined"
                 onClick={() => printFn()}
               />
             </div>

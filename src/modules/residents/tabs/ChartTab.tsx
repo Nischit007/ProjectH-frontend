@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 
 import { MyTab } from '@/components';
@@ -22,10 +22,12 @@ export default function ChartTab() {
   const { id: resident_id } = useParams<Params>();
   const [searchQuery, setSearchQuery] = useSearchParams();
   const { filter } = useFilterContext();
-  const query = {
-    resident_id,
-    is_archive: filter?.is_archive,
-  } as ListQuery;
+  const query = useMemo(() => {
+    return {
+      resident_id,
+      is_archive: filter?.is_archive,
+    } as ListQuery;
+  }, [filter?.is_archive, resident_id]);
 
   const redirectedActiveTab = searchQuery.get(SearchParams.ACTIVE_TAB);
 

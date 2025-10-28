@@ -1,16 +1,18 @@
 import { toast } from 'react-toastify';
 
-import { ApiEndPoints } from '@/constants';
+import { ApiEndPoints, PageLinks } from '@/constants';
 import { useAppDispatch, useAuthorization } from '@/hooks';
 import { ApiClient } from '@/services';
 import { AppActions } from '@/store';
 import { handleUnknownError, setAccessToken } from '@/utils';
 import { AppAuthState, UserType, type ApiCallbackFunction } from '@/interfaces';
+import { useNavigate } from 'react-router';
 
 export default function useAuthorizationApi() {
   const { postApi, getApi, patchApi } = ApiClient();
   const dispatch = useAppDispatch();
   const { setAppLoading } = useAuthorization();
+  const navigate = useNavigate();
   const loginHandler = async (
     payload: {
       username: string;
@@ -76,7 +78,6 @@ export default function useAuthorizationApi() {
     cb: ApiCallbackFunction
   ) => {
     try {
-      setAppLoading(true);
       const res: any = await patchApi(
         ApiEndPoints.auth.patch_passwordChange,
         payload
@@ -88,12 +89,12 @@ export default function useAuthorizationApi() {
       typeof cb?.onError == 'function' &&
         (await cb?.onError(handledError?.message));
     } finally {
-      setAppLoading(false);
     }
   };
 
   const logoutHandler = () => {
     setAccessToken('');
+    navigate(PageLinks.AUTH.LOGIN);
     window.location.reload();
     dispatch(AppActions.updateAuthenticationState(AppAuthState.UNAUTHROIZED));
   };

@@ -10,7 +10,7 @@ import { useAuthorization } from '@/hooks';
 export default function UserProfile() {
   const Logout = getIconsHandler(AppIcon.LOGOUT);
   const { logoutHandler } = useAuthorizationApi();
-  const { profile } = useAuthorization();
+  const { profile, isSuperAdmin } = useAuthorization();
   const tenantInfo = profile?.tenant;
   const profileMenuItems = [
     {
@@ -27,10 +27,19 @@ export default function UserProfile() {
 
   return (
     <div className="flex items-center gap-3">
-      <div className="bg-brand-blue/10 border-brand-blue text-brand-blue flex min-w-[150px] cursor-default flex-col rounded-sm border px-2 py-0.5">
-        <span className="text-sm font-medium">{tenantInfo?.name}</span>
-        <span className="text-xs text-black">Tenant</span>
-      </div>
+      {!isSuperAdmin && (
+        <div className="border-layout-border flex min-w-[150px] cursor-default items-center gap-2 rounded-sm border px-3">
+          <EntityImage
+            fullName={profile?.tenant?.name}
+            profile={profile?.tenant?.logo}
+            size="small"
+          />
+          <div className="flex flex-col">
+            <span className="text-sm font-medium">{tenantInfo?.name}</span>
+            <span className="text-text-secondary text-xs">Tenant</span>
+          </div>
+        </div>
+      )}
       <UserProfileMenu menu={profileMenuItems} />
     </div>
   );

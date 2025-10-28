@@ -57,6 +57,7 @@ export default function HomePage() {
       rightChildren={
         <div>
           <MyButton
+            size="middle"
             onClick={() => navigate(PageLinks.HOME.CREATE)}
             iconType={AppIcon.ADD}
             name="Create"

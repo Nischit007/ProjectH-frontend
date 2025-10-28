@@ -66,6 +66,18 @@ export default function IncidentTable({
   };
 
   const TableColum: ITableColumns<Incident>[] = [
+    {
+      title: 'DATE',
+      render: (value, record) => {
+        return <DateFormatter date={record?.date} showTime />;
+      },
+    },
+    {
+      title: 'INCIDENT ID',
+      render: (value, record) => {
+        return <div>{record?.incident_id || 'N/A'}</div>;
+      },
+    },
     !hideResidentDetails
       ? {
           title: 'Resident',
@@ -74,19 +86,6 @@ export default function IncidentTable({
           },
         }
       : {},
-    {
-      title: 'DATE',
-      render: (value, record) => {
-        return <DateFormatter date={record?.date} showTime />;
-      },
-    },
-
-    {
-      title: 'INCIDENT ID',
-      render: (value, record) => {
-        return <div>{record?.incident_id || 'N/A'}</div>;
-      },
-    },
 
     {
       title: 'TYPE',

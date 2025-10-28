@@ -25,6 +25,7 @@ import {
   AbbeyTypeLabels,
   getNextStepIndex,
   groupDataByResident,
+  UserDesignationLabels,
 } from '@/utils';
 import { useChartApi } from '@/apiHooks';
 import AuditModal from '@/contents/audit/AuditModal';
@@ -51,17 +52,11 @@ export default function AbbeyPainChart({
   };
 
   const onEditField = async (payload: any) => {
-    await editHandler(
-      Chart.ABBEY,
-      {
-        payload,
+    await editHandler(Chart.ABBEY, payload, {
+      onSuccess: async () => {
+        fetchHandler();
       },
-      {
-        onSuccess: async () => {
-          fetchHandler();
-        },
-      }
-    );
+    });
   };
 
   useEffect(() => {
@@ -173,7 +168,7 @@ export default function AbbeyPainChart({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -236,7 +231,7 @@ export default function AbbeyPainChart({
         )}
 
         {!hideCreateOption && <EditAbbeyPain query={query} />}
-        <ArchiveComponent />
+        {!groupByResident && <ArchiveComponent />}
       </div>
 
       {groupByResident ? (

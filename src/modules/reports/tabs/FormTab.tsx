@@ -10,9 +10,13 @@ import {
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
-import { ReportResidentDetails } from '@/components';
+import { ReportLoader, ReportResidentDetails } from '@/components';
 
-export default function FormTab({ query }: { query?: FilterInterface }) {
+export default function FormTab({
+  query,
+}: {
+  query?: Partial<FilterInterface>;
+}) {
   const { list, listState, getListHander } = useFormApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));
@@ -25,12 +29,10 @@ export default function FormTab({ query }: { query?: FilterInterface }) {
     return groupDataByResident<Form<any>>(list);
   }, [list]);
 
-  if (listState === AsyncState.LOADING) {
-    return <div className="text-center text-sm">Loading...</div>;
-  }
-
   return (
     <div className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
+      <ReportLoader list={list} loadingState={listState} />
+
       {groupData?.map((e, key) => {
         return (
           <GroupedComponent

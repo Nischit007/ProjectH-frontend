@@ -15,6 +15,7 @@ export enum AppIcon {
   KNOWLEDGE_BASE = 'KNOWLEDGE_BASE',
   SETTING = 'SETTING',
   CHAT = 'CHAT',
+  DOWNLOAD = 'DOWNLOAD',
   FILTER = 'FILTER',
   MENU = 'MENU',
   TIME = 'TIME',

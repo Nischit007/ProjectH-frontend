@@ -3,7 +3,6 @@ import { toast } from 'react-toastify';
 import { ApiEndPoints } from '@/constants';
 import { ApiClient } from '@/services';
 import { OptionActions } from '@/store';
-import { handleUnknownError } from '@/utils';
 import { useAppDispatch, useAppSelector, useAuthorization } from '@/hooks';
 
 export default function useOptionApi() {
@@ -19,8 +18,8 @@ export default function useOptionApi() {
       const res = await getApi(ApiEndPoints.home.get_list);
       dispatch(OptionActions.setHome(res?.data));
     } catch (err) {
-      const handledError = handleUnknownError(err);
-      toast.error(handledError?.message);
+      // const handledError = handleUnknownError(err);
+      // toast.error(handledError?.message);
     }
   };
   const getResidentOptions = async () => {
@@ -28,8 +27,8 @@ export default function useOptionApi() {
       const res = await getApi(ApiEndPoints.resident.get_list);
       dispatch(OptionActions.setResident(res?.data));
     } catch (err) {
-      const handledError = handleUnknownError(err);
-      toast.error(handledError?.message);
+      // const handledError = handleUnknownError(err);
+      // toast.error(handledError?.message);
     }
   };
   const getUserOptions = async () => {
@@ -37,8 +36,8 @@ export default function useOptionApi() {
       const res = await getApi(ApiEndPoints.user.get_list);
       dispatch(OptionActions.setUser(res?.data));
     } catch (err) {
-      const handledError = handleUnknownError(err);
-      toast.error(handledError?.message);
+      // const handledError = handleUnknownError(err);
+      // toast.error(handledError?.message);
     }
   };
   const getFloorOptions = async () => {
@@ -48,8 +47,8 @@ export default function useOptionApi() {
       });
       dispatch(OptionActions.setFloor(res?.data));
     } catch (err) {
-      const handledError = handleUnknownError(err);
-      toast.error(handledError?.message);
+      // const handledError = handleUnknownError(err);
+      // toast.error(handledError?.message);
     }
   };
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useChartApi } from '@/apiHooks';
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
@@ -20,7 +21,11 @@ import {
   type ITableColumns,
   type ListQuery,
 } from '@/interfaces';
-import { getNextStepIndex, groupDataByResident } from '@/utils';
+import {
+  getNextStepIndex,
+  groupDataByResident,
+  UserDesignationLabels,
+} from '@/utils';
 
 import EditFluidIntakeChart from './EditFluidIntakeChart';
 import AuditModal from '@/contents/audit/AuditModal';
@@ -38,7 +43,20 @@ export default function FluidIntakeChart({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
+
+  const fetchHandler = () => {
+    getListHander(Chart.FLUID_INTAKE, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.FLUID_INTAKE, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
+
   const data = list[Chart.FLUID_INTAKE] || [];
 
   const groupedData = useMemo(() => {
@@ -46,7 +64,7 @@ export default function FluidIntakeChart({
   }, [list]);
 
   useEffect(() => {
-    getListHander(Chart.FLUID_INTAKE, query);
+    fetchHandler();
   }, [query]);
 
   const TableColum: ITableColumns<ChartGeneric<IFluidIntake>>[] = [
@@ -126,7 +144,7 @@ export default function FluidIntakeChart({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -155,8 +173,13 @@ export default function FluidIntakeChart({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -183,6 +206,7 @@ export default function FluidIntakeChart({
             />
           )}
           <EditFluidIntakeChart query={query} />
+          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 

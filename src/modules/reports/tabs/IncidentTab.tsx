@@ -10,10 +10,14 @@ import {
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 
-import { MyButton, ReportResidentDetails } from '@/components';
+import { MyButton, ReportLoader, ReportResidentDetails } from '@/components';
 import { exportIncidentToExcel } from '@/utils/excel/exportIncident';
 
-export default function IncidentTab({ query }: { query?: FilterInterface }) {
+export default function IncidentTab({
+  query,
+}: {
+  query?: Partial<FilterInterface>;
+}) {
   const { list, listState, getListHander } = useIncidentApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));
@@ -26,12 +30,10 @@ export default function IncidentTab({ query }: { query?: FilterInterface }) {
     return groupDataByResident<Incident>(list);
   }, [list]);
 
-  if (listState === AsyncState.LOADING) {
-    return <div className="text-center text-sm">Loading...</div>;
-  }
-
   return (
     <div className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
+      <ReportLoader list={list} loadingState={listState} />
+
       {groupData?.map((e, key) => {
         return (
           <GroupedComponent

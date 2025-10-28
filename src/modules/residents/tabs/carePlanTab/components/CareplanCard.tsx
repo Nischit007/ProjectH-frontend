@@ -5,7 +5,7 @@ import { useCarePlanApi } from '@/apiHooks';
 import { useAppDispatch } from '@/hooks';
 import { ResidentActions } from '@/store';
 import { AppIcon, type CarePlan } from '@/interfaces';
-import { dateFormatter } from '@/utils';
+import { dateFormatter, getUserWithDesignation } from '@/utils';
 
 export default function CareplanCard({
   title,
@@ -58,11 +58,11 @@ export default function CareplanCard({
               return (
                 <div
                   key={key}
-                  className="flex flex-col rounded-sm bg-white p-2 text-base"
+                  className="flex flex-col rounded-sm bg-white p-2 text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <span className="font-medium capitalize">
-                      {comment?.user?.full_name}
+                      {getUserWithDesignation(comment?.user)}
                     </span>
                     <span className="text-sm">
                       {dateFormatter(comment?.created_at, {

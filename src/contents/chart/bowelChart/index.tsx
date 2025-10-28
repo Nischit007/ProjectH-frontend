@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   ExpandableText,
@@ -28,6 +29,7 @@ import {
   BowelUrgencyLabels,
   getNextStepIndex,
   groupDataByResident,
+  UserDesignationLabels,
 } from '@/utils';
 import { useChartApi } from '@/apiHooks';
 
@@ -47,14 +49,28 @@ export default function BowelChart({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
+
+  const fetchHandler = () => {
+    getListHander(Chart.BOWEL, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.BOWEL, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
+
   const data = list[Chart.BOWEL] || [];
   const groupedData = useMemo(() => {
     return groupDataByResident(data as ChartGeneric<IBowel>[]);
   }, [list]);
   useEffect(() => {
-    getListHander(Chart.BOWEL, query);
+    fetchHandler();
   }, [query]);
+
   const TableColum: ITableColumns<ChartGeneric<IBowel>>[] = [
     {
       title: 'Date',
@@ -131,7 +147,7 @@ export default function BowelChart({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -161,8 +177,13 @@ export default function BowelChart({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -189,6 +210,7 @@ export default function BowelChart({
             />
           )}
           <EditBowelRecord query={query} />
+          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 

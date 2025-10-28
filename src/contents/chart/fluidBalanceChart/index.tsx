@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArchiveComponent,
   DateFormatter,
+  EntityCard,
   MoreOptionMenu,
   MyTable,
   ReportLoader,
@@ -16,7 +18,11 @@ import {
   type ListQuery,
 } from '@/interfaces';
 import { useChartApi } from '@/apiHooks';
-import { getNextStepIndex, groupDataByResident } from '@/utils';
+import {
+  getNextStepIndex,
+  groupDataByResident,
+  UserDesignationLabels,
+} from '@/utils';
 
 import EditFluidBalance from './EditFluidBalance';
 import { getDayNightFluilds } from './helpers';
@@ -34,7 +40,20 @@ export default function FluidBalanceChart({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
+
+  const fetchHandler = () => {
+    getListHander(Chart.FLUID_BALANCE, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.FLUID_BALANCE, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
+
   const data = list[Chart.FLUID_BALANCE] || [];
 
   const groupedData = useMemo(() => {
@@ -42,7 +61,7 @@ export default function FluidBalanceChart({
   }, [list]);
 
   useEffect(() => {
-    getListHander(Chart.FLUID_BALANCE, query);
+    fetchHandler();
   }, [query]);
   const TableColum: ITableColumns<ChartGeneric<IFluidBalance>>[] = [
     {
@@ -100,7 +119,20 @@ export default function FluidBalanceChart({
         );
       },
     },
-
+    {
+      title: 'Staff Name',
+      render: (value, record) => {
+        return (
+          <EntityCard
+            config={{
+              hideProfile: true,
+            }}
+            description={UserDesignationLabels[record?.user?.designation]}
+            fullName={record?.user?.full_name}
+          />
+        );
+      },
+    },
     {
       title: 'Actions',
       render: (value, record, index) => {
@@ -123,8 +155,13 @@ export default function FluidBalanceChart({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -139,8 +176,9 @@ export default function FluidBalanceChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       {!hideCreateOption && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
           <EditFluidBalance query={query} />
+          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 

@@ -1,5 +1,5 @@
 import type { UploadProps } from 'antd';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { useField } from 'formik';
 import { Upload } from 'antd';
 
@@ -27,7 +27,6 @@ export default function FileUpload({ ...props }: IInput) {
     try {
       if (info?.file.status == 'removed') return;
       const file: any = info.file;
-      console.log(info);
       if (!file) return;
 
       const formData = new FormData();
@@ -46,48 +45,15 @@ export default function FileUpload({ ...props }: IInput) {
       setAppLoading(false);
     }
   };
-
-  const CustomItemRender = () => {
-    if (Array.isArray(field?.value)) {
-      return (
-        <div className="mt-2 flex flex-col gap-1">
-          {field?.value?.map((e: string, key) => {
-            return (
-              <FileRender
-                isViewMode={isViewMode}
-                key={key}
-                file={e}
-                onRemove={() => {
-                  if (!Array.isArray(field?.value)) return;
-                  const tempValue = field?.value?.filter(
-                    (_, index) => index == key
-                  );
-                  helpers.setValue(tempValue);
-                }}
-              />
-            );
-          })}
-        </div>
-      );
-    }
-    return (
-      <FileRender
-        isViewMode={isViewMode}
-        renderImage={props?.renderImage}
-        file={field?.value}
-        onRemove={() => helpers.setValue('')}
-      />
-    );
-  };
+  const fieldValue = useMemo(() => {
+    return field?.value;
+  }, [field?.value]);
 
   const Props: UploadProps = {
     name: field?.name,
     multiple: isMultiple,
     beforeUpload: () => false, // block automatic request
     onChange: handleChange,
-    onRemove: (file) => {
-      console.log(file, 'removed');
-    },
     itemRender: () => {
       return false;
     },
@@ -98,6 +64,10 @@ export default function FileUpload({ ...props }: IInput) {
         : [field?.value]
       : undefined,
   };
+
+  if (isViewMode && (!field?.value || !field?.value?.length)) {
+    return <div className="rounded-sm bg-gray-100 p-2 px-3 text-sm">N/A</div>;
+  }
 
   return isMultiple || !field?.value ? (
     <>
@@ -118,71 +88,146 @@ export default function FileUpload({ ...props }: IInput) {
           </div>
         </Dragger>
       )}
-      <CustomItemRender />
+      <CustomItemRender
+        fieldValue={fieldValue}
+        isViewMode={isViewMode}
+        renderImage={!!props?.renderImage}
+        setValue={helpers?.setValue}
+      />
     </>
   ) : (
-    <CustomItemRender />
+    <CustomItemRender
+      fieldValue={fieldValue}
+      isViewMode={isViewMode}
+      renderImage={!!props?.renderImage}
+      setValue={helpers?.setValue}
+    />
   );
 }
 
-const FileRender = ({
-  file,
-  onRemove,
-  renderImage,
-  isViewMode,
-}: {
-  file: string;
-  onRemove: () => void;
-  renderImage?: boolean;
-  isViewMode: boolean;
-}) => {
-  const DeleteIcon = getIconsHandler(AppIcon.DELETE);
-  const [imageFile, setImageFile] = useState<string | undefined>('');
-  const [isFileLoading, setFileLoading] = useState(false);
-  const { getFileData } = useFile();
-
-  useEffect(() => {
-    if (!renderImage || !file) return;
-    (async () => {
-      setFileLoading(true);
-      const rawFile = await getFileData(file);
-      setImageFile(rawFile);
-      setFileLoading(false);
-    })();
-  }, [renderImage, file]);
-  if (renderImage && imageFile) {
+const CustomItemRender = memo(
+  ({
+    fieldValue,
+    isViewMode,
+    setValue,
+    renderImage,
+  }: {
+    fieldValue: string | string[];
+    isViewMode: boolean;
+    renderImage: boolean;
+    setValue: (payload: string | string[]) => void;
+  }) => {
+    if (Array.isArray(fieldValue)) {
+      return (
+        <div className="mt-2 flex flex-col gap-1">
+          {fieldValue?.map((e: string, key) => {
+            return (
+              <FileRender
+                isViewMode={isViewMode}
+                key={key}
+                file={e}
+                onRemove={() => {
+                  if (!Array.isArray(fieldValue)) return;
+                  const tempValue = fieldValue?.filter(
+                    (_, index) => index == key
+                  );
+                  setValue(tempValue);
+                }}
+              />
+            );
+          })}
+        </div>
+      );
+    }
     return (
-      <div className="border-layout-border relative rounded-md border border-dashed">
-        {!isViewMode && (
-          <div className="absolute top-2 right-2">
-            <div className="cursor-pointer rounded-md bg-gray-100 p-2 text-lg text-red-500">
+      <FileRender
+        isViewMode={isViewMode}
+        renderImage={renderImage}
+        file={fieldValue}
+        onRemove={() => setValue('')}
+      />
+    );
+  }
+);
+
+const FileRender = memo(
+  ({
+    file,
+    onRemove,
+    renderImage,
+    isViewMode,
+  }: {
+    file: string;
+    onRemove: () => void;
+    renderImage?: boolean;
+    isViewMode: boolean;
+  }) => {
+    const DeleteIcon = getIconsHandler(AppIcon.DELETE);
+    const DownloadIcon = getIconsHandler(AppIcon.DOWNLOAD);
+
+    const [imageFile, setImageFile] = useState<string | undefined>('');
+    const [isFileLoading, setFileLoading] = useState(false);
+    const { getFileData } = useFile();
+
+    useEffect(() => {
+      if (!renderImage || !file) return;
+      (async () => {
+        setFileLoading(true);
+        const rawFile = await getFileData(file);
+        setImageFile(rawFile);
+        setFileLoading(false);
+      })();
+    }, [renderImage, file]);
+    const onDownload = async () => {
+      const rawFile = await getFileData(file);
+      if (!rawFile) return;
+      const link = document.createElement('a');
+      link.href = rawFile;
+      link.download = file;
+      link.click();
+    };
+    if (renderImage && imageFile) {
+      return (
+        <div className="border-layout-border relative rounded-md border border-dashed">
+          {!isViewMode && (
+            <div className="absolute top-2 right-2">
+              <div className="cursor-pointer rounded-md bg-gray-100 p-2 text-lg text-red-500">
+                <DeleteIcon onClick={() => onRemove()} />
+              </div>
+            </div>
+          )}
+          <img
+            className="h-full max-h-[200px] w-full object-contain"
+            src={imageFile}
+            alt={file}
+          />
+        </div>
+      );
+    }
+    if (isFileLoading) {
+      return (
+        <div className="bg-layout-background min-h-[200px] rounded-md"></div>
+      );
+    }
+    if (!file) {
+      return <></>;
+    }
+    return (
+      <div className="border-layout-border flex items-center justify-between gap-5 rounded-md border p-2">
+        <div>
+          <DocumentCard fileName={file} title={file} />
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="cursor-pointer text-lg">
+            <DownloadIcon onClick={onDownload} />
+          </div>
+          {!isViewMode && (
+            <div className="cursor-pointer text-lg text-red-500">
               <DeleteIcon onClick={() => onRemove()} />
             </div>
-          </div>
-        )}
-        <img
-          className="h-full max-h-[200px] w-full object-contain"
-          src={imageFile}
-          alt={file}
-        />
-      </div>
-    );
-  }
-  if (isFileLoading) {
-    return (
-      <div className="bg-layout-background min-h-[200px] rounded-md"></div>
-    );
-  }
-  return (
-    <div className="border-layout-border flex items-center justify-between rounded-md border p-2">
-      <div>
-        <DocumentCard fileName={file} title={file} />
-      </div>
-      {!isViewMode && (
-        <div className="cursor-pointer text-lg text-red-500">
-          <DeleteIcon onClick={() => onRemove()} />
+          )}
         </div>
-      )}
-    </div>
-  );
-};
+      </div>
+    );
+  }
+);

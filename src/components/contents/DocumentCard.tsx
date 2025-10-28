@@ -19,6 +19,20 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
     return parts.length > 1 ? parts.pop()?.toLowerCase() : '';
   }, [fileName]);
 
+  function trimFileName(name: string, maxLength = 10): string {
+    if (name.length <= maxLength) return name;
+
+    const extensionIndex = name.lastIndexOf('.');
+    const extension = extensionIndex !== -1 ? name.slice(extensionIndex) : '';
+    const baseName =
+      extensionIndex !== -1 ? name.slice(0, extensionIndex) : name;
+
+    // Show first and last parts, hide middle with "..."
+    const start = baseName.slice(0, 7);
+    const end = baseName.slice(-4);
+
+    return `${start}...${end}${extension}`;
+  }
   const { text, badgeBgColor } = useMemo(() => {
     if (fileExtension === 'pdf') {
       return {
@@ -58,11 +72,8 @@ export default function DocumentCard({ fileName, title, config }: IFileCard) {
       )}
       <div className="flex flex-col">
         <span className="text-text-primary text-sm font-medium whitespace-nowrap">
-          {title}
+          {trimFileName(title || '')}
         </span>
-        {/* {fileName && (
-          <span className="text-text-secondary text-xs">{fileName}</span>
-        )} */}
       </div>
     </div>
   );

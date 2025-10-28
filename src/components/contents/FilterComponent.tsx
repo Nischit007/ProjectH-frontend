@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Formik, Form, useFormikContext } from 'formik';
 
-import { MyButton, MyInput, MyTag } from '@/components';
+import { ArchiveComponent, MyButton, MyInput, MyTag } from '@/components';
 import { Charts } from '@/constants';
 import { useOptionApi } from '@/apiHooks';
 import { decodeFloorOptions, decodeResidentOptions } from '@/utils';
@@ -33,6 +33,7 @@ export default function FilterComponent({
     residents?: boolean;
     dateRange?: boolean;
     room_no?: boolean;
+    archive?: boolean;
   };
   config?: {
     hideLabel?: boolean;
@@ -191,6 +192,7 @@ export default function FilterComponent({
               size="middle"
               color="primary"
             />
+            {filters?.archive && <ArchiveComponent />}
           </Form>
         );
       }}

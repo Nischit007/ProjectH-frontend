@@ -1,4 +1,4 @@
-import { Form, Formik } from 'formik';
+import { Form, Formik, type FormikBag, type FormikHelpers } from 'formik';
 import * as yup from 'yup';
 
 import { FormSubmitButton, MyInput } from '@/components';
@@ -10,10 +10,15 @@ export default function PasswordChange({
   onSuccess: () => void;
 }) {
   const { passwordChangeHandler } = useAuthorizationApi();
-  const onSubmit = async (values: any) => {
-    passwordChangeHandler(values, {
+  const onSubmit = async (values: any, helpers: FormikHelpers<any>) => {
+    helpers?.setSubmitting(true);
+    await passwordChangeHandler(values, {
       onSuccess: async () => {
         onSuccess();
+        helpers?.setSubmitting(false);
+      },
+      onError: async () => {
+        helpers?.setSubmitting(false);
       },
     });
   };
@@ -27,16 +32,22 @@ export default function PasswordChange({
       })}
       initialValues={{ password: '' }}
     >
-      <Form className="flex flex-col gap-4">
-        <MyInput
-          isRequired
-          placeholder="Enter new password"
-          label="New Password"
-          inputType="password"
-          name="password"
-        />
-        <FormSubmitButton />
-      </Form>
+      {({ isSubmitting }) => (
+        <Form className="flex flex-col gap-4">
+          <MyInput
+            isRequired
+            placeholder="Enter new password"
+            label="New Password"
+            inputType="password"
+            name="password"
+          />
+          <FormSubmitButton
+            submitButton={{
+              loading: isSubmitting,
+            }}
+          />
+        </Form>
+      )}
     </Formik>
   );
 }
