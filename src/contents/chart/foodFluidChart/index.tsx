@@ -5,8 +5,10 @@ import {
   FoodFluidAmountLabels,
   getNextStepIndex,
   groupDataByResident,
+  UserDesignationLabels,
 } from '@/utils';
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   MoreOptionMenu,
@@ -42,8 +44,19 @@ export default function FoodFluidChart({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
 
+  const fetchHandler = () => {
+    getListHander(Chart.FOOD_FLUIDS, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.FOOD_FLUIDS, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
   const data = list[Chart.FOOD_FLUIDS] || [];
 
   const groupedData = useMemo(() => {
@@ -51,7 +64,7 @@ export default function FoodFluidChart({
   }, [list]);
 
   useEffect(() => {
-    getListHander(Chart.FOOD_FLUIDS, query);
+    fetchHandler();
   }, [query]);
 
   const LabelFormatter = ({ items }: { items: IFoodFluid['breakfast'] }) => {
@@ -122,17 +135,15 @@ export default function FoodFluidChart({
         return <LabelFormatter items={record?.data?.supper} />;
       },
     },
-
     {
       title: 'Staff Name',
-      fixed: 'right',
       render: (value, record) => {
         return (
           <EntityCard
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -161,8 +172,13 @@ export default function FoodFluidChart({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -178,17 +194,17 @@ export default function FoodFluidChart({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditFoodFluid query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportFoodFluidToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditFoodFluid query={query} />
         </div>
       )}
 
@@ -207,7 +223,6 @@ export default function FoodFluidChart({
                     <MyButton
                       onClick={() => exportFoodFluidToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

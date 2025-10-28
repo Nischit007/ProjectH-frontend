@@ -15,6 +15,7 @@ import {
 import { useCarePlanEvaluatationApi } from '@/apiHooks';
 
 import EditEvaluate from './EditEvaluate';
+import { UserDesignationLabels } from '@/utils';
 
 export default function CareplanEvaluationPage({
   resident,
@@ -54,7 +55,11 @@ export default function CareplanEvaluationPage({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={
+              record?.user?.designation
+                ? UserDesignationLabels[record?.user?.designation]
+                : ''
+            }
             fullName={record?.user?.full_name}
           />
         );
@@ -73,10 +78,6 @@ export default function CareplanEvaluationPage({
                   onClick: () => {
                     setEdit(record?.id);
                   },
-                },
-                {
-                  label: 'Archive',
-                  onClick: () => {},
                 },
               ]}
             />

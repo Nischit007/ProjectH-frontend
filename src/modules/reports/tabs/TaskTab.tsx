@@ -10,10 +10,19 @@ import {
 import { useTaskApi } from '@/apiHooks';
 import { TaskTable } from '@/contents/task';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
-import { MyButton, ReportResidentDetails } from '@/components';
+import {
+  EmptyMessage,
+  MyButton,
+  ReportLoader,
+  ReportResidentDetails,
+} from '@/components';
 import { exportTaskToExcel } from '@/utils/excel/exportTask';
 
-export default function TaskTab({ query }: { query?: FilterInterface }) {
+export default function TaskTab({
+  query,
+}: {
+  query?: Partial<FilterInterface>;
+}) {
   const { list, listState, getListHander } = useTaskApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));
@@ -26,12 +35,9 @@ export default function TaskTab({ query }: { query?: FilterInterface }) {
     return groupDataByResident<ITask>(list);
   }, [list]);
 
-  if (listState === AsyncState.LOADING) {
-    return <div className="text-center text-sm">Loading...</div>;
-  }
-
   return (
     <div className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
+      <ReportLoader list={list} loadingState={listState} />
       {groupData?.map((e, key) => {
         return (
           <GroupedComponent
@@ -61,7 +67,6 @@ const GroupedComponent = ({
           <MyButton
             onClick={() => exportTaskToExcel(groupData?.data)}
             name="Export to XLSX"
-            color="primary"
             iconType={AppIcon.EXCEL}
             variant="outlined"
             size="middle"

@@ -6,7 +6,13 @@ import {
   FaFileWord,
   FaRegFileExcel,
 } from 'react-icons/fa';
-import { FiMonitor, FiAlertTriangle, FiUser, FiEdit3 } from 'react-icons/fi';
+import {
+  FiMonitor,
+  FiAlertTriangle,
+  FiUser,
+  FiEdit3,
+  FiDownload,
+} from 'react-icons/fi';
 import { LuSend, LuDatabase, LuFolderOpen, LuSettings } from 'react-icons/lu';
 import {
   FaRegNoteSticky,
@@ -44,6 +50,8 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.DOWNLOAD:
+      return FiDownload;
     case AppIcon.ARCHIVE:
       return IoArchiveOutline;
     case AppIcon.FILTER:

@@ -27,7 +27,6 @@ export default function TenantPage() {
   useEffect(() => {
     getListHander();
   }, []);
-
   const TableColum: ITableColumns<ITenant>[] = [
     {
       title: 'Name',
@@ -63,22 +62,20 @@ export default function TenantPage() {
       render: (values, record) => {
         return (
           <div className="flex items-center gap-2">
-            <MyButton
+            {/* <MyButton
               iconType={AppIcon.EYE}
               isRounded
               onClick={() => navigate(PageLinks.TENANT.DETAILS(record.id))}
               variant="outlined"
               size="middle"
-            />
+            /> */}
             <MoreOptionMenu
               menu={[
                 {
                   label: 'Update',
-                  onClick: () => {},
-                },
-                {
-                  label: 'Archive',
-                  onClick: () => {},
+                  onClick: () => {
+                    navigate(PageLinks.TENANT.EDIT(record?.id));
+                  },
                 },
               ]}
             />

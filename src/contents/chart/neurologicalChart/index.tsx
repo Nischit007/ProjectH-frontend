@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   ExpandableText,
@@ -28,6 +29,7 @@ import {
   SpeechLabels,
   groupDataByResident,
   getNextStepIndex,
+  UserDesignationLabels,
 } from '@/utils';
 import { useChartApi } from '@/apiHooks';
 
@@ -48,8 +50,19 @@ export default function Neurological({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
 
+  const fetchHandler = () => {
+    getListHander(Chart.NEUROLOGICAL, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.NEUROLOGICAL, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
   const data = list[Chart.NEUROLOGICAL] || [];
 
   const groupedData = useMemo(() => {
@@ -57,7 +70,7 @@ export default function Neurological({
   }, [list]);
 
   useEffect(() => {
-    getListHander(Chart.NEUROLOGICAL, query);
+    fetchHandler();
   }, [query]);
 
   const TableColum: ITableColumns<ChartGeneric<NeurologicalChart>>[] = [
@@ -184,21 +197,17 @@ export default function Neurological({
         );
       },
     },
-
     {
       title: 'Staff Name',
-      fixed: 'right',
       render: (value, record) => {
-        return record?.user ? (
+        return (
           <EntityCard
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
-        ) : (
-          'N/A'
         );
       },
     },
@@ -226,8 +235,13 @@ export default function Neurological({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -243,17 +257,17 @@ export default function Neurological({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditNeurological query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportNeurologicalChartToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditNeurological query={query} />
         </div>
       )}
 
@@ -272,7 +286,6 @@ export default function Neurological({
                     <MyButton
                       onClick={() => exportNeurologicalChartToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

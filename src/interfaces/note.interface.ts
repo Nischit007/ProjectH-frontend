@@ -21,7 +21,7 @@ export interface INote {
   note: string;
   category: NoteCategory;
 
-  is_favouriate?: boolean;
+  is_favourite?: boolean;
 
   resident: Partial<IResident>;
   date?: Date;

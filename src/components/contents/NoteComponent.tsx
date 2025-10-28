@@ -74,6 +74,7 @@ export default function NoteComponent({
       },
       {
         onSuccess: async () => {
+          helpers?.resetForm({});
           helpers?.setSubmitting(false);
           typeof onSuccess == 'function' && onSuccess();
         },
@@ -148,11 +149,11 @@ export default function NoteComponent({
           </button>
           <button className="text-lg">
             <FavToggle
-              isFav={note?.is_favouriate}
+              isFav={note?.is_favourite}
               onChange={(state) => {
                 onEditField({
                   id: note?.id,
-                  is_favouriate: state,
+                  is_favourite: state,
                 });
               }}
             />
@@ -317,7 +318,12 @@ function FlagErrorModal({
             label="Correct Note (Please enter the accurate information)"
             inputType="text-area"
           />
-          <MyButton color="primary" htmlType="submit" name="Submit" />
+          <MyButton
+            size="middle"
+            color="primary"
+            htmlType="submit"
+            name="Submit"
+          />
         </Form>
       </Formik>
     </MyModal>

@@ -41,7 +41,7 @@ export default function Index() {
   const CurrentTab = () => {
     switch (activeTab) {
       case TabEnum.HOME_SETUP:
-        return <EditHome onSuccess={() => {}} />;
+        return <EditHome onSuccess={nextStepHandler} />;
       case TabEnum.PASSWORD_CHANGE:
         return <PasswordChanage onSuccess={nextStepHandler} />;
     }

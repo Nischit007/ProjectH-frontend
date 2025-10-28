@@ -159,16 +159,6 @@ export default function ResidentPage() {
       }}
       rightChildren={
         <div className="flex items-center gap-2">
-          {list?.length > 0 && (
-            <MyButton
-              onClick={() => exportResidentsToExcel(list)}
-              name="Export to XLSX"
-              color="primary"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
-            />
-          )}
           <MyButton
             onClick={() => navigate(PageLinks.RESIDENT.CREATE)}
             iconType={AppIcon.ADD}
@@ -177,6 +167,15 @@ export default function ResidentPage() {
             color="primary"
           />
           <ArchiveComponent />
+          {list?.length > 0 && (
+            <MyButton
+              onClick={() => exportResidentsToExcel(list)}
+              name="Export to XLSX"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
         </div>
       }
     >

@@ -85,9 +85,11 @@ export default function EditEvaluate({
                   placeholder="Select Date"
                   label="Evaluation Date"
                   inputType="date"
+                  maxDate={new Date()}
                 />
 
                 <MyInput
+                  minDate={new Date()}
                   inputSize="middle"
                   isRequired
                   name="next_evaluation_due"

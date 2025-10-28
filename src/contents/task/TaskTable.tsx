@@ -9,6 +9,7 @@ import {
   MoreOptionMenu,
   MyTable,
   MyTag,
+  TableResidentDetails,
 } from '@/components';
 import {
   AsyncState,
@@ -89,13 +90,7 @@ export default function TaskTable({
       ? {
           title: 'Resident',
           render: (value, record) => {
-            return (
-              <EntityCard
-                description={`Room: ${record?.resident?.room}`}
-                fullName={getResidentNameWithTitle(record?.resident)}
-                profile={record?.resident?.photo}
-              />
-            );
+            return <TableResidentDetails resident={record?.resident} />;
           },
         }
       : {},

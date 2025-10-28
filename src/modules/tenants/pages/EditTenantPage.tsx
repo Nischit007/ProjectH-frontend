@@ -1,18 +1,23 @@
+import { useEffect } from 'react';
 import { Formik, Form } from 'formik';
-import { useNavigate } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 
 import { FormSubmitButton, MyInput, PageLayout } from '@/components';
 import { PageLinks } from '@/constants';
 
 import { useTenantApi } from '@/apiHooks';
 
+import { type Params } from '@/interfaces';
+
 import { TenantFormik } from '../helpers';
 
 export default function EditTenantPage() {
   const navigate = useNavigate();
-  const { createHandler } = useTenantApi();
+  const { id } = useParams<Params>();
+  const { editHandler, getDetailsHandler, details, detailsState } =
+    useTenantApi();
   const onSubmit = async (values: any) => {
-    await createHandler(values, {
+    await editHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.TENANT.LIST);
       },
@@ -20,22 +25,31 @@ export default function EditTenantPage() {
     });
   };
 
+  useEffect(() => {
+    if (!id) return;
+    getDetailsHandler(id);
+  }, [id]);
   return (
     <PageLayout
       title={{
         moduleName: 'Tenants',
-        pageName: 'Create',
+        pageName: id ? 'Edit' : 'Create',
       }}
     >
       <div className="h-auto rounded-lg bg-white p-5">
         <Formik
+          enableReinitialize
           onSubmit={onSubmit}
           validationSchema={TenantFormik.validationSchema}
-          initialValues={TenantFormik.initialValues()}
+          initialValues={TenantFormik.initialValues(
+            id && details ? details : {}
+          )}
         >
           <Form className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold">Tenant Creation</h2>
+              <h2 className="text-xl font-semibold">
+                Tenant {id ? 'Edit' : 'Creation'}
+              </h2>
               <p className="text-text-secondary text-xs">
                 This page facilities the creation of a new tenant and ensure
                 their successfu integration into the system
@@ -63,6 +77,14 @@ export default function EditTenantPage() {
                 placeholder="Enter contact"
                 label="Contact"
                 name="tenant_contact"
+              />
+            </div>
+            <div className="grid grid-cols-3">
+              <MyInput
+                renderImage
+                inputType="upload"
+                label="Tenant Logo"
+                name="tenant_logo"
               />
             </div>
 

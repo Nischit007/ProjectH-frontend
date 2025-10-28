@@ -25,6 +25,7 @@ import {
   AbbeyTypeLabels,
   getNextStepIndex,
   groupDataByResident,
+  UserDesignationLabels,
 } from '@/utils';
 import { useChartApi } from '@/apiHooks';
 import AuditModal from '@/contents/audit/AuditModal';
@@ -51,17 +52,11 @@ export default function AbbeyPainChart({
   };
 
   const onEditField = async (payload: any) => {
-    await editHandler(
-      Chart.ABBEY,
-      {
-        payload,
+    await editHandler(Chart.ABBEY, payload, {
+      onSuccess: async () => {
+        fetchHandler();
       },
-      {
-        onSuccess: async () => {
-          fetchHandler();
-        },
-      }
-    );
+    });
   };
 
   useEffect(() => {
@@ -173,7 +168,7 @@ export default function AbbeyPainChart({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -224,19 +219,17 @@ export default function AbbeyPainChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       <div className="flex items-center justify-end gap-2">
+        {!hideCreateOption && <EditAbbeyPain query={query} />}
+        {!groupByResident && <ArchiveComponent />}
         {!groupByResident && (
           <MyButton
             onClick={() => exportAbbeyPainScaleToExcel(data)}
             name="Export to XLSX"
-            color="primary"
             iconType={AppIcon.EXCEL}
             variant="outlined"
             size="middle"
           />
         )}
-
-        {!hideCreateOption && <EditAbbeyPain query={query} />}
-        <ArchiveComponent />
       </div>
 
       {groupByResident ? (
@@ -254,7 +247,6 @@ export default function AbbeyPainChart({
                     <MyButton
                       onClick={() => exportAbbeyPainScaleToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

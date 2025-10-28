@@ -4,6 +4,7 @@ interface FormSubmitButtonProps {
   submitButton?: {
     label?: string;
     hide?: boolean;
+    loading?: boolean;
   };
   discardButton?: {
     label?: string;
@@ -30,6 +31,7 @@ export default function FormSubmitButton({
       )}
       {!submitButton?.hide && (
         <MyButton
+          loading={submitButton?.loading}
           htmlType="submit"
           name={submitButton?.label || 'Submit'}
           color="primary"

@@ -23,6 +23,8 @@ export const ApiEndPoints = {
   tenant: {
     post_create: '/v1/api/tenants',
     get_list: '/v1/api/tenants',
+    get_details: (id: string) => `/v1/api/tenants/${id}`,
+    put_details: (id: string) => `/v1/api/tenants/${id}`,
   },
   form: {
     get_list: `/v1/api/forms`,

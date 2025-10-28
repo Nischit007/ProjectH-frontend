@@ -37,7 +37,7 @@ function App() {
 function AuthInitializer() {
   const dispatch = useDispatch();
   const { getCurrentProfile } = useAuthorizationApi();
-  const { currentHome, profile } = useAuthorization();
+  const { currentHome, profile, isSuperAdmin } = useAuthorization();
   const { isAppLoading, authenticationState } = useAppSelector(
     (state) => state.app
   );
@@ -63,6 +63,7 @@ function AuthInitializer() {
   // fetch options on authenticate
   useEffect(() => {
     if (authenticationState !== AppAuthState.AUTHROIZED || !profile) return;
+    if (isSuperAdmin) return;
     (async () => {
       await Promise.all([
         getHomeOptions(),
@@ -71,7 +72,7 @@ function AuthInitializer() {
         getResidentOptions(),
       ]);
     })();
-  }, [authenticationState, currentHome, profile]);
+  }, [authenticationState, currentHome, profile, isSuperAdmin]);
 
   if (isAppLoading || authenticationState == AppAuthState.LOADING) {
     return <MyLoader />;
@@ -91,7 +92,7 @@ function AntConfigProvider({ children }: { children: React.ReactElement }) {
         token: {
           colorPrimary: '#3454d1',
           borderRadius: 4,
-          fontSize: 14,
+          fontSize: 12,
           fontFamily: 'Inter',
         },
 

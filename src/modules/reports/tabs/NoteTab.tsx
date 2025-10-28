@@ -10,10 +10,14 @@ import {
 } from '@/interfaces';
 import { convertFilterToListQuery, groupDataByResident } from '@/utils';
 import { NoteList } from '@/contents/notes';
-import { MyButton, ReportResidentDetails } from '@/components';
+import { MyButton, ReportLoader, ReportResidentDetails } from '@/components';
 import { exportNoteToExcel } from '@/utils/excel/exportNote';
 
-export default function NoteTab({ query }: { query?: FilterInterface }) {
+export default function NoteTab({
+  query,
+}: {
+  query?: Partial<FilterInterface>;
+}) {
   const { list, listState, getListHander } = useNoteApi();
   const fetchDataHandler = () => {
     getListHander(convertFilterToListQuery(query));
@@ -26,12 +30,10 @@ export default function NoteTab({ query }: { query?: FilterInterface }) {
     return groupDataByResident<INote>(list);
   }, [list]);
 
-  if (listState === AsyncState.LOADING) {
-    return <div className="text-center text-sm">Loading...</div>;
-  }
-
   return (
     <div className="hide-scrollbar flex flex-col gap-4 overflow-scroll">
+      <ReportLoader list={list} loadingState={listState} />
+
       {groupData?.map((e, key) => {
         return (
           <GroupedComponent
@@ -47,6 +49,7 @@ export default function NoteTab({ query }: { query?: FilterInterface }) {
 
 const GroupedComponent = ({
   groupData,
+  fetchDataHandler,
 }: {
   fetchDataHandler: () => void;
   groupData: GroupDataByResident<INote>;
@@ -59,14 +62,17 @@ const GroupedComponent = ({
           <MyButton
             onClick={() => exportNoteToExcel(groupData?.data)}
             name="Export to XLSX"
-            color="primary"
             iconType={AppIcon.EXCEL}
             variant="outlined"
             size="middle"
           />
         )}
       </div>
-      <NoteList list={groupData?.data} hideResidentDetails />
+      <NoteList
+        onEditSuccess={fetchDataHandler}
+        list={groupData?.data}
+        hideResidentDetails
+      />
     </div>
   );
 };

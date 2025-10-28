@@ -15,6 +15,14 @@ const tenantSlice = createSlice({
       state.listState = action.payload;
       return state;
     },
+    setDetails: (state, action: PayloadAction<ITenant>) => {
+      state.details = action.payload;
+      return state;
+    },
+    setDetailsState: (state, action: PayloadAction<AsyncState>) => {
+      state.detailsState = action.payload;
+      return state;
+    },
   },
 });
 

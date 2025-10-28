@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import {
+  ArchiveComponent,
   DateFormatter,
   EntityCard,
   ExpandableText,
@@ -26,6 +27,7 @@ import {
   getNextStepIndex,
   groupDataByResident,
   OxygenTherapyLabels,
+  UserDesignationLabels,
 } from '@/utils';
 
 import EditVitalSigns from './EditVitalSigns';
@@ -44,8 +46,19 @@ export default function VitalSign({
   const [selectedKey, setSelectedKey] = useState<number[]>([]);
   const [mode, setMode] = useState<'version_history' | 'edit' | 'none'>();
 
-  const { getListHander, listState, list } = useChartApi();
+  const { getListHander, listState, list, editHandler } = useChartApi();
 
+  const fetchHandler = () => {
+    getListHander(Chart.VITAL_SIGN, query);
+  };
+
+  const onEditField = async (payload: any) => {
+    await editHandler(Chart.VITAL_SIGN, payload, {
+      onSuccess: async () => {
+        fetchHandler();
+      },
+    });
+  };
   useEffect(() => {
     getListHander(Chart.VITAL_SIGN, query);
   }, [query]);
@@ -149,7 +162,6 @@ export default function VitalSign({
         );
       },
     },
-
     {
       title: 'Staff Name',
       render: (value, record) => {
@@ -158,7 +170,7 @@ export default function VitalSign({
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={UserDesignationLabels[record?.user?.designation]}
             fullName={record?.user?.full_name}
           />
         );
@@ -187,8 +199,13 @@ export default function VitalSign({
                   },
                 },
                 {
-                  label: 'Archive',
-                  onClick: () => {},
+                  label: record?.is_archive ? 'Unarchive' : 'Archive',
+                  onClick: () => {
+                    onEditField({
+                      id: record?.id,
+                      is_archive: !record?.is_archive,
+                    });
+                  },
                 },
               ]}
             />
@@ -204,17 +221,17 @@ export default function VitalSign({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditVitalSigns query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportVitalSignsToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditVitalSigns query={query} />
         </div>
       )}
 
@@ -233,7 +250,6 @@ export default function VitalSign({
                     <MyButton
                       onClick={() => exportVitalSignsToExcel(data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

@@ -220,7 +220,7 @@ function MyInput({
       case 'checkbox':
         return (
           <Checkbox
-            disabled={props?.disabled}
+            disabled={props?.disabled || isViewMode}
             checked={field?.value}
             onChange={() => {
               handleChange(!field?.value);

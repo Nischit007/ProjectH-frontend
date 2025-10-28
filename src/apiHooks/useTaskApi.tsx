@@ -33,7 +33,7 @@ export default function useTaskApi() {
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
       const handledError = handleUnknownError(err);
-      toast.error(handledError?.message);
+      // toast.error(handledError?.message);
       typeof cb?.onError == 'function' &&
         (await cb?.onError(handledError?.message));
     } finally {

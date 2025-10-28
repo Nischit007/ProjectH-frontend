@@ -3,7 +3,6 @@ import { Tooltip } from 'antd';
 
 import {
   DateFormatter,
-  EntityCard,
   MoreOptionMenu,
   MyButton,
   MyTable,
@@ -236,17 +235,17 @@ function WoundDetails({
         return WoundRecordStatusLabels[record?.status] || 'N/A';
       },
     },
-    {
-      title: 'Coducted by',
-      render: (value, record) => {
-        return (
-          <EntityCard
-            fullName={record?.user?.full_name}
-            description={dateFormatter(record?.date)}
-          />
-        );
-      },
-    },
+    // {
+    //   title: 'Coducted by',
+    //   render: (value, record) => {
+    //     return (
+    //       <EntityCard
+    //         fullName={getUserWithDesignation(record?.user)}
+    //         description={dateFormatter(record?.date)}
+    //       />
+    //     );
+    //   },
+    // },
     {
       title: 'Next Review',
       render: (values, record) => {
@@ -280,10 +279,6 @@ function WoundDetails({
                   onClick: () => {
                     setEditWoundRecord(record?.id);
                   },
-                },
-                {
-                  label: 'Archive',
-                  onClick: () => {},
                 },
               ]}
             />
@@ -371,18 +366,17 @@ function WoundDetails({
         <div className="flex items-center justify-between">
           <span className="text-base font-medium">Records</span>
           <div className="flex items-center gap-2">
+            {!hideCreateOption && (
+              <EditWoundRecord query={query} wound={details} />
+            )}
             {woundRecordLists?.length > 0 && (
               <MyButton
                 onClick={() => exportWoundRecordsToExcel(woundRecordLists)}
                 name="Export to XLSX"
-                color="primary"
                 iconType={AppIcon.EXCEL}
                 variant="outlined"
                 size="middle"
               />
-            )}
-            {!hideCreateOption && (
-              <EditWoundRecord query={query} wound={details} />
             )}
           </div>
         </div>

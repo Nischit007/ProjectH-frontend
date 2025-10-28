@@ -2,7 +2,7 @@ import { memo, useEffect } from 'react';
 
 import { Formik, Form, FieldArray } from 'formik';
 
-import { useHomeApi, useOptionApi } from '@/apiHooks';
+import { useAuthorizationApi, useHomeApi, useOptionApi } from '@/apiHooks';
 import {
   AppIcon,
   AsyncState,
@@ -22,7 +22,8 @@ export default function EditHomeForm({
 }) {
   const { editHandler, getDetailsHandler, details, detailsState } =
     useHomeApi();
-  const { getHomeOptions } = useOptionApi();
+  const { getCurrentProfile } = useAuthorizationApi();
+  const { getHomeOptions, getFloorOptions } = useOptionApi();
 
   useEffect(() => {
     if (!editId) return;
@@ -32,8 +33,12 @@ export default function EditHomeForm({
   const onSubmit = async (values: any) => {
     await editHandler(values, {
       onSuccess: async () => {
+        await Promise.all([
+          getCurrentProfile(),
+          getHomeOptions(),
+          getFloorOptions(),
+        ]);
         typeof onSuccess == 'function' && onSuccess();
-        await getHomeOptions();
       },
       onError: async () => {},
     });
