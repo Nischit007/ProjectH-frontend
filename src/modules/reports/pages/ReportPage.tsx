@@ -148,6 +148,9 @@ export default function ReportPage() {
       }}
       rightChildren={
         <FilterComponent
+          config={{
+            hideLabel: true,
+          }}
           filters={{
             charts: true,
             dateRange: true,

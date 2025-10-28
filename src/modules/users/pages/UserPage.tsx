@@ -183,16 +183,6 @@ export default function UserPage() {
       }}
       rightChildren={
         <div className="flex items-center gap-2">
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportUsersToExcel(data)}
-              name="Export to XLSX"
-              color="primary"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
-            />
-          )}
           <MyButton
             onClick={() => navigate(PageLinks.USER.CREATE)}
             iconType={AppIcon.ADD}
@@ -200,6 +190,15 @@ export default function UserPage() {
             size="middle"
             color="primary"
           />
+          {data?.length > 0 && (
+            <MyButton
+              onClick={() => exportUsersToExcel(data)}
+              name="Export to XLSX"
+              iconType={AppIcon.EXCEL}
+              variant="outlined"
+              size="middle"
+            />
+          )}
         </div>
       }
     >

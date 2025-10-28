@@ -46,18 +46,18 @@ export default function NotePage() {
               floors: true,
             }}
           />
+
+          <EditNoteForm onSuccessHandler={() => fetchHandler()} />
+          <ArchiveComponent />
           {list?.length > 0 && (
             <MyButton
               onClick={() => exportNoteToExcel(list)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditNoteForm onSuccessHandler={() => fetchHandler()} />
-          <ArchiveComponent />
         </div>
       }
     >

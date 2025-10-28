@@ -47,18 +47,18 @@ export default function IncidentPage() {
               floors: true,
             }}
           />
+
+          <EditIncidentForm onSuccessHandler={fetchHandler} />
+          <ArchiveComponent />
           {list?.length > 0 && (
             <MyButton
               onClick={() => exportIncidentToExcel(list)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditIncidentForm onSuccessHandler={fetchHandler} />
-          <ArchiveComponent />
         </div>
       }
     >

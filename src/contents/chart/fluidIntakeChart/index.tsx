@@ -195,18 +195,17 @@ export default function FluidIntakeChart({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditFluidIntakeChart query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportFluidIntakeToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditFluidIntakeChart query={query} />
-          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 
@@ -225,7 +224,6 @@ export default function FluidIntakeChart({
                     <MyButton
                       onClick={() => exportFluidIntakeToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

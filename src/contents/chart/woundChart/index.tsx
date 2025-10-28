@@ -366,18 +366,17 @@ function WoundDetails({
         <div className="flex items-center justify-between">
           <span className="text-base font-medium">Records</span>
           <div className="flex items-center gap-2">
+            {!hideCreateOption && (
+              <EditWoundRecord query={query} wound={details} />
+            )}
             {woundRecordLists?.length > 0 && (
               <MyButton
                 onClick={() => exportWoundRecordsToExcel(woundRecordLists)}
                 name="Export to XLSX"
-                color="primary"
                 iconType={AppIcon.EXCEL}
                 variant="outlined"
                 size="middle"
               />
-            )}
-            {!hideCreateOption && (
-              <EditWoundRecord query={query} wound={details} />
             )}
           </div>
         </div>

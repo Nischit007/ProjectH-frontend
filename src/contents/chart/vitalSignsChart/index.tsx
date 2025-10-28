@@ -221,18 +221,17 @@ export default function VitalSign({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditVitalSigns query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportVitalSignsToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditVitalSigns query={query} />
-          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 
@@ -251,7 +250,6 @@ export default function VitalSign({
                     <MyButton
                       onClick={() => exportVitalSignsToExcel(data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

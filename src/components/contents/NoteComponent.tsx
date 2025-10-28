@@ -318,7 +318,12 @@ function FlagErrorModal({
             label="Correct Note (Please enter the accurate information)"
             inputType="text-area"
           />
-          <MyButton color="primary" htmlType="submit" name="Submit" />
+          <MyButton
+            size="middle"
+            color="primary"
+            htmlType="submit"
+            name="Submit"
+          />
         </Form>
       </Formik>
     </MyModal>

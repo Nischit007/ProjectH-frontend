@@ -92,7 +92,7 @@ function AntConfigProvider({ children }: { children: React.ReactElement }) {
         token: {
           colorPrimary: '#3454d1',
           borderRadius: 4,
-          fontSize: 14,
+          fontSize: 12,
           fontFamily: 'Inter',
         },
 

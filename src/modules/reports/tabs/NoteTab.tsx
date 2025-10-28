@@ -62,7 +62,6 @@ const GroupedComponent = ({
           <MyButton
             onClick={() => exportNoteToExcel(groupData?.data)}
             name="Export to XLSX"
-            color="primary"
             iconType={AppIcon.EXCEL}
             variant="outlined"
             size="middle"

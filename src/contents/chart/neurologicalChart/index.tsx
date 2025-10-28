@@ -257,18 +257,17 @@ export default function Neurological({
     >
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
+          <EditNeurological query={query} />
+          {!groupByResident && <ArchiveComponent />}
           {data?.length > 0 && (
             <MyButton
               onClick={() => exportNeurologicalChartToExcel(data)}
               name="Export to XLSX"
-              color="primary"
               iconType={AppIcon.EXCEL}
               variant="outlined"
               size="middle"
             />
           )}
-          <EditNeurological query={query} />
-          {!groupByResident && <ArchiveComponent />}
         </div>
       )}
 
@@ -287,7 +286,6 @@ export default function Neurological({
                     <MyButton
                       onClick={() => exportNeurologicalChartToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

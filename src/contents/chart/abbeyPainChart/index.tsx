@@ -219,19 +219,17 @@ export default function AbbeyPainChart({
       className={`${groupByResident ? '' : 'rounded-md bg-white p-4'} flex flex-col gap-2`}
     >
       <div className="flex items-center justify-end gap-2">
+        {!hideCreateOption && <EditAbbeyPain query={query} />}
+        {!groupByResident && <ArchiveComponent />}
         {!groupByResident && (
           <MyButton
             onClick={() => exportAbbeyPainScaleToExcel(data)}
             name="Export to XLSX"
-            color="primary"
             iconType={AppIcon.EXCEL}
             variant="outlined"
             size="middle"
           />
         )}
-
-        {!hideCreateOption && <EditAbbeyPain query={query} />}
-        {!groupByResident && <ArchiveComponent />}
       </div>
 
       {groupByResident ? (
@@ -249,7 +247,6 @@ export default function AbbeyPainChart({
                     <MyButton
                       onClick={() => exportAbbeyPainScaleToExcel(e?.data)}
                       name="Export to XLSX"
-                      color="primary"
                       iconType={AppIcon.EXCEL}
                       variant="outlined"
                       size="middle"

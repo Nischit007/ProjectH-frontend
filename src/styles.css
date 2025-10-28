@@ -34,6 +34,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 95%;
+}
+
 body {
   background-color: lightgray;
   /* counteract shrinking to maintain full width */

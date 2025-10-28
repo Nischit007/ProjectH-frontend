@@ -93,9 +93,9 @@ export default function FilterComponent({
                   }}
                   placeholder="Select modules"
                   styles={{
-                    minWidth: 250,
+                    minWidth: 200,
                   }}
-                  maxTagCount={1}
+                  maxTagCount={2}
                   options={[
                     {
                       label: 'Tasks',
