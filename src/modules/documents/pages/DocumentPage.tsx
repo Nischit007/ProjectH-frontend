@@ -12,6 +12,7 @@ import {
   FilterComponent,
   TableResidentDetails,
   ArchiveComponent,
+  DocumentCard,
 } from '@/components';
 import {
   AppIcon,
@@ -24,11 +25,11 @@ import {
   convertFilterToListQuery,
   DocumentCategoryLabels,
   getNextStepIndex,
+  UserDesignationLabels,
 } from '@/utils';
 import { useDocumentApi } from '@/apiHooks';
 import AuditModal from '@/contents/audit/AuditModal';
 
-import { DocumentCard } from '../components';
 import { useFilterContext } from '@/hooks';
 
 export default function DocumentPage() {
@@ -65,10 +66,7 @@ export default function DocumentPage() {
       title: 'Title',
       render: (value, record) => {
         return (
-          <DocumentCard
-            fileName={record?.file_name}
-            title={record?.file_name}
-          />
+          <DocumentCard fileName={record?.file_name} title={record?.title} />
         );
       },
     },
@@ -102,7 +100,11 @@ export default function DocumentPage() {
             config={{
               hideProfile: true,
             }}
-            description={record?.user?.designation}
+            description={
+              record?.user?.designation
+                ? UserDesignationLabels[record?.user?.designation]
+                : ''
+            }
             fullName={record?.user?.full_name}
           />
         );

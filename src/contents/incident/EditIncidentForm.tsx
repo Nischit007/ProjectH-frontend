@@ -475,6 +475,12 @@ const IncidentSummerySection = memo(
               label="What type of condition change?"
             />
           )}
+          <MyInput
+            isViewMode={isViewMode}
+            inputType="upload"
+            name="files"
+            label="Upload files"
+          />
         </div>
       </MyFormWrapper>
     );

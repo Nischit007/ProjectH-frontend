@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useFile } from '@/hooks';
+import { useEffect, useMemo, useState } from 'react';
 
 interface IEntityImage {
   fullName?: string;
@@ -13,11 +14,24 @@ export default function EntityImage({
   className,
 }: IEntityImage) {
   const [imageLoadError, setImageLoadError] = useState(false);
-
+  const [file, setFile] = useState<string | undefined>('');
+  const { getFileData } = useFile();
   const firstLetter = useMemo(() => {
     return fullName?.charAt(0);
   }, [fullName]);
-  const showImagePlaceHolder = imageLoadError || !profile;
+  const showImagePlaceHolder = imageLoadError || !profile || !file;
+
+  useEffect(() => {
+    (async () => {
+      if (!profile) return;
+      const file = await getFileData(profile);
+      if (!file) {
+        setImageLoadError(true);
+        return;
+      }
+      setFile(file);
+    })();
+  }, [profile]);
 
   const ImageSize = (() => {
     switch (size) {
@@ -50,7 +64,7 @@ export default function EntityImage({
             }}
             alt={fullName}
             className="h-full w-full object-cover"
-            src={profile}
+            src={file}
           />
         </div>
       )}

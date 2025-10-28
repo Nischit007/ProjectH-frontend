@@ -4,7 +4,7 @@ import { Formik, Form } from 'formik';
 import { useNavigate, useParams, type Params } from 'react-router';
 
 import { PageLinks } from '@/constants';
-import { decodeResidentOptions } from '@/utils';
+import { convertFilterToListQuery, decodeResidentOptions } from '@/utils';
 import { AsyncState, DocumentCategory } from '@/interfaces';
 import { FormSubmitButton, MyInput, MyModal } from '@/components';
 
@@ -31,7 +31,7 @@ export default function EditDocumentPage() {
     await editHandler(values, {
       onSuccess: async () => {
         navigate(PageLinks.DOCUMENT.LIST);
-        getListHander(filter);
+        getListHander(convertFilterToListQuery(filter));
       },
       onError: async () => {},
     });
@@ -68,7 +68,7 @@ export default function EditDocumentPage() {
               isRequired
               placeholder="Enter title"
               label="Title"
-              name="file_name"
+              name="title"
             />
 
             <MyInput
@@ -90,7 +90,7 @@ export default function EditDocumentPage() {
             />
 
             <MyInput
-              name="file"
+              name="file_name"
               label="Upload Documents"
               inputType="upload"
               multiple

@@ -21,8 +21,8 @@ import { PageLinks } from '@/constants';
 
 import { useOptionApi, useUserApi } from '@/apiHooks';
 
-import { Options, UserFormik } from '../helpers';
 import { getDesignationOptions } from '@/utils';
+import { Options, UserFormik } from '../helpers';
 
 export default function EditUserPage() {
   const navigate = useNavigate();
@@ -255,8 +255,7 @@ export default function EditUserPage() {
                     <MyInput
                       name="profile_photo"
                       inputType="upload"
-                      multiple
-                      accept=".png,.jpg,.pdf,.doc"
+                      renderImage
                       maxCount={3}
                       buttonText="Upload Files"
                     />
@@ -272,9 +271,7 @@ export default function EditUserPage() {
                     <MyInput
                       name="cover_photo"
                       inputType="upload"
-                      multiple
-                      accept=".png,.jpg,.pdf,.doc"
-                      maxCount={3}
+                      renderImage
                       buttonText="Upload Files"
                     />
                   </div>

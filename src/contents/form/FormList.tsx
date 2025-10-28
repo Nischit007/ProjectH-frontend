@@ -196,6 +196,9 @@ export default function FormTab({
           }}
           isViewMode={mode == 'view'}
           resident={resident}
+          onEditSuccess={() => {
+            typeof onSuccess == 'function' && onSuccess();
+          }}
           stepController={{
             total: list?.length,
             currentIndex: selectedKeys?.[0],

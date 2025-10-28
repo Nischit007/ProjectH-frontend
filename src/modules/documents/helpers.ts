@@ -7,7 +7,7 @@ export const DocumentFormik = {
     ...(values?.id ? { id: values?.id } : {}),
     resident_id: values?.resident?.id,
     file_name: values?.file_name,
-    file: values?.file,
+    title: values?.title,
     category: values?.category || DocumentCategory.MEDICAL,
   }),
   validationSchema: yup.object().shape({

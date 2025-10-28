@@ -6,6 +6,7 @@ import {
   MyTab,
   NameValueComponent,
   PageLayout,
+  RenderImage,
 } from '@/components';
 import { dateFormatter, getIconsHandler, UserDesignationLabels } from '@/utils';
 import { useUserApi } from '@/apiHooks';
@@ -91,10 +92,9 @@ function UserProfileDetail({ user }: { user: Partial<IUser> }) {
     <div className="h-auto bg-white">
       <div className="relative min-h-48 bg-gray-50">
         {user?.cover_photo && (
-          <img
-            src={user?.cover_photo}
-            className="max-h-48 w-full object-cover"
-            alt="Background"
+          <RenderImage
+            className="max-h-48 w-full rounded-t-md object-cover"
+            file={user?.cover_photo}
           />
         )}
 

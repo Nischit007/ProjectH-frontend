@@ -75,8 +75,8 @@ export default function EditForm({
       },
       {
         onSuccess: async () => {
-          onCloseModal();
           typeof onEditSuccess === 'function' && onEditSuccess();
+          onCloseModal();
         },
       }
     );
