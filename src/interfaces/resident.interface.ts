@@ -99,3 +99,16 @@ export interface Handover {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface Alert {
+  id: string;
+  resident: Partial<IResident>;
+  date: Date;
+  title: string;
+  description: string;
+  type: string; // enum(INCIDENT, WOUND, FORM)
+  created_by: Partial<IUser>;
+  is_resolved: boolean;
+  end_date: Date;
+  ref_id: string;
+}

@@ -1,4 +1,5 @@
 import type {
+  Alert,
   AsyncState,
   CarePlan,
   FormType,
@@ -38,6 +39,11 @@ export interface ResidentStateInterface {
     list: ICareplanEvalutation[];
     details: ICareplanEvalutation;
     detailsState: AsyncState;
+  };
+  // alert
+  alert: {
+    listState: AsyncState;
+    list: Alert[];
   };
   // handover
   handover: {

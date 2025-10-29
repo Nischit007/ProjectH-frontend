@@ -1,63 +1,13 @@
 import { useState } from 'react';
-import { MyButton } from '@/components';
-import { AppIcon } from '@/interfaces';
-import { dateFormatter, getIconsHandler } from '@/utils';
+import dayjs from 'dayjs';
 
-interface Alert {
-  id: string;
-  title: string;
-  type: 'INCIDENT' | 'PRESSURE_INJURY' | 'CLINICAL_CHART';
-  description: string;
-  date: Date;
-  status: 'active' | 'unresolved';
-}
+import { MyButton, ReportLoader } from '@/components';
+import { AppIcon, type Alert } from '@/interfaces';
+import { dateFormatter, getIconsHandler } from '@/utils';
+import { useAlertApi } from '@/apiHooks';
 
 export default function AlertSection() {
-  const alertsData: Alert[] = [
-    {
-      id: 'a1',
-      type: 'INCIDENT',
-      title: 'Fall in Bathroom',
-      description:
-        'Resident slipped in the bathroom. No fractures, but bruising observed.',
-      date: new Date(),
-      status: 'active',
-    },
-    {
-      id: 'a2',
-      type: 'INCIDENT',
-      title: 'Minor Head Injury',
-      description:
-        'Resident bumped head on cabinet while walking. Staff monitoring for dizziness.',
-      date: new Date(),
-      status: 'active',
-    },
-    {
-      id: 'a3',
-      type: 'PRESSURE_INJURY',
-      title: 'Pressure Injury Stage 1',
-      description: 'Redness observed on left heel. Monitoring initiated.',
-      status: 'unresolved',
-      date: new Date(),
-    },
-    {
-      id: 'a4',
-      type: 'CLINICAL_CHART',
-      title: 'Fluid Monitoring Started',
-      description:
-        'Manager started fluid monitoring chart due to dehydration risk.',
-      status: 'unresolved',
-      date: new Date(),
-    },
-    {
-      id: 'a5',
-      type: 'CLINICAL_CHART',
-      title: 'Behavior Monitoring Resolved',
-      description: 'Behavior chart monitoring completed and closed by manager.',
-      status: 'unresolved',
-      date: new Date(),
-    },
-  ];
+  const { list, listState } = useAlertApi();
   return (
     <div className="overflow-scroll rounded-md bg-white">
       <div className="border-layout-border flex h-[50px] items-center justify-between border-b p-3">
@@ -65,7 +15,8 @@ export default function AlertSection() {
       </div>
       <div className="h-[150px] overflow-y-scroll">
         <div className="flex flex-col gap-1 p-3">
-          {alertsData?.map((e, key) => {
+          <ReportLoader list={list} loadingState={listState} />
+          {list?.map((e, key) => {
             return <AlertCard data={e} key={key} />;
           })}
         </div>
@@ -77,6 +28,7 @@ export default function AlertSection() {
 const AlertCard = ({ data }: { data: Alert }) => {
   const [isOpen, setOpen] = useState(false);
   const DownIcon = getIconsHandler(AppIcon.DOWN);
+  const { getListHandler, resolveAlertHandler } = useAlertApi();
 
   const Icon = (() => {
     switch (data.type) {
@@ -84,11 +36,22 @@ const AlertCard = ({ data }: { data: Alert }) => {
         return getIconsHandler(AppIcon.INCIDENT);
     }
   })();
+
+  const handleResolve = async () => {
+    resolveAlertHandler(data?.id as string, {
+      onSuccess: async () => {
+        await getListHandler(data?.resident?.id as string);
+      },
+    });
+  };
+
+  const isActive =
+    !data?.is_resolved && dayjs(data?.end_date).isBefore(new Date());
   return (
     <div className="cursor-pointer overflow-hidden rounded-md">
       <div
         onClick={() => setOpen((e) => !e)}
-        className={`flex items-center justify-between p-2 px-3 text-sm font-medium ${data?.status == 'active' ? 'bg-red-100' : 'bg-yellow-100'}`}
+        className={`flex items-center justify-between p-2 px-3 text-sm font-medium ${!isActive ? 'bg-red-100' : 'bg-yellow-100'}`}
       >
         <div className="flex items-center gap-2">
           <Icon className="text-base" /> <span>{data?.title}</span>
@@ -99,16 +62,19 @@ const AlertCard = ({ data }: { data: Alert }) => {
       </div>
       {isOpen && (
         <div
-          className={`flex flex-col gap-1 bg-red-50 p-2 text-sm ${data?.status == 'active' ? 'bg-red-50' : 'bg-yellow-50'}`}
+          className={`flex flex-col gap-1 bg-red-50 p-2 text-sm ${!isActive ? 'bg-red-50' : 'bg-yellow-50'}`}
         >
           <p>{data?.description}</p>
           <div className="flex items-center justify-between">
-            <MyButton
-              name="Resolve"
-              size="small"
-              color="primary"
-              variant="solid"
-            />
+            {!data?.is_resolved && (
+              <MyButton
+                name="Resolve"
+                size="small"
+                color="primary"
+                variant="solid"
+                onClick={handleResolve}
+              />
+            )}
             <span className="text-text-secondary text-left text-xs">
               {dateFormatter(data?.date, { showTime: true })}
             </span>

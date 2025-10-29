@@ -15,8 +15,10 @@ import useResidentPreferenceApi from './useResidentPreferenceApi';
 import useCarePlanEvaluatationApi from './useCarePlanEvaluatationApi';
 import useAuditApi from './useAuditApi';
 import useResidentHandoverApi from './useResidentHandoverApi';
+import useAlertApi from './useAlertApi';
 
 export {
+  useAlertApi,
   useResidentHandoverApi,
   useAuditApi,
   useResidentPreferenceApi,
