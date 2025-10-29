@@ -39,6 +39,7 @@ import {
   IoFilter,
   IoRestaurant,
   IoArchiveOutline,
+  IoSaveOutline,
 } from 'react-icons/io5';
 import { GiBackPain, GiBowels, GiHeartPlus } from 'react-icons/gi';
 import { IoMdPulse } from 'react-icons/io';
@@ -50,6 +51,8 @@ export function getIconsHandler(icon?: AppIcon) {
   switch (icon) {
     case AppIcon.MENU:
       return RiMenuFold2Line;
+    case AppIcon.SAVE:
+      return IoSaveOutline;
     case AppIcon.DOWNLOAD:
       return FiDownload;
     case AppIcon.ARCHIVE:

@@ -53,7 +53,7 @@ export default function EditNoteForm({
         />
       )}
       {isOpen && (
-        <MyModal onCancel={onClose} title={'Add Note'}>
+        <MyModal autoContentHeight onCancel={onClose} title={'Add Note'}>
           <Formik
             onSubmit={onSubmit}
             validationSchema={NoteFormik.validationSchema}

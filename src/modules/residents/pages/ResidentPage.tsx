@@ -20,7 +20,11 @@ import {
   SystemModule,
 } from '@/interfaces';
 import { useResidentApi } from '@/apiHooks';
-import { useAuthorization, useFilterContext } from '@/hooks';
+import {
+  useAuthorization,
+  useFilterContext,
+  useInvokeFunctionContext,
+} from '@/hooks';
 import {
   convertFilterToListQuery,
   getNextStepIndex,
@@ -36,11 +40,14 @@ export default function ResidentPage() {
   const [mode, setMode] = useState<'none' | 'version_history'>('none');
   const navigate = useNavigate();
   const { currentHome } = useAuthorization();
+  const { addCacheHandlers, applyCacheHandler, haveCacheHandlers } =
+    useInvokeFunctionContext();
   const { getListHander, list, listState, editHandler } = useResidentApi();
   const { filter } = useFilterContext();
   const fetchHandler = () => {
     getListHander(convertFilterToListQuery(filter));
   };
+
   useEffect(() => {
     fetchHandler();
   }, [currentHome?.id, filter]);
@@ -78,9 +85,11 @@ export default function ResidentPage() {
         return (
           <MyTag
             onChange={async (value) => {
-              await onUpdateHandler(`${record?.id}`, {
-                groups: value,
-              });
+              addCacheHandlers(`resident-${record.id}-group`, () =>
+                onUpdateHandler(`${record?.id}`, {
+                  groups: value,
+                })
+              );
             }}
             multipleValue
             maxTagCount={3}
@@ -100,9 +109,11 @@ export default function ResidentPage() {
           <MyTag
             value={record?.status}
             onChange={async (value) => {
-              await onUpdateHandler(record?.id, {
-                status: value,
-              });
+              addCacheHandlers(`resident-${record.id}-status`, () =>
+                onUpdateHandler(record?.id, {
+                  status: value,
+                })
+              );
             }}
             options={getResidentStatusOptions()}
           />
@@ -166,13 +177,21 @@ export default function ResidentPage() {
             size="middle"
             color="primary"
           />
-          <ArchiveComponent />
-          {list?.length > 0 && (
+          <ArchiveComponent
+            otherMenu={[
+              {
+                label: 'Export to XLSX',
+                onClick: () => exportResidentsToExcel(list),
+              },
+            ]}
+          />
+
+          {haveCacheHandlers && (
             <MyButton
-              onClick={() => exportResidentsToExcel(list)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
+              color="green"
+              onClick={() => applyCacheHandler()}
+              name="Appy Chanages"
+              iconType={AppIcon.SAVE}
               size="middle"
             />
           )}

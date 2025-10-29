@@ -220,14 +220,16 @@ export default function AbbeyPainChart({
     >
       <div className="flex items-center justify-end gap-2">
         {!hideCreateOption && <EditAbbeyPain query={query} />}
-        {!groupByResident && <ArchiveComponent />}
         {!groupByResident && (
-          <MyButton
-            onClick={() => exportAbbeyPainScaleToExcel(data)}
-            name="Export to XLSX"
-            iconType={AppIcon.EXCEL}
-            variant="outlined"
-            size="middle"
+          <ArchiveComponent
+            otherMenu={[
+              {
+                label: 'Export to XLSX',
+                onClick: () => {
+                  exportAbbeyPainScaleToExcel(data);
+                },
+              },
+            ]}
           />
         )}
       </div>

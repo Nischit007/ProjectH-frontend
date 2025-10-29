@@ -3,6 +3,7 @@ export enum AppIcon {
   REPORT = 'REPORT',
   LEAD = 'LEAD',
   CLOSE = 'CLOSE',
+  SAVE = 'SAVE',
   RESIDENT = 'RESIDENT',
   NOTE = 'NOTE',
   TASK = 'TASK',

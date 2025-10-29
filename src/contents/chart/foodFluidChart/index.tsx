@@ -195,14 +195,16 @@ export default function FoodFluidChart({
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
           <EditFoodFluid query={query} />
-          {!groupByResident && <ArchiveComponent />}
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportFoodFluidToExcel(data)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
+          {!groupByResident && (
+            <ArchiveComponent
+              otherMenu={[
+                {
+                  label: 'Export to XLSX',
+                  onClick: () => {
+                    exportFoodFluidToExcel(data);
+                  },
+                },
+              ]}
             />
           )}
         </div>

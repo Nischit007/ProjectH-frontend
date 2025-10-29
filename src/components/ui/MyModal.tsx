@@ -7,6 +7,7 @@ import MyButton from './MyButton';
 interface IProps extends ModalProps {
   stepConroller?: StepController;
   headerRightChildren?: React.ReactElement;
+  autoContentHeight?: boolean;
 }
 
 function MyModal({
@@ -17,6 +18,7 @@ function MyModal({
   className,
   stepConroller,
   headerRightChildren,
+  autoContentHeight,
   ...props
 }: IProps) {
   return (
@@ -27,6 +29,8 @@ function MyModal({
       centered={props?.centered}
       closable={typeof onCancel === 'function'}
       footer={<></>}
+      transitionName={!props?.centered ? 'slide-right-left' : ''}
+      maskTransitionName="fade"
       className={`${props?.centered ? '' : 'ant-modal-right'}`}
       title={
         stepConroller ? (
@@ -47,7 +51,7 @@ function MyModal({
       onCancel={onCancel}
     >
       <div
-        className={`hide-scrollbar ${props?.centered ? '' : 'ant-modal-body-full-height'} h-full overflow-scroll px-5 py-4 ${className}`}
+        className={`hide-scrollbar ${props?.centered || autoContentHeight ? '' : 'ant-modal-body-full-height'} h-full overflow-scroll px-5 py-4 ${className}`}
       >
         {children}
       </div>

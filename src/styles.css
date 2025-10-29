@@ -84,7 +84,7 @@ ol {
 
 .ant-table-cell-fix-right {
   background-color: white !important;
-  @apply border-l
+  @apply border-l;
 }
 
 /* MARK: Modal style */
@@ -125,6 +125,7 @@ ol {
 
 .ant-modal-body-full-height {
   overflow: scroll;
+  height: auto;
   /* height = Screen height - Top absoult position - Menu title */
   height: calc(100vh - 70px - 70px) !important;
 }
@@ -202,4 +203,32 @@ ol {
   100% {
     background-position: -100% 0;
   }
+}
+
+/* MARK: modal slide animation */
+
+/* Enter (modal opening) */
+.slide-right-left-enter,
+.slide-right-left-appear {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-right-left-enter-active,
+.slide-right-left-appear-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: all 0.4s ease;
+}
+
+/* Leave (modal closing) */
+.slide-right-left-leave {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.slide-right-left-leave-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 0.4s ease;
 }

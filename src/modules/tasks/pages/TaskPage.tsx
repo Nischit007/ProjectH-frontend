@@ -47,16 +47,16 @@ export default function TaskPage() {
           />
 
           <EditTaskForm onSuccessHandler={() => fetchHandler()} />
-          <ArchiveComponent />
-          {list?.length > 0 && (
-            <MyButton
-              onClick={() => exportTaskToExcel(list)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
-            />
-          )}
+          <ArchiveComponent
+            otherMenu={[
+              {
+                label: 'Export to XLSX',
+                onClick: () => {
+                  exportTaskToExcel(list);
+                },
+              },
+            ]}
+          />
         </div>
       }
     >

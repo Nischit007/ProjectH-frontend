@@ -4,7 +4,7 @@ import { AppIcon } from '@/interfaces';
 
 import MyButton from './MyButton';
 
-interface MoreOptionMenu {
+export interface MoreOptionMenu {
   iconType?: AppIcon;
   size?: ButtonProps['size'];
   varient?: ButtonProps['variant'];
@@ -36,12 +36,14 @@ export default function MoreOptionMenu({
           })) as MenuProps['items'],
       }}
     >
-      <MyButton
-        iconType={iconType}
-        isRounded
-        variant={varient || 'outlined'}
-        size={size || 'middle'}
-      />
+      <div>
+        <MyButton
+          iconType={iconType}
+          isRounded
+          variant={varient || 'outlined'}
+          size={size || 'middle'}
+        />
+      </div>
     </Dropdown>
   );
 }

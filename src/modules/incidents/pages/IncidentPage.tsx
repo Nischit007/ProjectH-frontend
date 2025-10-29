@@ -49,16 +49,16 @@ export default function IncidentPage() {
           />
 
           <EditIncidentForm onSuccessHandler={fetchHandler} />
-          <ArchiveComponent />
-          {list?.length > 0 && (
-            <MyButton
-              onClick={() => exportIncidentToExcel(list)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
-            />
-          )}
+          <ArchiveComponent
+            otherMenu={[
+              {
+                label: 'Export to XLSX',
+                onClick: () => {
+                  exportIncidentToExcel(list);
+                },
+              },
+            ]}
+          />
         </div>
       }
     >
