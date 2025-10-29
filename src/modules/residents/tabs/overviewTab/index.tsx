@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 
 import { FormType, Params } from '@/interfaces';
 import {
+  useAlertApi,
   useCarePlanApi,
   useResidentApi,
   useResidentHandoverApi,
@@ -32,6 +33,7 @@ export default function OverviewTab() {
   const { getListHander, details } = useCarePlanApi();
   const { getQuickChartPositionHander, getRecentScreenHandler } =
     useResidentPreferenceApi();
+  const { getListHandler: getAlertHandler } = useAlertApi();
   const { getCurrentHandoverHander } = useResidentHandoverApi();
   const { getListHander: getTaskListHandler } = useTaskApi();
   useEffect(() => {
@@ -41,6 +43,7 @@ export default function OverviewTab() {
       await Promise.all([
         getListHander(id, FormType.ADMISSION_AND_INTAKE),
         getListHander(id, FormType.ABOUT_ME_ASSESSMENT),
+        getAlertHandler(id),
         getQuickChartPositionHander(id),
         getRecentScreenHandler(id),
         getTaskListHandler({

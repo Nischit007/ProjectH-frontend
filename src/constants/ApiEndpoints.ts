@@ -59,6 +59,10 @@ export const ApiEndPoints = {
     get_list: '/v1/api/homes',
     get_details: (id: string) => `v1/api/homes/${id}`,
   },
+  alert: {
+    get_list: (residentId: string) => `/v1/api/alerts/residents/${residentId}`,
+    patch_update: (id: string) => `/v1/api/alerts/${id}/resolve`,
+  },
   resident: {
     get_list: `/v1/api/residents`,
     get_details: (id: string) => `/v1/api/residents/${id}`,

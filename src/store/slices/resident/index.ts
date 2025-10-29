@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import {
   AsyncState,
   FormType,
+  type Alert,
   type CarePlan,
   type Handover,
   type ICareplanEvalutation,
@@ -32,6 +33,10 @@ const initialState = {
   recentScreen: {
     list: [],
     state: AsyncState.IDLE,
+  },
+  alert: {
+    list: [],
+    listState: AsyncState.IDLE,
   },
   preference: {
     details: {} as ResidentPreference,
@@ -133,6 +138,15 @@ const residentSlice = createSlice({
       }>
     ) => {
       state.carePlan.details[action.payload.type] = action.payload.details;
+      return state;
+    },
+    // alert
+    setAlertState: (state, action: PayloadAction<AsyncState>) => {
+      state.alert.listState = action.payload;
+      return state;
+    },
+    setAlertList: (state, action: PayloadAction<Alert[]>) => {
+      state.alert.list = action.payload;
       return state;
     },
     // handover
