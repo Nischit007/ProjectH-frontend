@@ -1,5 +1,4 @@
 import { Modal, type ModalProps } from 'antd';
-import { Resizable } from 'react-resizable';
 
 import { AppIcon, type StepController } from '@/interfaces';
 
