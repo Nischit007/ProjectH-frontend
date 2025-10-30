@@ -29,7 +29,7 @@ import {
   SelfAdministrationFormik,
 } from './types';
 
-export const FormRender = (type: FormType, isViewMode: boolean) => {
+export const FormRender = (type?: FormType, isViewMode: boolean = false) => {
   switch (type) {
     case FormType.MOBILITY_AND_TRANSFER_ASSESSMENT:
       return {

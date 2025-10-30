@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import DOMPurify from 'dompurify';
 
 interface ExpandableTextProps {
@@ -13,7 +13,20 @@ const TextHTMLText: React.FC<ExpandableTextProps> = ({
   className = '',
 }) => {
   const [expanded, setExpanded] = useState(false);
-  const handleToggle = () => setExpanded((prev) => !prev);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (textRef.current) {
+      const el = textRef.current;
+      setIsOverflowing(el.scrollHeight > el.clientHeight);
+    }
+  }, [text]);
+
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setExpanded((prev) => !prev);
+  };
 
   const clampClass = expanded
     ? ''
@@ -23,17 +36,26 @@ const TextHTMLText: React.FC<ExpandableTextProps> = ({
         3: 'line-clamp-3',
         4: 'line-clamp-4',
         5: 'line-clamp-5',
-      }[maxLines] || 'line-clamp-2';
+      }[maxLines] || 'line-clamp-3';
 
   const safeHTML = DOMPurify.sanitize(text);
 
   return (
-    <div
-      onClick={handleToggle}
-      onMouseLeave={() => setExpanded(false)}
-      dangerouslySetInnerHTML={{ __html: safeHTML }}
-      className={`${clampClass} cursor-pointer transition-all duration-300 ease-in-out ${className} `}
-    />
+    <div className={`relative ${className}`}>
+      <div
+        ref={textRef}
+        className={`text-gray-800 ${clampClass} transition-all`}
+        dangerouslySetInnerHTML={{ __html: safeHTML }}
+      />
+      {isOverflowing && (
+        <button
+          className="text-text-secondary mt-1 cursor-pointer text-sm"
+          onClick={handleToggle}
+        >
+          {expanded ? 'see less' : 'see more'}
+        </button>
+      )}
+    </div>
   );
 };
 

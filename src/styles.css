@@ -52,6 +52,10 @@ ol {
 /* MARK:Table style 
 
 /* Apply spacing between rows (vertical gap) */
+.ant-table {
+  @apply overflow-x-scroll
+}
+
 .ant-table table {
   border-spacing: 0 5px;
 }
@@ -231,4 +235,22 @@ ol {
   transform: translateX(100%);
   opacity: 0;
   transition: all 0.4s ease;
+}
+
+/*MARK: QUILL style */
+.my-quill .ql-container {
+  border-radius: 0px 0px 5px 5px;
+  min-height: 120px;
+  border-color: #e5e7eb !important;
+  /* adjust as needed */
+}
+
+.my-quill .ql-editor {
+  border-color: #e5e7eb !important;
+  min-height: 100px;
+}
+
+.my-quill .ql-toolbar {
+  border-color: #e5e7eb !important;
+  border-radius: 5px 5px 0 0;
 }

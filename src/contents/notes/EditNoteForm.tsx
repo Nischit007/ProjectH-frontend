@@ -88,7 +88,7 @@ export default function EditNoteForm({
               />
 
               <MyInput
-                inputType="text-area"
+                inputType="text-editor"
                 isRequired
                 placeholder="Enter note"
                 label="Note"

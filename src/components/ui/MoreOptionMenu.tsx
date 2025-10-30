@@ -31,8 +31,10 @@ export default function MoreOptionMenu({
           ?.map((e, key) => ({
             key: key,
             label: e?.label,
-            onClick: () =>
-              typeof e?.onClick == 'function' ? e?.onClick() : undefined,
+            onClick: (_e) => {
+              _e?.domEvent?.stopPropagation();
+              typeof e?.onClick == 'function' ? e?.onClick() : undefined;
+            },
           })) as MenuProps['items'],
       }}
     >

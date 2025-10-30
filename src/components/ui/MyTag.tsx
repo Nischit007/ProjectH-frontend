@@ -13,6 +13,7 @@ interface MyTagProps {
   viewMode?: boolean; // Enables read-only mode
   size?: SelectProps['size'];
   placeholder?: string;
+  disableDefaultSelect?: boolean;
 }
 
 export default function MyTag({
@@ -47,12 +48,14 @@ export default function MyTag({
   }, [value]);
   return (
     <Select
+      showSearch
       value={tempValue}
       mode={multipleValue ? 'multiple' : undefined}
       onChange={(value, options) => {
         setValue(value);
         typeof onChange == 'function' && onChange(value, options);
       }}
+      allowClear
       size={size || 'middle'}
       maxTagCount={maxTagCount}
       // Hide dropdown and icons if in view-only mode

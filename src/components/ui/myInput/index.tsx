@@ -131,6 +131,7 @@ function MyInput({
         const formats = ['bold', 'italic'];
         return (
           <ReactQuill
+            className="my-quill"
             theme="snow"
             modules={modules}
             formats={formats}

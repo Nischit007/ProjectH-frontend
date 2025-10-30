@@ -212,12 +212,14 @@ export default function EditTaskPage({
                     label="Start Time"
                     name="start_time"
                   />
-                  <MyInput
-                    inputType="time"
-                    isRequired
-                    label="End Time"
-                    name="end_time"
-                  />
+                  {values?.active_frequency !== TaskActiveFrequency.ONCE && (
+                    <MyInput
+                      inputType="time"
+                      isRequired
+                      label="End Time"
+                      name="end_time"
+                    />
+                  )}
                 </div>
                 {values?.active_frequency ==
                   TaskActiveFrequency.MORE_THAN_ONCE && (
