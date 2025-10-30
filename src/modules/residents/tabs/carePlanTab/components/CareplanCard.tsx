@@ -52,7 +52,6 @@ export default function CareplanCard({
       <div className="flex flex-col gap-2">
         <div className="p-2 px-3">{children}</div>
         <div className="border-brand-blue flex flex-col gap-4 border-t p-2">
-          <CommentInput onSubmit={(comment) => onCommentHandler(comment)} />
           <div className="flex flex-col gap-2">
             {comments?.map((comment, key) => {
               return (
@@ -75,6 +74,7 @@ export default function CareplanCard({
               );
             })}
           </div>
+          <CommentInput onSubmit={(comment) => onCommentHandler(comment)} />
         </div>
       </div>
     </div>

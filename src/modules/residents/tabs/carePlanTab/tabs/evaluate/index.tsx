@@ -95,6 +95,9 @@ export default function CareplanEvaluationPage({
         <EditEvaluate resident={resident} />
       </div>
       <MyTable
+        pagination={{
+          pageSize: 10,
+        }}
         data={list}
         isLoading={listState === AsyncState.LOADING}
         columns={TableColum}
