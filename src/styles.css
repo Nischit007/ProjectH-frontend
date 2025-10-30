@@ -254,3 +254,21 @@ ol {
   border-color: #e5e7eb !important;
   border-radius: 5px 5px 0 0;
 }
+
+
+/* MARK: pagination */
+.ant-pagination-item-active {
+  background-color: #3454d1 !important;
+  color: white !important;
+  border-radius: 100px !important;
+}
+
+.ant-pagination-item-active>a {
+  color: white !important;
+}
+
+.ant-pagination-item,
+.ant-pagination-item-link {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 100px !important;
+}

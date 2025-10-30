@@ -1,8 +1,10 @@
 import { Modal, type ModalProps } from 'antd';
+import { Resizable } from 'react-resizable';
 
 import { AppIcon, type StepController } from '@/interfaces';
 
 import MyButton from './MyButton';
+import { useRef, useState } from 'react';
 
 interface IProps extends ModalProps {
   stepConroller?: StepController;
@@ -14,13 +16,36 @@ function MyModal({
   title,
   children,
   onCancel,
-  width,
   className,
   stepConroller,
   headerRightChildren,
   autoContentHeight,
   ...props
 }: IProps) {
+  const [width, setWidth] = useState<number>((props?.width as number) || 500);
+  const startXRef = useRef(0);
+  const startWidthRef: any = useRef(0);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    console.log('grapped');
+    startXRef.current = e.clientX;
+    startWidthRef.current = width;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const dx = startXRef.current - e.clientX; // dragging right
+      setWidth(Math.max(500, startWidthRef.current + dx)); // min width 500px
+    };
+
+    const handleMouseUp = () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+  };
+
   return (
     <Modal
       open
@@ -29,6 +54,9 @@ function MyModal({
       centered={props?.centered}
       closable={typeof onCancel === 'function'}
       footer={<></>}
+      modalRender={(modal) => {
+        return <div className="relative">{modal}</div>;
+      }}
       transitionName={!props?.centered ? 'slide-right-left' : ''}
       maskTransitionName="fade"
       className={`${props?.centered ? '' : 'ant-modal-right'}`}
@@ -53,6 +81,12 @@ function MyModal({
       <div
         className={`hide-scrollbar ${props?.centered || autoContentHeight ? '' : 'ant-modal-body-full-height'} h-full overflow-scroll px-5 py-4 ${className}`}
       >
+        {!props?.centered && (
+          <div
+            onMouseDown={(e) => handleMouseDown(e)}
+            className="absolute top-0 left-0 h-full w-2 cursor-ew-resize"
+          />
+        )}
         {children}
       </div>
     </Modal>

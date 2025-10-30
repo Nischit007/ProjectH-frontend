@@ -50,7 +50,14 @@ function MyTable({
       loading={isLoading}
       columns={columns?.filter((e) => Object.keys(e)?.length > 0)}
       dataSource={data?.map((e, key) => ({ key, ...e }))}
-      pagination={pagination || false}
+      pagination={
+        pagination
+          ? {
+              ...pagination,
+              showQuickJumper: true,
+            }
+          : false
+      }
     />
   );
 }

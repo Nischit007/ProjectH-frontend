@@ -190,7 +190,7 @@ export default function ResidentPage() {
             <MyButton
               color="green"
               onClick={() => applyCacheHandler()}
-              name="Appy Chanages"
+              name="Save"
               iconType={AppIcon.SAVE}
               size="middle"
             />

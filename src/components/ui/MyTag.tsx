@@ -55,7 +55,6 @@ export default function MyTag({
         setValue(value);
         typeof onChange == 'function' && onChange(value, options);
       }}
-      allowClear
       size={size || 'middle'}
       maxTagCount={maxTagCount}
       // Hide dropdown and icons if in view-only mode
