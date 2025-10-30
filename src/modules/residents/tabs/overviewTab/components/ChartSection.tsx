@@ -61,11 +61,11 @@ export default function ChartSection() {
         <div className="flex items-center gap-2">
           {!isLoading && isEditMode ? (
             <MyButton
-              name="Done"
+              name="Save"
               onClick={() => setEditMode(false)}
               size="small"
               color="primary"
-              iconType={AppIcon.SUCCESS}
+              iconType={AppIcon.SAVE}
             />
           ) : (
             <MyButton

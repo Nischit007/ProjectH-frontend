@@ -56,7 +56,7 @@ export default function useResidentPreferenceApi() {
   const getQuickChartPositionHander = async (id: string) => {
     try {
       dispatch(ResidentActions.setPreferenceState(AsyncState.LOADING));
-      const res = await getApi(ApiEndPoints.resident.get_preference(id));
+      const res = await getApi(ApiEndPoints.resident.get_preference);
       dispatch(ResidentActions.setPreferenceDetails(res?.data));
       dispatch(ResidentActions.setPreferenceState(AsyncState.IDLE));
     } catch (err) {

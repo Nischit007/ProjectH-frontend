@@ -1,9 +1,15 @@
-import { Form, Formik } from 'formik';
+import { Form, Formik, useFormikContext } from 'formik';
 import { useEffect, useMemo, useState } from 'react';
 import { Timeline } from 'antd';
 import * as yup from 'yup';
 
-import { MyButton, MyInput, MyModal, ReportLoader } from '@/components';
+import {
+  MyButton,
+  MyInput,
+  MyModal,
+  RenderHTMLText,
+  ReportLoader,
+} from '@/components';
 import { useResidentHandoverApi } from '@/apiHooks';
 import { AppIcon, AsyncState } from '@/interfaces';
 import { dateFormatter } from '@/utils';
@@ -22,9 +28,10 @@ export default function HandoverSection({
         <div className="flex items-center gap-2">
           <TimelineComponent resident_id={resident_id} />
           <MyButton
-            name="Edit"
-            variant="filled"
-            onClick={() => setEditHandover(true)}
+            name={editHandover ? 'Save' : 'Edit'}
+            variant={editHandover ? 'solid' : 'filled'}
+            color={editHandover ? 'primary' : 'default'}
+            onClick={() => setEditHandover((e) => !e)}
             iconType={AppIcon.EDIT}
             size="middle"
             htmlType="button"
@@ -39,6 +46,7 @@ export default function HandoverSection({
         ) : editHandover ? (
           <>
             <CreateHandeOverNotes
+              preValue={current?.notes || ''}
               onClose={() => setEditHandover(false)}
               resident_id={resident_id}
             />
@@ -50,7 +58,7 @@ export default function HandoverSection({
         ) : (
           <>
             <div className="rounded-md bg-gray-100 p-3 text-sm">
-              {current?.notes}
+              <RenderHTMLText text={current?.notes || ''} />
             </div>
 
             <div className="text-text-secondary text-right text-xs">
@@ -66,9 +74,11 @@ export default function HandoverSection({
 
 const CreateHandeOverNotes = ({
   resident_id,
+  preValue,
   onClose,
 }: {
   resident_id: string;
+  preValue: string;
   onClose: () => void;
 }) => {
   const { createHandler, getCurrentHandoverHander } = useResidentHandoverApi();
@@ -91,34 +101,54 @@ const CreateHandeOverNotes = ({
       validationSchema={yup.object().shape({
         notes: yup.string().required(' '),
       })}
-      initialValues={{ notes: '' }}
+      initialValues={{ notes: preValue }}
       onSubmit={onSubmit}
     >
       <Form className="flex flex-col gap-2">
-        <MyInput name="notes" label="Notes" inputType="text-area" />
-        <div className="flex justify-end gap-2">
-          <MyButton
-            variant="outlined"
-            onClick={() => onClose()}
-            size="middle"
-            htmlType="button"
-            name="Cancel"
-          />
-          <MyButton
-            color="primary"
-            size="middle"
-            htmlType="submit"
-            name="Submit"
-          />
-        </div>
+        <MyInput name="notes" inputType="text-editor" />
+        <HandoverNoteState />
       </Form>
     </Formik>
   );
 };
 
+function HandoverNoteState() {
+  const { submitForm } = useFormikContext();
+
+  useEffect(() => {
+    return () => {
+      submitForm();
+    };
+  }, []);
+  return <></>;
+}
+
 function TimelineComponent({ resident_id }: { resident_id: string }) {
   const [isOpen, setOpen] = useState(false);
-  const { getListHander, list, listState } = useResidentHandoverApi();
+  const {
+    list,
+    listState,
+    getListHander,
+    createHandler,
+    getCurrentHandoverHander,
+  } = useResidentHandoverApi();
+
+  const onSubmit = async (values: any) => {
+    await createHandler(
+      {
+        resident_id,
+        notes: values?.notes,
+      },
+      {
+        onSuccess: async () => {
+          getCurrentHandoverHander(resident_id);
+          getListHander({
+            resident_id,
+          });
+        },
+      }
+    );
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -151,17 +181,34 @@ function TimelineComponent({ resident_id }: { resident_id: string }) {
                 return {
                   color: currentVersion ? 'blue' : 'gray',
                   children: (
-                    <div className="flex flex-col">
-                      {currentVersion && (
+                    <div className="flex flex-col gap-2">
+                      {currentVersion ? (
                         <span className="text-brand-blue font-medium">
                           Current
                         </span>
+                      ) : (
+                        <div>
+                          <MyButton
+                            onClick={() => {
+                              onSubmit({
+                                notes: e?.notes,
+                              });
+                            }}
+                            size="small"
+                            variant="outlined"
+                            name="Restore this version"
+                          />
+                        </div>
                       )}
-                      <span className="text-base font-medium">{e?.notes}</span>
-                      <span className="text-text-secondary text-sm">
-                        {e?.user?.full_name} at{' '}
-                        {dateFormatter(e?.created_at, { showTime: true })}
-                      </span>
+                      <div className="flex flex-col gap-2">
+                        <span className="text-sm font-medium">
+                          {e?.user?.full_name} at{' '}
+                          {dateFormatter(e?.created_at, { showTime: true })}
+                        </span>
+                        <div className="rounded-md bg-gray-100 p-3 text-sm">
+                          <RenderHTMLText text={e?.notes || ''} />
+                        </div>
+                      </div>
                     </div>
                   ),
                 };
