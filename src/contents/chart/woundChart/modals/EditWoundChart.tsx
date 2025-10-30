@@ -20,12 +20,14 @@ export default function EditWoundChart({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
+  skipListApi?: boolean;
   onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
 
   const {
     details,
@@ -44,7 +46,9 @@ export default function EditWoundChart({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.WOUND, query);
+          if (!skipListApi) {
+            await getListHander(Chart.WOUND, query);
+          }
           onCloseHandler();
         },
       }
@@ -61,7 +65,7 @@ export default function EditWoundChart({
   };
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           block
           iconType={AppIcon.ADD}

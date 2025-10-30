@@ -72,7 +72,7 @@ export default function OverviewTab() {
         </div>
         <div className="flex flex-col gap-4">
           <HandoverNoteSection resident_id={residentDetails?.id} />
-          <ChartSection />
+          <ChartSection resident={residentDetails} />
           <TaskSection />
         </div>
       </div>
