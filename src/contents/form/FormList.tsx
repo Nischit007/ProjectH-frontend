@@ -70,13 +70,12 @@ export default function FormTab({
         return <div>{FormTypeLabel[record?.form_type]}</div>;
       },
     },
-
-    {
-      title: 'Number',
-      render: (value, record) => {
-        return <div> {record?.form_id || 'N/A'}</div>;
-      },
-    },
+    // {
+    //   title: 'Number',
+    //   render: (value, record) => {
+    //     return <div> {record?.form_id || 'N/A'}</div>;
+    //   },
+    // },
     {
       title: 'Status',
       render: (value, record) => {
@@ -104,7 +103,7 @@ export default function FormTab({
     },
 
     {
-      title: 'Conducted by',
+      title: 'Reviwed by',
       render: (value, record) => {
         return (
           <EntityCard
@@ -172,6 +171,10 @@ export default function FormTab({
     <>
       <div className="hide-scrollbar h-full overflow-scroll">
         <MyTable
+          onRowClickHandler={(data, index) => {
+            setMode('view');
+            setSelectedKey([index]);
+          }}
           rowSelection={{
             onChange: (keys) => {
               setSelectedKey(keys);

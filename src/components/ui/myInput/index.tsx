@@ -8,6 +8,7 @@ import {
 } from 'antd';
 import { useField } from 'formik';
 import dayjs from 'dayjs';
+import ReactQuill from 'react-quill-new';
 
 import { dateFormatter } from '@/utils';
 
@@ -119,6 +120,24 @@ function MyInput({
             value={field?.value ? dayjs(`2024-05-08 ${field?.value}`) : null} // Ensure correct value
             onChange={(date, dateString) => {
               handleChange(dateString);
+            }}
+          />
+        );
+      case 'text-editor':
+        const modules = {
+          toolbar: [['bold', 'italic']],
+        };
+
+        const formats = ['bold', 'italic'];
+        return (
+          <ReactQuill
+            className="my-quill"
+            theme="snow"
+            modules={modules}
+            formats={formats}
+            value={field?.value}
+            onChange={(value) => {
+              handleChange(value);
             }}
           />
         );

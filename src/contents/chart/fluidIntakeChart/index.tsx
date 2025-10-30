@@ -196,14 +196,16 @@ export default function FluidIntakeChart({
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
           <EditFluidIntakeChart query={query} />
-          {!groupByResident && <ArchiveComponent />}
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportFluidIntakeToExcel(data)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
+          {!groupByResident && (
+            <ArchiveComponent
+              otherMenu={[
+                {
+                  label: 'Export to XLSX',
+                  onClick: () => {
+                    exportFluidIntakeToExcel(data);
+                  },
+                },
+              ]}
             />
           )}
         </div>

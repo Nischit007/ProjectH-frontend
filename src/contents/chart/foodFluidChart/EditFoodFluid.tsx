@@ -33,12 +33,14 @@ export default function EditFoodFluid({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
+  skipListApi?: boolean;
   onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
   const {
     details,
     detailsState,
@@ -56,7 +58,9 @@ export default function EditFoodFluid({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.FOOD_FLUIDS, query);
+          if (!skipListApi) {
+            await getListHander(Chart.FOOD_FLUIDS, query);
+          }
           onCloseHandler();
         },
       }
@@ -75,7 +79,7 @@ export default function EditFoodFluid({
 
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

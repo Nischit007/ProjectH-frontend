@@ -71,8 +71,7 @@ export const ApiEndPoints = {
     // recent screen
     get_residentScreen: (id: string) => `/v1/api/recent-screen/residents/${id}`,
     // preferences
-    get_preference: (resident: string) =>
-      `/v1/api/quick-charts/residents/${resident}`,
+    get_preference: `/v1/api/quick-charts`,
     put_preference: (id: string) => `/v1/api/quick-charts/${id}`,
   },
   handover: {

@@ -23,12 +23,14 @@ export default function EditBowelRecord({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
   onClose?: () => void;
+  skipListApi?: boolean;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
 
   const {
     details,
@@ -47,7 +49,9 @@ export default function EditBowelRecord({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.BOWEL, query);
+          if (!skipListApi) {
+            await getListHander(Chart.BOWEL, query);
+          }
           onCloseHandler();
         },
       }
@@ -65,7 +69,7 @@ export default function EditBowelRecord({
   };
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

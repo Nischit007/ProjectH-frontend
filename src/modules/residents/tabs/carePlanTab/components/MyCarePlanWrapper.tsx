@@ -16,7 +16,7 @@ export default function MyCareplanWrapper({
   title,
   lastUpdate,
 }: MyCareplanProps) {
-  const [isOpen, setOpen] = useState(false);
+  const [isOpen, setOpen] = useState(true);
   const DownArrow = getIconsHandler(AppIcon.DOWN);
   const UpArrow = getIconsHandler(AppIcon.UP);
 

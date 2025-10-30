@@ -53,7 +53,7 @@ export default function EditNoteForm({
         />
       )}
       {isOpen && (
-        <MyModal onCancel={onClose} title={'Add Note'}>
+        <MyModal autoContentHeight onCancel={onClose} title={'Add Note'}>
           <Formik
             onSubmit={onSubmit}
             validationSchema={NoteFormik.validationSchema}
@@ -88,7 +88,7 @@ export default function EditNoteForm({
               />
 
               <MyInput
-                inputType="text-area"
+                inputType="text-editor"
                 isRequired
                 placeholder="Enter note"
                 label="Note"

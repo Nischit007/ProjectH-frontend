@@ -26,12 +26,14 @@ export default function EditAbbeyPain({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
   onClose?: () => void;
+  skipListApi?: boolean;
 }) {
-  const [open, setOpen] = useState(edit_id ? true : false);
+  const [open, setOpen] = useState(edit_id || skipListApi ? true : false);
   const isEdit = !!edit_id;
   const {
     details,
@@ -50,7 +52,9 @@ export default function EditAbbeyPain({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.ABBEY, query);
+          if (!skipListApi) {
+            await getListHander(Chart.ABBEY, query);
+          }
           onCloseHandler();
         },
       }
@@ -69,7 +73,7 @@ export default function EditAbbeyPain({
 
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

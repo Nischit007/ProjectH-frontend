@@ -21,12 +21,15 @@ export default function EditVitalSigns({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
+  skipListApi?: boolean;
+
   onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
 
   const {
     details,
@@ -45,7 +48,9 @@ export default function EditVitalSigns({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.VITAL_SIGN, query);
+          if (!skipListApi) {
+            await getListHander(Chart.VITAL_SIGN, query);
+          }
           onCloseHandler();
         },
       }
@@ -63,7 +68,7 @@ export default function EditVitalSigns({
   };
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

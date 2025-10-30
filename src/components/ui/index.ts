@@ -16,8 +16,10 @@ import MyLoader from './MyLoader';
 import InputFieldWrapper from './InputFieldWrapper';
 import FavToggle from './FavToggle';
 import EmptyMessage from './EmptyMessage';
+import RenderHTMLText from './RenderHTMLText';
 
 export {
+  RenderHTMLText,
   EmptyMessage,
   FavToggle,
   InputFieldWrapper,

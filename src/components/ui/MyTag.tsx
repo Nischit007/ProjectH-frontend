@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Select, type SelectProps } from 'antd';
 
 import { type ISelectOption } from '@/interfaces';
@@ -13,6 +13,7 @@ interface MyTagProps {
   viewMode?: boolean; // Enables read-only mode
   size?: SelectProps['size'];
   placeholder?: string;
+  disableDefaultSelect?: boolean;
 }
 
 export default function MyTag({
@@ -26,6 +27,7 @@ export default function MyTag({
   size,
   placeholder,
 }: MyTagProps) {
+  const [tempValue, setValue] = useState(value);
   // Memoized mapping of value to option for quick lookup.
   const optionsObject: Record<string, ISelectOption> = useMemo(() => {
     return options?.reduce(
@@ -41,11 +43,18 @@ export default function MyTag({
     );
   }, [options]);
 
+  useEffect(() => {
+    setValue(value);
+  }, [value]);
   return (
     <Select
-      value={value}
+      showSearch
+      value={tempValue}
       mode={multipleValue ? 'multiple' : undefined}
-      onChange={onChange}
+      onChange={(value, options) => {
+        setValue(value);
+        typeof onChange == 'function' && onChange(value, options);
+      }}
       size={size || 'middle'}
       maxTagCount={maxTagCount}
       // Hide dropdown and icons if in view-only mode

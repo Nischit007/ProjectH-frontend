@@ -200,14 +200,16 @@ export default function BowelChart({
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
           <EditBowelRecord query={query} />
-          {!groupByResident && <ArchiveComponent />}
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportBowelChartToExcel(data)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
+          {!groupByResident && (
+            <ArchiveComponent
+              otherMenu={[
+                {
+                  label: 'Export to XLSX',
+                  onClick: () => {
+                    exportBowelChartToExcel(data);
+                  },
+                },
+              ]}
             />
           )}
         </div>

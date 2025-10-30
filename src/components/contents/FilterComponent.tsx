@@ -152,9 +152,9 @@ export default function FilterComponent({
                   }}
                   placeholder="Select residents"
                   styles={{
-                    minWidth: 180,
+                    minWidth: 200,
                   }}
-                  maxTagCount={1}
+                  maxTagCount={2}
                   options={decodeResidentOptions(residentList)}
                 />
               </FilterHOC>

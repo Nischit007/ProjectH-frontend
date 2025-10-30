@@ -19,6 +19,7 @@ import {
   MyInput,
   MyModal,
   MyTag,
+  RenderHTMLText,
 } from '@/components';
 import { useNoteApi } from '@/apiHooks';
 
@@ -127,16 +128,35 @@ export default function NoteComponent({
         <div>
           <p className={`text-text-primary text-base`}>
             {note?.error_flag && (
-              <span
-                className={`${note?.error_flag && 'line-through blur-[0.5px]'}`}
-              >
-                {note?.error_note}
+              <span className={'line-through blur-[0.5px]'}>
+                <RenderHTMLText text={note?.error_note || ''} />
               </span>
             )}
-            <span> {note?.note}</span>
+            <RenderHTMLText maxLines={4} text={note?.note || ''} />
           </p>
         </div>
       </div>
+
+      {openFlagError && (
+        <FlagErrorModal
+          onEdit={onFlagErrorHandler}
+          onClose={() => setOpenFlagError(false)}
+        />
+      )}
+
+      {!!note?.note_comments?.length && (
+        <div className="flex flex-col gap-1">
+          {note?.note_comments?.map((comment, key) => {
+            return (
+              <CommentCard
+                onEdit={(id) => setEditComment(id)}
+                comment={comment}
+                key={key}
+              />
+            );
+          })}
+        </div>
+      )}
 
       <div className="flex items-center justify-between">
         <div className="text-text-secondary flex items-center gap-4">
@@ -190,16 +210,10 @@ export default function NoteComponent({
           />
         </div>
         <div className="text-text-secondary text-xs">
-          {getUserWithDesignation(note?.user)} on{' '}
+          Written by {getUserWithDesignation(note?.user)} on{' '}
           {dateFormatter(note?.date, { showTime: true })}
         </div>
       </div>
-      {openFlagError && (
-        <FlagErrorModal
-          onEdit={onFlagErrorHandler}
-          onClose={() => setOpenFlagError(false)}
-        />
-      )}
       {(showCommentInput || editComment) && (
         <Formik
           enableReinitialize
@@ -234,19 +248,6 @@ export default function NoteComponent({
           }}
         </Formik>
       )}
-      {!!note?.note_comments?.length && (
-        <div className="flex flex-col gap-1">
-          {note?.note_comments?.map((comment, key) => {
-            return (
-              <CommentCard
-                onEdit={(id) => setEditComment(id)}
-                comment={comment}
-                key={key}
-              />
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 }
@@ -267,23 +268,7 @@ function CommentCard({
           {getUserWithDesignation(comment?.user)}
         </div>
         <div className="text-text-secondary flex items-center gap-2 text-xs">
-          {dateFormatter(comment?.created_at, { showTime: true })}
-          {/* <MoreOptionMenu
-            size="small"
-            varient="text"
-            menu={[
-              // {
-              //   label: 'Edit',
-              //   onClick: () => {
-              //     onEdit(comment?.id);
-              //   },
-              // },
-              {
-                label: 'Delete',
-                onClick: () => {},
-              },
-            ]}
-          /> */}
+          commented on {dateFormatter(comment?.created_at, { showTime: true })}
         </div>
       </div>
       <p className="text-sm">{comment?.comment}</p>
@@ -303,7 +288,7 @@ function FlagErrorModal({
       centered
       mask
       onCancel={() => onClose()}
-      title="Submit Corrected Note"
+      title="Description of Documentation Error"
     >
       <Formik
         validationSchema={yup.object().shape({
@@ -313,11 +298,7 @@ function FlagErrorModal({
         onSubmit={(value) => onEdit(value?.message)}
       >
         <Form className="flex flex-col gap-2">
-          <MyInput
-            name="message"
-            label="Correct Note (Please enter the accurate information)"
-            inputType="text-area"
-          />
+          <MyInput name="message" inputType="text-editor" />
           <MyButton
             size="middle"
             color="primary"

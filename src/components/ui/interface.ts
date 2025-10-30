@@ -38,8 +38,8 @@ export interface IInput extends FormikInputType {
     | 'time'
     | 'phone'
     | 'date-range'
-    | 'upload';
-
+    | 'upload'
+    | 'text-editor';
   accept?: string;
   multiple?: boolean;
   options?: ISelectOption[];

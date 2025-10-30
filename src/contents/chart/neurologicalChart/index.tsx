@@ -258,14 +258,16 @@ export default function Neurological({
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
           <EditNeurological query={query} />
-          {!groupByResident && <ArchiveComponent />}
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportNeurologicalChartToExcel(data)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
+          {!groupByResident && (
+            <ArchiveComponent
+              otherMenu={[
+                {
+                  label: 'Export to XLSX',
+                  onClick: () => {
+                    exportNeurologicalChartToExcel(data);
+                  },
+                },
+              ]}
             />
           )}
         </div>

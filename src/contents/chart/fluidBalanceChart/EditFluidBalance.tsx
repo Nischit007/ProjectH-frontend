@@ -27,12 +27,14 @@ export default function EditFluidBalance({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
   onClose?: () => void;
+  skipListApi?: boolean;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
 
   const {
     details,
@@ -51,7 +53,9 @@ export default function EditFluidBalance({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.FLUID_BALANCE, query);
+          if (!skipListApi) {
+            await getListHander(Chart.FLUID_BALANCE, query);
+          }
           onCloseHandler();
         },
       }
@@ -69,7 +73,7 @@ export default function EditFluidBalance({
   };
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

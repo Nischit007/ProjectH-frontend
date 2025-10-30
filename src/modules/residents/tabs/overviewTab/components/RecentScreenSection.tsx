@@ -13,7 +13,7 @@ import {
   type ITableColumns,
   type ResidentRecentScreen,
 } from '@/interfaces';
-import { FormTypeLabel } from '@/utils';
+import { dateFormatter, FormTypeLabel, getUserWithDesignation } from '@/utils';
 import { EditForm } from '@/contents/form';
 
 export default function RecentScreenSection({
@@ -57,17 +57,37 @@ export default function RecentScreenSection({
             style={{
               borderColor: StatusColor[record?.status],
             }}
-            className="border-l-2 pl-2 text-xs"
+            onClick={() => {
+              setForm({
+                formType: record?.form_type,
+                id: record?.form_id,
+              });
+            }}
+            className="hover:text-text-primary cursor-pointer border-l-2 pl-2 text-xs"
           >
-            {FormTypeLabel[record?.form_type]}
+            <div className="flex flex-col">
+              <span className="text-sm hover:underline">
+                {FormTypeLabel[record?.form_type]}
+              </span>
+              {(record?.status === FormStatus.COMPLETED ||
+                record?.status === FormStatus.INPROGRESS) && (
+                <span className="text-text-secondary text-xs">
+                  {getUserWithDesignation(record?.user)} at{' '}
+                  {dateFormatter(record?.reported_at)}
+                </span>
+              )}
+            </div>
           </div>
         );
       },
     },
     {
       render: (val, record) => {
-        return (
-          <div>
+        if (
+          record?.status == FormStatus?.COMPLETED ||
+          record?.status == FormStatus?.INPROGRESS
+        ) {
+          return (
             <MyTag
               value={record?.status}
               viewMode
@@ -83,63 +103,11 @@ export default function RecentScreenSection({
                   label: 'Inprogress',
                   value: FormStatus.INPROGRESS,
                 },
-                {
-                  color: StatusColor[FormStatus?.UNTOUCHED],
-                  label: 'Untouched',
-                  value: FormStatus.UNTOUCHED,
-                },
               ]}
             />
-          </div>
-        );
-      },
-    },
-    {
-      render: (val, record) => {
-        if (record?.status == FormStatus.UNTOUCHED && !record?.form_id) {
-          return (
-            <div>
-              <MyButton
-                size="small"
-                variant="outlined"
-                iconPosition="end"
-                onClick={() => {
-                  setForm({
-                    formType: record?.form_type,
-                  });
-                }}
-                iconType={AppIcon.RIGHT}
-                color="primary"
-                name="Fill now"
-              />
-            </div>
           );
         }
-        return (
-          <div className="flex items-center gap-2">
-            {/* <EntityCard
-              config={{
-                hideProfile: true,
-              }}
-              description={dateFormatter(record?.reported_at, {
-                showTime: true,
-              })}
-              fullName={record?.user?.full_name}
-            /> */}
-            <MyButton
-              size="middle"
-              onClick={() =>
-                setForm({
-                  formType: record?.form_type,
-                  id: record?.form_id,
-                })
-              }
-              isRounded
-              variant="outlined"
-              iconType={AppIcon.EYE}
-            />
-          </div>
-        );
+        return <></>;
       },
     },
   ];

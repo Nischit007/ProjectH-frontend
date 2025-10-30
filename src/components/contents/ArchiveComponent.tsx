@@ -1,10 +1,19 @@
-import { useFilterContext } from '@/hooks';
-import { AppIcon } from '@/interfaces';
-
-import { MyButton } from '../ui';
 import { useEffect } from 'react';
 
-export default function ArchiveComponent() {
+import { useFilterContext } from '@/hooks';
+
+import { MoreOptionMenu } from '../ui';
+import { AppIcon } from '@/interfaces';
+
+export default function ArchiveComponent({
+  otherMenu,
+}: {
+  otherMenu?: {
+    label: string;
+    hide?: boolean;
+    onClick: () => void;
+  }[];
+}) {
   const { filter, setFilter } = useFilterContext();
   useEffect(() => {
     return () => {
@@ -15,19 +24,20 @@ export default function ArchiveComponent() {
     };
   }, []);
   return (
-    <MyButton
-      onClick={() =>
-        setFilter({
-          ...filter,
-          is_archive: !filter?.is_archive,
-        })
-      }
-      title="Archive"
-      size="middle"
-      name={filter?.is_archive ? 'Archive' : 'Unarchive'}
-      color="danger"
-      variant={filter?.is_archive ? 'solid' : 'outlined'}
-      iconType={AppIcon.ARCHIVE}
+    <MoreOptionMenu
+      iconType={AppIcon.VERTICAL_DOT}
+      menu={[
+        {
+          label: filter?.is_archive ? 'View Archive' : 'View unarchive',
+          onClick: () => {
+            setFilter({
+              ...filter,
+              is_archive: !filter?.is_archive,
+            });
+          },
+        },
+        ...(otherMenu || []),
+      ]}
     />
   );
 }

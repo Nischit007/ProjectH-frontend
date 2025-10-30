@@ -15,10 +15,16 @@ export default function useAlertApi() {
     alert: { list, listState },
   } = useAppSelector((state) => state?.resident);
 
-  const resolveAlertHandler = async (id: string, cb?: ApiCallbackFunction) => {
+  const resolveAlertHandler = async (
+    payload: any,
+    cb?: ApiCallbackFunction
+  ) => {
     try {
       setAppLoading(true);
-      const res: any = await patchApi(ApiEndPoints.alert.patch_update(id));
+      const res: any = await patchApi(
+        ApiEndPoints.alert.patch_update(payload?.id),
+        payload
+      );
       typeof cb?.onSuccess == 'function' && (await cb?.onSuccess(res));
     } catch (err) {
       const handledError = handleUnknownError(err);

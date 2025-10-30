@@ -16,6 +16,25 @@ export default function ResidentSearch() {
   const {
     resident: { list: residentOptions },
   } = useOptionApi();
+
+  const [searchedResident, setResidents] = useState(residentOptions);
+
+  const onSearch = (text: string) => {
+    if (!text) {
+      setResidents(residentOptions);
+      return;
+    }
+    const filteredResidents = residentOptions?.filter((e) => {
+      return JSON.stringify(Object.values(e))
+        ?.toLowerCase()
+        .includes(text?.toLowerCase());
+    });
+    setResidents(filteredResidents);
+  };
+
+  useEffect(() => {
+    setResidents(residentOptions);
+  }, [residentOptions]);
   // Close popup if clicked outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,6 +62,7 @@ export default function ResidentSearch() {
     <div ref={containerRef} className="relative w-[300px]">
       <Input
         ref={inputRef}
+        onChange={(e) => onSearch(e?.target?.value)}
         onFocus={() => setOpen(true)}
         variant="filled"
         prefix={
@@ -59,13 +79,19 @@ export default function ResidentSearch() {
             Residents
           </span>
           <div className="flex flex-col">
-            {residentOptions?.map((e, key) => (
-              <ResidentCard
-                key={key}
-                resident={e}
-                closeHandler={closeHandler}
-              />
-            ))}
+            {searchedResident?.length > 0 ? (
+              searchedResident?.map((e, key) => (
+                <ResidentCard
+                  key={key}
+                  resident={e}
+                  closeHandler={closeHandler}
+                />
+              ))
+            ) : (
+              <span className="text-text-secondary text-center text-sm">
+                No data found
+              </span>
+            )}
           </div>
         </div>
       )}

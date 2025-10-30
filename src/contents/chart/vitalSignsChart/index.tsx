@@ -222,14 +222,16 @@ export default function VitalSign({
       {!hideCreateOption && (
         <div className="flex items-center justify-end gap-2">
           <EditVitalSigns query={query} />
-          {!groupByResident && <ArchiveComponent />}
-          {data?.length > 0 && (
-            <MyButton
-              onClick={() => exportVitalSignsToExcel(data)}
-              name="Export to XLSX"
-              iconType={AppIcon.EXCEL}
-              variant="outlined"
-              size="middle"
+          {!groupByResident && (
+            <ArchiveComponent
+              otherMenu={[
+                {
+                  label: 'Export to XLSX',
+                  onClick: () => {
+                    exportVitalSignsToExcel(data);
+                  },
+                },
+              ]}
             />
           )}
         </div>

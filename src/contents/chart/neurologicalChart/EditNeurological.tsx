@@ -30,12 +30,14 @@ export default function EditNeurological({
   query,
   edit_id,
   onClose,
+  skipListApi,
 }: {
   query: ListQuery;
   edit_id?: string;
+  skipListApi?: boolean;
   onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(edit_id || false);
+  const [open, setOpen] = useState(edit_id || skipListApi || false);
 
   const {
     details,
@@ -54,7 +56,9 @@ export default function EditNeurological({
       },
       {
         async onSuccess() {
-          await getListHander(Chart.NEUROLOGICAL, query);
+          if (!skipListApi) {
+            await getListHander(Chart.NEUROLOGICAL, query);
+          }
           onCloseHandler();
         },
       }
@@ -72,7 +76,7 @@ export default function EditNeurological({
   };
   return (
     <>
-      {!edit_id && (
+      {!(edit_id || skipListApi) && (
         <MyButton
           iconType={AppIcon.ADD}
           size="middle"

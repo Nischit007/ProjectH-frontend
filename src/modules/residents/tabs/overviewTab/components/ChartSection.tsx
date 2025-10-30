@@ -3,12 +3,20 @@ import SortableList, { SortableItem } from 'react-easy-sort';
 
 import { MyButton } from '@/components';
 import { Charts } from '@/constants';
-import { AppIcon, AsyncState, Chart, SearchParams } from '@/interfaces';
+import { AppIcon, AsyncState, Chart, type IResident } from '@/interfaces';
 import { getIconsHandler } from '@/utils';
 import { useResidentPreferenceApi } from '@/apiHooks';
-import { useNavigate } from 'react-router';
 
-export default function ChartSection() {
+import EditAbbeyPain from '@/contents/chart/abbeyPainChart/EditAbbeyPain';
+import EditBowelRecord from '@/contents/chart/bowelChart/EditBowelRecord';
+import EditFluidBalance from '@/contents/chart/fluidBalanceChart/EditFluidBalance';
+import EditFluidIntakeChart from '@/contents/chart/fluidIntakeChart/EditFluidIntakeChart';
+import EditFoodFluid from '@/contents/chart/foodFluidChart/EditFoodFluid';
+import EditNeurological from '@/contents/chart/neurologicalChart/EditNeurological';
+import EditVitalSigns from '@/contents/chart/vitalSignsChart/EditVitalSigns';
+import { EditWoundChart } from '@/contents/chart/woundChart/modals';
+
+export default function ChartSection({ resident }: { resident: IResident }) {
   const { editQuickChartHandler, quickChartState, quickCharts } =
     useResidentPreferenceApi();
   const [selectedChart, setCharts] = useState<Chart[]>([]);
@@ -18,6 +26,92 @@ export default function ChartSection() {
   const remainingCharts = Charts?.filter(
     (e) => !selectedChart?.some((_e) => e?.key == _e)
   );
+  const [openedChart, setOpenedChart] = useState<Chart>();
+
+  const OpenedChartComponent = (chart: Chart) => {
+    switch (chart) {
+      case Chart.ABBEY:
+        return (
+          <EditAbbeyPain
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.BOWEL:
+        return (
+          <EditBowelRecord
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.FLUID_BALANCE:
+        return (
+          <EditFluidBalance
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.FLUID_INTAKE:
+        return (
+          <EditFluidIntakeChart
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.FOOD_FLUIDS:
+        return (
+          <EditFoodFluid
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.NEUROLOGICAL:
+        return (
+          <EditNeurological
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.VITAL_SIGN:
+        return (
+          <EditVitalSigns
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+      case Chart.WOUND:
+        return (
+          <EditWoundChart
+            skipListApi
+            query={{
+              resident_id: resident?.id,
+            }}
+            onClose={() => setOpenedChart(undefined)}
+          />
+        );
+    }
+  };
 
   const isLimitReached = selectedChart?.length >= maxCount;
 
@@ -61,11 +155,11 @@ export default function ChartSection() {
         <div className="flex items-center gap-2">
           {!isLoading && isEditMode ? (
             <MyButton
-              name="Done"
+              name="Save"
               onClick={() => setEditMode(false)}
               size="small"
               color="primary"
-              iconType={AppIcon.SUCCESS}
+              iconType={AppIcon.SAVE}
             />
           ) : (
             <MyButton
@@ -78,6 +172,7 @@ export default function ChartSection() {
           )}
         </div>
       </div>
+      {openedChart && OpenedChartComponent(openedChart)}
       {isLoading ? (
         <div className="text-text-secondary mt-2 text-center text-sm">
           Loading...
@@ -104,6 +199,7 @@ export default function ChartSection() {
                   isSelected
                   key={key}
                   type={e}
+                  onClick={() => setOpenedChart(e)}
                 />
               </div>
             </SortableItem>
@@ -148,28 +244,26 @@ const CardDetails = ({
   isEditMode,
   onEditHandler,
   className,
+  onClick,
 }: {
   type: Chart;
   isSelected: boolean;
   isEditMode: boolean;
   onEditHandler: (type: Chart) => void;
   className?: string;
+  onClick?: () => void;
 }) => {
   const details = Charts.find((c) => c?.key == type);
   const Icon = getIconsHandler(details?.icon);
   const CloseIcon = getIconsHandler(AppIcon.CLOSE);
   const AddIcon = getIconsHandler(AppIcon.ADD);
-  const navigate = useNavigate();
   return (
     <div
       onClick={() => {
         if (isEditMode) return;
-        navigate({
-          pathname: 'charts',
-          search: `?${SearchParams.ACTIVE_TAB}=${details?.key}`,
-        });
+        typeof onClick == 'function' && onClick();
       }}
-      className={`border-layout-border ${!isEditMode ? 'cursor-pointer' : ''} relative flex min-h-[80px] w-full flex-col items-center justify-center gap-2 rounded-md border bg-white p-2 text-center ${className}`}
+      className={`border-layout-border hover:bg-brand-blue/10 ${!isEditMode ? 'cursor-pointer' : ''} relative flex min-h-[80px] w-full flex-col items-center justify-center gap-2 rounded-md border bg-white p-2 text-center ${className}`}
     >
       <Icon />
       <span className="text-xs">{details?.name}</span>
