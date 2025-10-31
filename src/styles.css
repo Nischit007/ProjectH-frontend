@@ -53,11 +53,11 @@ ol {
 
 /* Apply spacing between rows (vertical gap) */
 .ant-table {
-  @apply overflow-x-scroll
+  @apply overflow-x-scroll;
 }
 
 .ant-table table {
-  border-spacing: 0 5px;
+  border-spacing: 0 2px;
 }
 
 /* Style table header cells */
@@ -255,7 +255,6 @@ ol {
   border-radius: 5px 5px 0 0;
 }
 
-
 /* MARK: pagination */
 .ant-pagination-item-active {
   background-color: #3454d1 !important;
@@ -263,7 +262,7 @@ ol {
   border-radius: 100px !important;
 }
 
-.ant-pagination-item-active>a {
+.ant-pagination-item-active > a {
   color: white !important;
 }
 

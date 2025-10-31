@@ -27,13 +27,12 @@ function MyModal({
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
-    console.log('grapped');
     startXRef.current = e.clientX;
     startWidthRef.current = width;
 
     const handleMouseMove = (e: MouseEvent) => {
       const dx = startXRef.current - e.clientX; // dragging right
-      setWidth(Math.max(500, startWidthRef.current + dx)); // min width 500px
+      setWidth(Math.max(400, startWidthRef.current + dx)); // min width 500px
     };
 
     const handleMouseUp = () => {
@@ -67,7 +66,7 @@ function MyModal({
             rightChildren={headerRightChildren}
           />
         ) : !stepConroller && headerRightChildren ? (
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between pr-5">
             <span className="text-base font-medium">{title || ''}</span>
             {headerRightChildren}
           </div>
