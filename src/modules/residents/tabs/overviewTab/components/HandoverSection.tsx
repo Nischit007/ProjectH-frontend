@@ -12,7 +12,7 @@ import {
 } from '@/components';
 import { useResidentHandoverApi } from '@/apiHooks';
 import { AppIcon, AsyncState } from '@/interfaces';
-import { dateFormatter } from '@/utils';
+import { dateFormatter, getUserWithDesignation } from '@/utils';
 
 export default function HandoverSection({
   resident_id,
@@ -202,7 +202,8 @@ function TimelineComponent({ resident_id }: { resident_id: string }) {
                       )}
                       <div className="flex flex-col gap-2">
                         <span className="text-sm font-medium">
-                          {e?.user?.full_name} at{' '}
+                          Edited handover note by{' '}
+                          {getUserWithDesignation(e?.user)} at{' '}
                           {dateFormatter(e?.created_at, { showTime: true })}
                         </span>
                         <div className="rounded-md bg-gray-100 p-3 text-sm">
