@@ -75,8 +75,8 @@ export default function useResidentApi() {
       dispatch(ResidentActions.setResidentList(res?.data));
       dispatch(ResidentActions.setResidentListState(AsyncState.IDLE));
     } catch (err) {
-      // const handledError = handleUnknownError(err);
-      // toast.error(handledError?.message);
+      const handledError = handleUnknownError(err);
+      toast.error(`Failed to load residents: ${handledError?.message}`);
       dispatch(ResidentActions.setResidentListState(AsyncState.ERROR));
     }
   };

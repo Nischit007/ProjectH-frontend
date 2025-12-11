@@ -89,24 +89,38 @@ export const convertFilterToListQuery = (
   if (!query) {
     return {};
   }
-  const payload = {
-    end_date: query?.date?.[1],
-    start_date: query?.date?.[0],
-    floor_no: query?.floors?.join(','),
-    ...(query?.room_no
-      ? {
-          room_no: query.room_no,
-        }
-      : {}),
-    resident_id: query?.residents?.join(','),
-    is_archive: query?.is_archive || false,
-  };
+  const payload: Record<string, any> = {};
 
-  return Object.fromEntries(
-    Object.entries(payload)
-      .filter(([key, value]) => key && value != null && value !== '') // skip null, undefined, or empty string
-      .map(([key, value]) => [key, String(value)]) // ensure values are strings
-  ) as Record<string, string>;
+  // Add date filters if present
+  if (query?.date?.[1]) {
+    payload.end_date = query.date[1];
+  }
+  if (query?.date?.[0]) {
+    payload.start_date = query.date[0];
+  }
+
+  // Add floor filter if present
+  if (query?.floors && query.floors.length > 0) {
+    payload.floor_id = query.floors.join(',');
+  }
+
+  // Add room filter if present
+  if (query?.room_no) {
+    payload.room_no = query.room_no;
+  }
+
+  // Add resident filter if present
+  if (query?.residents && query.residents.length > 0) {
+    payload.resident_id = query.residents.join(',');
+  }
+
+  // Only include is_archive if explicitly true (showing archived residents)
+  // Don't send it when false to get all non-archived residents
+  if (query?.is_archive === true) {
+    payload.is_archive = true;
+  }
+
+  return payload as Partial<ListQuery>;
 };
 
 export const groupDataByResident = <T extends { resident: Partial<IResident> }>(

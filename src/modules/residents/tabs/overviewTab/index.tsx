@@ -21,6 +21,8 @@ import {
 } from './components';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { ResidentActions } from '@/store';
+import { AISummaryModal } from '@/contents/ai';
+import { VoiceCommandModal } from '@/contents/voice';
 
 export default function OverviewTab() {
   const { id } = useParams<Params>();
@@ -69,6 +71,12 @@ export default function OverviewTab() {
           <AboutSection aboutDetails={aboutMeDetails} />
           <AlertSection />
           <RecentScreenSection resident={residentDetails} />
+          <div className="flex gap-2">
+            {residentDetails && <AISummaryModal resident={residentDetails} />}
+            {residentDetails && (
+              <VoiceCommandModal resident={residentDetails} />
+            )}
+          </div>
         </div>
         <div className="flex flex-col gap-4">
           <HandoverNoteSection resident_id={residentDetails?.id} />
