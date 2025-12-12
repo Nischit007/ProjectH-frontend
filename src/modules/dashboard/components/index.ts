@@ -1,0 +1,12 @@
+export { default as ResidentOverview } from './ResidentOverview';
+export { default as CriticalAlerts } from './CriticalAlerts';
+export { default as IncidentSummary } from './IncidentSummary';
+export { default as StaffingLevels } from './StaffingLevels';
+export { default as RecentActivity } from './RecentActivity';
+export { default as WoundManagement } from './WoundManagement';
+export { default as ChartsDue } from './ChartsDue';
+export { default as ShiftHandover } from './ShiftHandover';
+export { default as DoctorVisits } from './DoctorVisits';
+export { default as CareTasksPending } from './CareTasksPending';
+export { default as VitalsMonitoring } from './VitalsMonitoring';
+export { default as FamilyRequests } from './FamilyRequests';

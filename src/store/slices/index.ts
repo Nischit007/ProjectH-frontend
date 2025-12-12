@@ -11,6 +11,7 @@ import TaskReducer, { TaskActions } from './task';
 import IncidentReducer, { IncidentActions } from './incident';
 import DocumentReducer, { DocumentActions } from './document';
 import AuditReducer, { AuditActions } from './audit';
+import AIChatReducer, { AIChatActions } from './aiChatSlice';
 
 const Reducers = {
   AppReducer,
@@ -26,6 +27,7 @@ const Reducers = {
   IncidentReducer,
   DocumentReducer,
   AuditReducer,
+  AIChatReducer,
 };
 
 export {
@@ -43,4 +45,5 @@ export {
   TaskActions,
   AuditActions,
   IncidentActions,
+  AIChatActions,
 };

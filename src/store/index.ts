@@ -16,6 +16,7 @@ export const store = configureStore({
     incident: Reducers.IncidentReducer,
     document: Reducers.DocumentReducer,
     audit: Reducers.AuditReducer,
+    aiChat: Reducers.AIChatReducer,
   },
 });
 

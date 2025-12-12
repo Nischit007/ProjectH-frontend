@@ -1,4 +1,18 @@
 import { PageLayout } from '@/components';
+import {
+  ResidentOverview,
+  CriticalAlerts,
+  IncidentSummary,
+  StaffingLevels,
+  RecentActivity,
+  WoundManagement,
+  ChartsDue,
+  ShiftHandover,
+  DoctorVisits,
+  CareTasksPending,
+  VitalsMonitoring,
+  FamilyRequests,
+} from '../components';
 
 export default function DashboardPage() {
   return (
@@ -7,12 +21,55 @@ export default function DashboardPage() {
         moduleName: 'Dashboard',
       }}
     >
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="flex flex-col gap-1">
-          <span className="text-3xl font-bold uppercase">Coming Soon</span>
-          <span className="text-text-secondary text-sm">
-            We’re working on something awesome. Stay tuned.
-          </span>
+      <div className="hide-scrollbar h-full overflow-scroll bg-gray-50 p-3">
+        <div className="grid grid-cols-1 gap-2 lg:grid-cols-12">
+          <div className="lg:col-span-9">
+            <ResidentOverview />
+          </div>
+
+          <div className="lg:col-span-3">
+            <CriticalAlerts />
+          </div>
+
+          <div className="lg:col-span-9">
+            <VitalsMonitoring />
+          </div>
+
+          <div className="lg:col-span-3">
+            <IncidentSummary />
+          </div>
+
+          <div className="lg:col-span-3">
+            <StaffingLevels />
+          </div>
+
+          <div className="lg:col-span-3">
+            <WoundManagement />
+          </div>
+
+          <div className="lg:col-span-3">
+            <ChartsDue />
+          </div>
+
+          <div className="lg:col-span-3">
+            <ShiftHandover />
+          </div>
+
+          <div className="lg:col-span-3">
+            <DoctorVisits />
+          </div>
+
+          <div className="lg:col-span-6">
+            <RecentActivity />
+          </div>
+
+          <div className="lg:col-span-6">
+            <CareTasksPending />
+          </div>
+
+          <div className="lg:col-span-6">
+            <FamilyRequests />
+          </div>
         </div>
       </div>
     </PageLayout>
